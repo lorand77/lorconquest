@@ -40,6 +40,9 @@ export function describeEvent(map, e) {
         case "law": return `${e.country} changes its law to ${e.law}`;
         case "tech": return `${e.country} unlocks ${tech(e.tech)}`;
         case "harvest": return `a good harvest in ${e.country}`;
+        case "epidemic": return `smallpox comes with ${e.country} to ${place(String(e.settlement))}: the Great Dying begins`;
+        case "dying": return `the Great Dying: ${fmt(e.dead)} dead this year`;
+        case "treasure": return `${e.country} takes the treasure of ${place(String(e.settlement))} from ${e.from}: ${fmt(e.money)}`;
         case "plague": return `plague in ${e.country}: ${fmt(e.dead)} dead`;
         case "uprising": return `${e.faith ? `the ${e.faith} faithful rise` : "peasants rise"} against ${e.country} ${e.faith ? "in" : "outside"} ${place(String(e.at))}: ${fmt(e.men)} men${e.joined ? `, joining the rebels already up, ${e.rebels}` : `, ${e.rebels}`}`;
         case "scattered": return `army ${e.army} (${e.owner}) is beaten and scatters home`;

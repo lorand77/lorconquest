@@ -81,3 +81,11 @@ test("the Reformation: from 1517, for a Catholic or Hussite; its core land of it
     assert.match(refused(game, { type: "adoptReformation", country: "AAA" }), /a Protestant country cannot/);
     assert.match(refused(tinyGame(), { type: "adoptReformation", country: "AAA" }), /no religions/);
 });
+
+test("the faiths of a world map: Shia and Sunni −15, Hindu under the Sultans −15, Buddhist and Confucian +5, the traditional faiths against the missionaries; unlisted pairs 0", () => {
+    assert.deepEqual([["shia", "sunni"], ["sunni", "shia"], ["hindu", "sunni"], ["buddhist", "confucian"], ["traditional", "catholic"], ["hindu", "buddhist"], ["shia", "shia"]]
+        .map(([a, b]) => faithRegard(a, b)), [-15, -15, -15, 5, -15, 0, 15]);
+    // no pair worse than Catholic and Sunni: a faith's gap stays between 0 and 1
+    assert.equal(Math.min(...["catholic", "orthodox", "hussite", "sunni", "protestant", "shia", "hindu", "buddhist", "confucian", "traditional"]
+        .flatMap((a, _, all) => all.map((b) => faithRegard(a, b)))), -25);
+});

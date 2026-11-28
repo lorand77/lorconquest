@@ -6,13 +6,13 @@
 // and R keep their fractions inside the engine.
 
 import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
-import { BANK_RATE_MONTHLY, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
+import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
     HIRE_ROOM, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
 import { blockaded, crewAtSea } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
 import { armiesOf, armyList, atWar, capitalsOf, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
 import { coringDays } from "./religion.js";
-import { dateOf } from "./calendar.js";
+import { dateOf, dayOf } from "./calendar.js";
 import { memo, memoTable } from "./memo.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
@@ -129,12 +129,13 @@ function economyBaseNow(game, code) {
     const owned = ownedBy(st, code), pop = sum(owned, (s) => s.pop);
     const soldiers = soldiersOf(st, code), mercenaries = mercenariesOf(st, code), rebels = rebelsOf(st, code);
     const civilians = Math.max(0, pop - soldiers - rebels);
-    const blocked = blockaded(game);
+    const blocked = blockaded(game), revenue = game.map.revenue.get(code) ?? 1;
     let settlementMoney = 0;
     for (const s of owned) {
         const civ = pop ? civilians * s.pop / pop : 0;
         const core = isCore(st, s, code);
-        let money = civ * c.tax * (core ? 1 : 0.5) + (s.workshop ? WORKSHOP_MONEY : 0);
+        // the tax, of which a scenario's country may see only a share (RULES.md §2, Tax: Ming's light, fixed land tax)
+        let money = civ * c.tax * (core ? 1 : 0.5) * revenue + (s.workshop ? WORKSHOP_MONEY : 0);
         if (s.market) money *= 1 + MARKET_BONUS;
         // a conquest pays as its people settle under the new owner (RULES.md §2, Conquest): nothing the day it falls, all of its
         // non-core half once fully compliant (20 years, longer for people of another faith: religion.js), full once core
@@ -144,7 +145,10 @@ function economyBaseNow(game, code) {
     }
     // each capital's own money, the same for every country, under the law's penalty and a harvest like the rest
     const capitalMoney = capitalsOf(st, code).length * CAPITAL_MONEY * (1 - law.penalty) * (c.harvest ? 1.1 : 1);
-    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney;
+    // a silver mine's yield (RULES.md §6, Treasure): its holder's from the year it opened, whoever that is — no tax, law or harvest in it
+    let silverMoney = 0;
+    for (const s of owned) { const m = game.map.silver.get(s.id); if (m && st.day >= dayOf(m.from)) silverMoney += m.money; }
+    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney;
     const upkeep = soldiers * SOLDIER_UPKEEP, mercenaryUpkeep = mercenaries * MERCENARY_UPKEEP, interest = c.loans * LOAN_RATE;
     const moneyPerYear = settlementMoney - upkeep - mercenaryUpkeep - interest;
     const investable = Math.max(0, moneyPerYear);
@@ -152,13 +156,13 @@ function economyBaseNow(game, code) {
     const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities });
     return {
         pop, soldiers, armySoldiers, crewAtSea: crewAtSea(st, code), mercenaries, rebels, civilians,
-        settlementMoney, capitalMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities,
+        settlementMoney, capitalMoney, silverMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities,
         // how many men may still be raised: room under the army cap, and civilians to raise them from (RULES.md §8)
         armyCap, mercenaryCap: mercenaryCapOf(game, code), raiseRoom: Math.max(0, Math.min(armyCap - armySoldiers, civilians)), navyCap: navyCapOf(st, code), loanLimit: 2 * settlementMoney,
     };
 }
 
-export const techCost = (game, tech) => TECHS[tech].cost * 1e6 * game.map.x;
+export const techCost = (game, tech) => (TECHS[tech]?.cost ?? LEARNT_ARMS[tech]) * 1e6 * game.map.x;
 
 // the target tech unlocks the moment the R pool covers its cost, which is taken from the pool
 export function unlockTech(game, code, events) {

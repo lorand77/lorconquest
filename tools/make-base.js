@@ -9,8 +9,13 @@
 //
 // The projection is a Lambert conformal conic: data.js's PROJECTION ({ parallels, origin: [lat, lon], kmPerUnit, margin })
 // sets it, by default the historical map's (standard parallels 47 and 57 N, centred on 52.5 N 14 E, 1.2 km a map unit, 45
-// units of margin). The map is the rectangle round every settlement — and round PROJECTION.include's points, if any — the
+// units of margin). A map of the whole globe, which no conic draws, says `kind: "naturalEarth"`: the Natural Earth projection
+// (Šavrič, Patterson and Jenny, 2011), a compromise that stretches the far north and south far less than a cylinder would —
+// marching times are map lengths — centred on `origin`'s longitude; a longitude may run past 180 to stay on one side of the map. The map is the rectangle round every settlement — and round PROJECTION.include's points, if any — the
 // margin added.
+//
+// Water in data.js's LAKES rings is sea though a coast ring takes it in: a sea with no outlet, as the Caspian, inside a continent's ring
+// (a ring's own land is filled even–odd, but a cut of no width to reach such a sea leaves its outline touching itself).
 //
 // Land in data.js's WASTE rings is land nobody holds — the desert, the lands beyond the game — drawn grey (map-base.svg's
 // "waste" group): no settlement grows into it or stands in it, no road crosses it, and it is not sea.
@@ -33,7 +38,7 @@ const HERE = path.resolve(ROOT, FOLDER), DIR = path.relative(ROOT, HERE);
 if (!fs.existsSync(`${HERE}/data.js`)) die(`${DIR}: no data.js\n`);
 const {
     FORMABLES, COUNTRIES, SETTLEMENTS, SEEDS, ISLAND_OWNER, PIECE_OWNER, COAST, RIVERS, PASSES, MOUNTAINS, DIVIDERS,
-    ZONES, STRAITS, NO_ROUTE, PROJECTION = {}, NAME = path.basename(HERE).toUpperCase(), WASTE = [],
+    ZONES, STRAITS, NO_ROUTE, PROJECTION = {}, NAME = path.basename(HERE).toUpperCase(), WASTE = [], LAKES = [],
 } = await import(pathToFileURL(`${HERE}/data.js`).href);
 
 // ---------- helpers for the port ----------
@@ -68,9 +73,17 @@ const NC = Math.log(Math.cos(P1) / Math.cos(P2)) / Math.log(tan(Q + P2 / 2) / ta
 const FC = Math.cos(P1) * tan(Q + P1 / 2) ** NC / NC;
 const R0 = FC / tan(Q + P0 / 2) ** NC;
 function km(la, lo) {
+    if (PROJ.kind === "naturalEarth") return naturalEarth(la, lo);
     const r = FC / tan(Q + la * DEG / 2) ** NC;
     const t = NC * (lo * DEG - L0);
     return [6371 * r * Math.sin(t), 6371 * (R0 - r * Math.cos(t))];
+}
+// the Natural Earth projection's polynomials, in km from the central meridian and the equator
+function naturalEarth(la, lo) {
+    const f = la * DEG, l = lo * DEG - L0, f2 = f * f, f4 = f2 * f2;
+    const x = l * (0.870700 - 0.131979 * f2 - 0.013791 * f4 + 0.003971 * f4 * f4 * f2 - 0.001529 * f4 * f4 * f4);
+    const y = f * (1.007226 + 0.015085 * f2 - 0.044475 * f4 * f2 + 0.028874 * f4 * f4 - 0.005916 * f4 * f4 * f2);
+    return [6371 * x, 6371 * y];
 }
 const KM_PER_UNIT = PROJ.kmPerUnit, MARGIN = PROJ.margin;              // km; map units
 // the map: the rectangle round every settlement — and round PROJECTION.include's points, [lat, lon], where the land is to
@@ -130,6 +143,18 @@ for (let ri = 0; ri < COAST.length; ri++) {
         for (let k = 0; k + 1 < xs.length; k += 2) {
             const [l, r] = [xs[k], xs[k + 1]];
             for (let x = Math.max(0, Math.trunc(l + 0.5)); x <= Math.min(W - 1, Math.trunc(r + 0.5) - 1); x++) LAND[y * W + x] = ri + 1;
+        }
+    }
+}
+
+// lakes: the seas with no outlet inside a coast ring, made sea again
+for (const [, txt] of LAKES) {
+    const p = pts(txt).map(q => proj(...q));
+    const e = p.map((q, i) => [p.at(i - 1), q]);
+    for (let y = 0; y < H; y++) {
+        const xs = crossings(e, y + 0.5);
+        for (let k = 0; k + 1 < xs.length; k += 2) {
+            for (let x = Math.max(0, Math.trunc(xs[k] + 0.5)); x <= Math.min(W - 1, Math.trunc(xs[k + 1] + 0.5) - 1); x++) LAND[y * W + x] = 0;
         }
     }
 }

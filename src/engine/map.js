@@ -70,17 +70,28 @@ export function buildMap(scenario) {
         // of them, Imperial Italy's: land of the Empire whose holders are no German states for the crown
         italy: new Set(scenario.settlements.filter((s) => s.italy).map((s) => s.id)),
         // the warmonger score a settlement taken or integrated adds, × this (RULES.md §10, Warmongers): 1 but on a larger map
-        warmongerScale: scenario.warmongerScale ?? 1 };
+        warmongerScale: scenario.warmongerScale ?? 1,
+        // treasures and silver mines (RULES.md §6, Treasure): the gold a town's 1440 lords lose with it, by id; and the mines that pay their
+        // holder a year from the year they opened, by id: { money, from }. Who held each town at the start, for the treasure
+        treasure: new Map(scenario.settlements.filter((s) => s.treasure).map((s) => [s.id, s.treasure])),
+        silver: new Map(scenario.settlements.filter((s) => s.silver).map((s) => [s.id, { money: s.silver, from: s.silverFrom ?? 0 }])),
+        startOwner: new Map(scenario.settlements.map((s) => [s.id, s.country])),
+        // the share of its people's tax a country's treasury sees, by code (RULES.md §2, Tax): 1 but where the scenario says less
+        revenue: new Map(scenario.countries.filter((c) => c.revenue).map((c) => [c.code, c.revenue])),
+        // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id
+        immune: new Set(scenario.dying?.peoples ?? []),
+        noImmunity: new Set(scenario.settlements.filter((s) => (scenario.dying?.peoples ?? []).includes(s.country)).map((s) => s.id)) };
 }
 
 // the ports a voyage from the port `key` could reach, whatever the fleets: all within SEA_ZONES_MAX zones, in order (the reach
-// of a peace, RULES.md §10). Worked out once a zone, and kept with the map, which never changes
+// of a peace, RULES.md §10) — never across the open ocean (RULES.md §8): no peace hands over land on its far side. Worked out once a
+// zone, and kept with the map, which never changes
 export function portsInReach(map, key) {
     const n = map.nodes.get(key);
     if (!n?.port || !n.zone) return [];
     if (!map.sea.reach.has(n.zone)) {
         const zones = new Set([n.zone]);
-        for (let ring = [n.zone], d = 1; d < SEA_ZONES_MAX; d++) ring = ring.flatMap((z) => map.sea.next.get(z) ?? []).filter((z) => !zones.has(z) && zones.add(z));
+        for (let ring = [n.zone], d = 1; d < SEA_ZONES_MAX; d++) ring = ring.flatMap((z) => map.sea.next.get(z) ?? []).filter((z) => !map.zones.get(z)?.ocean && !zones.has(z) && zones.add(z));
         map.sea.reach.set(n.zone, [...zones].flatMap((z) => map.sea.ports.get(z) ?? []).sort(byKey));
     }
     return map.sea.reach.get(n.zone);

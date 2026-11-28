@@ -4,7 +4,7 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, techCost, trainingRoom } from "/engine/index.js";
+    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, techCost, trainingRoom } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -13,7 +13,9 @@ export const money = (x) => (Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(2)}M` : n
 const pct = (x) => `${Math.round(x * 100)}%`;
 const WEAPON_NAMES = { cannons: "cannons", unarmed: "unarmed", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
 const SHIP_NAMES = { cogs: "cogs", carracks: "carracks", galleons: "galleons", menOfWar: "men-of-war" };
-export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne" };
+export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne",
+    // the arms a people without them learns (RULES.md §5, Arms)
+    steel: "Steel", cavalry: "Horses", cannons: "Cannons", cogs: "Cogs" };
 // the buildings as the Shop names them (the rest by their key)
 const BUILDING_NAMES = { university: "university", starFort: "star fort" };
 
@@ -302,18 +304,32 @@ export function researchTab(ctx) {
         line(ctx, "R in store", n(c.r)),
         line(ctx, "R a year", n(e.rPerYear)),
         make("p", { class: "hint" }, "Choose one tech at a time. It unlocks the moment your R covers its cost, which is taken from the store; unspent R banks."))];
+    // a people without the arms of the rest (RULES.md §5, Arms) learns those first, each from a neighbour or an enemy that has it
+    const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [];
     // nothing being researched: say so, and offer the cheapest tech open now at one click (R only piles up meanwhile)
     if (!c.target) {
-        const next = cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year), open = next && [next];
+        const next = lacked.length ? learnable[0] : cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year), open = next && [next];
         out.unshift(open
             ? make("div", { class: "notice" },
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
                 make("button", { class: "primary", onclick: act(ctx, () => ({ type: "research", tech: open[0] })) }, `Research ${TECH_NAMES[open[0]]} · ${money(techCost(game, open[0]))} R`))
-            : make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing.")));
+            : lacked.length ? make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing to learn yet."), " Your people learn steel, horses, cannons and ships only from a neighbour or an enemy who has them."))
+                : make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing.")));
+    }
+    if (lacked.length) {
+        const arms = lacked.map((id) => {
+            const cost = techCost(game, id), target = c.target === id, can = learnable.includes(id) && !target;
+            const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
+            return make("div", { class: `tech${target ? " target" : ""}` },
+                make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, `${money(cost)} R · ${learnable.includes(id) || target ? "a neighbour or enemy has it" : "nobody near has it"}`)),
+                ...(target ? [bar, make("span", { class: "hint" }, "being learnt")] : []),
+                ...(can ? [make("button", { onclick: act(ctx, () => ({ type: "research", tech: id })) }, "Learn")] : []));
+        });
+        out.push(section(ctx, "Arms to learn", make("p", { class: "hint" }, `Until it has steel your army fights at ${Math.round(c.arms * 100)}%. The technologies below wait until every arm is learnt.`), ...arms));
     }
     const rows = Object.entries(TECHS).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
-        const cost = techCost(game, id), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early, target = c.target === id;
+        const cost = techCost(game, id), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !lacked.length, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
         return make("div", { class: `tech${have ? " done" : ""}${target ? " target" : ""}` },
             make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),

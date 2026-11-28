@@ -9,7 +9,7 @@ import { CREW_PER_SHIP, SHIPS } from "./costs.js";
 import { done, ownFleet, refuse, whole } from "./command-util.js";
 import { inheritCooldowns } from "./battle.js";
 import { economyOf } from "./economy.js";
-import { sailDays, shipCount } from "./naval.js";
+import { mayEnter, sailDays, shipCount } from "./naval.js";
 import { atWar, newFleet } from "./state.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
@@ -31,6 +31,7 @@ export const navalCommands = {
         }
         const zone = cmd.zone ?? fleet.zone;
         if (zone !== fleet.zone && !game.map.zones.get(fleet.zone).next.includes(zone)) return refuse(`${zone} is not next to ${fleet.zone}`);
+        if (!mayEnter(game, fleet.owner, zone)) return refuse(`${zone} is the open ocean: no ship sails it before 1492, and then only with carracks researched`);
         if (zone === fleet.zone && !fleet.port) return refuse(`fleet ${fleet.id} is already at sea in ${zone}`);
         // putting to sea takes 50 crew a ship, within the navy cap
         if (fleet.port) {

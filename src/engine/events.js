@@ -15,6 +15,7 @@
 // a fifth of its men to hold it, bands in one place become one, and a band with nothing to attack joins the largest. It uses no
 // dice, so it needs no logging and replays exactly.
 
+import { dyingYear } from "./arms.js";
 import { WEAPONS, emptyMen, menOf, militaryPower } from "./army.js";
 import { inheritCooldowns, mayFight } from "./battle.js";
 import { YEAR_DAYS } from "./calendar.js";
@@ -48,6 +49,7 @@ export function yearly(game, events) {
         // a religious uprising as much as faith made the chance, where any of its people are of another faith; a tax one otherwise
         if (rise < chance) (kind * chance < faith && religiousUprising(game, code, events)) || uprising(game, code, events);
     }
+    dyingYear(game, events);
 }
 
 // rebels rise outside the capital, or if it is lost in the largest settlement the country has. If peasants of the country are
@@ -240,7 +242,7 @@ export function riseAsState(game, code, events) {
     const name = rebel.faith ? `${RELIGION_NAMES[rebel.faith] ?? rebel.faith} League of ${town}` : `Peasant Republic of ${town}`;
     const pop = held.reduce((n, s) => n + s.pop, 0);
     const c = makeCountry({ code, name, capital: capital.id, religion: rebel.faith ?? parent?.religion ?? null,
-        treasury: game.map.scenario.scaleX * pop * 2, techs: parent?.techs });
+        treasury: game.map.scenario.scaleX * pop * 2, techs: parent?.techs, arms: parent?.arms ?? null });
     c.taxSum = c.tax * (st.day % YEAR_DAYS);                  // the year so far at the tax it begins with, for the yearly roll
     c.risen = { code: shortCode(game, town), colour: RISEN_COLOURS[(Number(code.slice(3)) - 1) % RISEN_COLOURS.length], of, day: st.day };
     st.countries[code] = c;

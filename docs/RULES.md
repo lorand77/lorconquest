@@ -80,7 +80,9 @@ bank interest or tribute (§10). A subject pays its overlord a share of its mone
 **Tax.** You set the tax from **2 to 3** in steps of 0.1. Every country starts at **2**, the
 normal rate, and you may move it at any time. Each core civilian pays `tax` a year and each
 non-core civilian half of it, so tax 3 brings in 50% more than tax 2 (a Workshop's flat 7000 does
-not change). Taxing above 2 risks a **peasant uprising** (§11), rolled each year on your
+not change). A scenario may say a country's treasury sees only a **share** of what its people pay (its SCENARIO.md, *Revenue*):
+its tax then brings in that share of the rest's — Ming's land tax was light, fixed, and much of it never reached Beijing.
+Taxing above 2 risks a **peasant uprising** (§11), rolled each year on your
 **average tax over the past year** — lowering it just before the roll does not help:
 ```
 uprising chance per year = (average tax − 2)² × 25%   + the law's unrest (§9): +5% Mass levy, +15% Scrape the barrel
@@ -133,7 +135,8 @@ of it once a Courthouse makes it core. Your own core retaken pays in full at onc
 keeps its walls, library, workshop and market. It **stays core for every country that had it core**,
 so retaking it makes it core again at once.
 
-**Religion.** Each country has a faith — Catholic, Orthodox, Hussite or Sunni, and from 1517 Protestant — given by its scenario
+**Religion.** Each country has a faith — Catholic, Orthodox, Hussite or Sunni, and from 1517 Protestant; on a world map also Shia, Hindu,
+Buddhist, Confucian or Traditional (the old faiths of Africa and the Americas) — given by its scenario
 ([Religions](../scenarios/europe-1440/SCENARIO.md#religions)); a settlement's people have the faith of the country that held it in 1440, unless the scenario gives them their own — the
 Orthodox of the Ottoman Balkans or of Lithuania's Ruthenian lands, the Greeks under Venice.
 Two faiths regard each other by one number, which the computer adds to its opinion (§10):
@@ -145,6 +148,16 @@ Two faiths regard each other by one number, which the computer adds to its opini
 | **Hussite** | −20 | 0 | +15 | −15 | +10 |
 | **Sunni** | −25 | −20 | −15 | +15 | −5 |
 | **Protestant** | −25 | 0 | +10 | −5 | +15 |
+
+The faiths of a world map regard the others so — every pair not listed is 0, and a faith regards itself +15:
+
+| Faith | Regards |
+|---|---|
+| **Shia** | Sunni −15 · Catholic −25 · Orthodox −20 · Hussite −15 · Protestant −5 · Hindu −15 · Buddhist −10 · Confucian −5 · Traditional −10 |
+| **Hindu** | Sunni −15 · Shia −15 · Catholic −10 |
+| **Buddhist** | Sunni −10 · Shia −10 · Catholic −10 · Confucian +5 |
+| **Confucian** | Sunni −5 · Shia −5 · Catholic −10 · Protestant −5 · Buddhist +5 |
+| **Traditional** | Catholic −15 · Protestant −10 · Orthodox −10 · Sunni −10 · Shia −10 |
 
 **The Reformation.** From **31 October 1517** a Catholic or Hussite country may **adopt the Reformation**, once and for good:
 it turns **Protestant**, and so do the people of its **core** settlements of its old faith — land it holds that is not core keeps
@@ -445,6 +458,14 @@ Losses are applied as in a normal battle. *Example:* a full post of 500 kills ab
 crossing (capped at a quarter of the army), and storming it means facing 2,500 power — as much as
 625 musketeers holding the same pass, or 1,250 in the open.
 
+**Arms.** A scenario may name peoples who fight without the arms of the rest (its SCENARIO.md, *Arms*) — the Americas of 1440,
+with obsidian, bronze and cotton armour, and neither horses nor gunpowder nor ships for the open sea. Such a country's men fight at
+the **share** the scenario gives — in every battle, storm and sortie, and on paper (its military power, §10) — until it has learnt
+**steel**; and it starts without the arms named there of **horses** (no cavalry), **cannons** and **cogs** (no ships). Each of these,
+steel first or not, is **learnt** like a technology (§4): steel and horses 1M R, cannons 1.5M, cogs 1M (× x) — but only while it
+**borders by land, or is at war with,** a country that already has it, and before any other technology. Once it has learnt them
+all, it researches like anyone. A side of several countries fights at the share of each army's country, weighed by its men.
+
 ---
 
 ## 6. TAKING A SETTLEMENT
@@ -485,6 +506,14 @@ force outside the walls (§8) is in the field and may leave when it likes.
 **Surrender.** When the timer expires the garrison surrenders and the settlement falls to the
 besieger. The garrison is **disbanded on the spot**: its men come home as civilians
 (no one dies), but its weapons and cannons are lost — they do **not** go to the reserve.
+
+**Treasure.** A scenario may give settlements a **treasure** — the gold of Tenochtitlan or Cusco — in its SCENARIO.md (*Treasure*).
+Whoever takes such a settlement **by force** (stormed, besieged or found undefended) from the country that held it at the start of
+the game gets the treasure into its treasury at once. It is paid each time those first lords lose the town by force, and never when
+it is taken from anyone else, given in a peace (§10), or taken by rebels (§11). The same table may make a settlement a **silver mine**
+— Potosí from 1545, Zacatecas from 1548: from 1 January of the year it opened, its holder earns its yield a year on top of the town's
+tax, whoever that is. The yield is the mine's own: no law's penalty (§9), harvest or blockade changes it, and a subject's tribute is
+counted on it as on the rest of its money.
 
 ---
 
@@ -682,6 +711,11 @@ zone, 4 to the next, 6 to the one beyond. Further than three zones, it lands on 
 meet or fight, and a fleet that arrives behind them does not stop them. An army sets out from a port of its own, an ally's or
 one it has military access to, and lands where it could march to: an enemy's port, or its own, an ally's or one it has access
 to — never a neutral's. It lands whoever holds the port when it arrives, as an army arriving by road.
+
+**The open ocean.** A scenario may mark sea zones as the **open ocean** (its SCENARIO.md, *The open ocean*: the Atlantic between the
+Old World and the New on a world map). **No ship sails into one before 1492**, nor does an army cross one by sea lane — and from
+**1 January 1492** only a country that has researched **carracks** may (§5). Its peace terms never reach land on the far side of
+it (§10, the reach of a peace). A map without such zones has none of this.
 
 **Landing.** On the day it lands an army fights at **×0.75** — storming, in the field, or attacked in a sortie — unless a fleet of
 its own side is blockading that port (§7): the blockade has cut the port off and covers the landing. A side with landed and other
@@ -1281,4 +1315,9 @@ like any casualty (§2). A beaten rebel army with no settlement of its own to fa
 die to the last man (§5): after the battle's losses, its **survivors scatter home** and become
 your civilians again. The uprising is crushed when it has no army left; any settlement it still
 holds is then undefended and yours to walk back into (§6).
+
+**The Great Dying.** A scenario may name peoples **without immunity** to the Old World's diseases (its SCENARIO.md, *No
+immunity*). The first time any other country takes one of their towns — by force or in a peace, not their own rebels — smallpox
+has come: from the next 1 January, for **30 years**, every town those peoples held at the start loses **4% of its people** each
+1 January, whoever holds it then — with their growth, about 60% of them in all. It happens once in a game, and takes no dice.
 

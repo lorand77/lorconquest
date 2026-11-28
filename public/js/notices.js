@@ -43,7 +43,7 @@ export const NOTICE_KINDS = [
     { key: "research", label: "Research", text: "a technology done", computer: true, phone: true },
     { key: "diplomacy", label: "Diplomacy", text: "answers, agreements, allies and protectorates joining a war, peace, subjects, the Empire", computer: true, phone: false },
     { key: "armies", label: "Armies", text: "soldiers ready, mercenaries deserting, a strait not crossed, sharpshooters lost, a fleet paid off", computer: true, phone: false },
-    { key: "country", label: "Your country", text: "plague, bankruptcy, a default on loans, a good harvest", computer: true, phone: false },
+    { key: "country", label: "Your country", text: "plague, bankruptcy, a default on loans, a good harvest, a treasure taken", computer: true, phone: false },
 ];
 
 const KIND_OF_TYPE = {
@@ -53,7 +53,7 @@ const KIND_OF_TYPE = {
     answer: "diplomacy", joins: "diplomacy", union: "diplomacy", peace: "diplomacy", subject: "diplomacy", freedom: "diplomacy", agreement: "diplomacy",
     ended: "diplomacy", expired: "diplomacy", refused: "diplomacy", empire: "diplomacy", integrated: "diplomacy", broke: "diplomacy",
     ready: "armies", cancelled: "armies", desertion: "armies", crossFailed: "armies", postLost: "armies", scattered: "armies", fleetPaidOff: "armies",
-    bankruptcy: "country", plague: "country", default: "country", harvest: "country",
+    bankruptcy: "country", plague: "country", default: "country", harvest: "country", treasure: "country",
 };
 
 // the kind of notice an event is for `me` (its countries: `who`), or null if it is none of theirs to pop up

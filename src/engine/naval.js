@@ -7,7 +7,7 @@
 
 import { shareOut } from "./army.js";
 import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
-import { MONTH } from "./calendar.js";
+import { MONTH, dayOf } from "./calendar.js";
 import { CREW_PER_SHIP, SEA_ZONES_MAX, SHIPS, SHIP_POWER } from "./costs.js";
 import { battleRoll } from "./random.js";
 import { atWar, fleetList, fleetsOf, killPeople } from "./state.js";
@@ -44,6 +44,13 @@ export const crossable = (game, country, zone) => shipsIn(game.state, country, z
 // is an enemy fleet at sea in the zone — not in one of its ports, nor on its way somewhere (RULES.md §8): then the zone is not
 // the country's to cross, however many ships it has there
 export const contested = (state, country, zone) => fleetList(state).some((f) => f.zone === zone && atSea(f) && atWar(state, country, f.owner));
+// the open ocean (RULES.md §8, The open ocean): the zones a scenario marks so — the Atlantic between the Old World and the New on a
+// world map — no fleet sails into, nor army crosses by sea lane, before 1492; from then, a country that has researched carracks may
+export const OCEAN_FROM = dayOf(1492, 1, 1);
+export const isOcean = (map, zone) => Boolean(map.zones.get(zone)?.ocean);
+export const oceanOpen = (game, country) => game.state.day >= OCEAN_FROM && Boolean(game.state.countries[country]?.techs.includes("carracks"));
+// may the country's ships enter the zone: any but the open ocean, and that once it is open to them
+export const mayEnter = (game, country, zone) => !isOcean(game.map, zone) || oceanOpen(game, country);
 // may an army of the country set out across a strait in the zone: enough ships of its own there, and no enemy's
 export const straitClear = (game, country, zone) => crossable(game, country, zone) && !contested(game.state, country, zone);
 
@@ -178,7 +185,7 @@ export function voyage(game, country, from, to, clear = true) {
         if (prev.has(b)) break;
         const next = [];
         for (const z of ring) for (const y of map.sea.next.get(z) ?? []) {
-            if (prev.has(y) || (clear && y !== b && contested(game.state, country, y))) continue;
+            if (prev.has(y) || (clear && y !== b && contested(game.state, country, y)) || !mayEnter(game, country, y)) continue;
             prev.set(y, z);
             next.push(y);
         }

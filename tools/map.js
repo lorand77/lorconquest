@@ -323,7 +323,13 @@ const VICTORY = {}, EMPIRE = {};
 // (Country, Ships, Why) gives a coastal country its own fleet in place of people ÷ 2000 — the sea powers their navies, the rest
 // what they really had — and one given more than the formula a navy cap raised in the same proportion (RULES.md §9).
 // "### Universities" (Settlements, Why) lists the universities of the day, each with its library — three a country at most (RULES.md §3).
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set();
+// "### The open ocean" (Zone, Why) under the sea zones: the zones no ship enters before 1492, and then only with carracks (RULES.md §8)
+// "### Arms" (Countries, Fight at, Without, Why): peoples who fight at that share until they learn steel, and start without the arms
+// named (cavalry, cannons, cogs); "### No immunity" (Countries, Why): the peoples the Great Dying strikes (RULES.md §5, Arms; §11)
+// "### Revenue" (Country, Share, Why): a country whose treasury saw only that share of its people's tax (RULES.md §2, Tax)
+// "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
+// mine's yield a year from the year it opened (RULES.md §6, Treasure)
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [];
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -386,12 +392,43 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         EMPIRE.freeCities = cities ? [...new Set([...cities.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]))].sort() : [];
         for (const c of EMPIRE.freeCities) if (!CN.has(c)) err(`The Holy Roman Empire: no free city ${c}`);
     }
+    for (const r of sub("Treasure")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]);
+        if (!S.has(id)) { err(`Treasure line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
+        const num = (t) => (t && t !== "—" ? Number(t.replace(/,/g, "")) : 0), treasure = num(r.Treasure), silver = num(r.Silver), from = num(r.From);
+        if (![treasure, silver, from].every(Number.isFinite) || (!treasure && !silver)) { err(`Treasure line ${r._line}: a treasure or a silver yield, in whole numbers`); continue; }
+        if (silver && !from) err(`Treasure line ${r._line}: a silver mine needs the year it opened`);
+        TREASURE.set(id, { ...(treasure ? { treasure } : {}), ...(silver ? { silver, silverFrom: from } : {}) });
+    }
+    for (const r of sub("The open ocean")) {
+        const z = ZONES.find((x) => x.name === r.Zone);
+        if (!z) err(`The open ocean line ${r._line}: no sea zone '${r.Zone}'`);
+        else if (OCEAN.has(z.name)) err(`The open ocean line ${r._line}: ${z.name} is listed twice`);
+        else OCEAN.add(z.name);
+    }
     for (const r of sub("Fleets")) {
         const code = codesIn(r.Country ?? "")[0], ships = Number(r.Ships);
         if (!code) { err(`Fleets line ${r._line}: no country`); continue; }
         if (!Number.isInteger(ships) || ships < 0) { err(`Fleets line ${r._line}: ${code}'s ships are a whole number, not '${r.Ships}'`); continue; }
         if (FLEETS.has(code)) err(`Fleets line ${r._line}: ${code} is listed twice`);
         FLEETS.set(code, ships);
+    }
+    for (const r of sub("Arms")) {
+        const codes = codesIn(r.Countries ?? ""), at = Number(r["Fight at"]);
+        const without = (r.Without ?? "").split(",").map((x) => x.trim()).filter((x) => x && x !== "—");
+        if (!codes.length) { err(`Arms line ${r._line}: no countries`); continue; }
+        if (!(at > 0 && at < 1)) { err(`Arms line ${r._line}: they fight at a share between 0 and 1, not '${r["Fight at"]}'`); continue; }
+        for (const w of without) if (!["cavalry", "cannons", "cogs"].includes(w)) err(`Arms line ${r._line}: '${w}' is none of cavalry, cannons, cogs`);
+        for (const c of codes) { if (ARMS.has(c)) err(`Arms line ${r._line}: ${c} is listed twice`); ARMS.set(c, { arms: at, without }); }
+    }
+    for (const r of sub("No immunity")) DYING.push(...codesIn(r.Countries ?? ""));
+    if (new Set(DYING).size !== DYING.length) err("No immunity: a country is listed twice");
+    for (const r of sub("Revenue")) {
+        const code = codesIn(r.Country ?? "")[0], share = Number(r.Share);
+        if (!code) { err(`Revenue line ${r._line}: no country`); continue; }
+        if (!(share > 0 && share < 1)) { err(`Revenue line ${r._line}: ${code}'s share is between 0 and 1, not '${r.Share}'`); continue; }
+        if (REVENUE.has(code)) err(`Revenue line ${r._line}: ${code} is listed twice`);
+        REVENUE.set(code, share);
     }
     for (const r of sub("Walls")) {
         for (const raw of (r.Settlements ?? "").split(",").map((x) => x.trim()).filter(Boolean)) {
@@ -906,13 +943,17 @@ for (const e of [...STRAIT].sort()) {
 for (const r of DIVIDERS) {                           // zones either side of a divider
     for (let i = 1; i < r.length; i++) {
         const a = r[i - 1], b = r[i];
-        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
         let nx = b[1] - a[1], ny = a[0] - b[0];
         const nl = Math.sqrt(nx * nx + ny * ny) || 1;
         nx = nx / nl * 4; ny = ny / nl * 4;
-        const p = zoneAt(mx + nx, my + ny), q = zoneAt(mx - nx, my - ny);
-        if (!(p && q && p !== q)) continue;
-        p.next.add(q.name); q.next.add(p.name);
+        // at its middle, and every 25 units along it: a long divider (the world's oceans) may part several pairs of zones
+        const steps = Math.max(1, Math.round(nl / 25));
+        for (let k = 0; k < steps; k++) {
+            const f = (k + 0.5) / steps, mx = a[0] + (b[0] - a[0]) * f, my = a[1] + (b[1] - a[1]) * f;
+            const p = zoneAt(mx + nx, my + ny), q = zoneAt(mx - nx, my - ny);
+            if (!(p && q && p !== q)) continue;
+            p.next.add(q.name); q.next.add(p.name);
+        }
     }
 }
 check("map-base.svg");
@@ -1708,13 +1749,14 @@ const json = {
     countries: CORDER.map((code) => {
         const c = C.get(code);
         return { code, name: CN.get(code), capital: CAP.get(code), colour: COLOUR.get(code), settlements: c.ids, pop: c.pop, army: c.army, ships: c.ships, ...(c.navy ? { navy: c.navy } : {}), hre: c.hrestate,
-            ...(CHARACTER.has(code) ? { character: CHARACTER.get(code) } : {}), ...(RELIGION.has(code) ? { religion: RELIGION.get(code) } : {}), ...(LEANS.has(code) ? { leans: true } : {}), ...(BULWARKS.has(code) ? { bulwark: true } : {}) };
+            ...(CHARACTER.has(code) ? { character: CHARACTER.get(code) } : {}), ...(RELIGION.has(code) ? { religion: RELIGION.get(code) } : {}), ...(LEANS.has(code) ? { leans: true } : {}), ...(BULWARKS.has(code) ? { bulwark: true } : {}), ...(REVENUE.has(code) ? { revenue: REVENUE.get(code) } : {}),
+            ...(ARMS.has(code) ? { arms: ARMS.get(code).arms, without: ARMS.get(code).without } : {}) };
     }),
     settlements: SIDS.map((id) => {
         const s = S.get(id);
         return { id, name: s.name, abbr: ABBR.get(id), label: LANDLABEL.get(id), country: s.country, type: s.city ? "city" : "town", pop: s.pop, port: s.port, river: s.river, hre: s.hre, ...(s.italy ? { italy: true } : {}),
             x: s.x, y: s.y, land: `land-${id}`, seaZone: s.zone ? s.zone.id : null, borders: s.nb.map(Number).sort(num), straits: s.st.map(Number).sort(num),
-            ...(FAITH.has(id) ? { faith: FAITH.get(id) } : {}), ...(WALLS.has(id) ? { walls: true } : {}), ...(UNIVERSITIES.has(id) ? { university: true } : {}) };
+            ...(FAITH.has(id) ? { faith: FAITH.get(id) } : {}), ...(WALLS.has(id) ? { walls: true } : {}), ...(UNIVERSITIES.has(id) ? { university: true } : {}), ...(TREASURE.get(id) ?? {}) };
     }),
     routes: [...LAND, ...STRAIT].sort(byKey).map((e) => {
         const [a, b] = e.split("-").map(Number), strait = STRAIT.has(e), legs = RLEGS.get(e);
@@ -1728,9 +1770,9 @@ const json = {
     formables: FORMABLES,
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
-    victory: VICTORY, empire: EMPIRE, start: START,
+    victory: VICTORY, empire: EMPIRE, start: START, ...(DYING.length ? { dying: { peoples: [...DYING].sort() } } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
-        fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name) })),
+        fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,
 };
 fs.writeFileSync(JSONF, JSON.stringify(json, null, 1) + "\n");

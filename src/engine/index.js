@@ -4,7 +4,7 @@
 export { Game, replay, resume } from "./game.js";
 export { fingerprint } from "./hash.js";
 export { COMMAND_TYPES, applyCommand } from "./commands.js";
-export { RULES_VERSION, FORMAT, atWar, armiesAt, armiesOf, armyList, canEnter, capitalsOf, fleetList, fleetsOf, isCore, isFriend, isGermanState, isRebel, ownerOf, reformPassed, settlementsOf } from "./state.js";
+export { RULES_VERSION, FORMAT, atWar, armiesAt, armiesOf, armsOf, armyList, canEnter, capitalsOf, fleetList, fleetsOf, isCore, isFriend, isGermanState, isRebel, ownerOf, reformPassed, settlementsOf } from "./state.js";
 export { agreementsBetween, allied, alliesOf, friendly, grantsAccess, guarantorsOf, hasAgreement, isVassal, overlordOf, subjectKind, subjectsOf, wouldCycle } from "./relations.js";
 export { ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, betrayalPenalty, nearVictory, areRivals, isAlliance, subjectPrice, subjectChance, bordering, demandChance, militaryPowerOf, need, neighboursOf, opinion, peaceAnswer, peaceCost, sizeOf, warScore } from "./opinion.js";
 export { COALITION_SCORE, coalitionError, GUARANTEE_DAYS, OFFER_DAYS, PACT_DAYS, PROPOSAL_DAYS, TRUCE_DAYS, germanStates, hreSettlementsOf, INTEGRATE_DAYS, integrateDays, integrateError, integratePrice, mayPropose, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, validateTerms, warJoiners } from "./diplomacy.js";
@@ -16,6 +16,8 @@ export { CREW_PER_CANNON, WEAPONS, MULTIPLIER, menOf, militaryPower, power } fro
 export { COOLDOWN_DAYS } from "./battle.js";
 export { besiegedIn, siegeDays, situation, wallDefence } from "./fighting.js";
 export { positionOf, progress, routeFor } from "./movement.js";
+export { OCEAN_FROM, isOcean, mayEnter, oceanOpen } from "./naval.js";
+export { lackedArms, learnableArms } from "./arms.js";
 export { START_YEAR, YEAR_DAYS, MONTH_NAMES, dateOf, dayOf, formatDate, longDate, parseDate } from "./calendar.js";
 export { describeEvent, eventCountries, placeName } from "./text.js";
 export { buildMap, isVoyage, legKey, portsInReach } from "./map.js";

@@ -5,7 +5,7 @@
 // (docs/design.md, "The computer players"): the AI's commands are logged and a replay applies them without running it.
 import { combine } from "../engine/army.js";
 import { findRoute, stepsOf, waypoint } from "../engine/map.js";
-import { contested, straitClear } from "../engine/naval.js";
+import { contested, mayEnter, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
@@ -157,7 +157,7 @@ export const reserveOf = (e) => 0.3 * e.settlementMoney;
 // may an army of `country` take this step: a strait or sea lane only with its ships there and no enemy fleet at sea (RULES.md
 // §8) — a sea lane's zones between only clear of enemies, as the engine's own route search (movement.js)
 export const stepOk = (game, country) => (from, e) => {
-    if (e.sea) return e.sea.sail ? !contested(game.state, country, e.sea.sail) : straitClear(game, country, e.sea.board ?? e.sea.land);
+    if (e.sea) return e.sea.sail ? !contested(game.state, country, e.sea.sail) && mayEnter(game, country, e.sea.sail) : straitClear(game, country, e.sea.board ?? e.sea.land);
     return !e.strait || straitClear(game, country, e.strait);
 };
 

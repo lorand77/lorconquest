@@ -6,6 +6,7 @@
 // besiegers. A garrison only fights when it sorties or is stormed.
 
 import { YEAR_DAYS } from "./calendar.js";
+import { firstContact } from "./arms.js";
 import { fight, mayFight } from "./battle.js";
 import { legKey } from "./map.js";
 import { recordCapture } from "./diplomacy.js";
@@ -62,6 +63,14 @@ export const wallDefence = (s, cannons, x) => {
 export function capture(game, s, country, events, how) {
     const from = s.owner, st0 = game.state;
     if (how !== "peace") recordCapture(game, s, from, country);
+    // a treasure (RULES.md §6, Treasure; the scenario's SCENARIO.md): taken by force from the lords who held the town at the start, its
+    // gold is the taker's at once — Cortés's in Tenochtitlan, Pizarro's in Cusco — each time those lords lose it
+    const treasure = game.map.treasure.get(s.id), taker = st0.countries[country];
+    firstContact(game, s, country, events);
+    if (how !== "peace" && treasure && taker && !taker.rebel && from === game.map.startOwner.get(s.id)) {
+        taker.treasury += treasure;
+        events.push({ type: "treasure", day: st0.day, settlement: s.id, country, from, money: treasure });
+    }
     // a German state taking a settlement of the Empire from another, by force or in a peace: the day, for the imperial ban (empire.js)
     if (st0.empire && game.map.hre.has(s.id) && from !== country && isGermanState(game, country) && isGermanState(game, from) && !st0.empire.banned.includes(from))
         st0.empire.seized[country] = st0.day;

@@ -7,8 +7,9 @@
 import { YEAR_DAYS, dayOf } from "./calendar.js";
 import { CORING_DAYS } from "./costs.js";
 
-export const RELIGIONS = ["catholic", "orthodox", "hussite", "sunni", "protestant"];
-export const RELIGION_NAMES = { catholic: "Catholic", orthodox: "Orthodox", hussite: "Hussite", sunni: "Sunni", protestant: "Protestant" };
+export const RELIGIONS = ["catholic", "orthodox", "hussite", "sunni", "protestant", "shia", "hindu", "buddhist", "confucian", "traditional"];
+export const RELIGION_NAMES = { catholic: "Catholic", orthodox: "Orthodox", hussite: "Hussite", sunni: "Sunni", protestant: "Protestant", shia: "Shia",
+    hindu: "Hindu", buddhist: "Buddhist", confucian: "Confucian", traditional: "Traditional" };
 export const SAME_FAITH = 15;
 // how two faiths regard each other, the pair's names in alphabetical order (RULES.md §2): the schism softened by Florence,
 // the Hussite crusades, Christian against Muslim — and Orthodox and Hussite, who sought each other out; then the Reformation:
@@ -17,6 +18,14 @@ const PAIRS = {
     "catholic|orthodox": -10, "catholic|hussite": -20, "catholic|sunni": -25,
     "hussite|orthodox": 0, "orthodox|sunni": -20, "hussite|sunni": -15,
     "catholic|protestant": -25, "hussite|protestant": 10, "orthodox|protestant": 0, "protestant|sunni": -5,
+    // the faiths of a world map (scenarios/world-1440): Shia against Sunni and the Christians as Sunni is, a little less; Hindu under
+    // the Sultans of Delhi and the Deccan; Buddhist against Muslim in Central Asia, at peace with the Confucian court of the Ming;
+    // the traditional faiths of Africa and the Americas against the missionaries and the jihad. Every pair not listed: 0
+    "shia|sunni": -15, "catholic|shia": -25, "orthodox|shia": -20, "hussite|shia": -15, "protestant|shia": -5,
+    "hindu|sunni": -15, "hindu|shia": -15, "catholic|hindu": -10,
+    "buddhist|sunni": -10, "buddhist|shia": -10, "buddhist|catholic": -10, "buddhist|confucian": 5,
+    "confucian|sunni": -5, "confucian|shia": -5, "catholic|confucian": -10, "confucian|protestant": -5,
+    "catholic|traditional": -15, "protestant|traditional": -10, "orthodox|traditional": -10, "sunni|traditional": -10, "shia|traditional": -10,
 };
 export const WORST_FAITH = -25;
 export const FAITH_UNREST = 0.10;          // a year, for a realm all of whose land is of the worst other faith and not core

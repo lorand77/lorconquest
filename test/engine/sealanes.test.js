@@ -70,3 +70,22 @@ test("a peace may hand over a port its winner could land at, whatever the fleets
     assert.deepEqual(outOfReach(game, "AAA", [7]), [7], "no port: by land only");
     assert.equal(withinDemandReach(game, "AAA", "EEE"), false, "no neighbour by sea");
 });
+
+test("the open ocean: no ship sails into it before 1492, nor army crosses it by sea lane — then only with carracks researched", async () => {
+    const { OCEAN_FROM } = await import("../../src/engine/index.js");
+    const { refused } = await import("../helpers/tiny.js");
+    // the South made the open ocean, as the Atlantic between the Old World and the New on a world map
+    const game = tinyGame(1, (sc) => { sc.seaZones.find((z) => z.id === "south").ocean = true; }), st = game.state, army = st.armies[1];
+    order(game, cmd("AAA", "declareWar", { target: "BBB" }));
+    const north = giveFleet(game, "AAA", { cogs: 10 }, null, "north");
+    giveFleet(game, "AAA", { cogs: 10 }, null, "south");                       // ships already there count for nothing before 1492
+    assert.match(refused(game, cmd("AAA", "sail", { fleet: north.id, zone: "south" })), /the open ocean: no ship sails it before 1492/);
+    assert.deepEqual(routeFor(game, army, "4").path, ["2", "4"], "by road: the sea lane would cross the open ocean");
+    // 1492, but no carracks: still closed
+    st.day = OCEAN_FROM;
+    assert.match(refused(game, cmd("AAA", "sail", { fleet: north.id, zone: "south" })), /the open ocean/);
+    // with carracks: open — the sea lane too
+    st.countries.AAA.techs.push("carracks");
+    assert.deepEqual(routeFor(game, army, "4").path, ["4"]);
+    assert.equal(game.command(cmd("AAA", "sail", { fleet: north.id, zone: "south" })).ok, true);
+});

@@ -11,16 +11,19 @@ import { friendly, grantsAccess } from "./relations.js";
 // bump when the same commands on the same seed would play out differently, or replays of older games break
 export const RULES_VERSION = 94;
 // bump when the shape of the state changes
-export const FORMAT = 25;
+export const FORMAT = 26;
 
 export function emptyReserve() {
     return { swords: 0, pikes: 0, cavalry: 0, handCannons: 0, arquebuses: 0, muskets: 0, cannons: 0 };
 }
 
 // a country as the state keeps it: one of the scenario's as the game begins, or one risen from its rebels (events.js, riseAsState)
-export function makeCountry({ code, name, capital, religion = null, navy = 1, treasury, techs = START_TECHS }) {
+export function makeCountry({ code, name, capital, religion = null, navy = 1, treasury, techs = START_TECHS, arms = null }) {
     return {
         code, name, capital,
+        // the share of its men's power it fights at until it has learnt steel (RULES.md §5, Arms): only for a country a scenario
+        // starts without the arms of the rest — no such key for anyone else
+        ...(arms ? { arms } : {}),
         // in a union, the capital of each country that joined it, kept as one of its own (RULES.md §10, Union): [{ of: the
         // country that joined, at: the settlement, or null while it has none }] — the first capital is `capital`
         seats: [],
@@ -62,7 +65,7 @@ export function initialState(map, seed, humans = []) {
     };
     for (const c of sc.countries) {
         state.countries[c.code] = makeCountry({ code: c.code, name: c.name, capital: c.capital, religion: c.religion ?? null, navy: c.navy ?? 1,
-            treasury: sc.scaleX * c.pop * 2 });
+            treasury: sc.scaleX * c.pop * 2, techs: START_TECHS.filter((t) => !(c.without ?? []).includes(t)), arms: c.arms ?? null });
     }
     const faithOf = new Map(sc.countries.map((c) => [c.code, c.religion ?? null]));
     for (const s of sc.settlements) {
@@ -159,6 +162,10 @@ export function withPlacesIndexed(state, fn) {
 
 export const warKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 export const atWar = (state, a, b) => a !== b && state.wars.includes(warKey(a, b));
+
+// what a country's men fight at (RULES.md §5, Arms): a scenario's lesser arms until it has learnt steel, 1 for everyone else
+// (a player's copy of the game does not know another country's techs: it counts that one as still without)
+export const armsOf = (state, code) => { const c = state.countries[code]; return c?.arms && !(c.techs ?? []).includes("steel") ? c.arms : 1; };
 
 // peasant rebels are a country of their own (src/engine/events.js), made of the people of `of`
 export const isRebel = (state, code) => Boolean(state.countries[code]?.rebel);

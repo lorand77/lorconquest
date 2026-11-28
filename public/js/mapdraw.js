@@ -175,7 +175,8 @@ export function unionMembers(state, code) {
 
 // the faiths shown on the map (the Country tab's Faith, "Show on the map"): each land in the colour of its people's faith
 // (RULES.md §2, Religion), the borders drawn between faiths — and what they depend on, to repaint when a land turns Protestant
-export const FAITH_COLOURS = { catholic: "#e2c35a", orthodox: "#9a7ccb", hussite: "#4ea7a2", sunni: "#4e9b58", protestant: "#4c7ed0" };
+export const FAITH_COLOURS = { catholic: "#e2c35a", orthodox: "#9a7ccb", hussite: "#4ea7a2", sunni: "#4e9b58", protestant: "#4c7ed0", shia: "#1f6b3a",
+    hindu: "#e8913a", buddhist: "#c45c8a", confucian: "#c0392b", traditional: "#8a8a5c" };
 export const faithOfLand = (state) => (key) => state.settlements[key]?.faith ?? null;
 export const faithFill = (faith) => FAITH_COLOURS[faith] ?? "#cfcfcf";
 export const faithsKey = (state) => Object.values(state.settlements).map((s) => s.faith ?? "").join();

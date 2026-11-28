@@ -30,6 +30,11 @@ export const TECHS = {
     fortifications: { cost: 2.5, needs: "arquebuses", from: 1520 },
 };
 export const START_TECHS = ["swords", "pikes", "cavalry", "cannons", "cogs"];
+// what a country a scenario starts without arms (RULES.md §5, Arms) pays to learn each, × 1M × x, from a country that has it; steel
+// is no one else's tech, only what everyone else fights with
+export const LEARNT_ARMS = { steel: 1, cavalry: 1, cannons: 1.5, cogs: 1 };
+// the Great Dying (RULES.md §11): the share of their people the towns of a people without immunity lose each year, and for how long
+export const DYING_SHARE = 0.04, DYING_YEARS = 30;
 
 // growth: the share of the people's growth a settlement keeps (the young men under arms raise no families); unrest: added to the
 // yearly chance of peasants rising (RULES.md §9) — what makes the two harshest laws a measure for a war, not a way of life

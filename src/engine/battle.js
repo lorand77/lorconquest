@@ -6,7 +6,7 @@ import { applyLosses, combine, isEmpty, lossesFor, menOf, peopleLost, power, sto
 import { MONTH } from "./calendar.js";
 import { LANDING } from "./costs.js";
 import { battleRoll } from "./random.js";
-import { fleetList, isFriend, killPeople, removeArmy } from "./state.js";
+import { armsOf, fleetList, isFriend, killPeople, removeArmy } from "./state.js";
 
 // one resolution per pair of armies per 3 months
 export const COOLDOWN_DAYS = Math.round(3 * MONTH);
@@ -53,6 +53,14 @@ function landing(st, armies) {
     return 1 - (1 - LANDING) * ashore / men;
 }
 
+// what a side's arms make of it (RULES.md §5, Arms): each army's country's, its share of the side's men weighed — 1 but where a
+// scenario's people fight without steel
+function arms(st, armies) {
+    const men = armies.reduce((n, x) => n + menOf(x), 0);
+    if (!men || armies.every((x) => armsOf(st, x.owner) === 1)) return 1;
+    return armies.reduce((n, x) => n + menOf(x) * armsOf(st, x.owner), 0) / men;
+}
+
 // a: the attacking side's armies, b: the defending side's; `defenceB` the defender's multiplier (a pass ×2, a
 // settlement ×1.2, walls ×1.8); `plainCavalry` where cavalry has no bonus for both (storms, passes); `tie` the
 // side that wins equal power. Returns the battle event.
@@ -63,7 +71,7 @@ export function fight(game, { kind, place, a, b, defenceB = 1, plainCavalry = fa
     const cavB = plainCavalry || stopsCavalry(mixA.men) ? 1 : 1.4;
     const rollA = battleRoll(st), rollB = battleRoll(st);
     const landA = landing(st, a), landB = landing(st, b);
-    const pa = power(mixA, cavA) * rollA * landA, pb = power(mixB, cavB) * rollB * defenceB * landB;
+    const pa = power(mixA, cavA) * rollA * landA * arms(st, a), pb = power(mixB, cavB) * rollB * defenceB * landB * arms(st, b);
     const winner = pa > pb ? "a" : pb > pa ? "b" : tie;
     const { winner: winPct, loser: losePct } = winner === "a" ? damage(pa, pb) : damage(pb, pa);
     const side = (armies, mix, p, roll) => ({

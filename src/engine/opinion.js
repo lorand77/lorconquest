@@ -8,18 +8,18 @@ import { YEAR_DAYS } from "./calendar.js";
 import { economyOf, popOf } from "./economy.js";
 import { alliesOf, overlordOf, subjectsOf } from "./relations.js";
 import { faithOpinion, faithRegard, religionOf } from "./religion.js";
-import { armiesOf, atWar, isGermanState, isRebel, reformPassed, warKey } from "./state.js";
+import { armiesOf, armsOf, atWar, isGermanState, isRebel, reformPassed, warKey } from "./state.js";
 import { scores, victoryOf } from "./victory.js";
 import { memo } from "./memo.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 
 // a country's whole land force on paper (RULES.md §5): every army, garrison and sharpshooter post it owns; men
-// without weapons and in training count 0, ships do not count
+// without weapons and in training count 0, ships do not count; a people without steel at its share (RULES.md §5, Arms)
 export function militaryPowerOf(state, code) { return memo("power", code, () => militaryPowerNow(state, code)); }
 function militaryPowerNow(state, code) {
-    return sum(armiesOf(state, code), militaryPower)
-        + sum(Object.values(state.posts).filter((p) => p.owner === code), (p) => p.n * 2.5);
+    return (sum(armiesOf(state, code), militaryPower)
+        + sum(Object.values(state.posts).filter((p) => p.owner === code), (p) => p.n * 2.5)) * armsOf(state, code);
 }
 
 // a ratio of two powers; if the divisor has none, it counts as at its `cap`, and if neither has any, as 1

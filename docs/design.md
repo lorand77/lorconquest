@@ -656,7 +656,9 @@ would break that.
   `fighting` (arrivals, sieges, storms, sorties, relief, passes, head-on meetings), `supply`
   (monthly disease and hunger), `economy` (soldiers, caps, money, the monthly step), `forces`
   (training and hires), `naval` (fleets, patrols, blockades, straits, the way of a voyage), `passes` (sharpshooters),
-  `events` (harvest, plague, uprisings and the rebels), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
+  `events` (harvest, plague, uprisings and the rebels), `arms` (a scenario's peoples without steel, horses, cannons or ships: their share in
+  battle, what they may learn and from whom; and the Great Dying, the epidemics from an outsider's first taking of their towns, a
+  date in the state only once begun), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a
   computer elector votes, a formula of the engine's like every computer answer), `relations` (who is allied, guaranteed, subject or

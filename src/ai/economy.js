@@ -6,7 +6,7 @@
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
 import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf,
-    manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck } from "../engine/index.js";
+    manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, ownSettlements, reserveOf, threatsOf } from "./util.js";
 
@@ -60,6 +60,8 @@ const MAX_FORTS = 3;
 const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "menOfWar"];
 function nextTech(game, code) {
     const c = game.state.countries[code];
+    // a people without the arms of the rest (RULES.md §5, Arms): steel first, then the rest, as it meets those who have them — nothing else till then
+    if (lackedArms(game.state, code).length) { const can = learnableArms(game, code); return can.includes("steel") ? "steel" : can[0]; }
     const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(TECHS[t].from && game.state.day < dayOf(TECHS[t].from));
     return LAND.find(open) ?? (navalNeed(game, code) ? SEA.find(open) : undefined);
 }

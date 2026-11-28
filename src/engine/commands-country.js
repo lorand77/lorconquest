@@ -18,6 +18,7 @@ import { BUILDINGS, BUILDING_PRICE, CANNON_PRICE, DEFAULT_BAN_DAYS, LAWS, LOAN_C
 import { armyCapOf, armySoldiersOf, desert, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, ownedBy, techCost, trainingRoom, unlockTech } from "./economy.js";
 import { capitalsOf, newFleet, isCore, ownerOf } from "./state.js";
 import { proclaimCheck } from "./regions.js";
+import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
@@ -63,8 +64,17 @@ export const countryCommands = {
     },
 
     research(game, cmd) {
-        const c = mine(game, cmd), tech = cmd.tech;
+        const c = mine(game, cmd), tech = cmd.tech, lacked = lackedArms(game.state, c.code);
+        // a people without the arms of the rest learns them first, each from a country that has it (RULES.md §5, Arms)
+        if (lacked.includes(tech)) {
+            if (!learnableArms(game, c.code).includes(tech)) return refuse(`${tech} is learnt from those who have it: border one, or be at war with one`);
+            c.target = tech;
+            const events = [];
+            unlockTech(game, c.code, events);
+            return done(events);
+        }
         if (!Object.hasOwn(TECHS, tech)) return refuse(`no tech ${tech}`);
+        if (lacked.length) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
         if (unlocked(c, tech)) return refuse(`${tech} is already unlocked`);
         if (!unlocked(c, TECHS[tech].needs)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
         if (TECHS[tech].from && game.state.day < dayOf(TECHS[tech].from)) return refuse(`${tech} may be researched from ${TECHS[tech].from}`);

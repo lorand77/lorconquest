@@ -187,3 +187,45 @@ test("a settlement becomes core after 20 years held and a courthouse", () => {
     runTo(game, 90);
     assert.deepEqual(s.cores, ["AAA"]);
 });
+
+// RULES.md §6, Treasure: Six (CCC's) made a treasure of 50,000, Five (BBB's) a silver mine of 30,000 a year from 1441
+const treasured = () => tinyGame(1, (sc) => { sc.settlements[5].treasure = 50000; sc.settlements[4].silver = 30000; sc.settlements[4].silverFrom = 1441; });
+
+test("a treasure is the taker's when its lords of the start lose it by force, each time and only then", async () => {
+    const { capture } = await import("../../src/engine/fighting.js");
+    const game = treasured(), st = game.state, six = st.settlements[6];
+    const before = st.countries.BBB.treasury, events = [];
+    capture(game, six, "BBB", events, "storm");
+    assert.equal(st.countries.BBB.treasury, before + 50000);
+    assert.deepEqual(events.filter((e) => e.type === "treasure").map((e) => [e.settlement, e.country, e.from, e.money]), [[6, "BBB", "CCC", 50000]]);
+    const aaa = st.countries.AAA.treasury;
+    capture(game, six, "AAA", [], "siege");                                // from BBB, who did not hold it at the start
+    assert.equal(st.countries.AAA.treasury, aaa);
+    capture(game, six, "CCC", [], "storm");
+    const ddd = st.countries.DDD.treasury;
+    capture(game, six, "DDD", [], "peace");                                // given in a peace: no gold
+    assert.equal(st.countries.DDD.treasury, ddd);
+    capture(game, six, "CCC", [], "peace");
+    capture(game, six, "BBB", [], "undefended");                           // the lords of the start lose it again
+    assert.equal(st.countries.BBB.treasury, before + 100000);
+});
+
+test("a silver mine pays whoever holds it from the year it opened, outside tax and law", () => {
+    const game = treasured(), plain = tinyGame();
+    const money = (g) => economyOf(g, "BBB").settlementMoney;
+    assert.equal(money(game), money(plain));                               // 1440: not open yet
+    runTo(game, 365); runTo(plain, 365);
+    assert.equal(economyOf(game, "BBB").silverMoney, 30000);
+    close(money(game), money(plain) + 30000);
+    game.state.settlements[5].owner = "AAA"; plain.state.settlements[5].owner = "AAA";
+    assert.equal(economyOf(game, "BBB").silverMoney, 0);
+    assert.equal(economyOf(game, "AAA").silverMoney, 30000);
+});
+
+test("a scenario's country that sees only a share of its tax: that share of the tax, the workshops and the capital's own in full", () => {
+    const plain = tinyGame(), game = tinyGame(1, (sc) => { sc.countries.find((c) => c.code === "AAA").revenue = 0.6; });
+    const a = economyOf(plain, "AAA"), b = economyOf(game, "AAA");
+    close(b.settlementMoney - b.capitalMoney, 0.6 * (a.settlementMoney - a.capitalMoney));   // 38,400 × 2 × 0.6
+    assert.equal(b.capitalMoney, a.capitalMoney);
+    assert.equal(economyOf(game, "BBB").settlementMoney, economyOf(plain, "BBB").settlementMoney);
+});
