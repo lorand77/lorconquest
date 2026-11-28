@@ -8,6 +8,7 @@ import { findRoute, stepsOf, waypoint } from "../engine/map.js";
 import { contested, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
+import { mayDepart, routeFor } from "../engine/movement.js";
 import { CHARACTERS, NOISE } from "./characters.js";
 import { LATE_FROM } from "./levels.js";
 
@@ -159,6 +160,27 @@ export const stepOk = (game, country) => (from, e) => {
     if (e.sea) return e.sea.sail ? !contested(game.state, country, e.sea.sail) : straitClear(game, country, e.sea.board ?? e.sea.land);
     return !e.strait || straitClear(game, country, e.strait);
 };
+
+// a move it would be refused at once: an army standing in a place whose way starts across a strait or by sea lane it has not the
+// ships for (or with an enemy fleet at sea) — the engine's own test, as the move command makes it (commands.js, move: routeFor, then
+// mayDepart). The `crossFailed` event that says where and why, or null for a move that sets out, or that the engine judges otherwise
+// (an army on the march, no way at all). Ordered anyway, the move was asked again at every think: an English army in Calais asked
+// 2,189 times in one game (TODO.md #57)
+// the places a crossing may start from: the ports, and the ends of the straits — kept with the map, which never changes
+const shores = new WeakMap();
+function shoreOf(map) {
+    if (!shores.has(map)) shores.set(map, new Set([...[...map.nodes].filter(([, n]) => n.port).map(([k]) => k), ...[...map.straits.keys()].flatMap((k) => k.split("|"))]));
+    return shores.get(map);
+}
+export function crossingOf(game, cmd) {
+    const army = cmd?.type === "move" ? game.state.armies[cmd.army] : null;
+    // only from a shore may a way start across the sea: anywhere else no route need be searched
+    if (!army?.at || !shoreOf(game.map).has(army.at)) return null;
+    const found = routeFor(game, army, String(cmd.to));
+    if (!found?.path.length) return null;
+    const events = [];
+    return mayDepart(game, army, army.at, found.path[0], events) === false ? events.find((e) => e.type === "crossFailed") ?? null : null;
+}
 
 // the days an army of `country` takes to march from a place to another, through land it may enter, and by sea where it holds
 // both ends; Infinity if it cannot. Remembered for the length of one think.

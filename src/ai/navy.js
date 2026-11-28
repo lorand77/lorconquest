@@ -2,6 +2,9 @@
 //   straits    10 ships of a country in the sea zone of a strait let its armies cross it (RULES.md §8): for every strait
 //              between its land and the enemy's it gets that many there — the smallest fleet of its own that will do, split
 //              off a bigger one if need be, sailing a zone at a time; else cogs bought in a port it holds there;
+//              And where an army of its own waits to cross, its way starting across a strait or sea lane short of ships — between two
+//              of its own settlements too, one cut off by land — that zone is wanted as well (ctx.crossings, from the war's moves:
+//              index.js; TODO.md #57);
 //   landings   so do 10 ships at each end of a sea lane (RULES.md §8): when no enemy at all is in reach by land or strait — no
 //              land front to hold — the two zones of the shortest way by sea from a port of its own to the nearest enemy's are
 //              held with the ships it has, never with ships bought for it, and its armies, finding the way open, sail (war.js
@@ -89,7 +92,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     const owner = (id) => st.settlements[id]?.owner;
     const straitZones = new Set(!foes.length ? [] : (game.map.scenario.routes ?? []).filter((r) => r.type === "strait" && r.seaZone
         && ((owner(r.from) === code && foes.includes(owner(r.to))) || (owner(r.to) === code && foes.includes(owner(r.from)))))
-        .map((r) => r.seaZone));
+        .map((r) => r.seaZone).concat(ctx.crossings ?? []));
     const wanted = !foes.length ? [] : [...new Set([...straitZones, ...landingZones(game, code, foes)])].sort();
     const short = wanted.some((z) => shipsIn(st, code, z) < need);
 

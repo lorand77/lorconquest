@@ -20,7 +20,7 @@ import { LOOK_DAYS, THINK_DAYS, dice, flavorOf, hash, looksOn, thinksOn } from "
 import { isMonthStart } from "../../src/engine/calendar.js";
 import { CAPITAL_SOLDIERS } from "../../src/engine/costs.js";
 import { check } from "../helpers/invariants.js";
-import { giveFleet, setArmy, tinyGame } from "../helpers/tiny.js";
+import { giveFleet, refused, setArmy, tinyGame } from "../helpers/tiny.js";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -907,3 +907,31 @@ test("the levels: hard grows bolder from 1550 to the end year and gangs up on a 
     assert.equal(end("hard"), end("normal"));
 });
 
+
+test("a crossing short of ships: never ordered (a move refused at once was asked at every think), and the navy sends the ships", async () => {
+    const { crossingOf } = await import("../../src/ai/util.js");
+    const { navyOrders } = await import("../../src/ai/navy.js");
+    // Three and Six made ports on the South, the strait between them still in the North: the route search takes the sea lane, open to
+    // ships in the South, and the army sets out across the strait, which only ships in the North carry (TODO.md #57: London–Calais)
+    const game = tinyGame(1, (sc) => {
+        for (const id of [3, 6]) Object.assign(sc.settlements[id - 1], { port: true, seaZone: "south" });
+        sc.seaZones[1].ports.push(3, 6);
+    }), st = game.state;
+    // Six is AAA's, cut off by land from the rest of it; AAA at war with BBB; an army of AAA's in Six, its ships in the South
+    st.settlements[6].owner = "AAA";
+    st.armies[6].owner = "AAA";
+    game.command({ type: "declareWar", country: "AAA", target: "BBB" });
+    giveFleet(game, "AAA", { cogs: 12 }, null, "south");
+    const home = { type: "move", country: "AAA", army: 6, to: "3", storm: false };
+    // refused by the engine — and so never ordered: the crossing says where the ships are wanted
+    assert.match(refused(game, home), /cannot cross by sea: too few ships/);
+    assert.deepEqual([crossingOf(game, home)?.zone, crossingOf(game, home)?.why], ["north", "too few ships"]);
+    // a move that sets out, or one the engine judges otherwise (an army on the march, a place with no way), is no crossing of this
+    assert.equal(crossingOf(game, { type: "move", country: "AAA", army: 1, to: "2" }), null);
+    assert.equal(crossingOf(game, { type: "raise", country: "AAA" }), null);
+    // the navy, told of it, wants ships in the North: it buys cogs in its port One there (the fleet in the South guards nothing)
+    const orders = navyOrders(game, "AAA", { budget: 4000000, crossings: ["north"] });
+    assert.ok(orders.some((o) => (o.type === "buyShips" && o.port === 1) || (o.type === "sail" && o.zone === "north")), JSON.stringify(orders));
+    // untold, it wants nothing there: Six and Three are both its own, no enemy's
+    assert.equal(navyOrders(game, "AAA", { budget: 4000000 }).some((o) => o.type === "buyShips" || (o.type === "sail" && o.zone === "north")), false);
+});

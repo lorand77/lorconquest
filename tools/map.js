@@ -898,6 +898,10 @@ for (const e of [...STRAIT].sort()) {
     if (!zs.length) { err(`strait ${e} does not cross the sea`); continue; }
     if (zs.length > 1) warn(`strait ${e} crosses several sea zones (${zs.join(", ")}); it counts as ${zs[0]}`);
     SZ.set(e, ZONES.find((z) => z.name === zs[0]));
+    // a strait between two ports lies in the sea of one of them: the route search may take the sea lane between the two, open to the
+    // ships in their seas, and the engine sets out across the strait, which only the ships in its own sea may carry — an army refused
+    // again and again (src/engine/movement.js, mayDepart; TODO.md #57: London–Calais in the English Channel, both ports on the North Sea)
+    if (p.zone && q.zone && p.zone.name !== zs[0] && q.zone.name !== zs[0]) err(`strait ${e} lies in ${zs[0]}, but its ports are on ${p.zone.name} and ${q.zone.name}: move a divider so that it lies in the sea of one of them`);
 }
 for (const r of DIVIDERS) {                           // zones either side of a divider
     for (let i = 1; i < r.length; i++) {

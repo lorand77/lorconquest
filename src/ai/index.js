@@ -14,7 +14,7 @@ import { economyOrders } from "./economy.js";
 import { forceOrders, tidyOrders } from "./forces.js";
 import { navyOrders } from "./navy.js";
 import { levelOf } from "./levels.js";
-import { endgame, flavorOf, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
+import { crossingOf, endgame, flavorOf, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
 import { scores } from "../engine/index.js";
 
 // the first by settlements, ahead of the second by less than a quarter: it holds what it has in the endgame; a bigger lead it
@@ -92,7 +92,11 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         const hires = out.filter((o) => o.type === "hireMercenaries"), hired = hires.reduce((n, o) => n + o.lots * 1000, 0);
         const hiredAt = new Map();
         for (const o of hires) hiredAt.set(o.settlement, (hiredAt.get(o.settlement) ?? 0) + o.lots * 1000);
-        out.push(...orders, ...lap("war", () => warOrders(game, code, fl, { prepare, thinned, cash, hired, hiredAt, market })), ...lap("navy", () => navyOrders(game, code, ctx)));
+        const war = lap("war", () => warOrders(game, code, fl, { prepare, thinned, cash, hired, hiredAt, market }));
+        // a move that cannot set out, its crossing short of ships: the navy sends them there (navy.js), and the move waits for them
+        // (ordersNow drops it till then: util.js, crossingOf)
+        ctx.crossings = [...new Set(war.map((o) => crossingOf(game, o)).filter((e) => e?.why === "too few ships").map((e) => e.zone))].sort();
+        out.push(...orders, ...war, ...lap("navy", () => navyOrders(game, code, ctx)));
         // armies piled up in a settlement, merged — those this think left alone (forces.js, tidyOrders)
         const busy = new Set(out.filter((o) => o.army !== undefined).flatMap((o) => [o.army, o.into]).filter((x) => x !== undefined));
         out.push(...lap("tidy", () => tidyOrders(game, code, busy)));
@@ -120,7 +124,8 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
                 const human = humans.includes(code), mode = human ? caretaken.get(code) : "full";
                 if (!mode) continue;
                 const source = human ? "caretaker" : "computer";
-                const give = (cmds) => { for (const cmd of cmds) out.push({ country: code, source, cmd }); };
+                // never a move it would be refused at once — a crossing without the ships: asked again at every think (TODO.md #57)
+                const give = (cmds) => { for (const cmd of cmds) if (!crossingOf(game, cmd)) out.push({ country: code, source, cmd }); };
                 const before = out.length, t0 = profile ? profile.now() : 0;
                 let why = null;
                 parts = {};

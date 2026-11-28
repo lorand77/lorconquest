@@ -18,7 +18,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 ## Later
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
-- [ ] #57 Armies stranded at a strait: an army waiting to cross should get ships sailed to the crossing's sea zone, and give up the move after a few refusals — in one Compact game an English army in Calais asked to cross 2,189 times (experiments/README.md, 34) — AI, M
 
 ## Ideas
 
