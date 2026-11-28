@@ -524,15 +524,15 @@ test("a war joined by choice: an overlord joins its protectorate's, a protectora
     assert.match(refused(game, cmd("CCC", "joinWar", { ally: "AAA", enemy: "EEE" })), /no diplomacy/);
 });
 
-test("a subject's price in a peace grows with its size, twice for a rival; a vassal of another faith takes longer to integrate", async () => {
+test("a subject's price in a peace grows with its size, half as much again for a rival; a vassal of another faith takes longer to integrate", async () => {
     const { peaceCost, integrateDays } = await import("../../src/engine/index.js");
     const rivals = tinyGame(1, (sc) => { sc.rivalries = [["AAA", "BBB"]]; }), plain = tinyGame();
     for (const g of [rivals, plain]) order(g, cmd("AAA", "declareWar", { target: "BBB" }));
-    // BBB, 2 settlements, under AAA, 3: × (1 + 2/3); a rival twice that
+    // BBB, 2 settlements, under AAA, 3: × (1 + 2/3); a rival half as much again
     const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
     near(peaceCost(plain, "AAA", "BBB", { makeSubject: "vassal" }), 50 * 5 / 3);
-    near(peaceCost(rivals, "AAA", "BBB", { makeSubject: "vassal" }), 100 * 5 / 3);
-    near(peaceCost(rivals, "AAA", "BBB", { makeSubject: "protectorate" }), 50 * 5 / 3);
+    near(peaceCost(rivals, "AAA", "BBB", { makeSubject: "vassal" }), 75 * 5 / 3);
+    near(peaceCost(rivals, "AAA", "BBB", { makeSubject: "protectorate" }), 37.5 * 5 / 3);
     // a one-town country (DDD, 1) under AAA: little more than the base; AAA under one-town DDD: four times it
     order(plain, cmd("AAA", "declareWar", { target: "DDD" }));
     near(peaceCost(plain, "AAA", "DDD", { makeSubject: "vassal" }), 50 * (1 + 1 / 3));

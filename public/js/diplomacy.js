@@ -384,13 +384,14 @@ function dealWith(ctx, t) {
     return out;
 }
 
-// the scenario's rivalries of a country (SCENARIO.md, Rivalries): a rival of yours never agrees to become your subject
+// the scenario's rivalries of a country (SCENARIO.md, Rivalries): a rival of yours never agrees to become your subject on demand —
+// only in a peace, beaten, at half as much again (RULES.md §10, Peace)
 function rivalsLine(ctx, t) {
     const { state, game, me, make: mk } = ctx;
     const rivals = Object.keys(state.countries).filter((c) => c !== t && areRivals(game, t, c)).sort();
     if (!rivals.length) return "";
     const yours = rivals.includes(me);
-    return mk("p", { class: yours ? "bad" : "" }, `Rivals: ${rivals.map((c) => (c === me ? "you" : state.countries[c].name)).join(", ")}${yours ? " — it will never agree to become your subject" : ""}.`);
+    return mk("p", { class: yours ? "bad" : "" }, `Rivals: ${rivals.map((c) => (c === me ? "you" : state.countries[c].name)).join(", ")}${yours ? " — it will never agree to become your subject on demand, only in a peace after a crushing defeat" : ""}.`);
 }
 
 // a peace with terms: what to take and give, money, a subject — and what the other side makes of it

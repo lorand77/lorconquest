@@ -318,3 +318,13 @@ the scenario's). Two wars of 1440 open it (Lombardy, Naples), 4 regions to procl
 and Milan), 9 achievements of its own. A first version of 148 settlements was taken out as too big. Balanced by experiment
 (experiments/README.md, 32–33): seven different winners in 20 computer games, none more than 5. Not checked by machine: that it plays
 well in a browser — played by hand.
+
+## After the milestones: Europe 1440: Compact
+
+**Released.** A fifth scenario, all of Europe in 1440 on a smaller map (scenarios/europe-1440-compact): 133 settlements and 53 states,
+the large map's towns where they really are but one for about 550,000 people, at 3 km a map unit. Made from the large map's data.js:
+its 53 states that matter most, the others folded into their neighbours; cities only the great towns of 1440; seeds pulling borders
+back to 1440's; the Empire with its seven electors, religions, six wars of 1440, 21 regions to proclaim and 10 achievements of its own.
+Two checks guided it (experiments/README.md, 34): whose land each of the large map's 445 towns lies in, and each country's share of the
+map's people against its share of Europe's. Balanced by experiment: France 7 of 20, England 6, Burgundy 4. Not checked by machine: that
+it plays well in a browser — played by hand.

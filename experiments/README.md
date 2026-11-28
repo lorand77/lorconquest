@@ -895,3 +895,76 @@ AI 0.15 ms a day; five times, moving the south's towns between Naples (N), Arago
 games; without one, two to five. Naples, the largest at the start, wins too often with Bari; given to the Prince of Taranto, seven
 countries win and none more than 5. Unlike the large map, a third of the games end by reaching the target: 48 of 71 is within the
 computer's reach, 99 of 148 was not. **Kept:** the last start — and this map, as scenarios/italy-1440; the large one is taken out.
+
+## 34. Europe 1440, small: towns, cities and borders that follow 1440 (2026-11-28)
+
+**What it is.** A smaller Europe (scenarios/europe-1440-compact, "Europe 1440: Compact", a draft; TODO.md #42): the large map's towns, fewer and further apart, at
+3 km a map unit; 52 of its 118 states, the others folded into their neighbours; the Empire's seven electors kept. Two checks of a first
+draw (121 settlements, the large map's cities): whose land each of the large map's 445 towns lies in now, against its lord of 1440;
+and each country's share of the map's people against its share of Europe's, about 70 million (round estimates, a folded state's people
+counted with the country that took its land).
+
+**What the first draw showed.** 144 towns in another country's land: 7 kept towns given to the state they were bound to (Breslau to
+Bohemia, Zürich to the Swiss…), 79 of states folded away — by design — and 58 whose country is still on the map: with a settlement for
+600,000 people, the land between went to whichever great town was nearest (Perugia and Ancona to Florence, Kalisz to Bohemia, Montpellier
+to Anjou). And 58 of the 121 were cities, each counting double: England (130K) outweighed France (100K), Aragon equalled Castile,
+Hungary was half its weight.
+
+**What changed.** Cities only the great towns of 1440 and the capitals of a few great realms (26); settlements where the people were
+(France 7 → 11, Hungary 3 → 5, the Ottomans 6 → 8, Lithuania, Karaman, Brittany, Württemberg, Brunswick and Tlemcen one more each;
+England and Aragon one fewer): 133. And seeds — a settlement's extra points, the land nearer to them its own — at some fifty large-map
+towns that had fallen to another's land, a sixth of the way towards their settlement (a coastal town's own spot may be sea at 3 km a
+unit); a second round undid what the first overreached (the Kayseri seed took northern Anatolia for Karaman, Brest's Lublin for
+Lithuania).
+
+| | First draw | Now |
+|---|---|---|
+| Large-map towns in another's land | 144 | 111 |
+| … whose country is on the map | 58 of 245 | 25 of 235 (15 overseas or cut off) |
+| England, France (people) | 130K, 100K | 80K, 120K |
+| Aragon, Castile | 100K, 100K | 60K, 80K |
+| Countries more than 1.6× or under 0.65× their share | 17 | 15 (the small edge states, and the Rhine's one-town electors) |
+
+**Balance.** `node tools/simulate.js --scenario europe-1440-compact --games 20 --years 210 --jobs 3` (seeds 1–20), 13 minutes, the AI
+0.8 ms a day: **France 11**, England 3, Poland 2, Castile, the Ottomans, Savoy and Austria 1 each; 2 games won by reaching 67 (France,
+1577 and 1648), the rest on time, leaders with 21 to 71. France leads as on the large map (section 24: France 3 of 6), but more often.
+About 100 wars a game. The refused orders, 570 a game, are nearly all one thing: an English army stranded in Calais asking every five
+days for decades to cross to London without the ships — the computer does not give up a crossing it cannot make.
+
+**Then: France's fleet, and the crossings in their own sea.** Adding Montpellier had given France a port and, unlisted in *Fleets*, the
+rule's 60 ships — Venice's navy; set to 10, as the large map has it below the rule. And two straits lay in a sea neither end's port
+faced — London–Calais in the English Channel, both towns' ports on the North Sea; Seville–Fez in the Alboran Sea — so an army could cross
+only on ships first sailed there, which the computer never did (the Calais army above). The Dover and Gibraltar dividers moved to the
+straits' far ends, every strait lies in a sea of one of its ports. The same 20 seeds: **France 8**, Hungary 3, England 3, Poland 2, the
+Ottomans, Burgundy, Savoy and Austria 1 each — eight winners; 2 by reaching 67 (France, 1613 and 1620). Refused orders 20 a game, from
+570: no army stranded. **Kept.** The computer's half of it — sailing ships to a strait its army waits at — is TODO.md #57.
+
+**Then: a crushed rival may become a vassal** (rules 95: half as much again, not twice — TODO.md #60). The same 20 seeds: **France 10**,
+England 4, Hungary 2, Poland 2, Burgundy and Savoy 1 each — six winners, not eight; 5 won by reaching 67 (France 4, from 1563; Poland
+1638), not 2. A beaten rival made a vassal counts in full towards victory, and France, at war with England and Burgundy, its rivals,
+gains most.
+
+**Then: Bourbon back** (Clermont its own, at war with France from the first day: the Praguerie of 1440). The same 20 seeds, under rules
+95: **France 7**, England 6, Burgundy 4, Savoy, Poland and Austria 1 each; 1 won by reaching 67 (France, 1645). France leads less
+(from 10), but the west wins 17 of 20 — France, England and Burgundy fighting it out — and the east, the Ottomans, Hungary and Poland,
+hardly once. **Kept.**
+
+## 35. A crushed rival may become a vassal: every map (2026-11-28)
+
+**What changed.** A rival's price as a subject in a peace is half as much again, not twice (rules 95, TODO.md #60): twice had put a
+rival's vassalage beyond any war score — France holding six of England's seven towns could not make it a vassal.
+
+**Run.** `node tools/simulate.js --scenario <map> --games 20 --years 210 --jobs 3` (seeds 1–20; Europe 1440 6 games), under the old rule
+(c1ed3dc) and the new.
+
+| Map | Old rule: wins (by reaching the target) | New rule |
+|---|---|---|
+| Central Europe: Balanced | BAV 6, AUS 4, SCH 4, WAR 2, PRU 2, SAX 1, BRB 1 (6) | AUS 6, BAV 5, SCH 3, BRB 2, BOH, RUH, SAX, WAR 1 (9) |
+| Italy 1440 | ARA 5, VEN 5, MIL 4, NAP 2, PAP 2, GEN 1, SIE 1 (7) | ARA 7, NAP 4, VEN 3, MIL 3, GEN, PAP, SIE 1 (7) |
+| Central Europe 1440 | BUR 9, BOH 8, AUS 3 (8) | BOH 9, BUR 9, SAX 1, AUS 1 (9) |
+| Europe 1440 (6 games) | POL 2, VEN 2, BUR 1, ENG 1 (0) | FRA 2, OTT 2, BUR 1, ARA 1 (0) |
+
+**What it showed: little.** Subjects made a game are the same (Balanced 49.6 → 48.0, Historical 79.3 → 79.7, Italy 18.2 → 18.0, Europe
+147 → 147): a rival is seldom crushed that far. The winners shift about as much as any change to a game's course shifts them — the
+same leaders, as many different winners — but for Aragon in Italy (5 → 7), whose rival Naples is its neighbour, and France on the
+Compact map (section 34, 8 → 10, before Bourbon). Games end by reaching the target a little more often. **Kept.**

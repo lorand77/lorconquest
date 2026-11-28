@@ -934,7 +934,7 @@ cost      = settlements you ask for, as % of its pop
             + 10 for each year of its money (§2) you ask for — a year counted as at least a quarter of
               what its settlements yield, so one deep in debt does not sell peace for a few coins
             + 50 to make it your vassal · 25 to make it your protectorate, × (1 + its settlements ÷ yours) — a
-              country as large as you twice that — and twice that again for a rival (SCENARIO.md, Rivalries): a
+              country as large as you twice that — and half as much again for a rival (SCENARIO.md, Rivalries): a
               rival bows only to a crushing defeat
             − the same for what you give: settlements, and 10 for each year of money you pay it — counted in years
               of your money or its, whichever is the more

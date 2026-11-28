@@ -12,8 +12,9 @@ war, trade, diplomacy and the politics of the Holy Roman Empire.
 
 ## Features
 
-- Four maps: Central Europe balanced, Central Europe as it was in 1440, all of
-  Europe with 118 countries, and a battle of Italy for who reunites it
+- Five maps: Central Europe balanced, Central Europe as it was in 1440, all of
+  Europe with 118 countries or, compact, with 53, and a battle of Italy for who
+  reunites it
 - Armies, sieges and storms, fleets, blockades and landings by sea; mercenaries,
   research from swords to muskets, laws, taxes, loans and buildings
 - Diplomacy with the computer and with people: alliances, vassals and
