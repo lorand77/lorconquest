@@ -24,8 +24,13 @@ Columns and blocks marked *generated* are rewritten by the script — edit the r
 
 **x = 1** (see the scenario scaling note in RULES.md)
 
-**Army speed:** 101 map units per year — a route takes its length on the map ÷ this (RULES.md §8). One map unit
-is about 5.0 km, so an army covers about 500 km a year, as on the Mitteleuropa map.
+**Army speed:** 232 map units per year — a route takes its length on the map ÷ this (RULES.md §8). One map unit is about 5.0 km,
+so an army covers about 1,150 km a year: the world's towns lie much farther apart than Europe's, and at Europe's pace a march
+between two neighbours took twice as long as on the Central Europe map; at this one it takes as long (3.4 months, the median).
+
+**Fleet speed:** 1 month to a neighbouring sea zone — the world's zones are oceans, not the Baltic's straits (RULES.md §8).
+
+**Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
 375 settlements (58 cities, 317 towns) · 177 countries · 4,330,000 people · 723 land routes, 20 straits, 4 mountain passes
@@ -193,10 +198,10 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | DAR | Darfur | 335 Ain Farah |  | 335 | 10K | 400 | — | — |
 | AIR | Aïr | 336 Agadez |  | 336 | 10K | 400 | — | — |
 | BON | Bono | 337 Bono Manso |  | 337 | 10K | 400 | — | — |
-| LOA | Loango | 338 Loango |  | 338 | 10K | 400 | 5 | — |
+| LOA | Loango | 338 Loango |  | 338 | 10K | 400 | — | — |
 | TCH | Tochtepec | 341 Tochtepec |  | 341 | 10K | 400 | — | — |
 | AZT | Triple Alliance | 339 Tenochtitlan | #a0c8a8 | 339 | 20K | 800 | — | — |
-| TOT | Totonacs | 340 Cempoala |  | 340 | 10K | 400 | 5 | — |
+| TOT | Totonacs | 340 Cempoala |  | 340 | 10K | 400 | — | — |
 | TLX | Tlaxcala | 342 Tlaxcala |  | 342 | 10K | 400 | — | — |
 | PUR | Purépecha | 343 Tzintzuntzan |  | 343 | 10K | 400 | — | — |
 | ZCT | Zacatecos | 344 Zacatecas |  | 344 | 10K | 400 | — | — |
@@ -662,7 +667,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **Routes crossing a river (219):** 7-8, 7-10, 7-96, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-96, 74-75, 74-93, 74-96, 75-86, 75-93, 75-98, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-96, 93-98, 94-95, 94-98, 94-131, 94-132, 98-132, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 132-133, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 372-373 — +1 month to march for each crossing (RULES.md §8).
 
-**Marching** at 101 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.16–10.01 years (median 0.65); through a pass 0.52–0.99.
+**Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–0.64.
 
 | Pop | Countries |
 |---|---|
@@ -679,9 +684,9 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | 20K | 30: NOR Norway · SWE Sweden · LIV Livonian Order · TEU Teutonic Order · GRA Granada · MIL Milan · GEN Genoa · FLO Florence · LUB Lübeck · COL Cologne · AUS Austria · BYZ Byzantium · YEM Rasulid Yemen · HOR Hormuz · MOG Moghulistan · OIR Oirats · TIB Tibet · OUC Ōuchi · CHA Champa · KHM Khmer Empire · LXA Lan Xang · AVA Ava · MMO Möng Mao · HAN Hanthawaddy · ORI Gajapati Orissa · ADA Adal · KIL Kilwa · MAL Mali · AZT Triple Alliance · TAI Taíno |
 | 10K | 104: SCO Scotland · BRI Brittany · ANJ Anjou · SAV Savoy · BRA Brandenburg · SAX Saxony · TRI Trier · MAI Mainz · PAL Palatinate · BMU Bavaria · SWI Swiss Confederacy · STY Inner Austria · WAL Wallachia · MOL Moldavia · KAR Karaman · TRE Trebizond · AQQ Aq Qoyunlu · TLE Tlemcen · HEJ Sharifate of Mecca · ZAY Zaydi Imamate · OMN Imamate of Oman · GEO Georgia · SHI Shirvan · UZB Uzbek Khanate · KAZ Khanate of Kazan · NYU Northern Yuan · KDL Kara Del · JIA Jianzhou Jurchens · RYU Ryukyu · SHM Shimazu · LNA Lan Na · ARK Arakan · MLC Malacca · SAM Samudera Pasai · SUN Sunda · BRN Brunei · TER Ternate · TON Tondo · LUW Luwu · JSL Jaisalmer · CHP Champaner · COC Cochin · KHA Khandesh · CLT Calicut · VND Venad · KOT Kotte · JAF Jaffna · GWA Gwalior · KSH Kashmir · SND Sindh · AHO Ahom · NEP Nepal · GON Gondwana · KMT Kamata · ALW Alodia · AJU Ajuran · MOM Mombasa · MLN Malindi · MUT Mutapa · ZIM Zimbabwe · NDO Ndongo · KON Kongo · KIT Kitara · KNB Kanem-Bornu · HAU Kano · SON Songhai · TUA Timbuktu · MSI Mossi · JOL Jolof · EDO Benin · OYO Oyo · DAR Darfur · AIR Aïr · BON Bono · LOA Loango · TCH Tochtepec · TOT Totonacs · TLX Tlaxcala · PUR Purépecha · ZCT Zacatecos · MIX Tututepec · ZAP Zaachila · HUA Huastec · MAY Mayapan · QUI K'iche' · ITZ Itza · PIP Cuzcatlan · ZAQ Hunza · MUI Bacatá · COA Colla · CRC Charka · CHI Chincha · QTO Quito · CNR Cañari · DIA Diaguita · MAP Mapuche · TUP Tupinambá · GUA Guaraní · IRO Haudenosaunee · ALG Chesapeake Algonquians · COS Coosa · NAT Natchez · PUE Pueblo · CAL Calusa |
 
-**Sailing:** 2 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (34 months).
+**Sailing:** 1 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (17 months).
 
-**Naval powers:** 59 countries, 755 ships. Crossing a strait needs 10 ships (10 × x) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
+**Naval powers:** 57 countries, 745 ships. Crossing a strait needs 10 ships (10 × x) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
 
 | Country | Ports held | Home zones | Ships | Can cross straits? |
 |---|---|---|---|---|
@@ -721,7 +726,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | VIJ Vijayanagara | 264, 294, 295 | Arabian Sea | 10 | **exactly**: 111-314 |
 | CLT Calicut | 296 | Arabian Sea | 10 | **exactly**: 111-314 |
 | ADA Adal | 314 | Arabian Sea | 10 | **exactly**: 111-314 |
-| KIL Kilwa | 318, 319 | Indian Ocean | 10 | no — no strait in its zones |
+| KIL Kilwa | 318, 319 | Mozambique Channel, Indian Ocean | 10 | no — no strait in its zones |
 | LIV Livonian Order | 7, 8 | Gulf of Riga, Gulf of Finland | 5 | no — no strait in its zones |
 | SCO Scotland | 14 | North Sea | 5 | no — too few ships for 11-23 |
 | BRI Brittany | 29 | Bay of Biscay | 5 | no — no strait in its zones |
@@ -736,14 +741,12 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | LUW Luwu | 250 | Banda Sea | 5 | no — too few ships for 250-251 |
 | COC Cochin | 267 | Arabian Sea | 5 | no — too few ships for 111-314 |
 | VND Venad | 297 | Arabian Sea | 5 | no — too few ships for 111-314 |
-| KOT Kotte | 298 | Indian Ocean | 5 | no — no strait in its zones |
+| KOT Kotte | 298 | Eastern Indian Ocean | 5 | no — no strait in its zones |
 | JAF Jaffna | 299 | Bay of Bengal | 5 | no — too few ships for 243-244, 292-299 |
 | SND Sindh | 304 | Arabian Sea | 5 | no — too few ships for 111-314 |
 | AJU Ajuran | 315 | Indian Ocean | 5 | no — no strait in its zones |
 | MOM Mombasa | 316 | Indian Ocean | 5 | no — no strait in its zones |
 | MLN Malindi | 317 | Indian Ocean | 5 | no — no strait in its zones |
-| LOA Loango | 338 | South Atlantic | 5 | no — no strait in its zones |
-| TOT Totonacs | 340 | Gulf of Mexico | 5 | no — no strait in its zones |
 <!-- /generated -->
 
 ## Special coring
@@ -796,7 +799,7 @@ left out), and the great states the rest of the world made in the age.
 
 ## Sea zones
 
-63 zones, split by the dashed lines in the sea. A fleet operates in one zone at a time (RULES.md §7). A port
+72 zones, split by the dashed lines in the sea. A fleet operates in one zone at a time (RULES.md §7). A port
 belongs to the zone its coast faces; crossing a strait needs 10 ships in the zone the strait lies in (RULES.md
 §8). *Zone, X and Y are data — X, Y is where the name is drawn, and the zone it names is the one around that
 point; the other columns are generated from the map.*
@@ -833,7 +836,16 @@ point; the other columns are generated from the map.*
 | Eastern Black Sea | 3433 | 734 | 91 | — | Western Black Sea |
 | Sea of Azov | 3422 | 656 | 98 | — | — |
 | Atlantic | 2430 | 1134 | 41, 42 | — | North Atlantic, Gulf of Cádiz, South Atlantic, Mid-Atlantic Ocean |
-| South Atlantic | 2580 | 2257 | 338 | — | Atlantic, South Atlantic Ocean, Indian Ocean |
+| South Atlantic | 2580 | 2257 | — | — | Atlantic, Gulf of Guinea, South Atlantic Ocean |
+| Eastern Indian Ocean | 4488 | 2032 | 298 | — | Southern Indian Ocean, Java Sea, Bay of Bengal, Indian Ocean |
+| Southern Indian Ocean | 4761 | 2415 | — | — | Eastern Indian Ocean, Pacific Ocean, Banda Sea |
+| Mozambique Channel | 3547 | 2099 | 319 | — | Indian Ocean |
+| Coast of Mexico | 845 | 1382 | — | — | North Pacific, Eastern Pacific, Gulf of California |
+| North Pacific | 435 | 841 | — | — | Coast of Mexico, South Pacific, North-West Pacific, Pacific Ocean, Eastern Bering Sea |
+| South Pacific | 325 | 2257 | — | — | North Pacific, Pacific Ocean, Eastern Pacific |
+| North-West Pacific | 5633 | 641 | — | — | North Pacific, Pacific Ocean, Bering Sea, Sea of Okhotsk |
+| Pacific Ocean | 5638 | 1359 | — | — | Southern Indian Ocean, North Pacific, South Pacific, North-West Pacific, Western Pacific, Sea of Japan, Banda Sea |
+| Gulf of Guinea | 2917 | 1808 | 338 | — | South Atlantic, Indian Ocean |
 | North Atlantic Ocean | 2279 | 576 | — | — | North Atlantic, Mid-Atlantic Ocean, Western North Atlantic |
 | Mid-Atlantic Ocean | 2242 | 1134 | — | — | Atlantic, North Atlantic Ocean, South Atlantic Ocean, Sargasso Sea |
 | South Atlantic Ocean | 2329 | 2144 | — | — | South Atlantic, Mid-Atlantic Ocean, Sargasso Sea, Western South Atlantic |
@@ -847,21 +859,21 @@ point; the other columns are generated from the map.*
 | Arctic Ocean | 1176 | 59 | — | — | Labrador Sea, Hudson Bay, Eastern Bering Sea |
 | Barents Sea | 3386 | 112 | — | — | Norwegian Sea, White Sea, Siberian Sea |
 | Siberian Sea | 4609 | 59 | — | — | Barents Sea, Bering Sea |
-| Bering Sea | 5646 | 406 | — | — | Siberian Sea, Western Pacific |
-| Eastern Bering Sea | 121 | 365 | — | — | Arctic Ocean, Eastern Pacific |
-| Western Pacific | 5616 | 1247 | 212, 218, 222 | 221-222 | Bering Sea, Sea of Okhotsk, Sea of Japan, East China Sea, South China Sea, Celebes Sea, Banda Sea, Indian Ocean |
-| Eastern Pacific | 632 | 1696 | 358, 359, 360, 361, 365 | — | Western South Atlantic, Eastern Bering Sea, Gulf of California |
-| Gulf of California | 694 | 1089 | — | — | Eastern Pacific |
-| Sea of Okhotsk | 5227 | 468 | — | — | Western Pacific, Sea of Japan |
-| Sea of Japan | 5190 | 796 | 216 | 206-220 | Western Pacific, Sea of Okhotsk, East China Sea |
+| Bering Sea | 5646 | 406 | — | — | North-West Pacific, Siberian Sea |
+| Eastern Bering Sea | 121 | 365 | — | — | North Pacific, Arctic Ocean |
+| Western Pacific | 5293 | 1247 | 212, 218, 222 | 221-222 | Pacific Ocean, East China Sea, South China Sea, Celebes Sea, Banda Sea |
+| Eastern Pacific | 1078 | 2032 | 358, 359, 360, 361, 365 | — | Coast of Mexico, South Pacific, Western South Atlantic |
+| Gulf of California | 694 | 1089 | — | — | Coast of Mexico |
+| Sea of Okhotsk | 5227 | 468 | — | — | North-West Pacific, Sea of Japan |
+| Sea of Japan | 5190 | 796 | 216 | 206-220 | Pacific Ocean, Sea of Okhotsk, East China Sea |
 | East China Sea | 5104 | 1044 | 144, 152, 174, 175, 220, 221 | — | Western Pacific, Sea of Japan, Yellow Sea, South China Sea |
 | Yellow Sea | 5021 | 897 | 162, 163, 196 | — | East China Sea |
 | South China Sea | 4937 | 1427 | 153, 154, 178, 191, 192, 225, 226, 227, 232, 246, 248, 249 | 153-249, 191-192, 243-248 | Western Pacific, East China Sea, Celebes Sea, Java Sea, Bay of Bengal |
 | Celebes Sea | 5114 | 1628 | — | — | Western Pacific, South China Sea, Java Sea |
-| Java Sea | 4909 | 1808 | — | 245-250, 246-247 | South China Sea, Celebes Sea, Banda Sea, Indian Ocean |
-| Banda Sea | 5218 | 1808 | 250, 251 | 250-251 | Western Pacific, Java Sea, Indian Ocean |
-| Bay of Bengal | 4450 | 1359 | 241, 243, 244, 276, 277, 299 | 243-244, 292-299 | South China Sea, Indian Ocean |
-| Indian Ocean | 4191 | 2144 | 298, 315, 316, 317, 318, 319 | — | South Atlantic, Western Pacific, Java Sea, Banda Sea, Bay of Bengal, Arabian Sea |
+| Java Sea | 4909 | 1808 | — | 245-250, 246-247 | Eastern Indian Ocean, South China Sea, Celebes Sea, Banda Sea |
+| Banda Sea | 5218 | 1808 | 250, 251 | 250-251 | Southern Indian Ocean, Pacific Ocean, Western Pacific, Java Sea |
+| Bay of Bengal | 4450 | 1359 | 241, 243, 244, 276, 277, 299 | 243-244, 292-299 | Eastern Indian Ocean, South China Sea |
+| Indian Ocean | 3958 | 1920 | 315, 316, 317, 318 | — | Eastern Indian Ocean, Mozambique Channel, Gulf of Guinea, Arabian Sea |
 | Arabian Sea | 3971 | 1359 | 111, 114, 258, 264, 267, 283, 288, 294, 295, 296, 297, 304, 314 | 111-314 | Indian Ocean, Persian Gulf, Red Sea |
 | Persian Gulf | 3723 | 1089 | 115, 118 | — | Arabian Sea |
 | Red Sea | 3497 | 1247 | — | — | Arabian Sea |
@@ -878,6 +890,21 @@ No ship sails into these zones, nor army crosses them by sea lane, **before 1492
 | North Atlantic Ocean | The Norse had left Greenland by 1450; Cabot crossed it in 1497. |
 | Mid-Atlantic Ocean | The trade winds Columbus sailed in 1492. |
 | South Atlantic Ocean | Cabral's crossing to Brazil, 1500. |
+| North Pacific | The open Pacific north of the line: the Manila galleons' way back to Acapulco, found by Urdaneta in 1565. |
+| South Pacific | The open Pacific to the south: Magellan's crossing, 1520–21. |
+| Pacific Ocean | The western Pacific's open water, east of the Philippines and the islands. |
+
+### Across the map's edge
+
+The map is cut through the Pacific, but the ocean is one: these zones on its right edge lie next to these on its left (RULES.md §8),
+and the map scrolls round on screen. Every pair crosses the open ocean, so no one crosses before 1492 — and the Bering Strait is no
+way round: the Arctic was no sea for ships.
+
+| Right edge | Left edge | Why |
+|---|---|---|
+| Pacific Ocean | North Pacific | The Manila galleons, Acapulco to Manila and back, from 1565. |
+| Pacific Ocean | South Pacific | Magellan's way, from the Strait of Magellan to the Philippines. |
+| North-West Pacific | North Pacific | The Kuroshio's way east, past Japan. |
 
 **Sail for the Indies:** POR, CAS, ARA, ENG, FRA, BUR, DEN, SWE
 
@@ -979,6 +1006,7 @@ Every coastal country not listed has the rule's.
 | JPN Ashikaga Japan | 20 | The shogun's lords' ships, and the wakō pirates who raided China and Korea. |
 | MAM Mamluk Sultanate | 20 | The galleys that took Cyprus's king prisoner in 1426 and besieged Rhodes in 1440. |
 | GUJ Gujarat Sultanate | 15 | Diu's fleet, which beat the Portuguese at Chaul in 1508. |
+| LOA Loango | 0 | Canoes on the Kongo's mouth: no ship for the sea. |
 | CLT Calicut | 10 | The Zamorin's ships of the pepper coast. |
 | BEN Bengal Sultanate | 10 | River boats more than sea-going ships. |
 | VIJ Vijayanagara | 10 | Its western ports' merchantmen. |
@@ -1012,24 +1040,34 @@ learnt only from a neighbour by land who has it, before any other technology —
 horses from another people too. Till then they bank no research they cannot use, and no company of mercenaries and no banker serves
 them.
 
+Most of Africa had iron for two thousand years, but neither guns nor, south of the Sahel, horses: the peoples below fight as anyone does
+(a share of 1), and start without what is named — learnt, as the Americas' are, from a neighbour by land who has it, beside their own
+research; cannons and ships only from the Old World.
+
 | Countries | Fight at | Without | Why |
 |---|---|---|---|
 | AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH, MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 0.8 | swords, pikes, cavalry, cannons, cogs | The empires and kingdoms of Mexico and the Andes: obsidian blades, bronze maces, quilted cotton armour, slings — no match for steel armour, horses and guns, as Cortés at Centla and Otumba and Pizarro's men in Cusco found. With stone, 0.4 of a European swordsman. |
 | MAP, TUP, GUA, TAI, IRO, ALG, COS, NAT, PUE, CAL | 0.6 | swords, pikes, cavalry, cannons, cogs | The peoples of the forests, plains and islands: stone, wood and bows — 0.3 of a swordsman. |
+| MAL, SON, TUA, KNB, HAU, JOL, MSI, AIR, DAR, OYO, ETH, ADA, ALW | 1 | cannons | The Sahel's cavalry kingdoms, Ethiopia and Nubia: iron swords and lances, horses and mail — but no guns before the Ottomans and the Portuguese brought them in the 1540s. |
+| EDO, BON, ZIM, MUT, KIT, KIL, MOM, MLN, AJU | 1 | cavalry, cannons | The forest kingdoms, the Zimbabwe plateau, the lakes and the Swahili towns: iron, but no horses — the tsetse fly killed them — and no guns. |
+| KON, NDO, LOA | 1 | cavalry, cannons, cogs | Kongo and its neighbours: iron and the tsetse, and canoes, not ships. |
 
 ### No immunity
 
-The peoples of the Americas had never met smallpox, measles or influenza (RULES.md §11, *The Great Dying*): from the first time an
-outsider's army reaches one of their towns, their towns lose the share below of their people each year — the first two years', then
-the other, for thirty years in all — whoever holds them. The disease ran ahead of the conquerors: smallpox killed perhaps a third of
-central Mexico in 1520–21, the emperor Cuitláhuac among them, and reached the Andes by 1527, killing Huayna Capac and setting off the
-civil war Pizarro walked into; the Taíno were all but gone by 1550, and Mexico lost nine in ten of its people in the century after 1519.
+The peoples of the Americas had never met smallpox, measles or influenza (RULES.md §11, *The Great Dying*). Region by region: the
+first time an outsider's army reaches one of a region's towns — or the years below after a neighbouring region's began, the disease
+running ahead of the conquerors — its towns lose the share below of their people each year, the first two years' and then the other,
+for thirty years in all, whoever holds them; and the region's armies with them. Smallpox reached the Caribbean in 1518, Mexico in 1520
+(killing perhaps a third of it, the emperor Cuitláhuac among them), the Andes by 1525–27 (killing Huayna Capac and setting off the
+civil war Pizarro walked into), the Mississippian towns with de Soto from 1539 and New England only in 1616–19.
 
-| Countries | First two years | Then | Why |
-|---|---|---|---|
-| AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH, MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 15% | 3% | Mexico and the Andes: the great epidemics of 1520, 1545 and 1576. |
-| TAI, CAL | 30% | 8% | The islands and Florida, where the first ships came: the Taíno nearly gone within two generations. |
-| MAP, TUP, GUA, IRO, ALG, COS, NAT, PUE | 10% | 3% | The peoples of the forests and plains, farther from the first contacts and more scattered. |
+| Region | Countries | First two years | Then | Spreads from | Why |
+|---|---|---|---|---|---|
+| the Caribbean | TAI, CAL | 30% | 8% | Mexico (2) | The islands and Florida, where the first ships came: the Taíno nearly gone within two generations. |
+| Mexico | AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH | 15% | 3% | the Caribbean (2), the Andes (5) | Central Mexico and the Maya lands: the great epidemics of 1520, 1545 and 1576. |
+| the Andes | MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 15% | 3% | Mexico (5), the south (5) | New Granada and Tawantinsuyu: the smallpox of the 1520s, ahead of Pizarro. |
+| the south | MAP, TUP, GUA | 10% | 3% | the Andes (5) | Chile, Brazil and the Paraná, farther from the first contacts and more scattered. |
+| North America | IRO, ALG, COS, NAT, PUE | 10% | 3% | Mexico (7), the Caribbean (7) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19. |
 
 ### Walls
 

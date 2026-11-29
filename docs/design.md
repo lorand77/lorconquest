@@ -117,8 +117,12 @@ find. With the server alone running the rules, only Node has to agree with itsel
 - **The game is abandoned** — status `abandoned`, its worker stopped — when every seat has quit or been away longer than
   `AWAY_MS`. A game won by a country is finished as before (a computer can win, and then every human has lost).
 - **A change of rules.** A game going on under another `RULES_VERSION` cannot be brought back: at start-up the server
-  ends every such game as `outdated` — in its people's games ("ended unfinished: the rules changed"), with no replay and in
+  ends every such game as `outdated` — in its people's games ("ended unfinished: the rules or the map changed"), with no replay and in
   no win rate, place or achievement. A table takes the rules version the server plays when its game starts.
+- **A change of map.** A saved game names its towns by number; a scenario.json changed since the game began (a town added
+  renumbers the rest) would put its armies, fleets and owners on other towns. A game keeps its map's fingerprint (`games.map_fp`,
+  `scenarios.js`) from the day it starts, and at start-up the server ends one whose map has changed as `outdated` too, with no
+  replay ("ended unfinished: the rules or the map changed"). The games begun before the fingerprint was kept have none, and go on.
 - **Restarts.** Nothing about who is away is saved. A resumed multiplayer game runs on at once, every player away from
   that moment, so players have `AWAY_MS` to reconnect before the computer has their countries and, if none does, the
   game is abandoned. A resumed single-player game waits, paused, as before.
@@ -666,7 +670,8 @@ would break that.
   (training and hires), `naval` (fleets, patrols, blockades, straits, the way of a voyage), `passes` (sharpshooters),
   `events` (harvest, plague, uprisings and the rebels), `arms` (a scenario's peoples without steel, swords, pikes, horses, cannons or ships: their stone and
   their share in battle, what they may learn and from whom — steel only from the Old World — swords and pikes with steel, no research
-  banked while there is nothing to learn, no mercenaries or bankers, their rebels' stone; and the Great Dying, the epidemics from an outsider's first reaching their towns, a
+  banked while there is nothing to learn, no mercenaries or bankers, their rebels' stone; and the Great Dying, the epidemics region by region from an outsider's first reaching their towns or a
+  neighbouring region's some years before, a
   date in the state only once begun), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a
@@ -884,6 +889,10 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
   own after them if not among them — with three tabs: Settlements (as victory counts them, with the target), People (their own
   and their subjects') and Military (the power diplomacy weighs). It folds to its title, and shows the players' names in a game
   with others; watchers have it too.
+- **A map that wraps round** (a world map: tools/map.js marks its svg `data-wrap` when its SCENARIO.md pairs zones *Across the map's
+  edge*): `mapview.js` puts everything drawn in one group shown three times side by side, the view pans on past the sides
+  (`mirror.js`, `fitView` with `wrap`), and a click on a copy is hit-tested on the original under a moment's shifted viewBox; a fleet
+  sailing across the seam follows a lane that runs off the one edge into the next copy.
 - **War on you:** a red banner across the top of the map (`mirror.js`, `warAlert`) — "⚔ War! Austria declares war on you",
   who joins them and who joins you, with those who answer a call later added — and Diplomacy and Close; it stays until closed
   and blocks nothing. Other news stays a notice that fades.

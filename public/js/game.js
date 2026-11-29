@@ -216,7 +216,8 @@ function news(events) {
     for (const e of events) {
         const who = eventCountries(e);
         // the player's news and their enemies'; a watcher's, the news of the people's countries
-        if (me ? who.includes(me) || who.some((c) => enemies().includes(c)) : who.some((c) => seats.some((s) => s.country === c))) feed(e);
+        // and news for everyone: the open ocean opening (notices.js, "world")
+        if (e.everyone || (me ? who.includes(me) || who.some((c) => enemies().includes(c)) : who.some((c) => seats.some((s) => s.country === c)))) feed(e);
         if (who.includes(me) && e.type === "tech") askLater = false;    // a tech done: a new one to choose, the banner again
         // a notice over the map, if it is of a kind the player has on (notices.js); the Events tab has it anyway
         const kind = kindOf(e, me, who, state);

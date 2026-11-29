@@ -121,13 +121,18 @@ test("the Shop tab: buildings for the selected settlement, forces, weapons — a
     const [lots] = find(nodes, (e) => e.attrs.type === "number" && e.attrs.max === 50 && e.attrs.value === 1).slice(-1);
     lots.value = "3";
     await button(nodes, "Buy · 25,000 a lot").handlers.click();                // swords
-    await button(nodes, "Buy 1000 people").handlers.click();
+    assert.ok(button(nodes, "Buy 1,000 people"));                                // one lot at first, its price on the button
+    const [people] = find(nodes, (e) => e.attrs.type === "number" && e.attrs.max === 1000);
+    people.value = "4";
+    people.handlers.input();
+    assert.ok(button(nodes, "Buy 4,000 people · 200,000"));
+    await button(nodes, "Buy 4,000 people").handlers.click();
     assert.deepEqual(sent, [
         { type: "buyBuilding", building: "walls", settlement: 37 },
         { type: "raise", settlement: 37, kind: "soldiers", lots: 1, weapon: "pikes" },       // room for 1,000 under feudal law
         { type: "hireMercenaries", settlement: 37, lots: 1 },
         { type: "buyWeapons", weapon: "swords", lots: 3 },
-        { type: "buyPeople", lots: 1 },
+        { type: "buyPeople", lots: 4 },
     ]);
     const weapon = find(nodes, (e) => e.tag === "select" && e.children.some((o) => o.attrs?.value === "cavalry"))[0];
     weapon.value = "unarmed";

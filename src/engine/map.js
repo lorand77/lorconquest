@@ -82,7 +82,7 @@ export function buildMap(scenario) {
         // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id, with the shares of
         // their people they lose each year: { first, then }
         immune: new Set((scenario.dying ?? []).flatMap((g) => g.peoples)),
-        noImmunity: new Map(scenario.settlements.flatMap((s) => { const g = (scenario.dying ?? []).find((x) => x.peoples.includes(s.country)); return g ? [[s.id, { first: g.first, then: g.then }]] : []; })) };
+        noImmunity: new Map(scenario.settlements.flatMap((s) => { const g = (scenario.dying ?? []).find((x) => x.peoples.includes(s.country)); return g ? [[s.id, { first: g.first, then: g.then, region: g }]] : []; })) };
 }
 
 // the ports a voyage from the port `key` could reach, whatever the fleets: all within SEA_ZONES_MAX zones, in order (the reach

@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS games (
     seed INTEGER NOT NULL,
     rules_version INTEGER NOT NULL,
     human TEXT NOT NULL,                        -- the host's country; the seats (game_seats) say who plays what
-    status TEXT NOT NULL DEFAULT 'active',      -- lobby (a table) | active | finished | abandoned (no person left) | aborted | outdated (its rules no longer played)
+    status TEXT NOT NULL DEFAULT 'active',      -- lobby (a table) | active | finished | abandoned (no person left) | aborted | outdated (its rules no longer played, or its map changed)
     winner TEXT,                                -- the country that won, once finished
     day INTEGER NOT NULL DEFAULT 0,             -- the last day saved
     paused INTEGER NOT NULL DEFAULT 1,
@@ -131,6 +131,8 @@ export function openDb(file) {
     addColumnIfMissing("games", "game_length", "TEXT NOT NULL DEFAULT 'normal'");
     addColumnIfMissing("games", "winner", "TEXT");
     addColumnIfMissing("games", "host_id", "INTEGER REFERENCES users (id)");
+    // the fingerprint of the scenario.json a game began on (scenarios.js), set when it starts; null for the games begun before it was kept
+    addColumnIfMissing("games", "map_fp", "TEXT");
     // how a game ended: the fingerprint of its final state (src/engine/hash.js), and each seat's standing (src/game/results.js)
     addColumnIfMissing("games", "result_hash", "TEXT");
     addColumnIfMissing("games", "final_names", "TEXT");                             // JSON { code: name }: countries renamed by a new state
@@ -210,9 +212,11 @@ export function openDb(file) {
         activeGames: db.prepare("SELECT * FROM games WHERE status = 'active' ORDER BY id"),
         setStatus: db.prepare("UPDATE games SET status = ?, updated_at = datetime('now') WHERE id = ?"),
         // a table's game starts under the rules the server plays now, whatever they were when the table was opened
-        startGame: db.prepare("UPDATE games SET status = 'active', rules_version = ?, updated_at = datetime('now') WHERE id = ?"),
+        startGame: db.prepare("UPDATE games SET status = 'active', rules_version = ?, map_fp = ?, updated_at = datetime('now') WHERE id = ?"),
         // the games going on under rules the server no longer plays, which cannot be brought back: ended, kept in the records
         outdateGames: db.prepare("UPDATE games SET status = 'outdated', paused = 1, updated_at = datetime('now') WHERE status = 'active' AND rules_version != ? RETURNING id"),
+        // a game going on whose scenario.json has changed since it began (a map redrawn renumbers its towns): ended as outdated too
+        outdateChangedMaps: db.prepare("UPDATE games SET status = 'outdated', paused = 1, updated_at = datetime('now') WHERE status = 'active' AND scenario = ? AND map_fp IS NOT NULL AND map_fp != ? RETURNING id"),
         finishGame: db.prepare("UPDATE games SET status = 'finished', day = ?, paused = 1, winner = ?, result_hash = ?, final_names = ?, updated_at = datetime('now') WHERE id = ?"),
         setResult: db.prepare("UPDATE game_seats SET place = ?, settlements = ?, pop = ? WHERE game_id = ? AND country = ?"),
         markQuit: db.prepare("UPDATE game_seats SET quit_day = ? WHERE game_id = ? AND user_id = ?"),

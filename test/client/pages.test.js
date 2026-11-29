@@ -40,7 +40,7 @@ test("a game's line says where it stands: one going can be opened (even if the s
     const g = { id: 1, status: "active", live: true, people: 1 };
     assert.deepEqual(gameLine(g, "Mitteleuropa", "Bavaria", "1 January 1441"), { text: "Mitteleuropa, Bavaria, 1 January 1441", open: true, replay: false });
     assert.deepEqual(gameLine({ ...g, people: 3, live: false }, "Mitteleuropa", "Bavaria", "d"), { text: "Mitteleuropa, Bavaria, 3 people, d", open: true, replay: false });
-    assert.deepEqual(gameLine({ ...g, status: "outdated" }, "M", "B", "d"), { text: "M, B, d — ended unfinished: the rules changed", open: false, replay: false });
+    assert.deepEqual(gameLine({ ...g, status: "outdated" }, "M", "B", "d"), { text: "M, B, d — ended unfinished: the rules or the map changed", open: false, replay: false });
     const won = gameLine({ ...g, status: "finished", winner: "AUS" }, "M", "B", "d");
     assert.match(won.text, /won by AUS/);                                                  // the code, when no name is given
     assert.match(gameLine({ status: "finished", winner: "AUS", people: 1 }, "Mitteleuropa", "Bavaria", "1 January 1500", "Austria").text, /won by Austria$/);
@@ -195,7 +195,7 @@ test("My Games: each game's result at a glance — won, lost, even, playing, ove
     const lost = gameRow(done({ winner: "AUS", people: 2, place: 2 }), "Mitteleuropa", "Bavaria", "1 January 1500", "Austria");
     assert.deepEqual([lost.what, lost.when, lost.detail, lost.open, lost.replay], ["Mitteleuropa, Bavaria, 2 people", "1 January 1500", "won by Austria", false, true]);
     assert.equal(gameRow(done({ winner: "BAV" }), "M", "B", "d").detail, "", "a win needs no more said");
-    assert.deepEqual([gameRow({ status: "active", people: 1 }, "M", "B", "d").open, gameRow({ status: "outdated", people: 1 }, "M", "B", "d").detail], [true, "unfinished: the rules changed"]);
+    assert.deepEqual([gameRow({ status: "active", people: 1 }, "M", "B", "d").open, gameRow({ status: "outdated", people: 1 }, "M", "B", "d").detail], [true, "unfinished: the rules or the map changed"]);
 });
 
 test("the lobby offers a map by its name and how many settlements it has", () => {

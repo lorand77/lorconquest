@@ -62,7 +62,11 @@ const CARRACKS_FROM = dayOf(1460);
 function nextTech(game, code) {
     const c = game.state.countries[code];
     // a people without the arms of the rest (RULES.md §5, Arms): steel first, then the rest, as it meets those who have them — nothing else till then
-    if (lackedArms(game.state, code).length) { const can = learnableArms(game, code); return can.includes("steel") ? "steel" : can[0]; }
+    const lacked = lackedArms(game.state, code);
+    if (lacked.includes("steel")) { const can = learnableArms(game, code); return can.includes("steel") ? "steel" : can[0]; }
+    // a people of iron without horses, cannons or ships: each as it meets one who has it, before its guns
+    const lesson = lacked.length ? learnableArms(game, code)[0] : undefined;
+    if (lesson) return lesson;
     const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(TECHS[t].from && game.state.day < dayOf(TECHS[t].from));
     // a country with ports on the open ocean (RULES.md §8), one that sails for the Indies, crosses it from 1492 only with carracks: from
     // 1460 it researches them first

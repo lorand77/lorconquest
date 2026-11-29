@@ -1,6 +1,8 @@
 // Arms and the Great Dying (RULES.md §5, Arms; §11, The Great Dying; src/engine/arms.js) on the tiny map: DDD and EEE made a people
 // without steel, swords, pikes, horses, cannons or ships — their garrisons of stone (×0.5 a man), and fighting at 60% besides — DDD
-// borders CCC, which has them all, EEE only DDD — and the two of them peoples without immunity, their towns 7 and 8: DDD losing 15% a year for two years and then 3%, EEE 30% and then 8%.
+// borders CCC, which has them all, EEE only DDD — and the two of them peoples without immunity, their towns 7 and 8, each a region
+// of its own: DDD's ("west") losing 15% a year for two years and then 3%, EEE's ("east") 30% and then 8%, the disease reaching the
+// east a year after the west.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DYING_FIRST_YEARS, DYING_YEARS, YEAR_DAYS, armsOf, lackedArms, learnableArms, techCost } from "../../src/engine/index.js";
@@ -14,7 +16,7 @@ const awaitless = () => events;
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps * Math.max(1, Math.abs(b)), `${a} is not ${b}`);
 const natives = (seed = 1, change = () => {}) => tinyGame(seed, (sc) => {
     for (const c of sc.countries.filter((x) => ["DDD", "EEE"].includes(x.code))) Object.assign(c, { arms: 0.6, without: ["swords", "pikes", "cavalry", "cannons", "cogs"] });
-    sc.dying = [{ peoples: ["DDD"], first: 0.15, then: 0.03 }, { peoples: ["EEE"], first: 0.3, then: 0.08 }];
+    sc.dying = [{ name: "west", peoples: ["DDD"], first: 0.15, then: 0.03, from: [] }, { name: "east", peoples: ["EEE"], first: 0.3, then: 0.08, from: [{ region: "west", years: 1 }] }];
     change(sc);
 });
 
@@ -57,33 +59,35 @@ test("a people without steel raises no pikes and hires no mercenaries", () => {
     st.countries.DDD.treasury = 1e7;
     assert.match(refused(game, { type: "raise", country: "DDD", settlement: 7, kind: "soldiers", hundreds: 1, weapon: "pikes" }), /pikes is not unlocked yet/);
     assert.match(refused(game, { type: "hireMercenaries", country: "DDD", settlement: 7, lots: 1 }), /no company of mercenaries serves a people without steel/);
-    st.countries.DDD.techs.push("steel", "pikes");
+    st.countries.DDD.techs.push("steel", "swords", "pikes");                       // steel learnt: swords and pikes with it
     const r = game.command({ type: "hireMercenaries", country: "DDD", settlement: 7, lots: 1 });
     assert.ok(r.ok || !/without steel/.test(r.error));
 });
 
-test("the Great Dying: from the first outsider to take one of their towns, theirs lose their shares of their people each year, whoever holds them", () => {
+test("the Great Dying, region by region: from the first outsider to take one of its towns, or a neighbour's years after, its towns lose their shares", () => {
     const game = natives(), st = game.state, events = [];
     capture(game, st.settlements[8], "DDD", events, "storm");                   // one of their own: nothing
     assert.equal(st.dying, undefined);
     capture(game, st.settlements[7], "CCC", events, "storm");
-    assert.equal(st.dying, 0);
-    assert.deepEqual(events.filter((e) => e.type === "epidemic").map((e) => [e.country, e.settlement]), [["CCC", 7]]);
+    assert.deepEqual(st.dying, { west: 0 });                                      // the west only
+    assert.deepEqual(events.filter((e) => e.type === "epidemic").map((e) => [e.country, e.settlement, e.region]), [["CCC", 7, "west"]]);
     capture(game, st.settlements[7], "BBB", events, "storm");                   // once only
     assert.equal(events.filter((e) => e.type === "epidemic").length, 1);
     const [seven, eight, six] = [7, 8, 6].map((id) => st.settlements[id].pop);
-    const year = runTo(game, YEAR_DAYS).filter((e) => e.type === "dying");
-    assert.equal(year.length, 1);
-    // the first years' shares: what is left is 85% of DDD's, 70% of EEE's
     const dead = (a, b) => st.settlements[7].pop * a / (1 - a) + st.settlements[8].pop * b / (1 - b);
-    close(year[0].dead, dead(0.15, 0.3), 0.01);
-    runTo(game, DYING_FIRST_YEARS * YEAR_DAYS);
-    const later = runTo(game, (DYING_FIRST_YEARS + 1) * YEAR_DAYS).filter((e) => e.type === "dying");
-    close(later[0].dead, dead(0.03, 0.08), 0.01);                                 // then the lighter ones
+    // 1441: the west's first share; the east catches it that day, a year after the west — its own count from then
+    let year = runTo(game, YEAR_DAYS);
+    close(year.find((e) => e.type === "dying").dead, dead(0.15, 0), 0.01);
+    assert.deepEqual(year.filter((e) => e.type === "epidemic").map((e) => [e.region, e.spread]), [["east", true]]);
+    assert.deepEqual(st.dying, { west: 0, east: YEAR_DAYS });
+    year = runTo(game, 2 * YEAR_DAYS);                                           // 1442: the west's second hard year, the east's first
+    close(year.find((e) => e.type === "dying").dead, dead(0.15, 0.3), 0.01);
+    year = runTo(game, 3 * YEAR_DAYS);                                           // 1443: the west lighter, the east still hard
+    close(year.find((e) => e.type === "dying").dead, dead(0.03, 0.3), 0.01);
     for (const [id, was] of [[7, seven], [8, eight]]) assert.ok(st.settlements[id].pop < was);   // a year's growth is no match for it
     assert.ok(st.settlements[6].pop > six);                                         // CCC's own people grow
-    const late = runTo(game, (DYING_YEARS + 2) * YEAR_DAYS).filter((e) => e.type === "dying");
-    assert.equal(late.length, DYING_YEARS - DYING_FIRST_YEARS - 1);                // thirty years, and no more
+    const late = runTo(game, (DYING_YEARS + 3) * YEAR_DAYS).filter((e) => e.type === "dying");
+    assert.equal(late.length, DYING_YEARS + 1 - 3);                               // thirty years each, the east's a year behind
 });
 
 test("the Great Dying begins when an outsider's army first reaches one of their towns, before it takes any", () => {
@@ -93,7 +97,7 @@ test("the Great Dying begins when an outsider's army first reaches one of their 
     const events = runTo(game, 60);
     assert.deepEqual(events.filter((e) => e.type === "epidemic").map((e) => [e.country, e.settlement]), [["CCC", 7]]);
     assert.equal(st.settlements[7].owner, "DDD");                                  // a siege, not yet a capture
-    assert.ok(st.dying > 0 && st.dying <= 60);
+    assert.ok(st.dying.west > 0 && st.dying.west <= 60 && st.dying.east === undefined);
 });
 
 test("no Great Dying on a map without peoples without immunity", () => {
@@ -153,8 +157,31 @@ test("a people with nothing to learn: its slider moves no money, and no people a
 
 test("the Great Dying thins their armies too, at their people's share, wherever they stand", () => {
     const game = natives(), st = game.state;
-    st.dying = 0;                                                                    // begun on the first day
+    st.dying = 0;                    // begun on the first day — one date for every region, as a game saved before the regions has it
     const events = runTo(game, YEAR_DAYS);
     assert.deepEqual([st.armies[7].men.stone, st.armies[8].men.stone, st.armies[6].men.swords], [340, 280, 400]);   // −15%, −30%; CCC's untouched
     assert.equal(events.find((e) => e.type === "dying").soldiers, 60 + 120);
+});
+
+test("a player's view of the game carries every people's share, so the screen shows what it must learn", async () => {
+    const { viewFor } = await import("../../src/game/view.js");
+    const { lackedArms: lacked } = await import("../../src/engine/arms.js");
+    const game = natives(), view = viewFor(game.state, "DDD");
+    assert.deepEqual([view.countries.DDD.arms, view.countries.EEE.arms, view.countries.CCC.arms], [0.6, 0.6, undefined]);
+    assert.deepEqual(lacked(view, "DDD"), ["steel", "cavalry", "cannons", "cogs"]);      // its own techs it sees: its lessons
+});
+
+test("a people of iron, started only without horses and cannons: swords as anyone, research as usual, its lessons besides", async () => {
+    const { researchIdle } = await import("../../src/engine/arms.js");
+    const game = tinyGame(1, (sc) => { Object.assign(sc.countries.find((c) => c.code === "DDD"), { arms: 1, without: ["cavalry", "cannons"] }); }), st = game.state;
+    assert.deepEqual(st.countries.DDD.techs, ["swords", "pikes", "cogs"]);
+    assert.deepEqual([st.armies[7].men.swords, st.armies[7].men.stone, armsOf(st, "DDD")], [400, 0, 1]);
+    assert.deepEqual(lackedArms(st, "DDD"), ["cavalry", "cannons"]);                  // no steel to learn: it has iron
+    assert.deepEqual(learnableArms(game, "DDD"), ["cavalry", "cannons"]);             // from CCC next door
+    assert.equal(researchIdle(game, "DDD"), false);
+    st.countries.DDD.treasury = 1e7;
+    order(game, { type: "research", country: "DDD", tech: "handCannons" });            // its guns, without waiting for horses
+    assert.equal(st.countries.DDD.target, "handCannons");
+    order(game, { type: "hireMercenaries", country: "DDD", settlement: 7, lots: 1 });   // and companies, bankers, settlers as anyone
+    order(game, { type: "borrow", country: "DDD", chunks: 1 });
 });

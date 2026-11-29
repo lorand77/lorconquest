@@ -8,7 +8,7 @@ import { monthly } from "./economy.js";
 import { endUprisings, rebelOrders, rebelRecruits, rebelStates, rebelWars, yearly } from "./events.js";
 import { arrive, meetings, placeBattles, settle, surrenders } from "./fighting.js";
 import { forcesDay } from "./forces.js";
-import { liftBlockades, navalDay } from "./naval.js";
+import { liftBlockades, navalDay, oceanDay } from "./naval.js";
 import { armyList, isAlive, isRebel, withPlacesIndexed } from "./state.js";
 import { attrition } from "./supply.js";
 import { checkVictory } from "./victory.js";
@@ -23,6 +23,7 @@ export function advanceDay(game) {
     for (const c of Object.values(st.countries)) if (!isRebel(st, c.code)) c.taxSum += c.tax;
     forcesDay(game, events);
     navalDay(game, events);
+    oceanDay(game, events);
     // armies meet on the road before they get anywhere
     meetings(game, events);
     // arrivals, earliest first; at the same moment an army falling back to its refuge gets in first

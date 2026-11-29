@@ -67,7 +67,7 @@ export const countryCommands = {
 
     research(game, cmd) {
         const c = mine(game, cmd), tech = cmd.tech, lacked = lackedArms(game.state, c.code);
-        // a people without the arms of the rest learns them first, each from a country that has it (RULES.md §5, Arms)
+        // a people without the arms of the rest learns them from a country that has it — first, if it has no steel (RULES.md §5, Arms)
         if (lacked.includes(tech)) {
             if (!learnableArms(game, c.code).includes(tech)) return refuse(`${tech} is learnt from those who have it: border one by land`);
             c.target = tech;
@@ -76,7 +76,7 @@ export const countryCommands = {
             return done(events);
         }
         if (!Object.hasOwn(TECHS, tech)) return refuse(`no tech ${tech}`);
-        if (lacked.length) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
+        if (lacked.includes("steel")) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
         if (unlocked(c, tech)) return refuse(`${tech} is already unlocked`);
         if (!unlocked(c, TECHS[tech].needs)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
         if (TECHS[tech].from && game.state.day < dayOf(TECHS[tech].from)) return refuse(`${tech} may be researched from ${TECHS[tech].from}`);

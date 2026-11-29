@@ -347,7 +347,7 @@ test("a game going on under rules the server no longer plays ends as outdated at
         assert.equal((await emitAck(s, "join", { gameId: id })).error, "no such game");
         s.close();
         const r = await api(server, "GET", `/api/games/${id}/replay`);
-        assert.deepEqual([r.status, r.body.error], [409, "that game ended unfinished when the rules changed: it has no replay"]);
+        assert.deepEqual([r.status, r.body.error], [409, "that game ended unfinished when the rules or its map changed: it has no replay"]);
         assert.equal((await api(server, "POST", `/api/tables/${table}/start`, {})).status, 200);
         const started = server.app.db.q.game.get(table);
         assert.deepEqual([started.status, started.rules_version], ["active", game.rules_version + 1], "the table's game plays today's rules");

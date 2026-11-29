@@ -350,29 +350,23 @@ const NO_ROUTE = [
 // Waste: the lands beyond the game — deserts, the frozen north, and lands no state of 1440 held — grey, held by no one. A ring may run
 // through the sea, which stays sea. The oases and river valleys at their edges are left out: the Nile's, Mesopotamia's, the Tarim's.
 // ---------------------------------------------------------------------------------------------------------
+// (no patch of it small enough to look like a hole in someone's land: TODO.md #66 — the Thar, the Karakum and the other small
+// deserts went to their neighbours' towns)
 const WASTE = [
   [ "the Sahara", ` 27.6 -13.6  29.5 -9.5   30.5 -5.0   32.0 -1.5   33.4 1.0    34.0 3.0    34.0 7.0    32.4 11.0   31.9 12.5   31.5 15.0
     30.5 18.5   31.5 21.0   31.6 25.0   30.5 29.0   29.0 30.5   26.0 31.5   24.0 32.5   22.0 31.3   19.5 30.5   17.5 32.0
     16.0 30.0   15.6 26.0   16.0 23.0   17.0 20.0   16.5 16.0   18.0 11.0   17.8 8.5    18.5 6.0    18.0 2.0    17.5 0.0
     17.5 -3.0   17.0 -6.0   17.5 -10.0  18.5 -12.5  19.5 -15.5  21.0 -17.5  23.7 -16.5  26.1 -15.0 ` ],
-  [ "the Eastern Desert", ` 29.6 31.6  29.5 32.4  27.5 34.2  24.0 36.0  22.0 37.4  20.0 37.8  19.5 33.5  22.0 32.8  24.0 33.2  26.0 33.1
-    28.0 31.8 ` ],
   [ "Arabia", ` 29.5 36.5  32.0 38.5  33.0 40.5  32.0 43.5  30.5 46.5  28.5 47.5  26.5 49.0  24.0 51.0  23.0 55.5  21.5 57.5  19.0 57.0
     18.0 54.0  17.0 51.0  16.5 47.0  16.0 45.5  17.5 44.0  19.5 42.5  21.5 41.5  23.5 40.5  24.5 40.5  26.5 38.5  28.0 37.0 ` ],
-  [ "the Iranian deserts", ` 34.5 52.5  35.2 55.0  34.6 58.3  32.5 59.8  30.0 59.5  29.0 58.2  30.6 57.6  32.0 56.2  33.0 54.5  33.8 53.0 ` ],
-  [ "Baluchistan", ` 28.5 60.5  29.5 63.0  28.5 66.0  26.5 64.5  26.5 61.0 ` ],
-  [ "the Karakum", ` 41.5 55.5  41.0 58.0  39.5 62.0  38.0 62.5  37.5 60.0  38.5 56.5  40.5 54.0 ` ],
-  [ "the Ustyurt", ` 45.0 54.5  45.5 58.5  43.6 59.0  43.0 57.0  42.0 56.0  44.0 53.5 ` ],
-  [ "the Kyzylkum", ` 44.5 61.0  43.5 65.5  41.5 66.0  40.8 63.0  41.8 61.5  43.0 60.5 ` ],      // Urgench's oasis on the Amu Darya between
   [ "the Kazakh steppe", ` 46.0 60.0  49.0 60.0  50.0 72.0  47.0 78.0  45.5 74.0  45.0 69.5  46.0 63.0 ` ],
-  [ "Siberia", ` 59.5 69.0  60.2 63.0  64.0 52.0  69.0 51.5  80.0 51.5  80.0 200.0 58.0 200.0 50.0 160.0 47.0 147.0 46.3 141.0
+  [ "Siberia", ` 59.5 69.0  60.2 63.0  64.0 52.0  69.0 51.5  80.0 51.5  80.0 200.0 58.0 200.0 50.0 160.0 47.0 147.0 55.0 145.5 55.0 141.3 46.3 141.0
     46.0 139.0  45.0 136.5  44.0 134.0  45.5 133.0  48.0 131.0  49.5 127.5  50.0 122.0  49.5 117.0  50.0 110.0  51.0 104.0
     51.5 97.0   51.0 92.0   51.5 85.0   53.0 80.0   55.0 75.0   57.5 71.0 ` ],
   [ "the Taklamakan", ` 40.5 77.0  41.5 80.0  41.8 84.0  41.0 88.0  40.5 92.0  39.0 92.0  37.5 88.0  37.0 82.0  37.5 78.5  39.0 77.0 ` ],
   [ "the Gobi", ` 44.5 95.5  45.5 100.0  46.0 105.0  45.5 110.0  44.5 114.0  42.5 114.0  41.5 109.0  41.0 104.5  41.0 99.0  42.0 96.5 ` ],
   [ "the Tibetan plateau", ` 36.0 80.0  36.5 90.0  36.0 97.0  34.5 100.0  32.0 97.5  30.5 95.0  30.0 92.5  30.5 88.0  31.0 83.0  32.5 80.0
     35.0 78.5 ` ],
-  [ "the Thar", ` 28.5 70.0  29.0 72.5  27.5 73.5  26.6 72.3  27.6 71.5  27.4 70.0 ` ],      // north of Jaisalmer's oasis
   [ "the Kalahari and the Namib", ` -17.5 11.0  -18.0 16.0  -18.5 21.0  -20.0 25.5  -23.5 26.5  -26.0 25.0  -28.0 22.0  -30.0 20.0
     -33.0 19.5  -35.0 18.0  -33.0 17.0  -26.0 13.5 ` ],
   [ "the Congo forest", ` 3.5 17.0  3.0 24.0  1.0 28.0  -3.0 27.5  -6.0 24.0  -6.0 18.5  -3.0 16.0  1.0 15.5 ` ],
@@ -486,6 +480,16 @@ const WORLD_DIVIDERS = [
   ` 65.6 -168.1  65.6 -171.0 `,        // Arctic Ocean | Eastern Bering Sea (Cape Prince of Wales, out west)
   ` 55.2 -162.0  55.2 -167.0 `,        // Eastern Bering Sea | Eastern Pacific (the Alaska Peninsula, out west)
   ` 23.6 -110.2  23.4 -106.2 `,        // Gulf of California | Eastern Pacific
+  // the oceans cut down to size (a zone no wider than some 4,000 km): coast to coast, so as not to cross the open ocean's band
+  ` 9.5 77.5  -40.0 77.5 `,            // Indian Ocean | Eastern Indian Ocean (Cape Comorin, out south)
+  ` -7.2 106.5  -40.0 106.5 `,         // Eastern | Southern Indian Ocean (Java, out south)
+  ` -10.5 39.5  -13.5 49.0 `,          // Indian Ocean | Mozambique Channel (Cape Delgado - Madagascar's north)
+  ` -24.5 45.0  -25.5 32.0 `,          // Mozambique Channel | Indian Ocean (Madagascar's south - Mozambique)
+  ` 8.3 -80.3  8.3 -175.0 `,           // the Pacific's north | its south (Panama, out west)
+  ` 24.0 -110.5  -40.0 -110.5 `,       // the Pacific's east | its middle (Cabo San Lucas, out south)
+  ` 43.35 144.0  43.35 185.0 `,        // Western Pacific | North-West Pacific (Hokkaido, out east)
+  ` -5.0 143.0  43.0 143.0 `,          // Western Pacific | Pacific Ocean (New Guinea - Hokkaido)
+  ` 6.8 5.0  -40.0 5.0 `,              // South Atlantic | Gulf of Guinea (the Niger's mouth, out south)
 ];
 const NORWEGIAN_OUT_WEST = "58.62 -5.00 58.62 -9.00";
 if (!COMPACT_DIVIDERS.some((d) => d.trim() === NORWEGIAN_OUT_WEST)) throw new Error("data.js: the Norwegian Sea's divider has moved on the Compact map");
@@ -493,13 +497,16 @@ const DIVIDERS = [...COMPACT_DIVIDERS.filter((d) => d.trim() !== NORWEGIAN_OUT_W
 const ZONES = [
     ...COMPACT_ZONES.map(([name, lat, lon]) => (name === "Atlantic" ? ["North Atlantic", 50.0, -15.0] : [name, lat, lon])),
     ["Atlantic", 25.0, -18.0], ["South Atlantic", -25.0, -10.0],
+    ["Eastern Indian Ocean", -15.0, 90.0], ["Southern Indian Ocean", -32.0, 108.0], ["Mozambique Channel", -18.0, 41.0],
+    ["Coast of Mexico", 14.0, -100.0], ["North Pacific", 38.0, -130.0], ["South Pacific", -25.0, -130.0],
+    ["North-West Pacific", 47.0, 165.0], ["Pacific Ocean", 15.0, 150.0], ["Gulf of Guinea", -5.0, 8.0],
     ["North Atlantic Ocean", 50.0, -30.0], ["Mid-Atlantic Ocean", 25.0, -28.0], ["South Atlantic Ocean", -20.0, -23.0],
     ["Western North Atlantic", 47.0, -45.0], ["Sargasso Sea", 28.0, -60.0], ["Western South Atlantic", -25.0, -40.0], ["Caribbean Sea", 15.0, -75.0], ["Gulf of Mexico", 25.0, -90.0],
     ["Labrador Sea", 61.5, -56.0], ["Hudson Bay", 60.0, -85.0], ["Arctic Ocean", 76.0, -120.0], ["Barents Sea", 73.0, 40.0],
-    ["Siberian Sea", 76.0, 130.0], ["Bering Sea", 58.0, 177.0], ["Eastern Bering Sea", 60.0, -169.0], ["Western Pacific", 20.0, 150.0],
-    ["Eastern Pacific", 0.0, -110.0], ["Gulf of California", 27.0, -111.0], ["Sea of Okhotsk", 55.0, 148.0], ["Sea of Japan", 40.0, 135.0],
+    ["Siberian Sea", 76.0, 130.0], ["Bering Sea", 58.0, 177.0], ["Eastern Bering Sea", 60.0, -169.0], ["Western Pacific", 20.0, 133.0],
+    ["Eastern Pacific", -15.0, -88.0], ["Gulf of California", 27.0, -111.0], ["Sea of Okhotsk", 55.0, 148.0], ["Sea of Japan", 40.0, 135.0],
     ["East China Sea", 29.0, 125.5], ["Yellow Sea", 35.5, 123.5], ["South China Sea", 12.0, 113.0], ["Celebes Sea", 3.0, 121.5],
-    ["Java Sea", -5.0, 111.0], ["Banda Sea", -5.0, 127.0], ["Bay of Bengal", 15.0, 88.0], ["Indian Ocean", -20.0, 75.0],
+    ["Java Sea", -5.0, 111.0], ["Banda Sea", -5.0, 127.0], ["Bay of Bengal", 15.0, 88.0], ["Indian Ocean", -10.0, 62.0],
     ["Arabian Sea", 15.0, 63.0], ["Persian Gulf", 27.0, 51.0], ["Red Sea", 20.0, 38.5], ["Caspian Sea", 42.0, 51.0],
 ];
 

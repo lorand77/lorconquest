@@ -43,6 +43,7 @@ export const NOTICE_KINDS = [
     { key: "research", label: "Research", text: "a technology done", computer: true, phone: true },
     { key: "diplomacy", label: "Diplomacy", text: "answers, agreements, allies and protectorates joining a war, peace, subjects, the Empire", computer: true, phone: false },
     { key: "armies", label: "Armies", text: "soldiers ready, mercenaries deserting, a strait not crossed, sharpshooters lost, a fleet paid off", computer: true, phone: false },
+    { key: "world", label: "The world", text: "the turning points of the age: the open ocean opening in 1492", computer: true, phone: true },
     { key: "country", label: "Your country", text: "plague, bankruptcy, a default on loans, a good harvest, a treasure taken", computer: true, phone: false },
 ];
 
@@ -59,6 +60,7 @@ const KIND_OF_TYPE = {
 // the kind of notice an event is for `me` (its countries: `who`), or null if it is none of theirs to pop up
 export function kindOf(e, me, who, state) {
     if (!me) return null;
+    if (e.everyone) return "world";                                              // news for every player: the ocean open
     if (e.type === "siegeStart" && state.settlements[e.settlement]?.owner === me) return "war";
     if (e.type === "capture" && e.from === me) return "war";
     if (e.type === "holding" || e.type === "holdBroken") return "war";            // someone near winning a long game: everyone's concern

@@ -232,7 +232,7 @@ test("a scenario's country that sees only a share of its tax: that share of the 
 
 test("a treasure is the newcomers' prize: none for one of the land's own peoples, those without immunity", async () => {
     const { capture } = await import("../../src/engine/fighting.js");
-    const game = tinyGame(1, (sc) => { sc.settlements[5].treasure = 50000; sc.dying = [{ peoples: ["BBB", "CCC"], first: 0.1, then: 0.03 }]; }), st = game.state;
+    const game = tinyGame(1, (sc) => { sc.settlements[5].treasure = 50000; sc.dying = [{ name: "here", peoples: ["BBB", "CCC"], first: 0.1, then: 0.03, from: [] }]; }), st = game.state;
     const bbb = st.countries.BBB.treasury;
     capture(game, st.settlements[6], "BBB", [], "storm");
     assert.equal(st.countries.BBB.treasury, bbb);

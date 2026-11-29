@@ -19,16 +19,16 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #62 1492: an event when the open ocean opens — a message that pops up for every player (perhaps a first voyage for whoever
-  crosses first) — rules, screen, S
-- [ ] #63 A world map that wraps round east to west: the Pacific one sea across the map's edge (its zones next to each other, fleets
-  sailing across, the map scrolling round on screen) — maps, screen, L
 - [ ] #64 Settlement sites for colonizers: empty places on the world maps' coasts (Havana, Goa, Batavia, the Cape, Manila…) that a
   country may found as new settlements — the command, a price, settlers from a port — rules, maps, M
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
-- [ ] #66 No undiscovered holes: small patches of the world map that belong to no settlement (unclaimed slivers between lands, in
-  the grey land's edges) given to a neighbour or drawn as land — maps, S
+- [ ] #70 A different kind of scoring for winning on time, so a country that starts huge (Ming on the world map) does not win by
+  holding what it has: by gains since the start, by points (people, wealth, techs, wonders of the age…), by goals each country is
+  given, or a mix — and maybe the same score shown in the standings all game — rules, screen, M
+- [ ] #71 The spice trade for the Europeans: the pepper, cloves and cinnamon of the Indies (Calicut, Malacca, Ternate, Kotte…) worth a
+  yearly income to whoever holds or blockades their ports, more by the Cape route than through the Mamluks' Red Sea — Portugal's
+  reason to sail round Africa, as treasure is Castile's to cross the ocean; the computer drawn to it as to treasure — rules, maps, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 
@@ -51,4 +51,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
      and silver mines (Potosí 1545, Zacatecas 1548); the Americas' own wars and characters; regions, achievements; the balance runs
   6. then Old World: Grand (cut), World (tier 1 only) and Old World (cut)
 - [ ] #44 Music — screen, M
+- [ ] #68 Buildings and traits that differ by country: a country's or a culture's own buildings (a madrasa, a pagoda, a temple of the
+  sun…) and traits (the Ottomans' janissaries, the steppe's horse archers, Venice's arsenal…), given by the scenario — rules, maps, L
 

@@ -531,3 +531,10 @@ test("the I key integrates the vassal selected on the map — its land or a sett
     assert.equal(integrateTarget({ kind: "army", id: 3 }, state, nodes, "BAV"), null);
     assert.equal(integrateTarget(null, state, nodes, "BAV"), null);
 });
+
+test("a map that wraps round: the view pans on past its sides, its left edge kept within one map's width; never past top or bottom", () => {
+    const W = 1308, H = 1165;
+    assert.deepEqual(fitView({ x: W - 100, y: 0, w: 300 }, W, H, 1.5, true), { x: W - 100, y: 0, w: 300, h: 200 });     // over the right side: the copy shows
+    assert.deepEqual(fitView({ x: W + 50, y: 0, w: 300 }, W, H, 1.5, true), { x: 50, y: 0, w: 300, h: 200 });           // round again
+    assert.deepEqual(fitView({ x: -50, y: 9999, w: 300 }, W, H, 1.5, true), { x: W - 50, y: H - 200, w: 300, h: 200 }); // and the other way
+});

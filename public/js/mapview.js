@@ -88,16 +88,26 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     svg.removeAttribute("width");
     svg.removeAttribute("height");
     const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number);
+    // a map that wraps round (tools/map.js marks it): everything drawn goes into one group, shown three times side by side — itself and a
+    // copy a map's width to either side — and the view pans on past the sides without end (mirror.js, fitView)
+    const wrap = svg.getAttribute("data-wrap") === "true";
+    let root = svg;
+    if (wrap) {
+        root = el("g", { id: "lc-world" });
+        for (const child of [...svg.childNodes]) if (!(child.nodeName === "style" || child.nodeName === "defs")) root.appendChild(child);
+        svg.appendChild(root);
+        for (const dx of [-W, W]) { const copy = el("use", { href: "#lc-world", x: dx, y: 0 }); copy.setAttribute("class", "lc-copy"); svg.appendChild(copy); }
+    }
     // the view is shaped like the box the map is shown in, so the box shows exactly the view, and kept on the map
     const aspect = () => { const r = svg.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : W / H; };
     let view = { x: 0, y: 0, w: W };
     const setView = () => {
-        view = fitView(view, W, H, aspect());
+        view = fitView(view, W, H, aspect(), wrap);
         svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
         svg.classList.toggle("zoomed", W / view.w >= NAMES_FROM);
     };
 
-    const layer = (id) => { const g = el("g", { id }); svg.appendChild(g); return g; };
+    const layer = (id) => { const g = el("g", { id }); root.appendChild(g); return g; };
     const labelLayer = layer("lc-labels");               // countries' codes where their land is now (mapdraw.js); the map's own are hidden
     svg.querySelector("#labels")?.setAttribute("display", "none");
     const premoveLayer = layer("lc-premoves");          // marches planned for a war to come (game.js, premoves)
@@ -140,7 +150,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     };
     // zoom about a point; at the limit the step is what is left of it, so the map does not lurch sideways
     function zoomAt(factor, cx, cy) {
-        const w = fitView({ ...view, w: view.w * factor }, W, H, aspect()).w, k = w / view.w;
+        const w = fitView({ ...view, w: view.w * factor }, W, H, aspect(), wrap).w, k = w / view.w;
         view = { x: cx - (cx - view.x) * k, y: cy - (cy - view.y) * k, w };
         setView();
     }
@@ -179,7 +189,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pinch && fingers.size >= 2) {
             const m = mid(), r = svg.getBoundingClientRect();
-            view = pinchView(pinch.view, { from: pinch.from, to: m.d, anchor: pinch.anchor, at: { x: m.x - r.left, y: m.y - r.top }, width: r.width }, W, H, aspect());
+            view = pinchView(pinch.view, { from: pinch.from, to: m.d, anchor: pinch.anchor, at: { x: m.x - r.left, y: m.y - r.top }, width: r.width }, W, H, aspect(), wrap);
             setView();
             return;
         }
@@ -200,7 +210,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         const d = drag;
         drag = null;
         svg.classList.remove("dragging");
-        if (!d.moved) onPick(pick(d.target, d.x, d.y));
+        if (!d.moved) onPick(pick(onOriginal(d.target, d.x, d.y), d.x, d.y));
     });
     svg.addEventListener("pointercancel", (e) => { lift(e); drag = null; svg.classList.remove("dragging"); });
     // a finger lifted off the map counts too, or a pinch could wait for it for ever
@@ -215,6 +225,18 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         onCancel();
     });
 
+    // a click on one of the copies of a map that wraps round: they cannot say what was hit, so for a moment the view is moved a map's
+    // width — the same picture — to put the original under the pointer, and what is there is what was clicked
+    function onOriginal(target, clientX, clientY) {
+        if (!wrap) return target;
+        const at = toMap(clientX, clientY);
+        if (at.x >= 0 && at.x < W) return target;
+        svg.setAttribute("viewBox", `${view.x + (at.x < 0 ? W : -W)} ${view.y} ${view.w} ${view.h}`);     // (for a moment: the same picture)
+        const hit = document.elementFromPoint(clientX, clientY);
+        svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+        return hit ?? target;
+    }
+
     // what a click hit — the sea with the map's point, for the zone it is in (mirror.js, seaZoneAt)
     function pick(target, clientX, clientY) {
         const army = target.closest("[data-army]");
@@ -226,7 +248,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         const land = target.closest("[id^='land-']");
         if (land) return { kind: "land", key: land.id.replace(/^land-/, "") };
         const at = toMap(clientX, clientY);
-        return { kind: "sea", x: at.x, y: at.y };
+        return { kind: "sea", x: wrap ? ((at.x % W) + W) % W : at.x, y: at.y };
     }
 
     return {

@@ -323,10 +323,12 @@ export function tabForSelection(sel, me, { place = null, owner = null, rebel = f
 // the part of the map in view, kept on the map (design.md, "The map on screen"): shaped like the box it is shown in (its width
 // over its height, `aspect`), no wider than the map nor taller, and never past an edge — so nothing beyond the map shows.
 // Zoomed in at most to a twelfth of the map's width. `view` is { x, y, w } (the height follows); returns { x, y, w, h }.
-export function fitView(view, W, H, aspect) {
+export function fitView(view, W, H, aspect, wrap = false) {
     const most = Math.min(W, H * aspect), least = Math.min(W / 12, most);
     const w = Math.min(most, Math.max(least, view.w)), h = w / aspect;
-    const x = Math.min(W - w, Math.max(0, view.x)), y = Math.min(H - h, Math.max(0, view.y));
+    // a map that wraps round (a world map: tools/map.js, "Across the map's edge") goes on past its sides: the view's left edge is
+    // kept within one map's width, the copies on either side (mapview.js) showing what lies past it
+    const x = wrap ? ((view.x % W) + W) % W : Math.min(W - w, Math.max(0, view.x)), y = Math.min(H - h, Math.max(0, view.y));
     return { x, y, w, h };
 }
 
@@ -510,9 +512,9 @@ export function scoreboard({ table, power, alive, me = null, key = "settlements"
 // Two fingers on the map (mapview.js): the view zoomed by how far apart they are now against when they touched down (`from`,
 // `to`, in pixels), keeping the map point that was under their midpoint (`anchor`) under it now (`at`, pixels from the box's
 // top left); `width` is the box's width in pixels. Kept on the map and within its zoom as fitView keeps any view.
-export function pinchView(start, { from, to, anchor, at, width }, W, H, aspect) {
-    const w = fitView({ ...start, w: start.w * from / Math.max(1, to) }, W, H, aspect).w, k = w / width;
-    return fitView({ x: anchor.x - at.x * k, y: anchor.y - at.y * k, w }, W, H, aspect);
+export function pinchView(start, { from, to, anchor, at, width }, W, H, aspect, wrap = false) {
+    const w = fitView({ ...start, w: start.w * from / Math.max(1, to) }, W, H, aspect, wrap).w, k = w / width;
+    return fitView({ x: anchor.x - at.x * k, y: anchor.y - at.y * k, w }, W, H, aspect, wrap);
 }
 
 // how compliant a settlement's people are with its owner (RULES.md §2): the share of the 20 years held after which a courthouse

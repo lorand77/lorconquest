@@ -123,3 +123,11 @@ test("across the open ocean a sea lane reaches three zones to its edge and three
     assert.deepEqual(crossSea(game, army, "1", "4", []), ["north", "w1", "w2", "oc", "e1", "e2", "south"]);   // seven zones, two months each
     assert.ok(game.map.sea.hopDays * 7 > game.map.legDays.get("1|2") + game.map.legDays.get("2|4"));        // (slower than the road here)
 });
+
+test("on 1 January 1492, on a map with an open ocean, every player is told — once; on another map, nothing", () => {
+    const ocean = tinyGame(1, (sc) => { sc.seaZones.find((z) => z.id === "south").ocean = true; }), plain = tinyGame();
+    for (const g of [ocean, plain]) g.state.day = OCEAN_FROM - 2;
+    const told = (g) => [g.advance(), g.advance(), g.advance()].flat().filter((e) => e.type === "oceanOpen");
+    assert.deepEqual(told(ocean).map((e) => [e.day, e.everyone]), [[OCEAN_FROM, true]]);
+    assert.deepEqual(told(plain), []);
+});

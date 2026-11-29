@@ -54,6 +54,10 @@ export const contested = (state, country, zone) => fleetList(state).some((f) => 
 export const OCEAN_FROM = dayOf(1492, 1, 1);
 export const isOcean = (map, zone) => Boolean(map.zones.get(zone)?.ocean);
 export const oceanOpen = (game, country) => game.state.day >= OCEAN_FROM && Boolean(game.state.countries[country]?.techs.includes("carracks"));
+// 1 January 1492 on a map with an open ocean: every player is told it is open (TODO.md #62) — news for all, no change to the game
+export function oceanDay(game, events) {
+    if (game.state.day === OCEAN_FROM && game.map.scenario.seaZones.some((z) => z.ocean)) events.push({ type: "oceanOpen", day: game.state.day, everyone: true, concern: [] });
+}
 // may the country's ships enter the zone — `fleet` given, that fleet: any but the open ocean, and that once it is open to them, and
 // then not a fleet with cogs
 export const mayEnter = (game, country, zone, fleet = null) => !isOcean(game.map, zone) || (oceanOpen(game, country) && !(fleet?.ships.cogs > 0));

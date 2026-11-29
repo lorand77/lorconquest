@@ -262,7 +262,13 @@ export function shopTab(ctx) {
     out.push(section(ctx, "Weapons", row(ctx, make("span", {}, "Lots to buy"), wl, make("span", { class: "hint" }, "a lot is 1000 weapons, or 100 cannons")),
         ...weaponRows, make("p", { class: "hint" }, "Equip an army from the reserve in its own panel.")));
 
-    out.push(section(ctx, "People", row(ctx, make("button", { onclick: act(ctx, () => ({ type: "buyPeople", lots: 1 })) }, `Buy 1000 people · ${money(PEOPLE_PRICE)}`))));
+    // people, as many lots of 1000 as asked (RULES.md §3): the button says how many and what they cost — the engine refuses what the
+    // treasury cannot pay
+    const pl = numberInput(ctx, 1, 1, 1000);
+    const peopleLabel = () => `Buy ${n(Math.max(1, Math.floor(Number(pl.value) || 1)) * 1000)} people · ${money(Math.max(1, Math.floor(Number(pl.value) || 1)) * PEOPLE_PRICE)}`;
+    const buyPeople = make("button", { onclick: act(ctx, () => ({ type: "buyPeople", lots: Math.max(1, Math.floor(Number(pl.value) || 1)) })) }, peopleLabel());
+    pl.addEventListener("input", () => { buyPeople.textContent = peopleLabel(); });
+    out.push(section(ctx, "People", row(ctx, pl, make("span", {}, "× 1000"), buyPeople)));
 
     // sharpshooters at your passes
     const passes = game.map.scenario.passes.filter((p) => state.settlements[p.land]?.owner === me);
@@ -305,16 +311,18 @@ export function researchTab(ctx) {
         line(ctx, "R a year", n(e.rPerYear)),
         make("p", { class: "hint" }, "Choose one tech at a time. It unlocks the moment your R covers its cost, which is taken from the store; unspent R banks."))];
     // a people without the arms of the rest (RULES.md §5, Arms) learns those first, each from a neighbour or an enemy that has it
-    const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [];
+    const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [], stoneAge = lacked.includes("steel");
     // nothing being researched: say so, and offer the cheapest tech open now at one click (R only piles up meanwhile)
     if (!c.target) {
-        const next = lacked.length ? learnable[0] : cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year), open = next && [next];
+        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year), open = next && [next];
         out.unshift(open
             ? make("div", { class: "notice" },
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
                 make("button", { class: "primary", onclick: act(ctx, () => ({ type: "research", tech: open[0] })) }, `Research ${TECH_NAMES[open[0]]} · ${money(techCost(game, open[0]))} R`))
-            : lacked.length ? make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing to learn yet."), " Your people learn steel, horses, cannons and ships only from a neighbour or an enemy who has them."))
-                : make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing.")));
+            : stoneAge ? make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing to learn yet."), " Your people learn steel, horses, cannons and ships only from a neighbour or an enemy who has them."))
+                : Object.keys(TECHS).every((t) => c.techs.includes(t))
+                    ? make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing."))
+                    : make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing can be researched yet."), " Each technology needs the one before it.")));
     }
     if (lacked.length) {
         const arms = lacked.map((id) => {
@@ -325,11 +333,11 @@ export function researchTab(ctx) {
                 ...(target ? [bar, make("span", { class: "hint" }, "being learnt")] : []),
                 ...(can ? [make("button", { onclick: act(ctx, () => ({ type: "research", tech: id })) }, "Learn")] : []));
         });
-        out.push(section(ctx, "Arms to learn", make("p", { class: "hint" }, `Until it has steel your army fights at ${Math.round(c.arms * 100)}%. The technologies below wait until every arm is learnt.`), ...arms));
+        out.push(section(ctx, "Arms to learn", make("p", { class: "hint" }, stoneAge ? `Until it has steel your army fights at ${Math.round(c.arms * 100)}%. The technologies below wait until every arm is learnt.` : "Each learnt from a neighbour by land that has it, beside your research."), ...arms));
     }
     const rows = Object.entries(TECHS).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
-        const cost = techCost(game, id), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !lacked.length, target = c.target === id;
+        const cost = techCost(game, id), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
         return make("div", { class: `tech${have ? " done" : ""}${target ? " target" : ""}` },
             make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),

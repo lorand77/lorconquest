@@ -472,7 +472,10 @@ World** — a country the scenario gives no share, not another people without th
 anyone who has them, as they spread across the Plains. While it has nothing it may learn yet, its research **banks nothing** (§4)
 and its slider moves no money either way, as if at 50%: it cannot save for the day the newcomers come. Once it has learnt them all, it researches like anyone. **No company of mercenaries
 serves it** (§8), **no banker lends to it or keeps its money** (§2), and **no people are bought for it** (§3) before it has steel; its rebels rise with stone (§11). A
-side of several countries fights at the share of each army's country, weighed by its men.
+side of several countries fights at the share of each army's country, weighed by its men. A people the scenario starts **with swords** but without some of
+the rest — most of Africa, with iron but neither guns nor, south of the Sahel, horses — has none of the limits of steel: no stone, its
+research as anyone's, mercenaries, bankers and settlers as for anyone; it learns what it lacks, from a neighbour by land who has it
+(cannons and cogs from the Old World), beside its research.
 
 ---
 
@@ -635,12 +638,15 @@ counting until they arrive.
 
 **Marching time is proportional to distance.** Every route has a length — the length of its line on
 the map — and an army covers it at the army speed set by the scenario. A route twice as long takes
-twice as long. River crossings and mountain passes add their delays on top.
+twice as long. River crossings and mountain passes add their delays on top. A scenario of wide distances may cap any one march
+(its SCENARIO.md, *Longest march*: the world map's 12 months, for the few roads that run far round over grey land), and sail faster
+than the table's 2 months a zone (*Fleet speed*: the world map's 1 month, its zones being oceans).
 
 **Fleets move zone to zone.** A fleet is always in exactly one sea zone — at sea, or in one of that
 zone's ports. Sailing to a neighbouring zone takes 2 months; entering or leaving a port in its own
 zone is instant. Which zones neighbour each other is listed in
-[SCENARIO.md](../scenarios/mitteleuropa/SCENARIO.md#sea-zones).
+[SCENARIO.md](../scenarios/mitteleuropa/SCENARIO.md#sea-zones). A world map is cut through the Pacific but wraps round: the zones its SCENARIO.md pairs *Across
+the map's edge* are next to each other, for fleets and sea lanes alike, and the map scrolls round on screen.
 
 **Mountain passes (yellow triangles).** Some routes cross the mountains through a pass. A pass is
 a node on the map, like a settlement with no people in it, and the route runs settlement → pass →
@@ -724,7 +730,7 @@ to — never a neutral's. It lands whoever holds the port when it arrives, as an
 
 **The open ocean.** A scenario may mark sea zones as the **open ocean** (its SCENARIO.md, *The open ocean*: the Atlantic between the
 Old World and the New on a world map). **No ship sails into one before 1492**, nor does an army cross one by sea lane — and from
-**1 January 1492** only a country that has researched **carracks** may (§4), and only with **carracks and better**: a fleet
+**1 January 1492** — every player is told that day — only a country that has researched **carracks** may (§4), and only with **carracks and better**: a fleet
 with cogs in it does not sail into the ocean (split them off), and an army crossing it by sea lane needs its 10 × x ships at each end
 to be carracks or better. Coasts are not the ocean: cogs follow Africa's shore, or the Americas', as anywhere else.
 **Across** the ocean a sea lane reaches further: up to three zones to its edge, the ocean's own zones not counted, and up to three
@@ -1332,9 +1338,11 @@ your civilians again. The uprising is crushed when it has no army left; any sett
 holds is then undefended and yours to walk back into (§6).
 
 **The Great Dying.** A scenario may name peoples **without immunity** to the Old World's diseases (its SCENARIO.md, *No
-immunity*), and for each the share of its people it loses a year: one for the **first two years**, one after. The first time any other
-country's army **reaches one of their towns** — or takes one, by force or in a peace; not their own rebels — the disease has come:
-from the next 1 January, for **30 years**, every town those peoples held at the start loses its people's share each 1 January,
-whoever holds it then — the first share twice, then the other — and **every army of those peoples**, wherever it stands, loses the
-same share of its men: the soldiers died with the rest. It happens once in a game, and takes no dice.
+immunity*), **region by region**, and for each region the share of its people it loses a year — one for the **first two years**, one
+after — and the regions its epidemic spreads from, with how many years it takes to arrive. A region's epidemic begins the first time
+any other country's army **reaches one of its towns** — or takes one, by force or in a peace; not their own rebels — or, if sooner, the
+years given after a neighbouring region's began: the disease ran ahead of the conquerors. From the next 1 January, for **30 years**,
+every town the region's peoples held at the start loses its people's share each 1 January, whoever holds it then — the first share
+twice, then the other — and **every army of those peoples**, wherever it stands, loses the same share of its men: the soldiers died
+with the rest. Each region's comes once in a game, and takes no dice.
 

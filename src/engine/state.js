@@ -66,8 +66,8 @@ export function initialState(map, seed, humans = []) {
     for (const c of sc.countries) {
         state.countries[c.code] = makeCountry({ code: c.code, name: c.name, capital: c.capital, religion: c.religion ?? null, navy: c.navy ?? 1,
             treasury: sc.scaleX * c.pop * 2, arms: c.arms ?? null,
-            // a people without steel (RULES.md §5, Arms): stone, and of the rest what the scenario does not take away
-            techs: [...(c.arms ? ["stone"] : []), ...START_TECHS.filter((t) => !(c.without ?? []).includes(t))] });
+            // a people without steel — without swords (RULES.md §5, Arms): stone, and of the rest what the scenario does not take away
+            techs: [...((c.without ?? []).includes("swords") ? ["stone"] : []), ...START_TECHS.filter((t) => !(c.without ?? []).includes(t))] });
     }
     const faithOf = new Map(sc.countries.map((c) => [c.code, c.religion ?? null]));
     for (const s of sc.settlements) {
@@ -83,7 +83,7 @@ export function initialState(map, seed, humans = []) {
     }
     // a sword-armed garrison of pop ÷ 25 in every settlement, numbered like its settlement — armed with stone where its people have
     // no steel (RULES.md §5, Arms)
-    const stone = new Set(sc.countries.filter((c) => c.arms).map((c) => c.code));
+    const stone = new Set(sc.countries.filter((c) => (c.without ?? []).includes("swords")).map((c) => c.code));
     for (const s of [...sc.settlements].sort((a, b) => a.id - b.id)) {
         const men = emptyMen();
         men[stone.has(s.country) ? "stone" : "swords"] = s.pop / 25;

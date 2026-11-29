@@ -232,6 +232,12 @@ for (const l of fs.readFileSync(path.join(ROOT, "docs/RULES.md"), "utf8").split(
 if (DELAY.river === undefined) err("RULES.md: no '| River crossing | +N months |' row in the movement table");
 if (DELAY.pass === undefined) err("RULES.md: no '| Leg to or from a mountain pass | +N months |' row in the movement table");
 if (DELAY.fleet === undefined) err("RULES.md: no '| Fleet, to a neighbouring sea zone | N months |' row in the movement table");
+// a scenario of wide seas may sail faster than RULES.md's months a zone — "**Fleet speed:** 1 month to a neighbouring sea zone" — and
+// cap any one march, the few long ways round over grey land — "**Longest march:** 12 months" (RULES.md §8)
+const FLEETN = firstMatch(/^\*\*Fleet speed:\*\*\s*(\d+) months?/);
+if (FLEETN !== undefined) { if (!(Number(FLEETN) >= 1)) err(`SCENARIO.md: the fleet speed is a whole number of months, at least 1, not ${FLEETN}`); else DELAY.fleet = Number(FLEETN); }
+const LONGEST = firstMatch(/^\*\*Longest march:\*\*\s*(\d+) months?/);
+const capYears = (y) => (LONGEST ? Math.min(y, Number(LONGEST) / 12) : y);
 
 const ZONES = [];                                     // sea zones: name, and a point inside it (where the name is drawn)
 {
@@ -329,7 +335,7 @@ const VICTORY = {}, EMPIRE = {};
 // "### Revenue" (Country, Share, Why): a country whose treasury saw only that share of its people's tax (RULES.md §2, Tax)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set();
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [];
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -400,6 +406,13 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (silver && !from) err(`Treasure line ${r._line}: a silver mine needs the year it opened`);
         TREASURE.set(id, { ...(treasure ? { treasure } : {}), ...(silver ? { silver, silverFrom: from } : {}) });
     }
+    // "### Across the map's edge" (Right edge, Left edge, Why) under the sea zones: zones on the map's right edge next to zones on its left, the
+    // Pacific one sea across the seam of a world map (TODO.md #63) — the map then wraps round on screen (public/js/mapview.js)
+    for (const r of sub("Across the map's edge")) {
+        const a = ZONES.find((z) => z.name === r["Right edge"]), b = ZONES.find((z) => z.name === r["Left edge"]);
+        if (!a || !b || a === b) { err(`Across the map's edge line ${r._line}: two sea zones of the table, not '${r["Right edge"]}', '${r["Left edge"]}'`); continue; }
+        EDGE.push([a, b]);
+    }
     for (const r of sub("The open ocean")) {
         const z = ZONES.find((x) => x.name === r.Zone);
         if (!z) err(`The open ocean line ${r._line}: no sea zone '${r.Zone}'`);
@@ -429,13 +442,18 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         for (const w of without) if (!["swords", "pikes", "cavalry", "cannons", "cogs"].includes(w)) err(`Arms line ${r._line}: '${w}' is none of swords, pikes, cavalry, cannons, cogs`);
         for (const c of codes) { if (ARMS.has(c)) err(`Arms line ${r._line}: ${c} is listed twice`); ARMS.set(c, { arms: at, without }); }
     }
-    // "### No immunity" (Countries, First two years, Then, Why): the shares of their people they lose each year (RULES.md §11)
+    // "### No immunity" (Region, Countries, First two years, Then, Spreads from, Why): each region's peoples, the shares of their people
+    // they lose each year, and the regions whose epidemic reaches them after so many years — "Mexico (5), the Caribbean (3)" (RULES.md §11)
     const share = (t) => { const m = /^(\d+(?:\.\d+)?)%$/.exec((t ?? "").trim()); return m ? Number(m[1]) / 100 : NaN; };
     for (const r of sub("No immunity")) {
-        const peoples = codesIn(r.Countries ?? ""), first = share(r["First two years"]), then = share(r.Then);
-        if (!peoples.length || !(first > 0 && first < 1) || !(then > 0 && then < 1)) { err(`No immunity line ${r._line}: countries, and shares a year like 15% and 3%`); continue; }
-        DYING.push({ peoples, first, then });
+        const name = (r.Region ?? "").trim(), peoples = codesIn(r.Countries ?? ""), first = share(r["First two years"]), then = share(r.Then);
+        if (!name || !peoples.length || !(first > 0 && first < 1) || !(then > 0 && then < 1)) { err(`No immunity line ${r._line}: a region, its countries, and shares a year like 15% and 3%`); continue; }
+        const spread = (r["Spreads from"] ?? "").trim();
+        const from = spread && spread !== "—" ? spread.split(",").map((t) => /^(.+?)\s*\((\d+)\)$/.exec(t.trim())).map((m, i) => (m ? { region: m[1].trim(), years: Number(m[2]) } : (err(`No immunity line ${r._line}: '${spread.split(",")[i].trim()}' is not like "Mexico (5)"`), null))).filter(Boolean) : [];
+        DYING.push({ name, peoples, first, then, from });
     }
+    for (const g of DYING) for (const f of g.from) if (!DYING.some((x) => x.name === f.region)) err(`No immunity: ${g.name} spreads from '${f.region}', no region of the table`);
+    if (new Set(DYING.map((g) => g.name)).size !== DYING.length) err("No immunity: two regions have the same name");
     const dyingAll = DYING.flatMap((g) => g.peoples);
     if (new Set(dyingAll).size !== dyingAll.length) err("No immunity: a country is listed twice");
     for (const r of sub("Revenue")) {
@@ -1362,9 +1380,10 @@ const YEARS = new Map(), LEGYEARS = new Map();
 for (const e of LAND) {
     if (RLEGPTS.has(e)) {
         const ly = RLEGPTS.get(e).map((p) => plen(p) / SPEEDN + DELAY.pass / 12 + crossings(p) * DELAY.river / 12);
-        LEGYEARS.set(e, ly);
-        YEARS.set(e, ly[0] + ly[1]);
-    } else YEARS.set(e, RLEN.get(e) / SPEEDN + (CROSS.get(e) ?? 0) * DELAY.river / 12);
+        const capped = capYears(ly[0] + ly[1]) / (ly[0] + ly[1]);              // a march over a pass capped as a whole, its legs alike
+        LEGYEARS.set(e, ly.map((y) => y * capped));
+        YEARS.set(e, (ly[0] + ly[1]) * capped);
+    } else YEARS.set(e, capYears(RLEN.get(e) / SPEEDN + (CROSS.get(e) ?? 0) * DELAY.river / 12));
 }
 for (const s of S.values()) s.river = RSEG.some((r) => segDist(s.x, s.y, r[0], r[1]) <= RIVER_NEAR);
 
@@ -1376,7 +1395,7 @@ const dLine = (pts) => "M" + pts.map((p) => n(p[0]) + " " + n(p[1])).join(" L");
 const dRings = (rings) => rings.map((r) => dLine(r) + " Z").join(" ");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const o = [];
-o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif">`,
+o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"${EDGE.length ? ' data-wrap="true"' : ""} font-family="Arial, Helvetica, sans-serif">`,
     `<!-- Generated by tools/map.js from ${DIR}/SCENARIO.md and ${DIR}/map-base.svg. Do not edit: change those and rerun. -->`, `<style>\n${STYLE}${WASTES.length ? ".waste{fill:#d6d0c2}\n" : ""}</style>`,
     `<rect id="sea" class="sea" width="${W}" height="${H}"/>`,
     ...(WASTES.length ? [`<path id="waste" class="waste" d="${dRings(WASTES)}"/>`] : []),                  // land nobody holds, grey
@@ -1543,6 +1562,11 @@ for (const [code, c] of C) {
     if (FLEETS.has(code)) {
         if (!c.ports.length) err(`Fleets: ${code} has no port for a fleet`);
         else { if (FLEETS.get(code) > c.ships) c.navy = FLEETS.get(code) / c.ships; c.ships = FLEETS.get(code); }
+    }
+    // a people that starts without cogs (Arms, RULES.md §5) starts without ships too: canoes are no fleet
+    if (ARMS.get(code)?.without.includes("cogs")) {
+        if (FLEETS.get(code) > 0) err(`Fleets: ${code} starts without cogs (Arms), so with no ships`);
+        c.ships = 0;
     }
     c.hrestate = c.hre === c.ids.length ? "all" : c.hre ? "part" : "none";
 }
@@ -1728,6 +1752,15 @@ for (const id of SIDS) {
 }
 
 const LANES = new Map(ZONES.map((z) => [z.name, {}]));
+// across the map's edge: neighbours, and a lane that runs off the one edge into the next copy of the map (the screen draws the map
+// three wide when it wraps), straight from one fleet mark to the other
+for (const [a, b] of EDGE) {
+    a.next.add(b.name); b.next.add(a.name);
+    const pa = ZONE_SPOTS.get(a.name)?.[0] ?? [a.x, a.y + 14], pb = ZONE_SPOTS.get(b.name)?.[0] ?? [b.x, b.y + 14];
+    const shift = pa[0] > pb[0] ? W : -W;                                   // a on the right edge: b lies one map further right
+    LANES.get(a.name)[b.id] = [pa, [pb[0] + shift, pb[1]]].map((q) => q.map((v) => Number(n(v))));
+    LANES.get(b.name)[a.id] = [pb, [pa[0] - shift, pa[1]]].map((q) => q.map((v) => Number(n(v))));
+}
 for (const z of ZONES) for (const o of zoneNext(z)) {
     if (LANES.get(z.name)[o.id] || !STRETCH.has(z.name) || !STRETCH.has(o.name)) continue;
     // from the one zone's first fleet spot to the other's: where a fleet at sea in each is drawn
@@ -1786,6 +1819,7 @@ const json = {
     formables: FORMABLES,
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
+    ...(EDGE.length ? { wrap: true } : {}),
     victory: VICTORY, empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),

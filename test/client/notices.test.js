@@ -21,13 +21,14 @@ test("each event is a kind of notice — war (peasants rising too), questions, r
     assert.equal(kind({ type: "plague" }, ["BAV"]), "country");
     assert.equal(kind({ type: "agreement" }, ["SAX", "AUS"]), null, "not ours");
     assert.equal(kindOf({ type: "tech" }, null, ["BAV"], state), null, "a watcher gets no notices of a country");
+    assert.equal(kind({ type: "oceanOpen", everyone: true, concern: [] }, []), "world", "the open ocean: news for every player");
 });
 
 test("unless chosen, a phone shows fewer kinds; a choice made is kept, the rest by the defaults", () => {
-    assert.deepEqual(NOTICE_KINDS.map((k) => k.key), ["war", "questions", "refused", "research", "diplomacy", "armies", "country"]);
+    assert.deepEqual(NOTICE_KINDS.map((k) => k.key), ["war", "questions", "refused", "research", "diplomacy", "armies", "world", "country"]);
     const computer = noticePrefs(null, false), phone = noticePrefs(null, true);
     assert.ok(Object.values(computer).every(Boolean));
-    assert.deepEqual(Object.keys(phone).filter((k) => phone[k]), ["war", "questions", "refused", "research"]);
+    assert.deepEqual(Object.keys(phone).filter((k) => phone[k]), ["war", "questions", "refused", "research", "world"]);
     assert.deepEqual(noticePrefs({ war: false, diplomacy: true, bogus: 1 }, true), { ...phone, war: false, diplomacy: true });
     // kept in the browser, under one key; a stored mess counts as nothing stored
     const store = new Map(), storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };

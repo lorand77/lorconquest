@@ -65,8 +65,8 @@ export function gameLine(game, scenarioName, countryName, dateText, winnerName =
     const noWinner = game.people > 1 && game.place ? `no winner — placed ${game.place} of ${game.people}` : "lost: every player's country fell";
     if (game.status === "finished") return { text: game.winner ? `${where} — won by ${winnerName}` : `${where} — ${noWinner}`, open: false, replay: true };
     if (game.status === "abandoned") return { text: `${where} — abandoned: nobody was left`, open: false, replay: true };
-    // going on when the rules changed: the server cannot play it on, nor play it over
-    if (game.status === "outdated") return { text: `${where} — ended unfinished: the rules changed`, open: false, replay: false };
+    // going on when the rules or its map changed: the server cannot play it on, nor play it over
+    if (game.status === "outdated") return { text: `${where} — ended unfinished: the rules or the map changed`, open: false, replay: false };
     // a game that is going can always be opened: one let go from memory is brought back
     return { text: where, open: true, replay: false };
 }
@@ -90,7 +90,7 @@ export function gameRow(game, scenarioName, countryName, dateText, winnerName = 
     const what = `${scenarioName}, ${countryName}${game.people > 1 ? `, ${game.people} people` : ""}`;
     const detail = result.kind === "lost" && game.winner ? `won by ${winnerName}`
         : game.status === "finished" && !game.winner ? (game.people > 1 ? "no winner" : "every country fell")
-            : game.status === "abandoned" ? "nobody was left" : game.status === "outdated" ? "unfinished: the rules changed" : "";
+            : game.status === "abandoned" ? "nobody was left" : game.status === "outdated" ? "unfinished: the rules or the map changed" : "";
     return { result, what, when: dateText, detail, open: line.open, replay: line.replay };
 }
 

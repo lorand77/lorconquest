@@ -1,8 +1,9 @@
 // What a scenario's peoples fight with, and what they die of (RULES.md §5, Arms; §11, The Great Dying): a country a scenario starts
 // without steel, pikes, horses, cannons or ships — the Americas of 1440 — fights at a share of its men's power until it has learnt
 // steel (and with it pikes), hires no mercenaries till then, and learns each of the rest only from a country that has it, bordering
-// it or at war with it. And the epidemics that came with the first outsiders: from the day one first reaches a town of the peoples
-// the scenario names, their towns lose people every year, whoever holds them — hardest in the first years. Neither draws on the dice.
+// it or at war with it. And the epidemics that came with the first outsiders, region by region: from the day one first reaches a town
+// of a region's peoples — or some years after a neighbouring region's began, the disease outrunning the conquerors — its towns lose
+// people every year, whoever holds them, hardest in the first years. Neither draws on the dice.
 
 import { YEAR_DAYS } from "./calendar.js";
 import { DYING_FIRST_YEARS, DYING_YEARS, START_TECHS } from "./costs.js";
@@ -13,11 +14,16 @@ import { armyList, isRebel, removeArmy } from "./state.js";
 // the weapon a country's peasants pick up when they rise (events.js): swords — or stone, among a people that has none
 export const meleeOf = (c) => (c?.techs && !c.techs.includes("swords") && c.techs.includes("stone") ? "stone" : "swords");
 
-// the arms a country still has to learn: steel, then whatever else the scenario started it without — none for every other country.
-// Swords and pikes are no lessons of their own: they come with steel (learnt)
+// does a country lack steel: one a scenario starts without swords (the Americas), till it has learnt steel — its stone, its lessons
+// before anything else, no mercenary, banker or settler for it. A people the scenario starts only without horses, cannons or ships
+// (most of Africa) has iron: those are lessons it may take besides its research
+export const lacksSteel = (state, code) => { const c = state.countries[code]; return Boolean(c?.arms) && !(c.techs ?? []).includes("swords"); };
+// the arms a country still has to learn: steel if it lacks it, then whatever else the scenario started it without — none for every
+// other country. Swords and pikes are no lessons of their own: they come with steel (learnt)
 export function lackedArms(state, code) {
     const c = state.countries[code];
-    return c?.arms ? ["steel", ...START_TECHS.filter((t) => t !== "pikes" && t !== "swords")].filter((t) => !(c.techs ?? []).includes(t)) : [];      // (another's techs, unknown to a player's copy: none)
+    if (!c?.arms) return [];
+    return [...(lacksSteel(state, code) ? ["steel"] : []), ...START_TECHS.filter((t) => t !== "pikes" && t !== "swords" && !(c.techs ?? []).includes(t))];      // (another's techs, unknown to a player's copy: none)
 }
 // a people's steel learnt: swords and pikes with it (RULES.md §5, Arms) — the Inca's in 1536, Lautaro's Mapuche's in the 1550s. Its
 // men keep the stone they carry until re-armed
@@ -26,7 +32,7 @@ export function learnt(c, tech) {
 }
 // H1 (RULES.md §4): a people without steel that has nothing it may learn yet banks no research — it would only pile up for the day
 // the newcomers came
-export const researchIdle = (game, code) => lackedArms(game.state, code).length > 0 && learnableArms(game, code).length === 0;
+export const researchIdle = (game, code) => lacksSteel(game.state, code) && learnableArms(game, code).length === 0;
 
 // the arms it may set out to learn today: those a neighbour by land already has — a war declared from across the ocean teaches
 // nothing; rebels teach nothing either — steel, cannons
@@ -41,8 +47,9 @@ export function learnableArms(game, code) {
     return lacked.filter((t) => from.some((x) => teaches(x, t)));
 }
 
-// the shares a year a people without immunity loses (RULES.md §11): its own, or those of the people its rebels rose from; null for others
-function rateOf(game, code) {
+// the region of the Great Dying a people belongs to (RULES.md §11; the scenario's No immunity table): its own, or that of the people its
+// rebels rose from; null for others
+function regionOf(game, code) {
     const st = game.state;
     for (let c = code, guard = 0; c && guard < 16; guard++) {
         const g = (game.map.scenario.dying ?? []).find((x) => x.peoples.includes(c));
@@ -51,6 +58,20 @@ function rateOf(game, code) {
         c = k?.of ?? k?.risen?.of;
     }
     return null;
+}
+// the day a region's epidemic began, or undefined. (A game saved with one date for the whole hemisphere — a number — reads it as
+// every region's.)
+const startOf = (st, region) => (typeof st.dying === "number" ? st.dying : st.dying?.[region.name]);
+function begin(st, region, day) {
+    if (typeof st.dying === "number") return;                         // (the old one date: every region begun already)
+    (st.dying ??= {})[region.name] = day;
+}
+// the share a region's people lose this 1 January: the first share for DYING_FIRST_YEARS, then the other, for DYING_YEARS — 0 before
+// it began or after it ended
+function shareNow(st, region) {
+    const since = startOf(st, region);
+    if (since === undefined || st.day <= since || st.day - since > DYING_YEARS * YEAR_DAYS) return 0;
+    return Math.ceil((st.day - since) / YEAR_DAYS) <= DYING_FIRST_YEARS ? region.first : region.then;
 }
 
 // is the country one of the peoples without immunity (RULES.md §11): one the scenario names, or rebels risen from one of them, or the
@@ -65,24 +86,33 @@ export function withoutImmunity(game, code) {
     return false;
 }
 
-// the Great Dying begins (RULES.md §11): an outsider's army has reached a town of the peoples without immunity, or taken one — the
-// first time only
+// the Great Dying begins in a region (RULES.md §11): an outsider's army has reached a town of its peoples, or taken one — the first
+// time only, region by region
 export function firstContact(game, s, taker, events) {
-    const st = game.state, map = game.map;
-    if (st.dying !== undefined || !s || !map.noImmunity.has(s.id) || !st.countries[taker] || isRebel(st, taker) || withoutImmunity(game, taker)) return;
-    st.dying = st.day;
-    events.push({ type: "epidemic", day: st.day, country: taker, settlement: s.id });
+    const st = game.state, map = game.map, region = s && map.noImmunity.get(s.id)?.region;
+    if (!region || startOf(st, region) !== undefined || !st.countries[taker] || isRebel(st, taker) || withoutImmunity(game, taker)) return;
+    begin(st, region, st.day);
+    events.push({ type: "epidemic", day: st.day, country: taker, settlement: s.id, region: region.name });
 }
 
-// each 1 January for DYING_YEARS from then: every town of those peoples loses its people's share, whoever holds it — the first
-// share for DYING_FIRST_YEARS, then the other (the scenario's, by people)
+// each 1 January: first the disease runs ahead of the conquerors — a region not yet struck catches it the years the scenario says
+// after a neighbouring region's began (its "Spreads from"), dated back to that day; then for DYING_YEARS from its start every town of a
+// region's peoples loses its share, whoever holds it — the first share for DYING_FIRST_YEARS, then the other
 export function dyingYear(game, events) {
-    const st = game.state;
-    if (st.dying === undefined || st.day <= st.dying || st.day - st.dying > DYING_YEARS * YEAR_DAYS) return;
-    const year = Math.ceil((st.day - st.dying) / YEAR_DAYS);           // 1 on the first 1 January after it began
+    const st = game.state, regions = game.map.scenario.dying ?? [];
+    if (st.dying === undefined) return;
+    for (let changed = true; changed;) {
+        changed = false;
+        for (const r of regions) {
+            if (startOf(st, r) !== undefined) continue;
+            const when = Math.min(...(r.from ?? []).map((f) => { const g = regions.find((x) => x.name === f.region), s = g && startOf(st, g); return s === undefined ? Infinity : s + f.years * YEAR_DAYS; }));
+            if (when <= st.day) { begin(st, r, when); events.push({ type: "epidemic", day: st.day, region: r.name, spread: true, concern: [] }); changed = true; }
+        }
+    }
     let dead = 0;
     for (const [id, rate] of game.map.noImmunity) {
-        const s = st.settlements[id], n = s.pop * (year <= DYING_FIRST_YEARS ? rate.first : rate.then);
+        const s = st.settlements[id], n = s.pop * shareNow(st, rate.region);
+        if (n <= 0) continue;
         s.pop -= n;
         dead += n;
     }
@@ -90,9 +120,9 @@ export function dyingYear(game, events) {
     // people already: no one dies twice)
     let soldiers = 0;
     for (const a of armyList(st)) {
-        const rate = rateOf(game, a.owner);
-        if (!rate) continue;
-        const n = Math.round(menOf(a) * (year <= DYING_FIRST_YEARS ? rate.first : rate.then));
+        const region = regionOf(game, a.owner);
+        if (!region) continue;
+        const n = Math.round(menOf(a) * shareNow(st, region));
         if (n <= 0) continue;
         const lost = shareOut(a.men, WEAPONS, n);
         for (const w of WEAPONS) a.men[w] -= lost[w];

@@ -49,6 +49,11 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
     // kept in their people's games, with no replay and in nobody's numbers
     const outdated = db.q.outdateGames.all(RULES_VERSION).map((r) => r.id);
     if (outdated.length) log.info("game.outdated", { games: outdated, rulesVersion: RULES_VERSION });
+    // and those whose map has changed since they began: their saved towns, by number, would be other towns (scenarios.js, fp)
+    for (const s of scenarios.values()) {
+        const changed = db.q.outdateChangedMaps.all(s.id, s.fp).map((r) => r.id);
+        if (changed.length) log.info("game.outdated", { games: changed, scenario: s.id, why: "map changed" });
+    }
 
     function launch(row, { snapshot = null, commands = [] } = {}) {
         const scenario = scenarios.get(row.scenario);
@@ -552,7 +557,8 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
     // why a game has no replay (a 404 or a 409, as replayOf answers), or null: it must be over, and played under today's rules
     const unreplayable = (g) => {
         if (!g) return { status: 404, error: "no such game" };
-        if (g.status === "outdated") return { status: 409, error: "that game ended unfinished when the rules changed: it has no replay" };
+        if (g.status === "outdated") return { status: 409, error: "that game ended unfinished when the rules or its map changed: it has no replay" };
+        if (g.map_fp && scenarios.get(g.scenario)?.fp !== g.map_fp) return { status: 409, error: "that game's map has changed since it was played, so it cannot be played over" };
         if (g.status !== "finished" && g.status !== "abandoned") return { status: 409, error: "that game is still being played" };
         if (g.rules_version !== RULES_VERSION) return { status: 409, error: "that game was played under rules version " + g.rules_version + ", and this server plays " + RULES_VERSION + ", so it cannot be replayed exactly" };
         return null;
@@ -653,7 +659,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             const row = table(id);
             if (!row) return { error: "that room is gone or its game has started" };
             if (row.host_id !== userId) return { error: "only the host starts a game" };
-            db.q.startGame.run(RULES_VERSION, row.id);
+            db.q.startGame.run(RULES_VERSION, scenarios.get(row.scenario)?.fp ?? null, row.id);
             const room = launch(db.q.game.get(row.id));
             try {
                 await room.ready;
