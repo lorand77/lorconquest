@@ -331,7 +331,7 @@ export function fitView(view, W, H, aspect) {
 }
 
 // the weapons the screen offers first, the best first
-export const BEST_FIRST = ["muskets", "arquebuses", "cavalry", "handCannons", "pikes", "swords"];
+export const BEST_FIRST = ["muskets", "arquebuses", "cavalry", "handCannons", "pikes", "swords", "stone"];
 
 // what arming `n` men with `weapon` costs (RULES.md §8, Raising forces): the reserve first, then whole lots of 1000 at `price` a
 // lot — or, for cannons, one for every 10 men, in lots of 100; raising by the hundred (`hundreds`), in lots a tenth of those,
@@ -361,7 +361,7 @@ export function bestArming(country, n, prices) {
 // as the reserve and the treasury (in whole lots of 1000) allow; never its pikes, which make guns stronger in pike and shot
 // (pikesToMuskets, below, does those). Their old weapons go to the reserve. Null if there is nothing to do.
 export const GUNS = ["muskets", "arquebuses", "handCannons"];
-const BY_RANK = ["swords", "handCannons", "cavalry", "arquebuses", "muskets"];     // worst first
+const BY_RANK = ["stone", "swords", "handCannons", "cavalry", "arquebuses", "muskets"];     // worst first
 export function modernising(country, men, prices) {
     const best = GUNS.find((w) => country.techs.includes(w));
     if (!best) return null;

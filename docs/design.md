@@ -304,6 +304,14 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   never with cogs bought for it, and its armies, finding the route open, sail (its march estimates count voyages wherever its
   ships hold the sea) — and patrols only where enemy ships are at sea and its
   side has 1.3 times their power, going back to port when outmatched or alone; it researches no warships it would not build.
+  **Across the open ocean** (a world map; TODO.md #43): a country with ports a voyage across it starts from — one of those its
+  scenario says *Sail for the Indies*, where it names any (`util.js`, `sailsForIndies`) — researches carracks
+  first from 1460; from 1492 the countries of the far side are targets beside its neighbours — all their land and their riches
+  (a treasure still with its first lords, a silver mine at half its yearly yield, counted as people)
+  worth half again (`diplomacy.js`, `overseasOf`, `OVERSEAS`) — every country on the far side's land, the inland empires too (`util.js`,
+  `farLand`), a treasure at a fifth of its gold; a portless foe is landed on through a port of its own over there, and its armies count a
+  treasure still with its first lords in what a town is worth to march on (`war.js`); for such a landing it keeps carracks and cogs in separate
+  fleets, sails one with no cogs over, never the home end's last ten, and buys carracks at home for what it lacks (`navy.js`).
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).
 - **The rest of what a player can do** (the same modules): a region it can proclaim it proclaims; in peace and free of loans it
@@ -656,8 +664,9 @@ would break that.
   `fighting` (arrivals, sieges, storms, sorties, relief, passes, head-on meetings), `supply`
   (monthly disease and hunger), `economy` (soldiers, caps, money, the monthly step), `forces`
   (training and hires), `naval` (fleets, patrols, blockades, straits, the way of a voyage), `passes` (sharpshooters),
-  `events` (harvest, plague, uprisings and the rebels), `arms` (a scenario's peoples without steel, horses, cannons or ships: their share in
-  battle, what they may learn and from whom; and the Great Dying, the epidemics from an outsider's first taking of their towns, a
+  `events` (harvest, plague, uprisings and the rebels), `arms` (a scenario's peoples without steel, swords, pikes, horses, cannons or ships: their stone and
+  their share in battle, what they may learn and from whom — steel only from the Old World — swords and pikes with steel, no research
+  banked while there is nothing to learn, no mercenaries or bankers, their rebels' stone; and the Great Dying, the epidemics from an outsider's first reaching their towns, a
   date in the state only once begun), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a

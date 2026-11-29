@@ -71,6 +71,9 @@ function worldRing(ring) {
     return [...p.slice(0, kanin + 1), ASIA_AFRICA.trim(), ...p.slice(juby)].join("  ");
 }
 const ISLANDS = [
+  [ "Okinawa", ` 26.08 127.65  26.25 127.62  26.45 127.75  26.70 127.88  26.88 128.27  26.72 128.32  26.42 127.98  26.18 127.85 ` ],
+  [ "Halmahera and Ternate", ` 2.2 127.9  1.6 128.1  1.1 128.6  0.5 128.5  -0.1 128.3  -0.8 128.0  -0.3 127.6  0.4 127.45  0.75 127.25
+    1.1 127.45  1.6 127.6 ` ],
   [ "Honshu", ` 41.5 140.9  40.5 141.5  39.3 141.9  38.3 141.5  37.05 140.9 35.7 140.85 34.9 139.9  34.6 138.85 34.6 138.2
     33.45 135.75 34.3 134.0  33.95 130.95 34.7 131.8  35.5 133.0  35.6 134.5  35.6 135.8  37.5 137.3  37.9 139.0  39.7 140.0
     40.8 140.0  41.2 140.3 ` ],
@@ -159,11 +162,13 @@ const EUROPE_KEEP = {
     TRI: ["Trier"], MAI: ["Mainz"], PAL: ["Heidelberg"], BMU: ["Munich"], BOH: ["Prague", "Breslau"], AUS: ["Vienna"], STY: ["Graz"],
     SWI: ["Bern"], POL: ["Kraków", "Poznań", "Lwów"], LIT: ["Vilnius", "Smolensk", "Kiev"], HUN: ["Buda", "Zagreb", "Belgrade", "Kolozsvár"],
     WAL: ["Târgoviște"], MOL: ["Suceava"], OTT: ["Edirne", "Sofia", "Skopje", "Salonica", "Bursa", "Smyrna", "Ankara"],
-    BYZ: ["Constantinople"], KAR: ["Konya"], TRE: ["Trebizond"], AQQ: ["Diyarbakır", "Erzurum"], MOS: ["Moscow", "Vladimir", "Vologda"],
+    BYZ: ["Constantinople"], KAR: ["Konya"], TRE: ["Trebizond"], AQQ: ["Diyarbakır"], MOS: ["Moscow", "Vladimir", "Vologda"],
     NOV: ["Novgorod", "Kholmogory"], GHO: ["Azak"], MRC: ["Fez", "Marrakesh"], TLE: ["Tlemcen"], TUN: ["Tunis", "Tripoli"],
 };
 const EUROPE_RENAME = { BMU: "Bavaria" };
 const EUROPE_CAPITAL = { ARA: "Barcelona", GHO: "Sarai" };
+// the world's capitals where a country's first town listed is not its seat
+const WORLD_CAPITAL = { HOR: "Hormuz", FRS: "Shiraz", LOD: "Lahore", JAU: "Jaunpur", BEN: "Pandua", MLW: "Mandu", GUJ: "Ahmedabad", BAH: "Bidar", VIJ: "Vijayanagara", MEW: "Chittor" };
 // the cities of the Europe map that stay cities: the great towns of 1440 (as on the Compact map)
 const EUROPE_CITIES = new Set(["Paris", "London", "Brussels", "Venice", "Milan", "Genoa", "Florence", "Naples", "Rome", "Barcelona", "Seville",
     "Toledo", "Granada", "Lisbon", "Constantinople", "Edirne", "Cologne", "Prague", "Lübeck", "Vienna", "Moscow", "Novgorod", "Fez", "Tunis",
@@ -172,55 +177,53 @@ const EUROPE_CITIES = new Set(["Paris", "London", "Brussels", "Venice", "Milan",
 // the rest of the world's states: code, name, capital (its first settlement below), colour for the great ones
 const WORLD_COUNTRIES = [
     // the Middle East, Persia and the steppe
-    ["MAM", "Mamluk Sultanate", "#e8d090"], ["HEJ", "Sharifate of Mecca"], ["YEM", "Tahirid Yemen"], ["ZAY", "Zaydi Imamate"],
+    ["MAM", "Mamluk Sultanate", "#e8d090"], ["HEJ", "Sharifate of Mecca"], ["YEM", "Rasulid Yemen"], ["ZAY", "Zaydi Imamate"],
     ["OMN", "Imamate of Oman"], ["HOR", "Hormuz"], ["QAR", "Qara Qoyunlu", "#b8a0c8"], ["GEO", "Georgia"], ["SHI", "Shirvan"],
-    ["TRX", "Transoxiana", "#b8d890"], ["FRS", "Fars", "#a0d0e0"], ["TIM", "Timurid Empire", "#9fc8a0"], ["UZB", "Uzbek Khanate"], ["SIB", "Khanate of Sibir"], ["KAZ", "Khanate of Kazan"],
+    ["TRX", "Transoxiana", "#b8d890"], ["FRS", "Fars", "#a0d0e0"], ["TIM", "Timurid Empire", "#9fc8a0"], ["UZB", "Uzbek Khanate"], ["KAZ", "Khanate of Kazan"],
     ["MOG", "Moghulistan"], ["OIR", "Oirats", "#d0b890"], ["NYU", "Northern Yuan"], ["KDL", "Kara Del"], ["TIB", "Tibet"],
     // East Asia
-    ["MNG", "Ming", "#f0c870"], ["JIA", "Jianzhou Jurchens"], ["JOS", "Joseon", "#a8c8e8"], ["JPN", "Ashikaga Japan", "#e8a8a8"], ["OUC", "Ōuchi"], ["SHM", "Shimazu"],
+    ["MNG", "Ming", "#f0c870"], ["JIA", "Jianzhou Jurchens"], ["JOS", "Joseon", "#a8c8e8"], ["RYU", "Ryukyu"], ["JPN", "Ashikaga Japan", "#e8a8a8"], ["OUC", "Ōuchi"], ["SHM", "Shimazu"],
     // Southeast Asia
     ["DVT", "Đại Việt", "#d8a0a0"], ["CHA", "Champa"], ["KHM", "Khmer Empire"], ["AYU", "Ayutthaya", "#c8b0e0"], ["LNA", "Lan Na"],
     ["LXA", "Lan Xang"], ["AVA", "Ava"], ["MMO", "Möng Mao"], ["HAN", "Hanthawaddy"], ["ARK", "Arakan"], ["MLC", "Malacca"], ["SAM", "Samudera Pasai"],
-    ["MJP", "Majapahit", "#c0d8a0"], ["SUN", "Sunda"], ["BRN", "Brunei"], ["TON", "Tondo"], ["LUW", "Luwu"],
+    ["MJP", "Majapahit", "#c0d8a0"], ["SUN", "Sunda"], ["BRN", "Brunei"], ["TER", "Ternate"], ["TON", "Tondo"], ["LUW", "Luwu"],
     // South Asia
-    ["DEL", "Delhi Sultanate", "#a8d0c0"], ["JAU", "Jaunpur"], ["BEN", "Bengal Sultanate", "#c8d890"], ["ORI", "Gajapati Orissa"],
+    ["LOD", "Lodis"], ["JSL", "Jaisalmer"], ["CHP", "Champaner"], ["COC", "Cochin"], ["DEL", "Delhi Sultanate", "#a8d0c0"], ["JAU", "Jaunpur"], ["BEN", "Bengal Sultanate", "#c8d890"], ["ORI", "Gajapati Orissa"],
     ["MLW", "Malwa"], ["GUJ", "Gujarat Sultanate"], ["KHA", "Khandesh"], ["BAH", "Bahmani Sultanate", "#d8b8a0"],
     ["VIJ", "Vijayanagara", "#e8b8d0"], ["CLT", "Calicut"], ["VND", "Venad"], ["KOT", "Kotte"], ["JAF", "Jaffna"], ["MEW", "Mewar"],
-    ["MAR", "Marwar"], ["GWA", "Gwalior"], ["KSH", "Kashmir"], ["SND", "Sindh"], ["AHO", "Ahom"], ["NEP", "Nepal"], ["GON", "Gondwana"],
+    ["GWA", "Gwalior"], ["KSH", "Kashmir"], ["SND", "Sindh"], ["AHO", "Ahom"], ["NEP", "Nepal"], ["GON", "Gondwana"],
     ["KMT", "Kamata"],
     // Africa south of the Sahara
     ["ALW", "Alodia"], ["ETH", "Ethiopia", "#d0a878"], ["ADA", "Adal"], ["AJU", "Ajuran"], ["MOM", "Mombasa"], ["MLN", "Malindi"],
-    ["KIL", "Kilwa"], ["ZIM", "Zimbabwe"], ["KON", "Kongo"], ["KIT", "Kitara"], ["KNB", "Kanem-Bornu"], ["HAU", "Kano"], ["SON", "Songhai"],
+    ["KIL", "Kilwa"], ["MUT", "Mutapa"], ["ZIM", "Zimbabwe"], ["NDO", "Ndongo"], ["KON", "Kongo"], ["KIT", "Kitara"], ["KNB", "Kanem-Bornu"], ["HAU", "Kano"], ["SON", "Songhai"],
     ["TUA", "Timbuktu"], ["MAL", "Mali", "#e0c080"], ["MSI", "Mossi"], ["JOL", "Jolof"], ["EDO", "Benin"], ["OYO", "Oyo"], ["DAR", "Darfur"],
     ["AIR", "Aïr"], ["BON", "Bono"], ["LOA", "Loango"],
     // the Americas
-    ["AZT", "Triple Alliance", "#a0c8a8"], ["TLX", "Tlaxcala"], ["PUR", "Purépecha"], ["ZCT", "Zacatecos"], ["MIX", "Tututepec"], ["ZAP", "Zaachila"],
-    ["HUA", "Huastec"], ["MAY", "Mayapan"], ["QUI", "K'iche'"], ["ITZ", "Itza"], ["PIP", "Cuzcatlan"], ["MUI", "Muisca"],
+    ["TCH", "Tochtepec"], ["AZT", "Triple Alliance", "#a0c8a8"], ["TOT", "Totonacs"], ["TLX", "Tlaxcala"], ["PUR", "Purépecha"], ["ZCT", "Zacatecos"], ["MIX", "Tututepec"], ["ZAP", "Zaachila"],
+    ["HUA", "Huastec"], ["MAY", "Mayapan"], ["QUI", "K'iche'"], ["ITZ", "Itza"], ["PIP", "Cuzcatlan"], ["ZAQ", "Hunza"], ["MUI", "Bacatá"],
     ["INC", "Inca", "#e0b870"], ["COA", "Colla"], ["CRC", "Charka"], ["CHM", "Chimor", "#c8a8c0"], ["CHI", "Chincha"], ["QTO", "Quito"], ["CNR", "Cañari"],
     ["DIA", "Diaguita"], ["MAP", "Mapuche"], ["TUP", "Tupinambá"], ["GUA", "Guaraní"], ["TAI", "Taíno"], ["IRO", "Haudenosaunee"],
-    ["POW", "Powhatan"], ["COS", "Coosa"], ["NAT", "Natchez"], ["PUE", "Pueblo"], ["CAL", "Calusa"],
+    ["ALG", "Chesapeake Algonquians"], ["COS", "Coosa"], ["NAT", "Natchez"], ["PUE", "Pueblo"], ["CAL", "Calusa"],
 ];
 const WORLD_SETTLEMENTS = [
     // the Mamluks: Egypt and Syria; Mecca, the Yemen, Oman and Hormuz
-    ["Cairo", "MAM", 30.05, 31.25, "city"], ["Alexandria", "MAM", 31.2, 29.92, "port"], ["Qus", "MAM", 25.91, 32.76, ""],
-    ["Jerusalem", "MAM", 31.78, 35.23, ""], ["Damascus", "MAM", 33.51, 36.29, "city"], ["Tarabulus", "MAM", 34.43, 35.84, "port"],
+    ["Cairo", "MAM", 30.05, 31.25, "city"], ["Alexandria", "MAM", 31.2, 29.92, "port"],
+    ["Jerusalem", "MAM", 31.78, 35.23, ""], ["Damascus", "MAM", 33.51, 36.29, "city"],
     ["Aleppo", "MAM", 36.2, 37.15, "city"],
-    ["Mecca", "HEJ", 21.42, 39.83, ""], ["Medina", "HEJ", 24.47, 39.61, ""],
+    ["Mecca", "HEJ", 21.42, 39.83, ""],
     ["Ta'izz", "YEM", 13.58, 44.02, ""], ["Aden", "YEM", 12.8, 45.03, "port"], ["Sana'a", "ZAY", 15.35, 44.2, ""],
-    ["Nizwa", "OMN", 22.93, 57.53, ""], ["Muscat", "OMN", 23.6, 58.55, "port"], ["Hormuz", "HOR", 27.1, 56.45, "port"],
+    ["Nizwa", "OMN", 22.93, 57.53, ""], ["Muscat", "HOR", 23.6, 58.55, "port"], ["Hormuz", "HOR", 27.1, 56.45, "port"],
     // the Qara Qoyunlu, Georgia and Shirvan
     ["Tabriz", "QAR", 38.08, 46.29, "city"], ["Baghdad", "QAR", 33.31, 44.36, "city"], ["Basra", "QAR", 30.51, 47.81, "port"],
-    ["Mosul", "QAR", 36.34, 43.13, ""], ["Hamadan", "QAR", 34.8, 48.5, ""],
     ["Tbilisi", "GEO", 41.72, 44.79, ""], ["Shamakhi", "SHI", 40.63, 48.64, ""],
     // the Timurids of Shah Rukh
     ["Herat", "TIM", 34.35, 62.2, "city"], ["Samarkand", "TRX", 39.65, 66.96, "city"], ["Bukhara", "TRX", 39.77, 64.42, ""],
-    ["Mashhad", "TIM", 36.3, 59.6, ""], ["Isfahan", "FRS", 32.65, 51.67, "city"], ["Shiraz", "FRS", 29.6, 52.53, "city"],
-    ["Kerman", "TIM", 30.28, 57.08, ""], ["Yazd", "FRS", 31.9, 54.37, ""], ["Kabul", "TIM", 34.53, 69.17, ""], ["Balkh", "TIM", 36.76, 66.9, ""],
-    ["Kandahar", "TIM", 31.62, 65.71, ""], ["Urgench", "TRX", 42.3, 59.15, ""], ["Tashkent", "TRX", 41.3, 69.24, ""], ["Rayy", "FRS", 35.6, 51.4, ""],
+    ["Mashhad", "TIM", 36.3, 59.6, ""], ["Isfahan", "FRS", 32.65, 51.67, "city"], ["Shiraz", "FRS", 29.6, 52.53, "city"], ["Kabul", "TIM", 34.53, 69.17, ""],
+    ["Kandahar", "TIM", 31.62, 65.71, ""], ["Tashkent", "TRX", 41.3, 69.24, ""],
     // the steppe and the high plateau
-    ["Sighnaq", "UZB", 44.0, 68.3, ""], ["Isker", "SIB", 58.1, 68.4, ""], ["Kazan", "KAZ", 55.79, 49.12, ""],
+    ["Chimgi-Tura", "UZB", 57.15, 65.53, ""], ["Kazan", "KAZ", 55.79, 49.12, ""],
     ["Sarai", "GHO", 48.6, 45.0, ""], ["Astrakhan", "GHO", 46.35, 48.05, ""],
-    ["Kashgar", "MOG", 39.47, 75.99, ""], ["Almaliq", "MOG", 43.9, 80.9, ""], ["Turfan", "MOG", 42.95, 89.18, ""],
+    ["Kashgar", "MOG", 39.47, 75.99, ""], ["Turfan", "MOG", 42.95, 89.18, ""],
     ["Khovd", "OIR", 48.0, 91.64, ""], ["Karakorum", "OIR", 47.2, 102.83, ""], ["Kherlen", "NYU", 47.6, 109.5, ""],
     ["Hami", "KDL", 42.83, 93.5, ""], ["Lhasa", "TIB", 29.65, 91.11, ""], ["Shigatse", "TIB", 29.27, 88.88, ""],
     // Ming China
@@ -249,10 +252,10 @@ const WORLD_SETTLEMENTS = [
     ["Hanseong", "JOS", 37.57, 126.98, "city"], ["Pyongyang", "JOS", 39.02, 125.75, ""], ["Gyeongju", "JOS", 35.84, 129.21, ""],
     ["Jeonju", "JOS", 35.82, 127.15, ""], ["Hamhung", "JOS", 39.92, 127.54, ""], ["Jianzhou", "JIA", 41.73, 125.0, ""],
     ["Kyoto", "JPN", 35.01, 135.77, "city"], ["Kiyosu", "JPN", 35.22, 136.85, ""],
-    ["Kamakura", "JPN", 35.32, 139.55, "port"], ["Kasugayama", "JPN", 37.15, 138.24, ""], ["Kanazawa", "JPN", 36.56, 136.65, ""],
-    ["Hiraizumi", "JPN", 38.99, 141.11, ""], ["Tosaminato", "JPN", 41.03, 140.33, "port"], ["Okayama", "JPN", 34.66, 133.92, ""],
-    ["Kochi", "JPN", 33.56, 133.53, "port"], ["Yamaguchi", "OUC", 34.18, 131.47, ""], ["Hakata", "OUC", 33.59, 130.4, "port"],
-    ["Kagoshima", "SHM", 31.6, 130.56, "port"],
+    ["Kamakura", "JPN", 35.32, 139.55, "port"], ["Kasugayama", "JPN", 37.15, 138.24, ""], ["Kaga", "JPN", 36.56, 136.65, ""],
+    ["Hiraizumi", "JPN", 38.99, 141.11, ""], ["Tosaminato", "JPN", 41.03, 140.33, "port"], ["Fukuoka", "JPN", 34.66, 133.92, ""],
+    ["Ōtakasaka", "JPN", 33.56, 133.53, "port"], ["Yamaguchi", "OUC", 34.18, 131.47, ""], ["Hakata", "OUC", 33.59, 130.4, "port"],
+    ["Kagoshima", "SHM", 31.6, 130.56, "port"], ["Shuri", "RYU", 26.22, 127.72, "port"],
     // Southeast Asia
     ["Thăng Long", "DVT", 21.03, 105.85, "city"], ["Thanh Hóa", "DVT", 19.8, 105.78, ""], ["Vinh", "DVT", 18.68, 105.68, "port"],
     ["Vijaya", "CHA", 13.9, 109.1, "port"], ["Panduranga", "CHA", 11.57, 108.98, "port"], ["Phnom Penh", "KHM", 11.56, 104.92, ""],
@@ -262,10 +265,15 @@ const WORLD_SETTLEMENTS = [
     ["Martaban", "HAN", 16.53, 97.6, "port"], ["Mrauk U", "ARK", 20.59, 93.19, ""], ["Malacca", "MLC", 2.2, 102.25, "port"],
     ["Samudera", "SAM", 5.2, 97.15, "port"], ["Trowulan", "MJP", -7.56, 112.38, "city"], 
     ["Palembang", "MJP", -2.98, 104.75, "port"], ["Pakuan", "SUN", -6.6, 106.8, ""], ["Brunei", "BRN", 4.89, 114.94, "port"],
-    ["Tondo", "TON", 14.6, 120.97, "port"], ["Malangke", "LUW", -2.75, 120.7, "port"],
+    ["Tondo", "TON", 14.6, 120.97, "port"], ["Malangke", "LUW", -2.75, 120.7, "port"], ["Ternate", "TER", 0.79, 127.38, "port"],
     // South Asia
-    ["Delhi", "DEL", 28.61, 77.21, "city"], ["Lahore", "DEL", 31.55, 74.34, "city"], ["Multan", "DEL", 30.2, 71.47, ""],
-    ["Jaunpur", "JAU", 25.75, 82.69, "city"], ["Kannauj", "JAU", 27.05, 79.92, ""], ["Gaur", "BEN", 24.87, 88.13, "city"],
+    ["Awadh", "JAU", 26.8, 82.2, ""], ["Bihar", "JAU", 25.2, 85.52, ""], ["Kalpi", "JAU", 26.12, 79.74, ""], ["Sirhind", "LOD", 30.65, 76.39, ""],
+    ["Ajmer", "MEW", 26.45, 74.64, ""], ["Jaisalmer", "JSL", 26.92, 70.9, ""], ["Broach", "GUJ", 21.7, 72.98, "port"], ["Champaner", "CHP", 22.49, 73.54, ""],
+    ["Ujjain", "MLW", 23.18, 75.78, ""], ["Gulbarga", "BAH", 17.33, 76.83, ""], ["Warangal", "BAH", 17.97, 79.6, ""], ["Raichur", "BAH", 16.2, 77.36, ""],
+    ["Goa", "VIJ", 15.5, 73.83, "port"], ["Kanchipuram", "VIJ", 12.83, 79.7, ""], ["Thanjavur", "VIJ", 10.79, 79.14, ""], ["Cochin", "COC", 9.97, 76.27, "port"],
+    ["Sylhet", "BEN", 24.9, 91.87, ""],
+    ["Delhi", "DEL", 28.61, 77.21, "city"], ["Lahore", "LOD", 31.55, 74.34, "city"], ["Multan", "DEL", 30.2, 71.47, ""],
+    ["Jaunpur", "JAU", 25.75, 82.69, "city"], ["Kannauj", "JAU", 27.05, 79.92, ""], ["Pandua", "BEN", 24.87, 88.13, "city"],
     ["Sonargaon", "BEN", 23.65, 90.6, ""], ["Chittagong", "BEN", 22.34, 91.83, "port"], ["Satgaon", "BEN", 22.97, 88.4, "port"],
     ["Cuttack", "ORI", 20.46, 85.88, ""], ["Rajahmundry", "ORI", 17.0, 81.78, ""], ["Mandu", "MLW", 22.36, 75.39, ""],
     ["Chanderi", "MLW", 24.72, 78.13, ""], ["Ahmedabad", "GUJ", 23.03, 72.58, "city"], 
@@ -275,33 +283,33 @@ const WORLD_SETTLEMENTS = [
     ["Chandragiri", "VIJ", 13.58, 79.31, ""], ["Madurai", "VIJ", 9.93, 78.12, ""],
     ["Srirangapatna", "VIJ", 12.42, 76.68, ""], ["Mangalore", "VIJ", 12.87, 74.84, "port"], ["Honavar", "VIJ", 14.28, 74.45, "port"],
     ["Calicut", "CLT", 11.25, 75.78, "port"], ["Kollam", "VND", 8.89, 76.6, "port"], ["Kotte", "KOT", 6.89, 79.92, "port"],
-    ["Jaffna", "JAF", 9.66, 80.01, "port"], ["Chittor", "MEW", 24.88, 74.65, ""], ["Mandore", "MAR", 26.35, 73.03, ""],
+    ["Jaffna", "JAF", 9.66, 80.01, "port"], ["Chittor", "MEW", 24.88, 74.65, ""], ["Mandore", "MEW", 26.35, 73.03, ""],
     ["Gwalior", "GWA", 26.22, 78.18, ""], ["Srinagar", "KSH", 34.08, 74.8, ""], ["Thatta", "SND", 24.75, 67.92, "port"],
     ["Charaideo", "AHO", 26.98, 94.73, ""], ["Kathmandu", "NEP", 27.71, 85.32, ""], ["Garha", "GON", 23.12, 79.93, ""],
     ["Kamatapur", "KMT", 26.3, 89.45, ""],
     // Africa south of the Sahara
-    ["Soba", "ALW", 15.5, 32.68, ""], ["Debre Berhan", "ETH", 9.68, 39.53, ""], ["Aksum", "ETH", 14.12, 38.72, ""],
-    ["Lalibela", "ETH", 12.03, 39.04, ""], ["Harar", "ADA", 9.31, 42.12, ""], ["Zeila", "ADA", 11.35, 43.47, "port"],
+    ["Soba", "ALW", 15.5, 32.68, ""], ["Tegulet", "ETH", 9.68, 39.53, ""], ["Aksum", "ETH", 14.12, 38.72, ""],
+    ["Lalibela", "ETH", 12.03, 39.04, ""], ["Dakkar", "ADA", 9.31, 42.12, ""], ["Zeila", "ADA", 11.35, 43.47, "port"],
     ["Mogadishu", "AJU", 2.04, 45.34, "port"], ["Mombasa", "MOM", -4.04, 39.67, "port"], ["Malindi", "MLN", -3.22, 40.12, "port"],
     ["Kilwa", "KIL", -8.96, 39.51, "port"], ["Sofala", "KIL", -20.15, 34.73, "port"], ["Great Zimbabwe", "ZIM", -20.27, 30.93, ""],
-    ["Zvongombe", "ZIM", -16.3, 31.3, ""], ["Mbanza Kongo", "KON", -6.27, 14.24, ""], ["Kabasa", "KON", -9.2, 15.8, ""],
-    ["Mubende", "KIT", 0.56, 31.39, ""], ["Ngazargamu", "KNB", 13.1, 12.7, ""], ["Kano", "HAU", 12.0, 8.52, ""], ["Gao", "SON", 16.27, -0.04, ""],
+    ["Zvongombe", "MUT", -16.3, 31.3, ""], ["Mbanza Kongo", "KON", -6.27, 14.24, ""], ["Kabasa", "NDO", -9.2, 15.8, ""],
+    ["Mubende", "KIT", 0.56, 31.39, ""], ["Bornu", "KNB", 13.1, 12.7, ""], ["Kano", "HAU", 12.0, 8.52, ""], ["Gao", "SON", 16.27, -0.04, ""],
     ["Timbuktu", "TUA", 16.77, -3.0, ""], ["Niani", "MAL", 11.4, -8.4, ""], ["Djenné", "MAL", 13.9, -4.55, ""],
     ["Ouagadougou", "MSI", 12.37, -1.52, ""], ["Linguère", "JOL", 15.4, -15.12, ""], ["Benin", "EDO", 6.34, 5.63, ""],
     ["Oyo-Ile", "OYO", 8.98, 4.26, ""], ["Ain Farah", "DAR", 15.0, 23.6, ""], ["Agadez", "AIR", 16.97, 7.99, ""],
     ["Bono Manso", "BON", 7.83, -1.83, ""], ["Loango", "LOA", -4.65, 11.8, "port"],
     // the Americas
-    ["Tenochtitlan", "AZT", 19.43, -99.13, "city"], ["Tochtepec", "AZT", 18.09, -96.12, ""],
+    ["Tenochtitlan", "AZT", 19.43, -99.13, "city"], ["Cempoala", "TOT", 19.44, -96.39, "port"], ["Tochtepec", "TCH", 18.09, -96.12, ""],
     ["Tlaxcala", "TLX", 19.32, -98.24, ""], ["Tzintzuntzan", "PUR", 19.63, -101.58, ""], ["Zacatecas", "ZCT", 22.77, -102.58, ""], ["Tututepec", "MIX", 16.13, -97.6, ""],
     ["Zaachila", "ZAP", 16.95, -96.75, ""], ["Tamuín", "HUA", 22.0, -98.78, ""], ["Mayapan", "MAY", 20.63, -89.46, ""],
     ["Q'umarkaj", "QUI", 15.02, -91.17, ""], ["Nojpetén", "ITZ", 16.93, -89.89, ""], ["Cuzcatlán", "PIP", 13.7, -89.2, ""],
-    ["Bacatá", "MUI", 4.7, -74.1, ""], ["Hunza", "MUI", 5.53, -73.36, ""], ["Cusco", "INC", -13.53, -71.97, "city"],
+    ["Bacatá", "MUI", 4.7, -74.1, ""], ["Hunza", "ZAQ", 5.53, -73.36, ""], ["Cusco", "INC", -13.53, -71.97, "city"],
     ["Vilcashuamán", "INC", -13.65, -73.95, ""], ["Hatuncolla", "COA", -15.62, -70.17, ""], ["Potosí", "CRC", -19.58, -65.75, ""], ["Chan Chan", "CHM", -8.1, -79.07, "port"],
     ["Lambayeque", "CHM", -6.7, -79.9, "port"], ["Tumbes", "CHM", -3.57, -80.45, "port"], ["Chincha", "CHI", -13.42, -76.13, "port"],
-    ["Quito", "QTO", -0.22, -78.51, ""], ["Tomebamba", "CNR", -2.9, -79.0, ""], ["Copiapó", "DIA", -27.37, -70.33, ""],
+    ["Quito", "QTO", -0.22, -78.51, ""], ["Guapondelig", "CNR", -2.9, -79.0, ""], ["Copiapó", "DIA", -27.37, -70.33, ""],
     ["Arauco", "MAP", -37.25, -73.32, "port"], ["Guanabara", "TUP", -22.8, -43.3, "port"], ["Lambaré", "GUA", -25.3, -57.6, ""],
-    ["Jaragua", "TAI", 18.5, -72.3, "port"], ["Baracoa", "TAI", 20.35, -74.5, "port"], ["Onondaga", "IRO", 43.0, -76.2, ""],
-    ["Werowocomoco", "POW", 37.4, -76.8, ""], ["Coosa", "COS", 34.6, -84.9, ""], ["Natchez", "NAT", 31.56, -91.39, ""],
+    ["Jaragua", "TAI", 18.5, -72.3, "port"], ["Maisí", "TAI", 20.35, -74.5, "port"], ["Onondaga", "IRO", 43.0, -76.2, ""],
+    ["Werowocomoco", "ALG", 37.4, -76.8, ""], ["Coosa", "COS", 34.6, -84.9, ""], ["Natchez", "NAT", 31.56, -91.39, ""],
     ["Pecos", "PUE", 35.55, -105.68, ""], ["Mound Key", "CAL", 26.42, -81.86, "port"],
 ];
 
@@ -315,7 +323,7 @@ const COUNTRIES = [
         const own = EUROPE_KEEP[code];
         return [code, EUROPE_RENAME[code] ?? name, EUROPE_CAPITAL[code] ?? (own.includes(capital) ? capital : own[0]), ...(colour ? [colour] : [])];
     }),
-    ...WORLD_COUNTRIES.map(([code, name, colour]) => [code, name, WORLD_SETTLEMENTS.find((x) => x[1] === code)[0], ...(colour ? [colour] : [])]),
+    ...WORLD_COUNTRIES.map(([code, name, colour]) => [code, name, WORLD_CAPITAL[code] ?? WORLD_SETTLEMENTS.find((x) => x[1] === code)[0], ...(colour ? [colour] : [])]),
 ];
 const SETTLEMENTS = [
     ...EUROPE_SETTLEMENTS.filter((x) => EUROPE_KEPT.has(x.name)).map((x) => ({ ...x, country: EUROPE_KEPT.get(x.name), city: EUROPE_CITIES.has(x.name) ? 1 : 0,
@@ -326,16 +334,16 @@ for (const name of EUROPE_KEPT.keys()) if (!SETTLEMENTS.some((x) => x.name === n
 for (const [code] of WORLD_COUNTRIES) if (!WORLD_SETTLEMENTS.some((x) => x[1] === code)) throw new Error(`data.js: ${code} has no settlement`);
 
 const ISLAND_OWNER = {
-    "Honshu": "Kyoto", "Hokkaido": "Tosaminato", "Kyushu": "Hakata", "Shikoku": "Kochi", "Sumatra": "Palembang", "Java": "Trowulan",
+    "Honshu": "Kyoto", "Hokkaido": "Tosaminato", "Kyushu": "Hakata", "Shikoku": "Ōtakasaka", "Sumatra": "Palembang", "Java": "Trowulan",
     "Borneo": "Brunei", "Sri Lanka": "Kotte", "Taiwan": "Quanzhou", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
-    "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Baracoa", "Jamaica": "Baracoa", "Puerto Rico": "Jaragua", "Sakhalin": "Liaoyang",
+    "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Maisí", "Jamaica": "Maisí", "Puerto Rico": "Jaragua", "Sakhalin": "Liaoyang",
 };
 const PIECE_OWNER = [], SEEDS = {}, MOUNTAINS = [], FORMABLES = [];
 // Routes not to draw although the lands touch: the long sides of thin triangles — the town between is hardly further (tools/map.js)
 const NO_ROUTE = [
-    ["Tenochtitlan", "Zaachila"], ["Damascus", "Aleppo"], ["Xuanfu", "Shanhaiguan"], ["Liaoyang", "Xuanfu"], ["Soba", "Debre Berhan"],
-    ["Debre Berhan", "Mogadishu"], ["Zeila", "Mogadishu"], ["Malindi", "Mubende"], ["Ngazargamu", "Benin"], ["Tzintzuntzan", "Pecos"],
-    ["Vilcashuamán", "Chan Chan"], ["Chan Chan", "Tomebamba"], ["Onondaga", "Coosa"],
+    ["Tenochtitlan", "Zaachila"], ["Xuanfu", "Shanhaiguan"], ["Liaoyang", "Xuanfu"], ["Soba", "Tegulet"],
+    ["Tegulet", "Mogadishu"], ["Zeila", "Mogadishu"], ["Malindi", "Mubende"], ["Bornu", "Benin"], ["Tzintzuntzan", "Pecos"],
+    ["Vilcashuamán", "Chan Chan"], ["Chan Chan", "Guapondelig"], ["Onondaga", "Coosa"],
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -364,7 +372,7 @@ const WASTE = [
   [ "the Gobi", ` 44.5 95.5  45.5 100.0  46.0 105.0  45.5 110.0  44.5 114.0  42.5 114.0  41.5 109.0  41.0 104.5  41.0 99.0  42.0 96.5 ` ],
   [ "the Tibetan plateau", ` 36.0 80.0  36.5 90.0  36.0 97.0  34.5 100.0  32.0 97.5  30.5 95.0  30.0 92.5  30.5 88.0  31.0 83.0  32.5 80.0
     35.0 78.5 ` ],
-  [ "the Thar", ` 28.5 70.0  29.0 72.5  27.5 73.5  26.0 71.5  25.0 70.0  26.5 69.5 ` ],
+  [ "the Thar", ` 28.5 70.0  29.0 72.5  27.5 73.5  26.6 72.3  27.6 71.5  27.4 70.0 ` ],      // north of Jaisalmer's oasis
   [ "the Kalahari and the Namib", ` -17.5 11.0  -18.0 16.0  -18.5 21.0  -20.0 25.5  -23.5 26.5  -26.0 25.0  -28.0 22.0  -30.0 20.0
     -33.0 19.5  -35.0 18.0  -33.0 17.0  -26.0 13.5 ` ],
   [ "the Congo forest", ` 3.5 17.0  3.0 24.0  1.0 28.0  -3.0 27.5  -6.0 24.0  -6.0 18.5  -3.0 16.0  1.0 15.5 ` ],
@@ -447,7 +455,8 @@ const WORLD_DIVIDERS = [
   ` -3.0 106.2  -2.9 109.9 `,          // South China Sea | Java Sea (Sumatra - Borneo)
   ` -5.85 105.78  -6.05 105.98 `,      // Java Sea | Indian Ocean (the Sunda Strait)
   ` -8.0 114.5  -5.4 120.2 `,          // Java Sea | Banda Sea (Java - Sulawesi)
-  ` 1.5 124.9  -1.0 131.5 `,           // Banda Sea | Western Pacific (Sulawesi - New Guinea)
+  ` 1.35 124.6  1.0 127.8 `,           // Banda Sea | Western Pacific (Sulawesi - Halmahera)
+  ` -0.4 128.1  -1.0 131.5 `,           // Banda Sea | Western Pacific (Halmahera - New Guinea)
   ` -8.1 114.0  -12.8 131.0 `,         // Banda Sea | Indian Ocean (Java - northern Australia)
   ` -10.5 142.6  -9.1 142.9 `,         // Banda Sea | Western Pacific (the Torres Strait)
   ` -38.5 145.0  -45.0 145.0 `,        // Indian Ocean | Western Pacific (Bass, out south)
@@ -458,7 +467,8 @@ const WORLD_DIVIDERS = [
   ` 12.8 42.6  12.8 43.6 `,           // Arabian Sea | Red Sea (Bab el Mandeb)
   ` -34.8 20.0  -40.0 20.0 `,          // South Atlantic | Indian Ocean (Cape Agulhas, out south)
   ` -55.3 -66.5  -57.0 -66.5 `,        // South Atlantic | Eastern Pacific (Cape Horn, out south)
-  ` 14.7 -17.5  -5.2 -35.4 `,          // Atlantic | South Atlantic (Cape Verde - Cabo São Roque)
+  ` 4.4 -7.7  -5.2 -35.4 `,            // Atlantic | South Atlantic (Cape Palmas - Cabo São Roque): the African coast to Guinea is the Old
+                                       // World's own sea, coasted by the Portuguese long before anyone crossed the ocean
   // the open ocean between the Old World and the New (RULES.md §8): a band down the middle of the Atlantic, from Iceland and Greenland to
   // the map's foot, west of Cape Verde and east of Brazil's bulge — its eastern edge and its western
   ` 45.0 -21.3  0.0 -18.0 `,           // the Old World's Atlantic | the open ocean (aimed at Iceland's south shore)
@@ -507,7 +517,7 @@ const STRAITS = [
     ["Cagliari", "Genoa"], ["Candia", "Smyrna"], ["Dublin", "York"],
     ["Hakata", "Gyeongju"], ["Qiongzhou", "Leizhou"], ["Jaffna", "Madurai"], ["Malacca", "Samudera"],
     ["Pakuan", "Palembang"], ["Brunei", "Malacca"], ["Malangke", "Trowulan"], ["Tondo", "Quanzhou"], ["Aden", "Zeila"],
-    ["Baracoa", "Jaragua"],
+    ["Maisí", "Jaragua"], ["Shuri", "Kagoshima"], ["Ternate", "Malangke"],
 ];
 
 

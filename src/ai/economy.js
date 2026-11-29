@@ -8,7 +8,7 @@
 import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
-import { dice, exposed, hash, nextToEnemy, ownSettlements, reserveOf, threatsOf } from "./util.js";
+import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
 
 // the day the country's last war with a real country ended (0 if it never fought one)
 function peaceSince(st, code) {
@@ -58,16 +58,21 @@ export function threatRatio(game, code) {
 // the star forts a computer country builds at most: its capital and two great fortresses
 const MAX_FORTS = 3;
 const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "menOfWar"];
+const CARRACKS_FROM = dayOf(1460);
 function nextTech(game, code) {
     const c = game.state.countries[code];
     // a people without the arms of the rest (RULES.md §5, Arms): steel first, then the rest, as it meets those who have them — nothing else till then
     if (lackedArms(game.state, code).length) { const can = learnableArms(game, code); return can.includes("steel") ? "steel" : can[0]; }
     const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(TECHS[t].from && game.state.day < dayOf(TECHS[t].from));
+    // a country with ports on the open ocean (RULES.md §8), one that sails for the Indies, crosses it from 1492 only with carracks: from
+    // 1460 it researches them first
+    if (game.state.day >= CARRACKS_FROM && open("carracks") && sailsForIndies(game, code) && oceanPorts(game, code).length) return "carracks";
     return LAND.find(open) ?? (navalNeed(game, code) ? SEA.find(open) : undefined);
 }
 
 export function economyOrders(game, code, fl, ctx) {
     const st = game.state, c = st.countries[code], e = economyOf(game, code), out = [];
+    const noBankers = lackedArms(st, code).includes("steel");          // (RULES.md §2, Loans: none for a people without steel)
     const enemies = threatsOf(st, code), atWarNow = enemies.length > 0, reserve = reserveOf(e);
     const cmd = (type, rest = {}) => out.push({ type, country: code, ...rest });
 
@@ -145,7 +150,7 @@ export function economyOrders(game, code, fl, ctx) {
     const spare = c.treasury - reserve;
     if (c.loans > 0 && c.treasury < 0 && e.moneyPerYear < 0 && c.debtSince !== null && st.day - c.debtSince >= YEAR_DAYS) {
         cmd("defaultOnLoans");
-    } else if (atWarNow && c.treasury < 0.5 * reserve && c.loans < 0.7 * e.loanLimit && e.moneyPerYear > 0 && st.day >= c.noBorrowUntil) {
+    } else if (atWarNow && c.treasury < 0.5 * reserve && c.loans < 0.7 * e.loanLimit && e.moneyPerYear > 0 && st.day >= c.noBorrowUntil && !noBankers) {
         // no more than the bankers lend: what is left under the loan limit, in whole chunks (none at all for a small country)
         const room = Math.floor((e.loanLimit - c.loans) / LOAN_CHUNK);
         if (room > 0) cmd("borrow", { chunks: Math.min(4, room, Math.max(1, Math.ceil((reserve - c.treasury) / LOAN_CHUNK))) });
@@ -196,6 +201,6 @@ export function economyOrders(game, code, fl, ctx) {
 
     // the bank, in peace and free of loans: what is left above three reserves once this think's spending is done goes in
     const left = c.treasury - (ctx.start - ctx.budget);
-    if (!atWarNow && c.loans === 0 && reserve > 0 && left > 3 * reserve + LOAN_CHUNK) cmd("deposit", { amount: Math.floor(left - 2 * reserve) });
+    if (!atWarNow && c.loans === 0 && reserve > 0 && left > 3 * reserve + LOAN_CHUNK && !noBankers) cmd("deposit", { amount: Math.floor(left - 2 * reserve) });
     return out;
 }

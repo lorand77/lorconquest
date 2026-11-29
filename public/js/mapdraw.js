@@ -7,7 +7,7 @@ import { armyPoint, fleetPoints, formatMen } from "./mirror.js";
 
 // ---------- markers (design.md, "The map on screen") ----------
 // what most of an army's men carry: guns (hand cannons, arquebuses, muskets), cavalry, pikes, swords, or nothing; a tie to the first
-const ARMS = [["guns", ["handCannons", "arquebuses", "muskets"]], ["cavalry", ["cavalry"]], ["pikes", ["pikes"]], ["swords", ["swords"]], ["unarmed", ["unarmed"]]];
+const ARMS = [["guns", ["handCannons", "arquebuses", "muskets"]], ["cavalry", ["cavalry"]], ["pikes", ["pikes"]], ["swords", ["swords"]], ["stone", ["stone"]], ["unarmed", ["unarmed"]]];
 export function mainArm(men) {
     let best = "unarmed", most = 0;
     for (const [arm, kinds] of ARMS) {

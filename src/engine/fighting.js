@@ -6,7 +6,7 @@
 // besiegers. A garrison only fights when it sorties or is stormed.
 
 import { YEAR_DAYS } from "./calendar.js";
-import { firstContact } from "./arms.js";
+import { firstContact, withoutImmunity } from "./arms.js";
 import { fight, mayFight } from "./battle.js";
 import { legKey } from "./map.js";
 import { recordCapture } from "./diplomacy.js";
@@ -64,10 +64,11 @@ export function capture(game, s, country, events, how) {
     const from = s.owner, st0 = game.state;
     if (how !== "peace") recordCapture(game, s, from, country);
     // a treasure (RULES.md §6, Treasure; the scenario's SCENARIO.md): taken by force from the lords who held the town at the start, its
-    // gold is the taker's at once — Cortés's in Tenochtitlan, Pizarro's in Cusco — each time those lords lose it
+    // gold is the taker's at once — Cortés's in Tenochtitlan, Pizarro's in Cusco — each time those lords lose it; never one of the
+    // land's own peoples' (those without immunity, arms.js): the newcomers' prize
     const treasure = game.map.treasure.get(s.id), taker = st0.countries[country];
     firstContact(game, s, country, events);
-    if (how !== "peace" && treasure && taker && !taker.rebel && from === game.map.startOwner.get(s.id)) {
+    if (how !== "peace" && treasure && taker && !taker.rebel && !withoutImmunity(game, country) && from === game.map.startOwner.get(s.id)) {
         taker.treasury += treasure;
         events.push({ type: "treasure", day: st0.day, settlement: s.id, country, from, money: treasure });
     }
@@ -271,6 +272,8 @@ export function meetings(game, events) {
 // an army has just reached army.at. Take, besiege, stop or fight there as RULES.md §6 and §8 say, then carry on
 // along its path if nothing stopped it.
 export function arrive(game, army, events) {
+    const reached = game.map.nodes.get(army.at);
+    if (reached.kind === "settlement") firstContact(game, game.state.settlements[reached.id], army.owner, events);     // the Great Dying, RULES.md §11
     if (game.map.nodes.get(army.at).kind === "pass") {
         fireSharpshooters(game, army, events);
         if (!isAlive(game.state, army)) return;

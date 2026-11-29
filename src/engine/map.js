@@ -4,7 +4,8 @@
 // whatever its length, listed in `straits` with the sea zone it lies in: an army may take it only with ships
 // (src/engine/naval.js).
 //
-// Sea lanes (RULES.md §8): an army in a port may sail to any port up to SEA_ZONES_MAX zones off, a fleet's hop for each zone.
+// Sea lanes (RULES.md §8): an army in a port may sail to any port up to SEA_ZONES_MAX zones off, a fleet's hop for each zone —
+// and across the open ocean, up to SEA_ZONES_MAX to its edge and as many beyond it, the ocean's own zones not counted (seaDepth).
 // They are not legs: the route search alone steps through the zones, as waypoints ("~<zone>~<depth>") a path never names, and
 // only when asked to (`sea`) — so retreats, and everything that walks the legs, never go to sea. Two ports one after the other
 // in a path, with no leg between them, are a voyage.
@@ -78,9 +79,10 @@ export function buildMap(scenario) {
         startOwner: new Map(scenario.settlements.map((s) => [s.id, s.country])),
         // the share of its people's tax a country's treasury sees, by code (RULES.md §2, Tax): 1 but where the scenario says less
         revenue: new Map(scenario.countries.filter((c) => c.revenue).map((c) => [c.code, c.revenue])),
-        // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id
-        immune: new Set(scenario.dying?.peoples ?? []),
-        noImmunity: new Set(scenario.settlements.filter((s) => (scenario.dying?.peoples ?? []).includes(s.country)).map((s) => s.id)) };
+        // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id, with the shares of
+        // their people they lose each year: { first, then }
+        immune: new Set((scenario.dying ?? []).flatMap((g) => g.peoples)),
+        noImmunity: new Map(scenario.settlements.flatMap((s) => { const g = (scenario.dying ?? []).find((x) => x.peoples.includes(s.country)); return g ? [[s.id, { first: g.first, then: g.then }]] : []; })) };
 }
 
 // the ports a voyage from the port `key` could reach, whatever the fleets: all within SEA_ZONES_MAX zones, in order (the reach
@@ -97,6 +99,12 @@ export function portsInReach(map, key) {
     return map.sea.reach.get(n.zone);
 }
 
+// how deep into its voyage an army is in zone `z`, coming from a zone at `depth` (the zone it boards in is 1): one more — but the
+// open ocean (RULES.md §8) counts none, and beyond it the count starts again; and may it sail on into `z`: while the voyage has
+// zones left, and into the ocean at any depth
+export const seaDepth = (map, z, depth) => (map.zones.get(z)?.ocean ? 0 : depth + 1);
+export const maySail = (map, z, depth) => depth < SEA_ZONES_MAX || Boolean(map.zones.get(z)?.ocean);
+
 // is two places one after the other a voyage by sea lane: both ports, and no leg between them
 export const isVoyage = (map, a, b) => !map.legDays.has(legKey(a, b)) && Boolean(map.nodes.get(a)?.port && map.nodes.get(b)?.port);
 export const waypoint = (k) => k.charCodeAt(0) === 126;   // "~"
@@ -107,7 +115,7 @@ function seaEdges(map, key) {
     if (map.sea.steps.has(key)) return map.sea.steps.get(key);
     const [, zone, d] = key.split("~"), depth = Number(d), out = [];
     for (const p of map.sea.ports.get(zone) ?? []) out.push({ to: p, days: 0, sea: { land: zone } });
-    if (depth < SEA_ZONES_MAX) for (const z of map.sea.next.get(zone) ?? []) out.push({ to: `~${z}~${depth + 1}`, days: map.sea.hopDays, sea: { sail: z } });
+    for (const z of map.sea.next.get(zone) ?? []) if (maySail(map, z, depth)) out.push({ to: `~${z}~${seaDepth(map, z, depth)}`, days: map.sea.hopDays, sea: { sail: z } });
     map.sea.steps.set(key, out);
     return out;
 }

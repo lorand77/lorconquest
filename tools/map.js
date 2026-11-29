@@ -329,7 +329,7 @@ const VICTORY = {}, EMPIRE = {};
 // "### Revenue" (Country, Share, Why): a country whose treasury saw only that share of its people's tax (RULES.md §2, Tax)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [];
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set();
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -406,6 +406,14 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         else if (OCEAN.has(z.name)) err(`The open ocean line ${r._line}: ${z.name} is listed twice`);
         else OCEAN.add(z.name);
     }
+    // "**Sail for the Indies:** CODE, CODE…" under The open ocean: the countries whose computer looks for wars across it (TODO.md #43);
+    // without the line, every one with a port on it does
+    const indies = doc.find((l) => /^\*\*Sail for the Indies:\*\*/.test(l));
+    for (const code of indies ? [...indies.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]) : []) {
+        if (!CN.has(code)) err(`The open ocean: no country ${code} to sail for the Indies`);
+        else INDIES.add(code);
+    }
+    if (INDIES.size && !OCEAN.size) err("The open ocean: countries sail for the Indies, but no sea zone is the open ocean");
     for (const r of sub("Fleets")) {
         const code = codesIn(r.Country ?? "")[0], ships = Number(r.Ships);
         if (!code) { err(`Fleets line ${r._line}: no country`); continue; }
@@ -417,12 +425,19 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         const codes = codesIn(r.Countries ?? ""), at = Number(r["Fight at"]);
         const without = (r.Without ?? "").split(",").map((x) => x.trim()).filter((x) => x && x !== "—");
         if (!codes.length) { err(`Arms line ${r._line}: no countries`); continue; }
-        if (!(at > 0 && at < 1)) { err(`Arms line ${r._line}: they fight at a share between 0 and 1, not '${r["Fight at"]}'`); continue; }
-        for (const w of without) if (!["cavalry", "cannons", "cogs"].includes(w)) err(`Arms line ${r._line}: '${w}' is none of cavalry, cannons, cogs`);
+        if (!(at > 0 && at <= 1)) { err(`Arms line ${r._line}: they fight at a share over 0 and at most 1, not '${r["Fight at"]}'`); continue; }
+        for (const w of without) if (!["swords", "pikes", "cavalry", "cannons", "cogs"].includes(w)) err(`Arms line ${r._line}: '${w}' is none of swords, pikes, cavalry, cannons, cogs`);
         for (const c of codes) { if (ARMS.has(c)) err(`Arms line ${r._line}: ${c} is listed twice`); ARMS.set(c, { arms: at, without }); }
     }
-    for (const r of sub("No immunity")) DYING.push(...codesIn(r.Countries ?? ""));
-    if (new Set(DYING).size !== DYING.length) err("No immunity: a country is listed twice");
+    // "### No immunity" (Countries, First two years, Then, Why): the shares of their people they lose each year (RULES.md §11)
+    const share = (t) => { const m = /^(\d+(?:\.\d+)?)%$/.exec((t ?? "").trim()); return m ? Number(m[1]) / 100 : NaN; };
+    for (const r of sub("No immunity")) {
+        const peoples = codesIn(r.Countries ?? ""), first = share(r["First two years"]), then = share(r.Then);
+        if (!peoples.length || !(first > 0 && first < 1) || !(then > 0 && then < 1)) { err(`No immunity line ${r._line}: countries, and shares a year like 15% and 3%`); continue; }
+        DYING.push({ peoples, first, then });
+    }
+    const dyingAll = DYING.flatMap((g) => g.peoples);
+    if (new Set(dyingAll).size !== dyingAll.length) err("No immunity: a country is listed twice");
     for (const r of sub("Revenue")) {
         const code = codesIn(r.Country ?? "")[0], share = Number(r.Share);
         if (!code) { err(`Revenue line ${r._line}: no country`); continue; }
@@ -1750,7 +1765,8 @@ const json = {
         const c = C.get(code);
         return { code, name: CN.get(code), capital: CAP.get(code), colour: COLOUR.get(code), settlements: c.ids, pop: c.pop, army: c.army, ships: c.ships, ...(c.navy ? { navy: c.navy } : {}), hre: c.hrestate,
             ...(CHARACTER.has(code) ? { character: CHARACTER.get(code) } : {}), ...(RELIGION.has(code) ? { religion: RELIGION.get(code) } : {}), ...(LEANS.has(code) ? { leans: true } : {}), ...(BULWARKS.has(code) ? { bulwark: true } : {}), ...(REVENUE.has(code) ? { revenue: REVENUE.get(code) } : {}),
-            ...(ARMS.has(code) ? { arms: ARMS.get(code).arms, without: ARMS.get(code).without } : {}) };
+            ...(ARMS.has(code) ? { arms: ARMS.get(code).arms, without: ARMS.get(code).without } : {}),
+            ...(INDIES.has(code) ? { indies: true } : {}) };
     }),
     settlements: SIDS.map((id) => {
         const s = S.get(id);
@@ -1770,7 +1786,7 @@ const json = {
     formables: FORMABLES,
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
-    victory: VICTORY, empire: EMPIRE, start: START, ...(DYING.length ? { dying: { peoples: [...DYING].sort() } } : {}),
+    victory: VICTORY, empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

@@ -25,7 +25,7 @@ const make = (tag, props = {}, ...children) => {
     return e;
 };
 
-const WEAPON_NAMES = { unarmed: "unarmed", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
+const WEAPON_NAMES = { unarmed: "unarmed", stone: "stone and obsidian", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
 const gameId = Number(new URLSearchParams(location.search).get("id"));
 // watching a game being played (?watch=1): no country, no orders — the map, the events and who is playing (socket.js, watch)
 const watching = new URLSearchParams(location.search).has("watch");

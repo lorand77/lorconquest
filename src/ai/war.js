@@ -6,7 +6,8 @@
 // Everything is read from the state, nothing is remembered: a restarted game plays on as before. An army's id is only
 // known once its split has been applied, so musters take two thinks (the second a tick after the first, see index.js).
 import { mayFight } from "../engine/battle.js";
-import { CREW_PER_CANNON, MERCENARY_DAYS, MERCENARY_PRICE, hireRoom, mercenaryCapOf, armyList, besiegedIn, economyOf, isFriend, isRebel, mercenariesOf, routeFor, situation, siegeDays, voyage, wallDefence } from "../engine/index.js";
+import { withoutImmunity } from "../engine/arms.js";
+import { CREW_PER_CANNON, MERCENARY_DAYS, MERCENARY_PRICE, hireRoom, mercenaryCapOf, armyList, besiegedIn, economyOf, isFriend, isRebel, mercenariesOf, routeFor, situation, siegeDays, voyage, wallDefence, lackedArms } from "../engine/index.js";
 import { WEAPONS, emptyMen } from "../engine/army.js";
 import { legKey } from "../engine/map.js";
 import { armyPower, enemiesOf, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
@@ -292,7 +293,9 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             if (days === undefined) continue;
             const sit = situation(game, key), raw = forcePower(sit.garrison), def = raw * wallsFactor(game, s, guns);
             // its people in thousands, and 10 for being one more settlement towards victory (as a town's people: diplomacy.js, TOWN_WORTH)
-            const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10) * (alliedOn(s) ? 1.5 : 1);
+            // and a treasure still with its first lords, for a newcomer (RULES.md §6): a 600,000 one worth 30 more
+            const gold = game.map.treasure.get(s.id) && game.map.startOwner.get(s.id) === s.owner && !withoutImmunity(game, code) ? game.map.treasure.get(s.id) / 20000 : 0;
+            const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10 + gold) * (alliedOn(s) ? 1.5 : 1);
             const danger = threat(days);
             if (ours < 1.1 * danger) continue;
             if (!sit.garrison.length) options.push({ key, score: value / (1 + days / 40), storm: false, open: !sit.relief.length, days });
@@ -334,7 +337,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
 
     // a core town nobody marches to the defence of: mercenaries, if they arrive before the enemy (a month), as many as make it hold
     // — what the money (above its reserve), the army cap, the world's companies for hire (index.js, market) and the town's room allow
-    if (!defend) {
+    if (!defend && !lackedArms(st, code).includes("steel")) {                  // (no company serves a people without steel: RULES.md §5)
         const c = st.countries[code], e = economyOf(game, code);
         const forHire = market ?? { left: st.mercenaries };
         let money = (cash ?? c.treasury) - reserveOf(e), room = mercenaryCapOf(game, code) - mercenariesOf(st, code) - c.hires.reduce((n, h) => n + h.n, 0) - hired;

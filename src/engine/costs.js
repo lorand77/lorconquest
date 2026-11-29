@@ -6,7 +6,7 @@ export const BUILDING_PRICE = { walls: 100000, library: 75000, workshop: 75000, 
 export const BUILDINGS = Object.keys(BUILDING_PRICE);
 
 // weapons bought by the thousand, into the reserve
-export const WEAPON_PRICE = { swords: 25000, pikes: 30000, cavalry: 60000, handCannons: 50000, arquebuses: 70000, muskets: 100000 };
+export const WEAPON_PRICE = { stone: 10000, swords: 25000, pikes: 30000, cavalry: 60000, handCannons: 50000, arquebuses: 70000, muskets: 100000 };
 export const CANNON_PRICE = 100000;          // per 100
 export const SHARPSHOOTER_PRICE = 15000;     // per 100
 export const PEOPLE_PRICE = 50000;           // per 1000
@@ -33,8 +33,10 @@ export const START_TECHS = ["swords", "pikes", "cavalry", "cannons", "cogs"];
 // what a country a scenario starts without arms (RULES.md §5, Arms) pays to learn each, × 1M × x, from a country that has it; steel
 // is no one else's tech, only what everyone else fights with
 export const LEARNT_ARMS = { steel: 1, cavalry: 1, cannons: 1.5, cogs: 1 };
-// the Great Dying (RULES.md §11): the share of their people the towns of a people without immunity lose each year, and for how long
-export const DYING_SHARE = 0.04, DYING_YEARS = 30;
+// stone, the weapon of a people without steel: no tech of its own, theirs from the start (state.js)
+// the Great Dying (RULES.md §11): how long it lasts, and how many of its first years strike hardest — the shares each year are the
+// scenario's, by people (SCENARIO.md, No immunity)
+export const DYING_YEARS = 30, DYING_FIRST_YEARS = 2;
 
 // growth: the share of the people's growth a settlement keeps (the young men under arms raise no families); unrest: added to the
 // yearly chance of peasants rising (RULES.md §9) — what makes the two harshest laws a measure for a war, not a way of life

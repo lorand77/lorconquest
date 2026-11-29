@@ -15,7 +15,7 @@
 // a fifth of its men to hold it, bands in one place become one, and a band with nothing to attack joins the largest. It uses no
 // dice, so it needs no logging and replays exactly.
 
-import { dyingYear } from "./arms.js";
+import { dyingYear, meleeOf } from "./arms.js";
 import { WEAPONS, emptyMen, menOf, militaryPower } from "./army.js";
 import { inheritCooldowns, mayFight } from "./battle.js";
 import { YEAR_DAYS } from "./calendar.js";
@@ -68,7 +68,7 @@ export function uprising(game, code, events) {
         st.wars.sort();
     }
     const men = emptyMen();
-    men.swords = n;
+    men[meleeOf(c)] = n;
     const army = joined ? joinArmy(st, rebel, String(home.id), { men }) : newArmy(st, rebel, String(home.id), men);
     events.push({ type: "uprising", day: st.day, country: code, rebels: rebel, army: army.id, men: n, at: home.id, ...(joined ? { joined: true } : {}) });
     settle(game, String(home.id), events);
@@ -91,11 +91,11 @@ export function religiousUprising(game, code, events) {
             st.wars.sort();
         }
         for (const s of places.filter((x) => x.faith === faith)) {
-            const men = emptyMen();
-            men.swords = Math.round(0.03 * s.pop);
-            if (!men.swords) continue;
+            const men = emptyMen(), w = meleeOf(c);
+            men[w] = Math.round(0.03 * s.pop);
+            if (!men[w]) continue;
             const army = joinArmy(st, rebel, String(s.id), { men });
-            events.push({ type: "uprising", day: st.day, country: code, rebels: rebel, army: army.id, men: men.swords, at: s.id, faith, ...(band ? { joined: true } : {}) });
+            events.push({ type: "uprising", day: st.day, country: code, rebels: rebel, army: army.id, men: men[w], at: s.id, faith, ...(band ? { joined: true } : {}) });
             settle(game, String(s.id), events);
         }
     }
@@ -197,7 +197,7 @@ export function rebelRecruits(game) {
             if (n <= 0) continue;
             raised[s.id] = (raised[s.id] ?? 0) + n;
             const men = emptyMen();
-            men.swords = n;
+            men[meleeOf(st.countries[rebel.of])] = n;
             joinArmy(st, code, String(s.id), { men });
         }
         const c = st.countries[rebel.of];
@@ -210,7 +210,7 @@ export function rebelRecruits(game) {
         }
         const n = Math.floor(FEED * chance * popOf(st, rebel.of));
         const largest = armyList(st).filter((a) => a.owner === code).sort((x, y) => menOf(y) - menOf(x) || x.id - y.id)[0];
-        if (n > 0 && largest) largest.men.swords += n;
+        if (n > 0 && largest) largest.men[meleeOf(c)] += n;
     }
 }
 

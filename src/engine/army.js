@@ -1,8 +1,9 @@
 // What an army is made of and what it is worth (RULES.md §3, §5): men by weapon, cannons and their crews, the
 // power formula with its weapon rules, and losses as whole men. Pure arithmetic on army objects.
 
-export const WEAPONS = ["unarmed", "swords", "pikes", "cavalry", "handCannons", "arquebuses", "muskets"];
-export const MULTIPLIER = { unarmed: 0, swords: 1, pikes: 1.2, cavalry: 1.4, handCannons: 1.3, arquebuses: 1.6, muskets: 2 };
+// stone: obsidian blades, bronze maces, slings and clubs — the arms of a people a scenario starts without steel (RULES.md §5, Arms)
+export const WEAPONS = ["unarmed", "stone", "swords", "pikes", "cavalry", "handCannons", "arquebuses", "muskets"];
+export const MULTIPLIER = { unarmed: 0, stone: 0.5, swords: 1, pikes: 1.2, cavalry: 1.4, handCannons: 1.3, arquebuses: 1.6, muskets: 2 };
 export const CREW_PER_CANNON = 10;
 
 export function emptyMen() {
@@ -44,7 +45,7 @@ export const stopsCavalry = (men) => armedOf(men) > 0 && (men.pikes * 3 >= armed
 // a side's power before the dice and any defence bonus; `cavalry` is 1.4, or 1 where cavalry has no bonus
 export function power({ men, cannons }, cavalry) {
     const shot = pikeAndShot(men) ? 1.2 : 1;
-    return men.swords * MULTIPLIER.swords + men.pikes * MULTIPLIER.pikes + men.cavalry * cavalry
+    return men.stone * MULTIPLIER.stone + men.swords * MULTIPLIER.swords + men.pikes * MULTIPLIER.pikes + men.cavalry * cavalry
         + (men.handCannons * MULTIPLIER.handCannons + men.arquebuses * MULTIPLIER.arquebuses + men.muskets * MULTIPLIER.muskets) * shot
         + cannons * 13 * 1.2;
 }

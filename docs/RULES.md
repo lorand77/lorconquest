@@ -180,7 +180,7 @@ Bank interest is **money only** — it never goes to research (§4).
 
 Interest is added to the deposit each month, so it compounds.
 
-**Loans.** Bankers lend to princes at war. You may borrow in chunks of **0.05M**, as long as your
+**Loans.** Bankers lend to princes — not to a people without steel (§5, Arms), nor keep its money. You may borrow in chunks of **0.05M**, as long as your
 total loans stay within **2 years of your settlement money**. The money goes straight to your
 treasury; it is never income, so it never goes to research (§4). You pay **8% a year** on what you
 owe, charged monthly as part of money per year, and may repay any amount in chunks of 0.05M at
@@ -250,6 +250,7 @@ country's lowest-numbered port.
 | **Star fort** | 0.25M | Trace italienne (x2.5MR, from 1520) | Built over Walls: ×2.2 defence, cannons wear it half as fast; sieges 2.5 times as long (§5, §6) |
 | **1000 soldiers** | **free** | — | Men only — weapons bought separately · trained in 3–6 months, a tenth of a settlement's people at once, a capital's fifth (§8) |
 | **1000 mercenaries** | 0.05M | — | Hired, not raised — come with pikes · arrive in 1 month · 15 upkeep each (§8) |
+| **Stone** (1000) | 0.01M | a people without steel (§5, Arms) | ×0.5 · obsidian blades, bronze maces, slings and clubs |
 | **Swords** (1000) | 0.025M | unlocked | ×1 |
 | **Pikes** (1000) | 0.03M | unlocked | ×1.2 · makes guns stronger in pike and shot (§5) |
 | **Cavalry** (1000) | 0.06M | unlocked | ×1.4 · horses, armour and lances · field battles only (§5) |
@@ -322,7 +323,8 @@ your investable money from the treasury to research; each 10% below moves it the
 
 Money and R are **separate pools**. R builds up every year. **You choose which tech to
 research**, one at a time; it unlocks the moment your R covers its full cost, which is taken from
-your R. **Unspent R banks** — with no tech chosen, it simply builds up. The flat x10K comes whatever the slider says, and bank
+your R. **Unspent R banks** — with no tech chosen, it simply builds up (but not for a people without steel with nothing it may
+learn yet: §5, Arms). The flat x10K comes whatever the slider says, and bank
 interest always goes to the treasury. When your money per year is zero or less there is nothing
 to invest: the slider does nothing — the treasury takes the loss and you research only the flat
 x10K.
@@ -347,7 +349,7 @@ while one is being researched replaces it; the R already in store stays.
 ```
 power = (men + cannons × 13) × (2d6 + 4)
         ×2 for musketeers · ×1.6 for arquebusiers · ×1.4 for cavalry · ×1.3 for hand gunners
-        ×1.2 for pikemen · ×1.2 for the cannons
+        ×1.2 for pikemen · ×1.2 for the cannons · ×0.5 for men with stone
 ```
 
 - Cannon crew are **not** counted in `men`.
@@ -459,12 +461,18 @@ crossing (capped at a quarter of the army), and storming it means facing 2,500 p
 625 musketeers holding the same pass, or 1,250 in the open.
 
 **Arms.** A scenario may name peoples who fight without the arms of the rest (its SCENARIO.md, *Arms*) — the Americas of 1440,
-with obsidian, bronze and cotton armour, and neither horses nor gunpowder nor ships for the open sea. Such a country's men fight at
-the **share** the scenario gives — in every battle, storm and sortie, and on paper (its military power, §10) — until it has learnt
-**steel**; and it starts without the arms named there of **horses** (no cavalry), **cannons** and **cogs** (no ships). Each of these,
-steel first or not, is **learnt** like a technology (§4): steel and horses 1M R, cannons 1.5M, cogs 1M (× x) — but only while it
-**borders by land, or is at war with,** a country that already has it, and before any other technology. Once it has learnt them
-all, it researches like anyone. A side of several countries fights at the share of each army's country, weighed by its men.
+with obsidian, bronze and cotton armour, and neither horses nor gunpowder nor ships for the open sea. Their men carry **stone**
+(×0.5 a man, §3), the weapon only they may buy; their garrisons start with it; and they fight at the **share** the scenario gives
+besides — in every battle, storm and sortie, and on paper (its military power, §10) — until they have learnt **steel**. They start
+without the arms named there of **swords**, **pikes**, **horses** (no cavalry), **cannons** and **cogs** (no ships). **Swords and pikes
+come with steel**, but the men keep their stone until re-armed (§8), at the usual prices. Steel and each of the rest are **learnt**
+like a technology (§4): steel and horses 1M R, cannons 1.5M, cogs 1M (× x) — but only while it **borders by land** a country that
+already has it (a war declared from across the sea teaches nothing), and before any other technology. Steel, cannons and cogs are learnt only from the **Old
+World** — a country the scenario gives no share, not another people without them, nor one that has learnt them since; horses from
+anyone who has them, as they spread across the Plains. While it has nothing it may learn yet, its research **banks nothing** (§4)
+and its slider moves no money either way, as if at 50%: it cannot save for the day the newcomers come. Once it has learnt them all, it researches like anyone. **No company of mercenaries
+serves it** (§8), **no banker lends to it or keeps its money** (§2), and **no people are bought for it** (§3) before it has steel; its rebels rise with stone (§11). A
+side of several countries fights at the share of each army's country, weighed by its men.
 
 ---
 
@@ -510,7 +518,8 @@ besieger. The garrison is **disbanded on the spot**: its men come home as civili
 **Treasure.** A scenario may give settlements a **treasure** — the gold of Tenochtitlan or Cusco — in its SCENARIO.md (*Treasure*).
 Whoever takes such a settlement **by force** (stormed, besieged or found undefended) from the country that held it at the start of
 the game gets the treasure into its treasury at once. It is paid each time those first lords lose the town by force, and never when
-it is taken from anyone else, given in a peace (§10), or taken by rebels (§11). The same table may make a settlement a **silver mine**
+it is taken from anyone else, given in a peace (§10), or taken by rebels (§11) — nor by one of the land's own peoples, those the
+scenario lists without immunity (§11, The Great Dying): it is the newcomers' prize. The same table may make a settlement a **silver mine**
 — Potosí from 1545, Zacatecas from 1548: from 1 January of the year it opened, its holder earns its yield a year on top of the town's
 tax, whoever that is. The yield is the mine's own: no law's penalty (§9), harvest or blockade changes it, and a subject's tribute is
 counted on it as on the rest of its money.
@@ -606,7 +615,8 @@ Otherwise they are men like any other: they fight, count toward supply and milit
 be re-equipped with your weapons (their pikes go to your reserve). **Dismissing** them is instant —
 they leave, and the weapons they carry go to your reserve. **Unpaid mercenaries desert:** at the
 start of every month your treasury is below zero, **10%** of your mercenaries leave, taking their
-weapons with them.
+weapons with them. A people a scenario starts without steel hires none until it has learnt it (§5, Arms): no company,
+and no pikes with it.
 
 **Mercenaries for hire.** The companies are not endless. The whole world has **1% of its people** in companies for hire until
 1490, rising evenly to **2%** by 1600, as the Landsknechts came and war grew. Those in service — in an army, or on their way —
@@ -714,8 +724,13 @@ to — never a neutral's. It lands whoever holds the port when it arrives, as an
 
 **The open ocean.** A scenario may mark sea zones as the **open ocean** (its SCENARIO.md, *The open ocean*: the Atlantic between the
 Old World and the New on a world map). **No ship sails into one before 1492**, nor does an army cross one by sea lane — and from
-**1 January 1492** only a country that has researched **carracks** may (§5). Its peace terms never reach land on the far side of
-it (§10, the reach of a peace). A map without such zones has none of this.
+**1 January 1492** only a country that has researched **carracks** may (§4), and only with **carracks and better**: a fleet
+with cogs in it does not sail into the ocean (split them off), and an army crossing it by sea lane needs its 10 × x ships at each end
+to be carracks or better. Coasts are not the ocean: cogs follow Africa's shore, or the Americas', as anywhere else.
+**Across** the ocean a sea lane reaches further: up to three zones to its edge, the ocean's own zones not counted, and up to three
+beyond it — from London (the North Sea, the Channel, the North Atlantic) to the Caribbean (the Western North Atlantic, the Sargasso
+Sea, the Caribbean). It takes 2 months for every zone of the way, the ocean's too. Its peace terms never reach land on the far side
+of it (§10, the reach of a peace). A map without such zones has none of this.
 
 **Landing.** On the day it lands an army fights at **×0.75** — storming, in the field, or attacked in a sortie — unless a fleet of
 its own side is blockading that port (§7): the blockade has cut the port off and covers the landing. A side with landed and other
@@ -1284,7 +1299,7 @@ country's own rebels; the two are separate bands, each joining only its own kind
   law's part go to the tax rebels, the faith's to the rebels of each faith, by their share of the country's people of another
   faith. Lowering the tax, or changing the law, dries them up; land of another faith made core stops feeding its faithful.
 
-The unrest's recruits join the largest band. All are armed with swords and are the country's people like the first rebels (below).
+The unrest's recruits join the largest band. All are armed with swords (stone, among a people without steel: §5, Arms) and are the country's people like the first rebels (below).
 
 Rebels take no orders and make no peace. They are fed by their own people, but still sicken in a siege. If
 the country has lost its capital, they rise outside its largest settlement. The uprising is over when the
@@ -1317,7 +1332,9 @@ your civilians again. The uprising is crushed when it has no army left; any sett
 holds is then undefended and yours to walk back into (§6).
 
 **The Great Dying.** A scenario may name peoples **without immunity** to the Old World's diseases (its SCENARIO.md, *No
-immunity*). The first time any other country takes one of their towns — by force or in a peace, not their own rebels — smallpox
-has come: from the next 1 January, for **30 years**, every town those peoples held at the start loses **4% of its people** each
-1 January, whoever holds it then — with their growth, about 60% of them in all. It happens once in a game, and takes no dice.
+immunity*), and for each the share of its people it loses a year: one for the **first two years**, one after. The first time any other
+country's army **reaches one of their towns** — or takes one, by force or in a peace; not their own rebels — the disease has come:
+from the next 1 January, for **30 years**, every town those peoples held at the start loses its people's share each 1 January,
+whoever holds it then — the first share twice, then the other — and **every army of those peoples**, wherever it stands, loses the
+same share of its men: the soldiers died with the rest. It happens once in a game, and takes no dice.
 

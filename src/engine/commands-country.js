@@ -35,7 +35,9 @@ const LOT = (weapon) => (weapon === "cannons" ? 100 : 1000);
 const PRICE = (weapon) => (weapon === "cannons" ? CANNON_PRICE : WEAPON_PRICE[weapon]);
 const unlocked = (c, tech) => c.techs.includes(tech);
 // the men who become a cannon's crew, the least use in battle first
-const CREW_FROM = ["unarmed", "swords", "pikes", "handCannons", "cavalry", "arquebuses", "muskets"];
+// a people without steel (RULES.md §2, Loans; §5, Arms): no Genoese or Fugger has reached it yet
+const NO_BANKERS = "no banker lends to, or keeps money for, a people without steel: learn it first";
+const CREW_FROM = ["unarmed", "stone", "swords", "pikes", "handCannons", "cavalry", "arquebuses", "muskets"];
 
 export const countryCommands = {
     setTax(game, cmd) {
@@ -67,7 +69,7 @@ export const countryCommands = {
         const c = mine(game, cmd), tech = cmd.tech, lacked = lackedArms(game.state, c.code);
         // a people without the arms of the rest learns them first, each from a country that has it (RULES.md §5, Arms)
         if (lacked.includes(tech)) {
-            if (!learnableArms(game, c.code).includes(tech)) return refuse(`${tech} is learnt from those who have it: border one, or be at war with one`);
+            if (!learnableArms(game, c.code).includes(tech)) return refuse(`${tech} is learnt from those who have it: border one by land`);
             c.target = tech;
             const events = [];
             unlockTech(game, c.code, events);
@@ -116,6 +118,7 @@ export const countryCommands = {
 
     deposit(game, cmd) {
         const c = mine(game, cmd), a = cmd.amount;
+        if (lackedArms(game.state, c.code).includes("steel")) return refuse(NO_BANKERS);
         if (typeof a !== "number" || !(a > 0) || !Number.isFinite(a)) return refuse("deposit a positive amount");
         const why = afford(c, a);
         if (why) return refuse(why);
@@ -137,6 +140,7 @@ export const countryCommands = {
         const c = mine(game, cmd), st = game.state;
         if (!positive(cmd.chunks)) return refuse("borrow a whole number of chunks of 0.05M");
         if (st.day < c.noBorrowUntil) return refuse(`no banker will lend to you until ${longDate(c.noBorrowUntil)}`);
+        if (lackedArms(st, c.code).includes("steel")) return refuse(NO_BANKERS);
         const e = economyOf(game, c.code), amount = cmd.chunks * LOAN_CHUNK;
         if (c.loans + amount > e.loanLimit) return refuse(`loans may total 2 years of settlement money: ${money(e.loanLimit)}; you owe ${money(c.loans)}`);
         c.loans += amount;
@@ -223,6 +227,7 @@ export const countryCommands = {
     buyPeople(game, cmd) {
         const c = mine(game, cmd), owned = ownedBy(game.state, c.code);
         if (!positive(cmd.lots)) return refuse("buy a whole number of lots of 1000 people");
+        if (lackedArms(game.state, c.code).includes("steel")) return refuse("no settlers come to a people without steel: learn it first");
         const total = owned.reduce((n, s) => n + s.pop, 0);
         if (!total) return refuse("you have no settlements");
         const why = afford(c, cmd.lots * PEOPLE_PRICE);
@@ -309,6 +314,8 @@ export const countryCommands = {
         const { s, error } = ownSettlement(game, cmd);
         if (error) return refuse(error);
         if (!isCore(st, s, c.code)) return refuse(`${s.id} is not core`);
+        // a people without steel (RULES.md §5, Arms): no company serves it till it has learnt it
+        if (lackedArms(st, c.code).includes("steel")) return refuse("no company of mercenaries serves a people without steel: learn it first");
         const n = cmd.lots * 1000, hiring = c.hires.reduce((x, h) => x + h.n, 0);
         if (mercenariesOf(st, c.code) + hiring + n > mercenaryCapOf(game, c.code)) return refuse(st.empire?.emperor === c.code
             ? "you may hire at most as many mercenaries as your army cap and Imperial Authority's share of the German states'" : "you may hire at most as many mercenaries as your army cap");

@@ -13,7 +13,8 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { dice, enemiesOf, hash, leaderFor, ownSettlements, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { dice, enemiesOf, farLand, hash, leaderFor, oceanPorts, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { oceanOpen } from "../engine/naval.js";
 import { crownOrders, promiseOrders } from "./empire.js";
 import { faithOpinion } from "../engine/religion.js";
 
@@ -72,8 +73,10 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
         if (closing || (!terms.take.length && !terms.makeSubject)) return age >= 2 * YEAR_DAYS && !closing ? terms : null;
         return terms;
     }
-    // even: a plain peace after two years — at once for a first holding its lead in the endgame
-    if (score >= 0) return age >= (fl.defending ? 0 : 2 * YEAR_DAYS) ? { take: [], give: [], money: 0 } : null;
+    // even: a plain peace after two years — at once for a first holding its lead in the endgame; a war it began across the open
+    // ocean (overseasOf) only after ten, the crossing itself taking years
+    const across = info.attacker === code && overseasOf(game, code).includes(foe);
+    if (score >= 0) return age >= (fl.defending ? 0 : (across ? 10 : 2) * YEAR_DAYS) ? { take: [], give: [], money: 0 } : null;
     if (age < YEAR_DAYS || (mine > 0.7 * theirs && age < 3 * YEAR_DAYS)) return null;
     // losing: money first, then the settlements it can best spare
     const terms = { take: [], give: [], money: 0, makeSubject: null, becomeSubject: null, release: [] };
@@ -121,18 +124,53 @@ function spur(game, code, t, fl) {
     return { odds: (1 - 0.25 * restlessOf(game, code)) * (fl.character === "zealot" && regard <= -20 ? 0.85 : 1), worth: 1 + Math.max(0, -regard) / 50 };
 }
 
-// a neighbour worth attacking: weak enough, with nothing binding us to it, giving the most land next to ours
+// across the open ocean (RULES.md §8; TODO.md #43): once its ships may sail it, a country with ports on it that sails for the Indies
+// (util.js, sailsForIndies) looks at the far side
+// too — every country there with a port a voyage of its reaches
+function overseasOf(game, code) {
+    if (!oceanOpen(game, code) || !sailsForIndies(game, code)) return [];
+    const map = game.map, st = game.state;
+    // every country there a landing reaches: one with a port in the far side's seas — an inland empire only once it borders land of ours
+    // over there (a neighbour: bestTarget), as Cortés marched from Veracruz and Pizarro from Tumbes
+    const far = new Set(oceanPorts(game, code).flatMap((s) => [...overseasZones(map, map.nodes.get(String(s.id)).zone).keys()]));
+    if (!far.size) return [];
+    const out = new Set();
+    for (const s of Object.values(st.settlements)) {
+        const z = map.nodes.get(String(s.id)).zone;
+        if (z && far.has(z) && s.owner !== code && !st.countries[s.owner]?.rebel) out.add(s.owner);
+    }
+    return [...out].sort();
+}
+// the countries on the far side's land (util.js, farLand), for a country that sails for the Indies once it may
+function farSideOf(game, code) {
+    if (!oceanOpen(game, code) || !sailsForIndies(game, code)) return new Set();
+    const map = game.map, st = game.state;
+    return new Set(oceanPorts(game, code).flatMap((s) => [...farLand(map, map.nodes.get(String(s.id)).zone)]).map((id) => st.settlements[id].owner));
+}
+// the riches that draw the newcomers (RULES.md §6, Treasure), counted as people: a treasure still with its first lords, a silver mine
+const OVERSEAS = 1.5;
+function riches(game, t) {
+    const map = game.map;
+    return ownSettlements(game.state, t).reduce((n, s) => n + (map.treasure.get(s.id) && map.startOwner.get(s.id) === t ? map.treasure.get(s.id) / 5 : 0)
+        + (map.silver.get(s.id)?.money ?? 0) / 2, 0);
+}
+
+// a neighbour worth attacking: weak enough, with nothing binding us to it, giving the most land next to ours — or, across the open
+// ocean, a country of the far side: all its land, and its riches, worth half again (OVERSEAS)
 export function bestTarget(game, code, fl) {
     const st = game.state, own = new Set(ownSettlements(st, code).map((s) => String(s.id))), rivals = rivalsOf(game, code);
     // the leader (util.js, leaderFor) is worth twice as much, and fought at worse odds: everyone must stop it winning. A first
     // holding its lead in the endgame fights only at overwhelming odds
     const leader = leaderFor(game, code, fl);
     let best = null;
-    for (const t of neighboursOf(game, code)) {
+    const near = neighboursOf(game, code), far = overseasOf(game, code).filter((t) => !near.includes(t)), farSide = farSideOf(game, code);
+    for (const t of [...near, ...far]) {
         if (!st.countries[t] || bound(st, code, t)) continue;
         const { ours, theirs } = sideOf(game, code, t), s = spur(game, code, t, fl);
         if (ours < (fl.defending ? 3 : (t === leader ? 1.1 - 0.3 * fl.aggression : 1.5 - 0.4 * fl.aggression) * s.odds) * Math.max(theirs, 1)) continue;
-        const gain = ownSettlements(st, t).filter((s) => game.map.adj.get(String(s.id)).some((e) => own.has(e.to))).reduce((n, s) => n + worth(s), 0);
+        // (a neighbour on the far side's land — an empire next to our ports there — brings its riches too)
+        const gain = near.includes(t) ? ownSettlements(st, t).filter((s) => game.map.adj.get(String(s.id)).some((e) => own.has(e.to))).reduce((n, s) => n + worth(s), 0) + (farSide.has(t) ? OVERSEAS * riches(game, t) : 0)
+            : OVERSEAS * (ownSettlements(st, t).reduce((n, s) => n + worth(s), 0) + riches(game, t));
         // how much weaker it is counts up to three times: past that, every target is crushed alike, and the land and the grudge decide
         const score = gain * (ours / Math.max(theirs, 1)) * (rivals.has(t) ? 1.5 : 1) * (t === leader ? 2 : 1) * s.worth;
         if (gain > 0 && (!best || score > best.score || (score === best.score && t < best.target))) best = { target: t, score };

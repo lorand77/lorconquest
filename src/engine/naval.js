@@ -8,7 +8,8 @@
 import { shareOut } from "./army.js";
 import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
 import { MONTH, dayOf } from "./calendar.js";
-import { CREW_PER_SHIP, SEA_ZONES_MAX, SHIPS, SHIP_POWER } from "./costs.js";
+import { CREW_PER_SHIP, SHIPS, SHIP_POWER } from "./costs.js";
+import { maySail, seaDepth } from "./map.js";
 import { battleRoll } from "./random.js";
 import { atWar, fleetList, fleetsOf, killPeople } from "./state.js";
 
@@ -22,8 +23,10 @@ export const atSea = (f) => !f.port && !f.moving;
 // ship crew at sea, for upkeep, civilians and the navy cap
 export const crewAtSea = (state, country) => sum(fleetsOf(state, country).filter((f) => !f.port), (f) => shipCount(f) * CREW_PER_SHIP);
 
-// the country's ships in a sea zone, at sea or in its ports, not counting fleets on their way
-export const shipsIn = (state, country, zone) => sum(fleetsOf(state, country).filter((f) => f.zone === zone && !f.moving), shipCount);
+// the country's ships in a sea zone, at sea or in its ports, not counting fleets on their way; `oceanGoing`: only those that may
+// cross the open ocean (RULES.md §8: carracks and better, not cogs)
+export const shipsIn = (state, country, zone, oceanGoing = false) =>
+    sum(fleetsOf(state, country).filter((f) => f.zone === zone && !f.moving), (f) => shipCount(f) - (oceanGoing ? f.ships.cogs : 0));
 
 export const sailDays = (game) => Math.round(game.map.scenario.fleetHopMonths * MONTH);
 
@@ -38,19 +41,22 @@ export function blockaded(game) {
     return out;
 }
 
-// armies may cross a strait if their country has at least 10 × x ships in its zone (RULES.md §8)
-export const crossable = (game, country, zone) => shipsIn(game.state, country, zone) >= game.map.scenario.straitShips;
+// armies may cross a strait if their country has at least 10 × x ships in its zone (RULES.md §8) — ocean-going ones for a voyage
+// across the open ocean
+export const crossable = (game, country, zone, oceanGoing = false) => shipsIn(game.state, country, zone, oceanGoing) >= game.map.scenario.straitShips;
 
 // is an enemy fleet at sea in the zone — not in one of its ports, nor on its way somewhere (RULES.md §8): then the zone is not
 // the country's to cross, however many ships it has there
 export const contested = (state, country, zone) => fleetList(state).some((f) => f.zone === zone && atSea(f) && atWar(state, country, f.owner));
 // the open ocean (RULES.md §8, The open ocean): the zones a scenario marks so — the Atlantic between the Old World and the New on a
-// world map — no fleet sails into, nor army crosses by sea lane, before 1492; from then, a country that has researched carracks may
+// world map — no fleet sails into, nor army crosses by sea lane, before 1492; from then, a country that has researched carracks may,
+// with carracks and better: a fleet with cogs in it stays out
 export const OCEAN_FROM = dayOf(1492, 1, 1);
 export const isOcean = (map, zone) => Boolean(map.zones.get(zone)?.ocean);
 export const oceanOpen = (game, country) => game.state.day >= OCEAN_FROM && Boolean(game.state.countries[country]?.techs.includes("carracks"));
-// may the country's ships enter the zone: any but the open ocean, and that once it is open to them
-export const mayEnter = (game, country, zone) => !isOcean(game.map, zone) || oceanOpen(game, country);
+// may the country's ships enter the zone — `fleet` given, that fleet: any but the open ocean, and that once it is open to them, and
+// then not a fleet with cogs
+export const mayEnter = (game, country, zone, fleet = null) => !isOcean(game.map, zone) || (oceanOpen(game, country) && !(fleet?.ships.cogs > 0));
 // may an army of the country set out across a strait in the zone: enough ships of its own there, and no enemy's
 export const straitClear = (game, country, zone) => crossable(game, country, zone) && !contested(game.state, country, zone);
 
@@ -176,34 +182,46 @@ export function navalDay(game, events) {
 // through, the first and the last its own to cross (straitClear), none between with an enemy fleet at sea — the fewest, up to
 // SEA_ZONES_MAX, the first by id among equals. `clear` false: the way whatever the fleets (for the reach of a peace, the screen).
 // Null if there is none.
+// Across the open ocean (map.js, seaDepth), up to SEA_ZONES_MAX to its edge and as many beyond: a zone is worth visiting again only
+// at a lower depth, so that off the ocean the search is the plain one, ring by ring.
 export function voyage(game, country, from, to, clear = true) {
     const map = game.map, a = map.nodes.get(from)?.zone, b = map.nodes.get(to)?.zone;
     if (!a || !b) return null;
     if (clear && (!straitClear(game, country, a) || !straitClear(game, country, b))) return null;
-    const prev = new Map([[a, null]]);
-    for (let ring = [a], depth = 1; ring.length && depth <= SEA_ZONES_MAX; depth++) {
-        if (prev.has(b)) break;
+    const start = `${a}~1`, prev = new Map([[start, null]]), best = new Map([[a, 1]]);
+    let found = a === b ? start : null;
+    for (let ring = [[a, 1]]; ring.length && !found;) {
         const next = [];
-        for (const z of ring) for (const y of map.sea.next.get(z) ?? []) {
-            if (prev.has(y) || (clear && y !== b && contested(game.state, country, y)) || !mayEnter(game, country, y)) continue;
-            prev.set(y, z);
-            next.push(y);
+        for (const [z, depth] of ring) for (const y of map.sea.next.get(z) ?? []) {
+            if (!maySail(map, y, depth)) continue;
+            const d = seaDepth(map, y, depth);
+            if ((best.has(y) && best.get(y) <= d) || (clear && y !== b && contested(game.state, country, y)) || !mayEnter(game, country, y)) continue;
+            best.set(y, d);
+            prev.set(`${y}~${d}`, `${z}~${depth}`);
+            next.push([y, d]);
+            if (y === b && !found) found = `${y}~${d}`;
         }
         ring = next;
     }
-    if (!prev.has(b)) return null;
+    if (!found) return null;
     const zones = [];
-    for (let z = b; z !== null; z = prev.get(z)) zones.unshift(z);
-    return zones.length <= SEA_ZONES_MAX ? zones : null;
+    for (let k = found; k !== null; k = prev.get(k)) zones.unshift(k.slice(0, k.lastIndexOf("~")));
+    return zones;
 }
+
+// does a voyage cross the open ocean
+export const oceanic = (game, zones) => zones.some((z) => isOcean(game.map, z));
 
 // an army is about to set out by sea lane (RULES.md §8): the ships at both ends, no enemy fleet at sea on the way. Returns the
 // zones of its voyage, or null with the reason in `events`
 export function crossSea(game, army, from, to, events) {
     const st = game.state, owner = army.owner, map = game.map;
     const fail = (zone, why) => { events.push({ type: "crossFailed", day: st.day, army: army.id, owner, zone, why }); return null; };
+    // across the open ocean, the ships at both ends must be ones that sail it (carracks and better)
+    const way = voyage(game, owner, from, to, false), deep = Boolean(way && oceanic(game, way));
     for (const zone of new Set([map.nodes.get(from).zone, map.nodes.get(to).zone])) {
         if (!crossable(game, owner, zone)) return fail(zone, "too few ships");
+        if (deep && !crossable(game, owner, zone, true)) return fail(zone, "too few ships that sail the open ocean: carracks and better");
         if (contested(st, owner, zone)) return fail(zone, "an enemy fleet is at sea in the zone");
     }
     return voyage(game, owner, from, to) ?? fail(map.nodes.get(to).zone, "an enemy fleet is at sea on the way");

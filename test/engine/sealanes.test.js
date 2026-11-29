@@ -6,7 +6,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { fight } from "../../src/engine/battle.js";
 import { outOfReach } from "../../src/engine/diplomacy.js";
-import { routeFor, withinDemandReach } from "../../src/engine/index.js";
+import { OCEAN_FROM, routeFor, withinDemandReach } from "../../src/engine/index.js";
+import { crossSea, voyage } from "../../src/engine/naval.js";
 import { tinyGame, setArmy, runTo, order, giveFleet } from "../helpers/tiny.js";
 
 const cmd = (country, type, rest = {}) => ({ type, country, ...rest });
@@ -84,8 +85,41 @@ test("the open ocean: no ship sails into it before 1492, nor army crosses it by 
     // 1492, but no carracks: still closed
     st.day = OCEAN_FROM;
     assert.match(refused(game, cmd("AAA", "sail", { fleet: north.id, zone: "south" })), /the open ocean/);
-    // with carracks: open — the sea lane too
+    // with carracks: open — to carracks and better; cogs keep to the coasts
     st.countries.AAA.techs.push("carracks");
+    assert.match(refused(game, cmd("AAA", "sail", { fleet: north.id, zone: "south" })), /cogs do not sail it/);
+    const deep = giveFleet(game, "AAA", { carracks: 10 }, null, "north");
+    assert.equal(game.command(cmd("AAA", "sail", { fleet: deep.id, zone: "south" })).ok, true);
+    // an army's sea lane across it: found, but it sets out only with carracks or better at both ends
     assert.deepEqual(routeFor(game, army, "4").path, ["4"]);
-    assert.equal(game.command(cmd("AAA", "sail", { fleet: north.id, zone: "south" })).ok, true);
+    let events = [];
+    assert.equal(crossSea(game, army, "1", "4", events), null);
+    assert.match(events[0].why, /too few ships that sail the open ocean/);
+    giveFleet(game, "AAA", { carracks: 10 }, null, "south");
+    deep.moving = null; deep.zone = "north";                                    // (back home: its ten in the North again)
+    events = [];
+    assert.deepEqual(crossSea(game, army, "1", "4", events), ["north", "south"]);
+});
+
+test("across the open ocean a sea lane reaches three zones to its edge and three beyond, the ocean's own not counted", () => {
+    // the North and the South pulled apart: North – W1 – W2 – the ocean – E1 – E2 – South
+    const chain = (ocean, extra = false) => tinyGame(1, (sc) => {
+        const ids = ["north", "w1", "w2", "oc", "e1", "e2", ...(extra ? ["e3"] : []), "south"];
+        const zone = (id) => sc.seaZones.find((z) => z.id === id) ?? (sc.seaZones.push({ id, name: id, label: { x: 0, y: 0 }, ports: [], straits: [], next: [] }), sc.seaZones.at(-1));
+        ids.forEach((id, i) => { zone(id).next = [ids[i - 1], ids[i + 1]].filter(Boolean); });
+        zone("oc").ocean = ocean;
+    });
+    for (const [game, way] of [[chain(true), ["north", "w1", "w2", "oc", "e1", "e2", "south"]], [chain(false), null], [chain(true, true), null]]) {
+        game.state.day = OCEAN_FROM;
+        game.state.countries.AAA.techs.push("carracks");
+        assert.deepEqual(voyage(game, "AAA", "1", "4", false), way);
+    }
+    const game = chain(true), st = game.state, army = st.armies[1];
+    st.day = OCEAN_FROM;
+    st.countries.AAA.techs.push("carracks");
+    order(game, cmd("AAA", "declareWar", { target: "BBB" }));
+    giveFleet(game, "AAA", { carracks: 10 }, 1, "north");
+    giveFleet(game, "AAA", { galleons: 10 }, null, "south");
+    assert.deepEqual(crossSea(game, army, "1", "4", []), ["north", "w1", "w2", "oc", "e1", "e2", "south"]);   // seven zones, two months each
+    assert.ok(game.map.sea.hopDays * 7 > game.map.legDays.get("1|2") + game.map.legDays.get("2|4"));        // (slower than the road here)
 });

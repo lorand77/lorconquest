@@ -32,6 +32,7 @@ export const navalCommands = {
         const zone = cmd.zone ?? fleet.zone;
         if (zone !== fleet.zone && !game.map.zones.get(fleet.zone).next.includes(zone)) return refuse(`${zone} is not next to ${fleet.zone}`);
         if (!mayEnter(game, fleet.owner, zone)) return refuse(`${zone} is the open ocean: no ship sails it before 1492, and then only with carracks researched`);
+        if (!mayEnter(game, fleet.owner, zone, fleet)) return refuse(`${zone} is the open ocean: cogs do not sail it — split them off, and send the carracks and better`);
         if (zone === fleet.zone && !fleet.port) return refuse(`fleet ${fleet.id} is already at sea in ${zone}`);
         // putting to sea takes 50 crew a ship, within the navy cap
         if (fleet.port) {

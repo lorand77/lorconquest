@@ -8,7 +8,7 @@
 // (tidyOrders).
 import { menOf } from "../engine/army.js";
 import { CANNON_PRICE, MERCENARY_PRICE, MERCENARY_UPKEEP, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SOLDIER_UPKEEP, WEAPON_PRICE } from "../engine/costs.js";
-import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, trainingRoom } from "../engine/index.js";
+import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, trainingRoom, lackedArms } from "../engine/index.js";
 import { exposed, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
 import { routeFor } from "../engine/index.js";
 import { threatRatio } from "./economy.js";
@@ -46,7 +46,7 @@ export function forceOrders(game, code, fl, ctx) {
             if (a.retreating) continue;                    // a retreating army takes no orders
             let free = menOf(a) - a.mercs;
             const men = {};
-            for (const w of ["unarmed", "swords", "pikes", "cavalry", "handCannons", "arquebuses", "muskets"]) {
+            for (const w of ["unarmed", "stone", "swords", "pikes", "cavalry", "handCannons", "arquebuses", "muskets"]) {
                 const n = Math.min(over, free, w === "pikes" ? Math.max(0, a.men.pikes - a.mercs) : a.men[w]);
                 if (n < 1) continue;
                 men[w] = n;
@@ -88,7 +88,9 @@ export function forceOrders(game, code, fl, ctx) {
         let pikesNow = 0, armedNow = 0;
         for (const a of ownArmies(st, code)) { pikesNow += a.men.pikes; armedNow += menOf(a) - a.men.unarmed; }
         const best = SHOT.find((w) => c.techs.includes(w));
-        const weapon = musketsOnly ? "muskets" : !best || pikesNow < (armedNow + raising) / 3 ? "pikes" : best;
+        // (a people without steel has no pikes yet: RULES.md §5, Arms — its men take swords)
+        const pike = c.techs.includes("pikes") ? "pikes" : best ?? (c.techs.includes("swords") ? "swords" : "stone");
+        const weapon = musketsOnly ? "muskets" : !best || pikesNow < (armedNow + raising) / 3 ? pike : best;
         let left = raising, reserve = c.reserve[weapon];
         for (const site of sites) {
             if (left < 100) break;
@@ -114,6 +116,8 @@ export function forceOrders(game, code, fl, ctx) {
     let pikes = 0, armed = 0;
     for (const a of ownArmies(st, code)) { pikes += a.men.pikes; armed += menOf(a) - a.men.unarmed; }
     const want = (n) => {
+        // a people without steel has no pikes (RULES.md §5, Arms): shot if it has it, else swords
+        if (!c.techs.includes("pikes")) return { [shot ?? (c.techs.includes("swords") ? "swords" : "stone")]: n };
         // pikes up to a third of the armed, then shot (or pikes if there is none)
         const toPikes = musketsOnly ? 0 : shot ? Math.max(0, Math.min(n, Math.ceil((armed + n) / 3) - pikes)) : n;
         pikes += toPikes;
@@ -123,7 +127,8 @@ export function forceOrders(game, code, fl, ctx) {
     const demand = {}, pikemen = [];
     for (const a of ownArmies(st, code).sort((x, y) => x.id - y.id)) {
         if (a.retreating) continue;                       // a retreating army takes no orders
-        for (const from of rich ? ["unarmed", "swords"] : ["unarmed"]) {
+        // stone too, once steel brings swords and pikes (RULES.md §5, Arms): re-armed like the unarmed
+        for (const from of [...(rich ? ["unarmed", "swords"] : ["unarmed"]), ...(c.techs.includes("pikes") ? ["stone"] : [])]) {
             const n = Math.min(a.men[from], from === "swords" ? 1500 : a.men[from]);
             if (n < 1 || (from === "swords" && !shot)) continue;
             for (const [to, k] of Object.entries(want(n))) {
@@ -185,7 +190,8 @@ export function forceOrders(game, code, fl, ctx) {
     const strongest = Math.max(0, ...foes.filter((f) => !st.countries[f].rebel).map((f) => militaryPowerOf(st, f)), ...(preparing ? [militaryPowerOf(st, ctx.plan.target)] : []));
     const hired = mercenariesOf(st, code) + c.hires.reduce((n, h) => n + h.n, 0);
     const mercCap = mercenaryCapOf(game, code);                   // the army cap — and the Emperor's share of the members'
-    if ((atWarNow || preparing) && hired + 1000 <= mercCap && e.moneyPerYear > 2 * MERCENARY_UPKEEP * 1000) {              // 1000 more cost 15 a year each: income must cover it twice over
+    // (no company serves a people without steel: RULES.md §5, Arms)
+    if ((atWarNow || preparing) && hired + 1000 <= mercCap && e.moneyPerYear > 2 * MERCENARY_UPKEEP * 1000 && !lackedArms(st, code).includes("steel")) {              // 1000 more cost 15 a year each: income must cover it twice over
         const rich = ctx.budget >= 3 * MERCENARY_PRICE, badly = strongest > 1.2 * mine && ctx.budget >= MERCENARY_PRICE;
         // preparing, where the war will be: a core town of ours on the target's border, the largest; else the staging settlement
         const border = preparing ? ownSettlements(st, code).filter((s) => s.cores.includes(code) && game.map.adj.get(String(s.id)).some((e) => st.settlements[game.map.nodes.get(e.to)?.land]?.owner === ctx.plan.target))
@@ -220,7 +226,7 @@ export function forceOrders(game, code, fl, ctx) {
     // people: what is left of a hoard buys population, which pays tax, feeds the army cap and counts in the score
     const reserve = 0.3 * e.settlementMoney;
     const peopleLots = Math.min(3, Math.floor((ctx.budget - 4 * reserve) / PEOPLE_PRICE));
-    if (peopleLots > 0 && c.treasury > 0) { cmd("buyPeople", { lots: peopleLots }); ctx.budget -= peopleLots * PEOPLE_PRICE; }
+    if (peopleLots > 0 && c.treasury > 0 && !lackedArms(st, code).includes("steel")) { cmd("buyPeople", { lots: peopleLots }); ctx.budget -= peopleLots * PEOPLE_PRICE; }
     return out;
 }
 

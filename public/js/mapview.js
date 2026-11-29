@@ -27,6 +27,7 @@ function armGlyph(arm, cannons) {
         pikes: "M0 4.5V-1.5M-1.6 -1.2L0 -4.5L1.6 -1.2Z",
         cavalry: "M-2.8 -3.5V0.5A2.8 2.8 0 0 0 2.8 0.5V-3.5",
         guns: "M-4 2.5L4 -2M-4 2.5L-2.6 4L-1.5 1.6",
+        stone: "M-3.5 3.5L0.8 -0.8M0.6 -2.4A1.7 1.7 0 1 0 2.6 -0.4A1.7 1.7 0 1 0 0.6 -2.4",      // a club: stone and obsidian
         unarmed: "M-2 0A2 2 0 1 0 2 0A2 2 0 1 0 -2 0",
     }[arm] ?? "";
     const g = el("g", { class: "lc-glyph", transform: "translate(6.5 0)" });

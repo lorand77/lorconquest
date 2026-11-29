@@ -9,12 +9,12 @@ import { seedRandom } from "./random.js";
 import { friendly, grantsAccess } from "./relations.js";
 
 // bump when the same commands on the same seed would play out differently, or replays of older games break
-export const RULES_VERSION = 94;
+export const RULES_VERSION = 95;
 // bump when the shape of the state changes
-export const FORMAT = 26;
+export const FORMAT = 27;
 
 export function emptyReserve() {
-    return { swords: 0, pikes: 0, cavalry: 0, handCannons: 0, arquebuses: 0, muskets: 0, cannons: 0 };
+    return { stone: 0, swords: 0, pikes: 0, cavalry: 0, handCannons: 0, arquebuses: 0, muskets: 0, cannons: 0 };
 }
 
 // a country as the state keeps it: one of the scenario's as the game begins, or one risen from its rebels (events.js, riseAsState)
@@ -65,7 +65,9 @@ export function initialState(map, seed, humans = []) {
     };
     for (const c of sc.countries) {
         state.countries[c.code] = makeCountry({ code: c.code, name: c.name, capital: c.capital, religion: c.religion ?? null, navy: c.navy ?? 1,
-            treasury: sc.scaleX * c.pop * 2, techs: START_TECHS.filter((t) => !(c.without ?? []).includes(t)), arms: c.arms ?? null });
+            treasury: sc.scaleX * c.pop * 2, arms: c.arms ?? null,
+            // a people without steel (RULES.md §5, Arms): stone, and of the rest what the scenario does not take away
+            techs: [...(c.arms ? ["stone"] : []), ...START_TECHS.filter((t) => !(c.without ?? []).includes(t))] });
     }
     const faithOf = new Map(sc.countries.map((c) => [c.code, c.religion ?? null]));
     for (const s of sc.settlements) {
@@ -79,10 +81,12 @@ export function initialState(map, seed, humans = []) {
         };
         state.nextId = Math.max(state.nextId, s.id + 1);
     }
-    // a sword-armed garrison of pop ÷ 25 in every settlement, numbered like its settlement
+    // a sword-armed garrison of pop ÷ 25 in every settlement, numbered like its settlement — armed with stone where its people have
+    // no steel (RULES.md §5, Arms)
+    const stone = new Set(sc.countries.filter((c) => c.arms).map((c) => c.code));
     for (const s of [...sc.settlements].sort((a, b) => a.id - b.id)) {
         const men = emptyMen();
-        men.swords = s.pop / 25;
+        men[stone.has(s.country) ? "stone" : "swords"] = s.pop / 25;
         state.armies[s.id] = makeArmy(s.id, s.country, String(s.id), men);
     }
     // a coastal country's ships, as cogs in one fleet, in its capital's port or else its lowest-numbered port

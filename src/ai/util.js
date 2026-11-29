@@ -4,7 +4,7 @@
 // The dice are the AI's own, seeded from the game's seed, the country, the day and a label — never the game's state.rng
 // (docs/design.md, "The computer players"): the AI's commands are logged and a replay applies them without running it.
 import { combine } from "../engine/army.js";
-import { findRoute, stepsOf, waypoint } from "../engine/map.js";
+import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
 import { contested, mayEnter, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
@@ -314,3 +314,51 @@ function slotOf(country, scenario) {
     }
     return slots.get(country) ?? hash(`${country}*`) % THINK_DAYS;
 }
+
+// ---------- the open ocean (RULES.md §8; TODO.md #43) ----------
+// the sea zones on the far side of the open ocean from `from` — those no voyage reaches without crossing it — that a voyage reaches
+// by the engine's count (map.js, seaDepth: three zones to the ocean's edge, three beyond), whether or not the ocean is open yet:
+// Map zone → how many zones from `from`
+export function overseasZones(map, from) {
+    const key = `overseas:${from}`;
+    if (map.sea.steps.has(key)) return map.sea.steps.get(key);
+    // the seas joined to `from` without the ocean, however far round, are its own side: the far side is the rest (the New World's)
+    const near = new Set([from]);
+    for (let ring = [from]; ring.length;) ring = ring.flatMap((z) => map.sea.next.get(z) ?? []).filter((z) => !map.zones.get(z)?.ocean && !near.has(z) && near.add(z));
+    const best = new Map([[from, 1]]), far = new Map();
+    for (let ring = [[from, 1, false]], hops = 0; ring.length; hops++) {
+        const next = [];
+        for (const [z, depth, crossed] of ring) for (const y of map.sea.next.get(z) ?? []) {
+            if (!maySail(map, y, depth)) continue;
+            const d = seaDepth(map, y, depth), over = crossed || Boolean(map.zones.get(y)?.ocean);
+            if (best.has(y) && best.get(y) <= d) continue;
+            best.set(y, d);
+            if (over && !map.zones.get(y)?.ocean && !near.has(y) && !far.has(y)) far.set(y, hops + 1);
+            next.push([y, d, over]);
+        }
+        ring = next;
+    }
+    map.sea.steps.set(key, far);
+    return far;
+}
+// does the computer playing it look across the open ocean: one of the countries a scenario says sail for the Indies (SCENARIO.md, The
+// open ocean) — or, where it names none, any
+export const sailsForIndies = (game, code) => !game.map.scenario.countries.some((c) => c.indies) || game.map.scenario.countries.some((c) => c.code === code && c.indies);
+// the settlements on the far side's land: those a march reaches from a port in the far side's seas (overseasZones) — the Americas,
+// inland empires and all, seen from Europe
+export function farLand(map, from) {
+    const key = `farland:${from}`;
+    if (map.sea.steps.has(key)) return map.sea.steps.get(key);
+    const far = overseasZones(map, from), seen = new Set();
+    const queue = [...map.nodes.values()].filter((n) => n.kind === "settlement" && n.zone && far.has(n.zone)).map((n) => n.key);
+    for (const k of queue) seen.add(k);
+    while (queue.length) for (const e of map.adj.get(queue.shift()) ?? []) if (!seen.has(e.to)) { seen.add(e.to); queue.push(e.to); }
+    const out = new Set([...seen].map((k) => map.nodes.get(k)).filter((n) => n.kind === "settlement").map((n) => n.id));
+    map.sea.steps.set(key, out);
+    return out;
+}
+// its ports that look out on the open ocean: a voyage from them may cross it (none on a map without one)
+export const oceanPorts = (game, code) => settlementsOf(game.state, code).filter((s) => {
+    const z = game.map.nodes.get(String(s.id)).zone;
+    return z && overseasZones(game.map, z).size > 0;
+});

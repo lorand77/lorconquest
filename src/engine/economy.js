@@ -6,6 +6,7 @@
 // and R keep their fractions inside the engine.
 
 import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
+import { learnt, researchIdle } from "./arms.js";
 import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
     HIRE_ROOM, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
 import { blockaded, crewAtSea } from "./naval.js";
@@ -170,6 +171,7 @@ export function unlockTech(game, code, events) {
     if (!c.target || c.r < techCost(game, c.target)) return;
     c.r -= techCost(game, c.target);
     c.techs.push(c.target);
+    learnt(c, c.target);
     events.push({ type: "tech", day: game.state.day, country: code, tech: c.target });
     c.target = null;
 }
@@ -245,11 +247,13 @@ export function monthly(game, events) {
         if (!ownedBy(st, code).length) continue;                    // a country with no land left is out of the game: no money, no debt
         if (c.treasury < 0) desert(game, code, 0.1, events);        // unpaid mercenaries
         const e = economyOf(game, code), m = e.moneyPerYear / 12, invest = Math.max(0, m);
-        // what goes to research and what stays: slider 50% leaves the full money, each 10% above moves a fifth of it
-        c.treasury += m + (1 - 2 * c.slider / 100) * invest;
+        // what goes to research and what stays: slider 50% leaves the full money, each 10% above moves a fifth of it — but a people
+        // with nothing it may learn (RULES.md §5, Arms) neither banks research nor turns it into money: its slider stands at 50%
+        const idle = researchIdle(game, code), slider = idle ? 50 : c.slider;
+        c.treasury += m + (1 - 2 * slider / 100) * invest;
         if (st.empire && e.pennyPaid) st.empire.chest += e.pennyPaid / 12;          // the Common Penny into the war chest
         c.bank += c.bank * BANK_RATE_MONTHLY;
-        c.r += (2 * (c.slider / 100) * invest + x * 10000 / 12) * learning(e);
+        if (!idle) c.r += (2 * (slider / 100) * invest + x * 10000 / 12) * learning(e);
         unlockTech(game, code, events);
         // debt: the clock starts when the treasury first goes below zero and stops once it is repaid
         if (c.treasury < 0 && c.debtSince === null) c.debtSince = st.day;

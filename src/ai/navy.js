@@ -10,6 +10,8 @@
 //              held with the ships it has, never with ships bought for it, and its armies, finding the way open, sail (war.js
 //              needs nothing more). A country with a front next door keeps its money and its fleet for that (TODO.md #25:
 //              Prussia, buying cogs to land across the Baltic, lost its land war at home);
+//              across the open ocean (RULES.md §8) both ends need carracks or better: a fleet with no cogs sails over, never the
+//              home end's last ten, and carracks are bought at home for what it lacks — the one landing it buys ships for;
 //   at sea     where its side is clearly the stronger (1.3 times the enemy's ships in the zone, in port or at sea) a fleet puts
 //              out: it blockades the richest enemy port in the zone (halving its money, RULES.md §7), or, every port there
 //              blockaded already, patrols, to fall on whatever comes out; outmatched, or with nothing left to do, it goes back
@@ -18,8 +20,8 @@
 //              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only.
 // Fleets of its own idle at the same place are merged. Fleets in port cannot be fought (RULES.md §7): there is nothing to hunt.
 import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
-import { SEA_ZONES_MAX } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
+import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
 import { threatsOf } from "./util.js";
 
@@ -56,26 +58,40 @@ export function navalNeed(game, code) {
 }
 
 // the two zones to hold for a landing (RULES.md §8, Sea lanes): when no enemy borders it or its subjects by land or strait, the
-// fewest zones from one of its ports' zones to one of the nearest enemy's, at most SEA_ZONES_MAX — the zone it sets out from and
-// the zone it lands in (one, if the same). None with a land front, or with no enemy in reach by sea
+// fewest zones from one of its ports' zones to one of the nearest enemy's, at most SEA_ZONES_MAX (beyond the open ocean, as many
+// again: engine map.js, seaDepth) — the zone it sets out from and the zone it lands in (one, if the same), and whether the way
+// crosses the ocean (`deep`: carracks and better at both ends). None with a land front, or with no enemy in reach by sea
 function landingZones(game, code, foes) {
-    if (foes.some((foe) => withinDemandReach(game, code, foe))) return [];
+    if (foes.some((foe) => withinDemandReach(game, code, foe))) return { zones: [], deep: false };
     const zonesOf = (c) => new Set(portsOf(game, c).map((s) => game.map.nodes.get(String(s.id)).zone).filter(Boolean));
     const ours = [...zonesOf(code)].sort();
     let best = null;
+    // a foe with no port of its own — an inland empire across the ocean — is landed on through a port of ours on its land (taken
+    // before), from which the army marches (war.js)
+    const reachesFoe = (foe) => (s) => { const seen = new Set([String(s.id)]), queue = [String(s.id)];
+        while (queue.length) for (const e of game.map.adj.get(queue.shift()) ?? []) {
+            const n = game.map.nodes.get(e.to), owner = n.kind === "settlement" ? game.state.settlements[n.id].owner : null;
+            if (owner === foe) return true;
+            if (!seen.has(e.to) && (owner === code || n.kind === "pass")) { seen.add(e.to); queue.push(e.to); }
+        }
+        return false; };
     for (const foe of [...foes].sort()) {
         if (withinDemandReach(game, code, foe)) continue;
-        const theirs = zonesOf(foe);
+        let theirs = zonesOf(foe);
+        if (!theirs.size && game.map.scenario.seaZones.some((z) => z.ocean)) theirs = new Set(portsOf(game, code).filter(reachesFoe(foe)).map((s) => game.map.nodes.get(String(s.id)).zone).filter(Boolean));
         for (const from of ours) {
-            const back = new Map([[from, null]]);
-            for (let ring = [from], d = 1; ring.length && d <= SEA_ZONES_MAX; d++) {
-                const hit = ring.filter((z) => theirs.has(z)).sort()[0];
-                if (hit !== undefined) { if (!best || d < best.d) best = { d, zones: [from, hit] }; break; }
-                ring = ring.flatMap((z) => game.map.sea.next.get(z) ?? []).filter((z) => mayEnter(game, code, z) && !back.has(z) && back.set(z, true));
+            // a ring of [zone, depth, across the ocean]; a zone seen again only at a lower depth (off the ocean: never)
+            const seen = new Map([[from, 1]]), map = game.map;
+            for (let ring = [[from, 1, false]], d = 1; ring.length; d++) {
+                const hit = ring.filter(([z]) => theirs.has(z)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[0];
+                if (hit !== undefined) { if (!best || d < best.d) best = { d, zones: [from, hit[0]], deep: hit[2] }; break; }
+                ring = ring.flatMap(([z, depth, over]) => (map.sea.next.get(z) ?? []).filter((y) => maySail(map, y, depth))
+                    .map((y) => [y, seaDepth(map, y, depth), over || Boolean(map.zones.get(y)?.ocean)]))
+                    .filter(([y, depth]) => mayEnter(game, code, y) && !(seen.get(y) <= depth) && seen.set(y, depth));
             }
         }
     }
-    return best ? [...new Set(best.zones)] : [];
+    return best ? { zones: [...new Set(best.zones)], deep: best.deep } : { zones: [], deep: false };
 }
 
 export function navyOrders(game, code, ctx = { budget: 0 }) {
@@ -84,7 +100,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     const foes = realFoes(st, code);
     let mine = Object.values(st.fleets).filter((f) => f.owner === code).sort((a, b) => a.id - b.id);
     const ownPort = (z) => (zones.get(z)?.ports ?? []).filter((p) => st.settlements[p]?.owner === code).sort((a, b) => a - b)[0];
-    const e = economyOf(game, code), c = st.countries[code], may = (z) => mayEnter(game, code, z);
+    const e = economyOf(game, code), c = st.countries[code];
     let crewRoom = e.navyCap - e.crewAtSea;                // putting to sea takes crew, within the navy cap
     const putOut = (f) => { const need = shipCount(f) * CREW; if (need > crewRoom) return false; crewRoom -= need; return true; };
 
@@ -94,7 +110,9 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     const straitZones = new Set(!foes.length ? [] : (game.map.scenario.routes ?? []).filter((r) => r.type === "strait" && r.seaZone
         && ((owner(r.from) === code && foes.includes(owner(r.to))) || (owner(r.to) === code && foes.includes(owner(r.from)))))
         .map((r) => r.seaZone).concat(ctx.crossings ?? []));
-    const wanted = !foes.length ? [] : [...new Set([...straitZones, ...landingZones(game, code, foes)])].sort();
+    const land = foes.length ? landingZones(game, code, foes) : { zones: [], deep: false };
+    const wanted = !foes.length ? [] : [...new Set([...straitZones, ...(land.deep ? [] : land.zones)])].sort();
+    const mayF = (f) => (z) => mayEnter(game, code, z, f);           // a fleet with cogs keeps off the open ocean
     const short = wanted.some((z) => shipsIn(st, code, z) < need);
 
     // idle fleets at the same place become one (the lowest-numbered keeps the ships) — but not while a strait is short of
@@ -104,6 +122,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         if (f.moving || f.order || merged.has(f.id)) continue;
         for (const g of mine) {
             if (g === f || g.moving || g.order || merged.has(g.id) || g.zone !== f.zone || g.port !== f.port) continue;
+            if (land.deep && (!f.ships.cogs || !g.ships.cogs)) continue;    // carracks kept apart, for the ocean
             cmd("mergeFleet", { fleet: g.id, into: f.id });
             merged.add(g.id);
         }
@@ -118,10 +137,10 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         const coming = mine.filter((f) => f.moving && f.moving.to === z).reduce((n, f) => n + shipCount(f), 0);
         if (have + coming >= need) { for (const f of mine) if (f.moving) keep.add(f.id); continue; }
         const lack = need - have;
-        const able = mine.filter((f) => !f.moving && f.zone !== z && !keep.has(f.id) && shipCount(f) >= lack && hop(zones, f.zone, z, may));
+        const able = mine.filter((f) => !f.moving && f.zone !== z && !keep.has(f.id) && shipCount(f) >= lack && hop(zones, f.zone, z, mayF(f)));
         const fit = able.filter((f) => shipCount(f) < 2 * lack).sort((a, b) => shipCount(a) - shipCount(b) || a.id - b.id)[0];
         const big = able.sort((a, b) => shipCount(b) - shipCount(a) || a.id - b.id)[0];
-        if (fit && (!fit.port || putOut(fit))) { cmd("sail", { fleet: fit.id, zone: hop(zones, fit.zone, z, may) }); keep.add(fit.id); continue; }
+        if (fit && (!fit.port || putOut(fit))) { cmd("sail", { fleet: fit.id, zone: hop(zones, fit.zone, z, mayF(fit)) }); keep.add(fit.id); continue; }
         if (big && !big.order) {
             // split off what the strait needs, from the weakest ships first: it sails on the next think
             const ships = {};
@@ -141,8 +160,45 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     // fleets on their way to a zone the straits need, at sea between hops: on to the next
     for (const f of mine) {
         if (f.moving || f.port || f.order || keep.has(f.id)) continue;
-        const z = wanted.find((w) => hop(zones, f.zone, w, may) && shipsIn(st, code, w) < need && shipCount(f) >= need - shipsIn(st, code, w));
-        if (z) { cmd("sail", { fleet: f.id, zone: hop(zones, f.zone, z, may) }); keep.add(f.id); }
+        const z = wanted.find((w) => hop(zones, f.zone, w, mayF(f)) && shipsIn(st, code, w) < need && shipCount(f) >= need - shipsIn(st, code, w));
+        if (z) { cmd("sail", { fleet: f.id, zone: hop(zones, f.zone, z, mayF(f)) }); keep.add(f.id); }
+    }
+
+    // a landing across the open ocean (RULES.md §8): carracks and better at both ends. The far end's sail over, a zone at a time, in a
+    // fleet with no cogs — never the home end's last ten; what home lacks, its own ten and ten to send, is bought in a port of its own
+    // there, carracks, as the money allows
+    if (land.deep) {
+        const [home, far] = land.zones, og = (z) => shipsIn(st, code, z, true), deep = (f) => !f.ships.cogs && shipCount(f) >= need;
+        for (const f of mine) if (!f.moving && (f.zone === home || f.zone === far) && !f.ships.cogs) keep.add(f.id);
+        const under = mine.filter((f) => !f.ships.cogs && f.zone !== home && f.zone !== far && (f.moving || !f.port));   // on the way over
+        const across = og(far) + under.reduce((n, f) => n + shipCount(f), 0);
+        for (const f of under) {
+            if (f.moving) { keep.add(f.id); continue; }
+            const next = hop(zones, f.zone, far, mayF(f));
+            if (next) { cmd("sail", { fleet: f.id, zone: next }); keep.add(f.id); }
+        }
+        // carracks bought join the fleet in port, cogs and all: split off what sails the ocean; and from a fleet with more than home
+        // needs, the ten to send
+        const oceanShips = (f) => Object.fromEntries(SHIPS.filter((k) => k !== "cogs" && f.ships[k] > 0).map((k) => [k, f.ships[k]]));
+        const mixed = mine.find((f) => !f.moving && !f.order && f.zone === home && f.ships.cogs && shipCount(f) - f.ships.cogs >= need);
+        if (mixed) cmd("splitFleet", { fleet: mixed.id, ships: oceanShips(mixed) });
+        else if (across < need) {
+            const go = mine.filter((f) => !f.moving && deep(f) && f.zone === home && og(home) - shipCount(f) >= need && hop(zones, f.zone, far, mayF(f)))
+                .sort((a, b) => shipCount(a) - shipCount(b) || a.id - b.id)[0];
+            const spare = mine.find((f) => !f.moving && !f.order && deep(f) && f.zone === home && shipCount(f) >= 2 * need);
+            if (go && (!go.port || putOut(go))) { cmd("sail", { fleet: go.id, zone: hop(zones, go.zone, far, mayF(go)) }); keep.add(go.id); }
+            else if (!go && spare) {
+                const ships = {};
+                let left = need;
+                for (const k of ["menOfWar", "galleons", "carracks"]) { const n = Math.min(left, spare.ships[k]); if (n > 0) { ships[k] = n; left -= n; } }
+                cmd("splitFleet", { fleet: spare.id, ships });
+            }
+        }
+        const lack = need - og(home) + (across < need ? need : 0), port = ownPort(home), kind = c.techs.includes("carracks") ? "carracks" : null;
+        if (lack > 0 && kind && port !== undefined) {
+            const cost = SHIP_PRICE[kind];
+            if (ctx.budget >= cost) { cmd("buyShips", { port, kind, lots: 1 }); ctx.budget -= cost; }      // the riches of the Indies: no reserve kept back
+        }
     }
 
     // warships: against more enemy ships than ours where we hold a port, ten of the best kind we have, if the money allows

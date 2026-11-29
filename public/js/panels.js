@@ -11,7 +11,7 @@ import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, co
 const n = formatNumber;
 export const money = (x) => (Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(2)}M` : n(x));
 const pct = (x) => `${Math.round(x * 100)}%`;
-const WEAPON_NAMES = { cannons: "cannons", unarmed: "unarmed", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
+const WEAPON_NAMES = { cannons: "cannons", unarmed: "unarmed", stone: "stone and obsidian", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
 const SHIP_NAMES = { cogs: "cogs", carracks: "carracks", galleons: "galleons", menOfWar: "men-of-war" };
 export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne",
     // the arms a people without them learns (RULES.md §5, Arms)

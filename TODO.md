@@ -19,23 +19,28 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #61 Which ships may cross the open ocean: carracks and better only, not cogs (now: any ship of a country with carracks researched) — rules, S
-- [ ] #62 1492: an event when the open ocean opens (a notice to every player, perhaps a first voyage for whoever crosses first) — rules, screen, S
+- [ ] #62 1492: an event when the open ocean opens — a message that pops up for every player (perhaps a first voyage for whoever
+  crosses first) — rules, screen, S
 - [ ] #63 A world map that wraps round east to west: the Pacific one sea across the map's edge (its zones next to each other, fleets
   sailing across, the map scrolling round on screen) — maps, screen, L
 - [ ] #64 Settlement sites for colonizers: empty places on the world maps' coasts (Havana, Goa, Batavia, the Cape, Manila…) that a
   country may found as new settlements — the command, a price, settlers from a port — rules, maps, M
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
+- [ ] #66 No undiscovered holes: small patches of the world map that belong to no settlement (unclaimed slivers between lands, in
+  the grey land's edges) given to a neighbour or drawn as land — maps, S
+- [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
+  size: the Baltic's as the ocean's) — maps, rules, M
 
 ## Ideas
 
 - [ ] #54 An easter egg: play as rebels — start an uprising in a country and lead it — rules, screen, M
 - [ ] #43 World maps — maps, L: World: Grand (~400 settlements, ± 100) and World (~200, ± 50), each with an Old World map cut from it
   (the Americas left out, as Italy 1440 was first cut from Europe's data). Coastlines typed by hand, Europe's reused. Steps 1–4 are
-  done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away; Ming grows
-  only 62→85 by 1650 but wins on time, nobody else near — count gains on time? its fall as an event (#65)? France falls in every
-  game so far. In this order:
+  done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's
+  corrections are in, the map redrawn with them (India +17 towns, the Middle East and Central Asia −12, Europe as it was; Ryukyu,
+  Ternate, the Uzbeks at Chimgi-Tura; Cempoala on the Gulf): 375 settlements. Without the Oirat war Ming swings — 124 by 1650 in one game, 25 in the next
+  (Đại Việt 51) — and wins on time when it holds: count gains on time? its fall as an event (#65)? In this order:
   1. World: Grand's frame: a projection for the globe in tools/make-base.js, the coastlines of the Old World, then the Americas and islands
   2. its settlements and states, tagged for the ~200 map too: Compact's Europe trimmed to ~90, the rest of the world in 1440
   3. grey land (deserts, the far north), sea zones, rivers and passes

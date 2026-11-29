@@ -67,7 +67,7 @@ test("conscription law, harvest, mercenaries and loans change the money per year
 test("rebels and crew under arms are not civilians", () => {
     const game = tinyGame();
     game.state.countries.REB1 = { code: "REB1", rebel: true, of: "AAA", treasury: 0 };
-    game.state.armies[99] = { id: 99, owner: "REB1", men: { unarmed: 0, swords: 1200, pikes: 0, cavalry: 0, handCannons: 0, arquebuses: 0, muskets: 0 }, mercs: 0, cannons: 0, crew: 0, at: "1", march: null, path: [], storm: false, retreating: false, relief: false, arrived: 0 };
+    game.state.armies[99] = { id: 99, owner: "REB1", men: { unarmed: 0, stone: 0, swords: 1200, pikes: 0, cavalry: 0, handCannons: 0, arquebuses: 0, muskets: 0 }, mercs: 0, cannons: 0, crew: 0, at: "1", march: null, path: [], storm: false, retreating: false, relief: false, arrived: 0 };
     const e = economyOf(game, "AAA");
     assert.deepEqual([e.rebels, e.civilians], [1200, 37200]);
     setArmy(game, 2, { swords: 100, crew: 300 });
@@ -228,4 +228,16 @@ test("a scenario's country that sees only a share of its tax: that share of the 
     close(b.settlementMoney - b.capitalMoney, 0.6 * (a.settlementMoney - a.capitalMoney));   // 38,400 × 2 × 0.6
     assert.equal(b.capitalMoney, a.capitalMoney);
     assert.equal(economyOf(game, "BBB").settlementMoney, economyOf(plain, "BBB").settlementMoney);
+});
+
+test("a treasure is the newcomers' prize: none for one of the land's own peoples, those without immunity", async () => {
+    const { capture } = await import("../../src/engine/fighting.js");
+    const game = tinyGame(1, (sc) => { sc.settlements[5].treasure = 50000; sc.dying = [{ peoples: ["BBB", "CCC"], first: 0.1, then: 0.03 }]; }), st = game.state;
+    const bbb = st.countries.BBB.treasury;
+    capture(game, st.settlements[6], "BBB", [], "storm");
+    assert.equal(st.countries.BBB.treasury, bbb);
+    capture(game, st.settlements[6], "CCC", [], "storm");
+    const aaa = st.countries.AAA.treasury;
+    capture(game, st.settlements[6], "AAA", [], "storm");
+    assert.equal(st.countries.AAA.treasury, aaa + 50000);
 });
