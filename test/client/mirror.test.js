@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import scenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "json" };
 import { Game, buildMap } from "../../src/engine/index.js";
-import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, tabForSelection, warAlert } from "../../public/js/mirror.js";
+import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert } from "../../public/js/mirror.js";
 
 test("a day's changes and private parts go into the copy of the state", () => {
     const state = { day: 3, countries: { BAV: { code: "BAV", name: "Bavaria" } }, settlements: { 48: { owner: "ULM" } }, armies: { 37: { id: 37 }, 48: { id: 48 } }, wars: [] };
@@ -177,6 +177,23 @@ test("the war banner: who declared war on you, who joins them, who joins you —
     // with the banner closed, joiners alone raise nothing; a second declaration adds to an open one
     assert.equal(warAlert([{ type: "joins", country: "BOH", enemy: "BAV", side: "att" }], "BAV"), null);
     assert.deepEqual(warAlert([{ type: "war", country: "STY", target: "BAV" }], "BAV", w).attackers, ["AUS", "STY"]);
+});
+
+test("where the end is scored: the standings, the end screen and the note by score", () => {
+    const table = { MNG: { settlements: 62, pop: 700000, points: 7.6 }, CAS: { settlements: 14, pop: 200000, points: 9.1 }, POR: { settlements: 3, pop: 50000, points: 2 } };
+    const rows = scoreboard({ table, power: {}, alive: ["MNG", "CAS", "POR"], me: "POR", key: "score", n: 2 });
+    assert.deepEqual(rows.map((r) => [r.rank, r.code, r.value]), [[1, "CAS", 9.1], [2, "MNG", 7.6], [3, "POR", 2]]);
+    assert.deepEqual([scoreText("score", 9.14), scoreText("settlements", 14), scoreText("settlements", 2.5)], ["9.1", "14", "2.5"]);
+    const end = endScreen({ me: "MNG", end: { winner: "CAS", why: "end" }, table, names: { CAS: "Castile" }, target: 188, endYear: 1650 });
+    assert.equal(end.subtitle, "Castile wins, with the highest score when 1650 came, 9.1.");
+    assert.deepEqual(end.rows.map((r) => [r.code, r.points]), [["CAS", 9.1], ["MNG", 7.6], ["POR", 2]]);
+    assert.equal(victoryNote({ settlements: 188, endYear: 1650, score: true }, null, (c) => c, String), "188 to win; at the start of 1650 the highest score wins");
+    const mine = { standing: 3.2, start: 2.1, land: 0.021, people: 0.018, wealth: 0.03, research: 0.009, army: 0.012, navy: 0.04, prosperity: 1.15, points: 5.4 };
+    assert.match(scoreNote("score", { mine, endYear: 1650 }), /^share of the world now, plus twice the gain since the start, the highest in 1650 wins\. Yours: 3\.2 now, 2\.1 at the start — land 2\.1%, .* navy 4\.0%, × 1\.15 for wealth a head$/);
+    assert.equal(scoreNote("people"), "their own and their subjects'");
+    assert.equal(scoreNote("settlements", { victory: "45 to win" }), "45 to win");
+    // a game not scored: no points in the standings
+    assert.ok(!("points" in endScreen({ me: null, end: { winner: "MNG", why: "end" }, table: { MNG: { settlements: 1, pop: 1 } }, names: {}, target: 2, endYear: 1650 }).rows[0]));
 });
 
 test("someone watching gets the end as Game over, with who won: neither a victory nor a defeat of theirs", () => {
@@ -537,4 +554,28 @@ test("a map that wraps round: the view pans on past its sides, its left edge kep
     assert.deepEqual(fitView({ x: W - 100, y: 0, w: 300 }, W, H, 1.5, true), { x: W - 100, y: 0, w: 300, h: 200 });     // over the right side: the copy shows
     assert.deepEqual(fitView({ x: W + 50, y: 0, w: 300 }, W, H, 1.5, true), { x: 50, y: 0, w: 300, h: 200 });           // round again
     assert.deepEqual(fitView({ x: -50, y: 9999, w: 300 }, W, H, 1.5, true), { x: W - 50, y: H - 200, w: 300, h: 200 }); // and the other way
+});
+
+test("a town's riches and its Great Dying: what its panel says, and the coin the map shows by it", async () => {
+    const { richesOf, richesMarks, richesLines, dyingNote } = await import("../../public/js/mirror.js");
+    const region = { name: "Mexico", first: 0.15, then: 0.03 };
+    const map = { treasure: new Map([[1, 600000]]), silver: new Map([[2, { money: 200000, from: 1545 }]]), startOwner: new Map([[1, "AZT"], [2, "CRC"]]),
+        noImmunity: new Map([[1, { region }]]) };
+    const nodes = new Map([["1", { x: 100, y: 50 }], ["2", { x: 300, y: 80 }]]);
+    const state = { day: 0, settlements: { 1: { owner: "AZT" }, 2: { owner: "CRC" } } };
+    const name = (c) => ({ AZT: "the Triple Alliance", CRC: "Charka" })[c];
+    assert.deepEqual(richesOf(map, state, 1).treasure, { money: 600000, lords: "AZT", waiting: true });
+    assert.equal(richesOf(map, state, 3), null);
+    assert.deepEqual(richesLines(map, state, 1, name), ["Treasure 600,000: the first newcomer to take it by force from the Triple Alliance gets it."]);
+    assert.deepEqual(richesLines(map, state, 2, name), ["Silver mine: 200,000 a year to whoever holds it from 1545 (in 105 years)."]);
+    assert.deepEqual(richesMarks(map, state, nodes), [{ id: 1, x: 100, y: 50, kind: "gold", dim: false }, { id: 2, x: 300, y: 80, kind: "silver", dim: true }]);
+    assert.match(dyingNote(map, state, 1), /No outsider has reached Mexico yet/);
+    assert.equal(dyingNote(map, state, 2), null);
+    // 1521: the treasure taken, the dying come; 1546: the mine open
+    const later = { day: 81 * 365 + 10, settlements: { 1: { owner: "CAS" }, 2: { owner: "CAS" } }, dying: { Mexico: 81 * 365 } };
+    assert.deepEqual(richesLines(map, later, 1, name), ["Treasure 600,000: taken — the Triple Alliance no longer hold it."]);
+    assert.equal(dyingNote(map, later, 1), "The Great Dying has reached Mexico (1521): its towns lose 15% of their people a year until 1523, then 3% until 1551.");
+    const mine = { ...later, day: 106 * 365 };
+    assert.deepEqual(richesMarks(map, mine, nodes).map((r) => [r.kind, r.dim]), [["gold", true], ["silver", false]]);
+    assert.match(dyingNote(map, { ...later, day: 112 * 365 }, 1), /began in 1521 and ended in 1551/);
 });

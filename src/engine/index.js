@@ -12,6 +12,7 @@ export { GAME_LENGTHS, LONG_HOLD_DAYS, LONG_SHARE, SHORT_FROM, SHORT_SHARE, chec
 export { TRAINING_SHARE, TRIBUTE, armyCapOf, hireRoom, mercenaryCapOf, mercenaryCompanies, armySoldiersOf, economyOf, trainingRoom, manpowerOf, mercenariesOf, navyCapOf, ownedBy, popOf, rebelsOf, soldiersOf, techCost } from "./economy.js";
 export { blockaded, contested, crossable, crewAtSea, fleetPower, shipCount, shipsIn, straitClear, voyage } from "./naval.js";
 export * from "./costs.js";
+export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, researchRules, rivalBonus, rivalsOf, spreadShare } from "./research.js";
 export { CREW_PER_CANNON, WEAPONS, MULTIPLIER, menOf, militaryPower, power } from "./army.js";
 export { COOLDOWN_DAYS } from "./battle.js";
 export { besiegedIn, siegeDays, situation, wallDefence } from "./fighting.js";

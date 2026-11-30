@@ -648,3 +648,11 @@ body.legal { max-width: 760px; margin: 2em auto; padding: 0 1em; }
 
 /* the sign-in card's star fort, above the name */
 .login-logo { display: block; width: 96px; height: 96px; margin: 0 auto 10px; }
+
+/* treasures and silver mines: a coin beside the town (mapview.js, setRiches) — dim once spent, or before the mine opens */
+.map .lc-rich circle { stroke-width: 0.9px; pointer-events: none; }
+.map .lc-rich.gold circle { fill: #f2c230; stroke: #7a5800; }
+.map .lc-rich.silver circle { fill: #dfe3e8; stroke: #5c6470; }
+.map .lc-rich .lc-rich-inner { fill: none; stroke-width: 0.6px; }
+.map .lc-rich.dim { opacity: 0.4; }
+.riches { color: #b8860b; }

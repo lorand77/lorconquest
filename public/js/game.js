@@ -3,7 +3,7 @@
 // server, whose engine decides; the copy of the engine here only previews (routes and their days). Between ticks
 // marching armies glide, from their march's start and end days.
 import { Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, techCost, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS } from "/engine/index.js";
-import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, tabForSelection, warAlert } from "./mirror.js";
+import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
 import { isPhone, kindOf, loadMarch, loadNotices, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices } from "./notices.js";
@@ -150,6 +150,8 @@ async function start() {
     $("war-close").addEventListener("click", closeWar);
     $("ask-later").addEventListener("click", () => { askLater = true; renderAsk(); });
     for (const b of document.querySelectorAll(".sb-tabs button")) b.addEventListener("click", () => { scoreKey = b.dataset.score; renderScores(); });
+    // where the end is scored (victory.js), the score's tab, and the scoreboard opens on it
+    if (victoryOf(game)?.score) { $("sb-score").hidden = false; scoreKey = "score"; }
     $("sb-fold").addEventListener("click", () => {
         const folded = $("scoreboard").classList.toggle("folded");
         $("sb-fold").textContent = folded ? "+" : "–";
@@ -559,7 +561,7 @@ function renderScores() {
     const power = scoreKey === "military" ? Object.fromEntries(alive.map((c) => [c, militaryPowerOf(state, c)])) : {};
     const rows = scoreboard({ table: scores(state), power, alive, me, key: scoreKey });
     const player = (c) => (multi ? rulersOf(c) || null : null);                                 // names only with other people
-    const show = (r) => (scoreKey === "settlements" ? (Number.isInteger(r.value) ? String(r.value) : r.value.toFixed(1)) : formatMen(Math.round(r.value)));
+    const show = (r) => scoreText(scoreKey, r.value);
     // redrawn when a row changes: its value, or its name and colour — a country that proclaims a new state takes both
     const key = scoreKey + "|" + rows.map((r) => `${r.code}:${show(r)}:${country(r.code)?.name}:${colourOf(r.code)}`).join(",");
     if (key === scored) return;
@@ -569,13 +571,13 @@ function renderScores() {
         make("span", { class: "rank" }, String(r.rank)), swatch(r.code),
         make("span", { class: "who" }, `${country(r.code)?.name ?? r.code}${player(r.code) ? ` (${player(r.code)})` : ""}`),
         make("span", { class: "val" }, show(r)))));
-    $("sb-note").textContent = scoreKey === "settlements" ? victoryNote(victoryOf(game), state.holding, (c) => country(c)?.name ?? c, longDate) : scoreKey === "people" ? "their own and their subjects'" : "the strength of their armies";
+    $("sb-note").textContent = scoreNote(scoreKey, { victory: victoryNote(victoryOf(game), state.holding, (c) => country(c)?.name ?? c, longDate), mine: me ? country(me)?.score : null, endYear: victoryOf(game)?.endYear });
 }
 
 // nothing being researched: a banner at the top offering the cheapest tech open now, until one is chosen or put off
 function renderAsk() {
     const c = me ? country(me) : null;
-    const tech = c?.techs && !c.target && !askLater && !state.winner ? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year) : null;
+    const tech = c?.techs && !c.target && !askLater && !state.winner ? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id, me), dateOf(state.day).year) : null;
     const key = tech ? `${tech}|${Math.floor(c.r / 1000)}` : "";
     if (key === asked) return;
     asked = key;
@@ -583,7 +585,7 @@ function renderAsk() {
     if (!tech) return;
     const e = economyOf(game, me);
     $("ask-text").textContent = `Nothing is being researched: your ${money(c.r)} R in store and ${money(e.rPerYear)} a year are waiting.`;
-    $("ask-research").textContent = `Research ${TECH_NAMES[tech]} · ${money(techCost(game, tech))} R`;
+    $("ask-research").textContent = `Research ${TECH_NAMES[tech]} · ${money(techCost(game, tech, me))} R`;
     // chosen: the copy knows it at once, before the private change that says so arrives, so the banner does not flicker back
     $("ask-research").onclick = async () => { const r = await send({ type: "research", tech }); if (r.ok) { country(me).target = tech; renderAsk(); } };
 }
@@ -614,10 +616,12 @@ function showEnd(end) {
     $("end-title").textContent = screen.title;
     $("end-subtitle").textContent = screen.subtitle;
     const cell = (text) => make("td", {}, text);
+    const scored = screen.rows.some((r) => r.points !== undefined);
+    $("end-score").hidden = !scored;
     $("end-rows").replaceChildren(...screen.rows.flatMap((r, i) => [
-        ...(i === 10 ? [make("tr", { class: "gap" }, make("td", { colspan: "4" }, "…"))] : []),
+        ...(i === 10 ? [make("tr", { class: "gap" }, make("td", { colspan: scored ? "5" : "4" }, "…"))] : []),
         make("tr", { class: [r.you ? "you" : "", r.winner ? "winner" : ""].join(" ").trim() },
-            cell(String(r.rank)), make("td", {}, swatch(r.code), ` ${r.name}${r.player ? ` (${r.player})` : ""}`), cell(Number.isInteger(r.settlements) ? String(r.settlements) : r.settlements.toFixed(1)), cell(formatNumber(r.pop))),
+            cell(String(r.rank)), make("td", {}, swatch(r.code), ` ${r.name}${r.player ? ` (${r.player})` : ""}`), cell(Number.isInteger(r.settlements) ? String(r.settlements) : r.settlements.toFixed(1)), cell(formatNumber(r.pop)), ...(scored ? [cell(r.points.toFixed(1))] : [])),
     ]));
     // a game over can be watched again; one still going (a country fallen while the others play) cannot yet
     $("end-replay").hidden = !screen.final;
@@ -730,7 +734,7 @@ function renderMap() {
         map.setLabels(countryLabels(state, scenario));
     }
     if (ui.empire !== empireShown) { empireShown = ui.empire; map.markLands(ui.empire ? new Set(scenario.settlements.filter((x) => x.hre).map((x) => String(x.id))) : null); }   // the Diplomacy tab's "Show on the map"
-    paintMap(map, state, game.map.nodes, game.map.zones, legs, displayDay(), colourOf, markerOptions());
+    paintMap(map, state, game.map.nodes, game.map.zones, legs, displayDay(), colourOf, { ...markerOptions(), engineMap: game.map });
     const a = plan && state.armies[plan.army];
     map.setRoute(a ? routeLine(a, plan.path, displayDay(), legs, game.map.nodes) : null);
     map.setPremoves([...premoves].filter(([id]) => state.armies[id]).map(([id, p]) => routeLine(state.armies[id], p.path, displayDay(), legs, game.map.nodes)));
@@ -914,6 +918,10 @@ function placePanel(key) {
     const out = [make("h2", {}, swatch(s.owner), ` ${name(key)}${capital ? " ★" : ""}`),
         make("p", {}, `${country(s.owner).name}${capital ? ": its capital" : ""}. ${formatNumber(s.pop)} people${landReligion(game, s.id) ? `, ${RELIGION_NAMES[landReligion(game, s.id)]}` : ""}.${s.cores.includes(s.owner) ? " Core." : ""}${s.walls ? " Walls." : ""}${scenario.settlements.find((x) => x.id === s.id)?.hre ? " In the Holy Roman Empire." : ""}`)];
     if (s.siege) out.push(make("p", { class: "siege" }, `Besieged by ${country(s.siege.by).name}: it falls ${longDate(s.siege.end)} unless relieved.`));
+    // its riches and, in the Americas, its Great Dying (mirror.js: richesLines, dyingNote)
+    for (const line of richesLines(game.map, state, s.id, (c) => country(c)?.name ?? c)) out.push(make("p", { class: "riches" }, line));
+    const dying = dyingNote(game.map, state, s.id);
+    if (dying) out.push(make("p", { class: "hint" }, dying));
     const comply = complianceBlock(ctx, s);                   // a settlement not core for its owner: how far its people comply
     if (comply) out.push(comply);
     out.push(here.length ? armyList(here) : make("p", {}, "No army here."));

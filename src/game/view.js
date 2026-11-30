@@ -28,11 +28,18 @@ const publicCountry = (c) => ({ code: c.code, name: c.name, capital: c.capital, 
     // a people without steel's share in battle (RULES.md §5, Arms): public, as the scenario is; the screen shows its lessons by it
     ...(c.arms ? { arms: c.arms } : {}) });
 // the private part, for its own player
-const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires"];
+const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known"];
 const privateCountry = (c, state) => ({
     ...Object.fromEntries(PRIVATE.filter((k) => c[k] !== undefined).map((k) => [k, c[k]])),
     ...(c.rebel ? {} : { offers: state.offers.filter((o) => o.to === c.code || o.from === c.code) }),
+    // where the end is scored, what its score is made of (victory.js): its shares of the world's wealth and research tell of its
+    // money and techs, so they are its own
+    ...(state.score?.table[c.code] ? { score: rounded(state.score.table[c.code]) } : {}),
 });
+// the score (victory.js), where the end is scored: every country's points are public, the standings that make them not; sent to
+// rounded (the state keeps them whole)
+const rounded = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Math.round(v * 1e4) / 1e4]));
+const scoreView = (state) => (state.score ? { table: Object.fromEntries(Object.entries(state.score.table).map(([c, r]) => [c, { points: Math.round(r.points * 100) / 100 }])) } : null);
 
 // everything `country` may see: the state without the dice, with its own country's private part
 export function viewFor(state, country) {
@@ -41,7 +48,7 @@ export function viewFor(state, country) {
     return {
         day: state.day, countries, settlements: state.settlements, armies: state.armies, fleets: state.fleets, posts: state.posts, wars: state.wars,
         agreements: state.agreements, warInfo: state.warInfo, memory: state.memory, humans: state.humans, winner: state.winner, empire: state.empire ?? null,
-        mercenaries: state.mercenaries, victory: state.victory ?? null, holding: state.holding ?? null,
+        mercenaries: state.mercenaries, victory: state.victory ?? null, holding: state.holding ?? null, score: scoreView(state),
     };
 }
 
@@ -73,8 +80,8 @@ export class Changes {
         const wars = JSON.stringify(state.wars);
         if (wars !== this.seen.wars) { this.seen.wars = wars; pub.wars = [...state.wars]; }
         // small whole things sent whole when they change
-        for (const name of ["agreements", "warInfo", "memory", "winner", "empire", "mercenaries", "victory", "holding"]) {
-            const json = JSON.stringify(state[name]);
+        for (const name of ["agreements", "warInfo", "memory", "winner", "empire", "mercenaries", "victory", "holding", "score"]) {
+            const json = JSON.stringify(name === "score" ? scoreView(state) : state[name]);
             if (this.seen.blobs.get(name) !== json) { this.seen.blobs.set(name, json); pub[name] = JSON.parse(json); }
         }
         for (const c of Object.values(state.countries)) {

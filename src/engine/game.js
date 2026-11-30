@@ -7,7 +7,8 @@ import { advanceDay } from "./day.js";
 import { applyStart } from "./diplomacy.js";
 import { startEmpire } from "./empire.js";
 import { buildMap } from "./map.js";
-import { victoryFor } from "./victory.js";
+import { startScore, victoryFor } from "./victory.js";
+import { researchMonth } from "./research.js";
 import { FORMAT, RULES_VERSION, initialState } from "./state.js";
 
 export class Game {
@@ -25,6 +26,8 @@ export class Game {
         game.state.victory = victoryFor(scenario, length);
         game.state.empire = startEmpire(scenario);         // the Emperor of the start, and the first election 25 years on
         applyStart(game);                                  // the wars and agreements the scenario opens with
+        researchMonth(game);                               // where the scenario has them, every country's rivals and what it may learn
+        startScore(game);                                  // where the end is scored, every country's standing as it begins
         return game;
     }
 
@@ -33,7 +36,10 @@ export class Game {
         const state = JSON.parse(typeof snapshot === "string" ? snapshot : JSON.stringify(snapshot));
         if (state.format !== FORMAT) throw new Error(`snapshot format ${state.format}, this engine reads ${FORMAT}`);
         if (state.rulesVersion !== RULES_VERSION) throw new Error(`snapshot of rules version ${state.rulesVersion}, this engine plays ${RULES_VERSION}`);
-        return new Game(buildMap(scenario), state);
+        const game = new Game(buildMap(scenario), state);
+        // a scored game saved before it kept its score: the start counted from the same game as it began
+        if (scenario.victory?.score && !state.score) startScore(game, Game.create(scenario, { seed: state.seed, humans: state.humans }));
+        return game;
     }
 
     get day() {

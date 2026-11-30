@@ -3,7 +3,7 @@
 // their own armies marked and one selected) and the replay page (which draws everything). Pure functions of a state and a
 // day, so they are tested in Node against real games.
 import { SHIP_POWER, SHIPS, atWar, menOf, capitalsOf } from "/engine/index.js";
-import { armyPoint, fleetPoints, formatMen } from "./mirror.js";
+import { armyPoint, fleetPoints, formatMen, richesMarks } from "./mirror.js";
 
 // ---------- markers (design.md, "The map on screen") ----------
 // what most of an army's men carry: guns (hand cannons, arquebuses, muskets), cavalry, pikes, swords, or nothing; a tie to the first
@@ -138,6 +138,8 @@ export function paintMap(map, state, nodes, zones, legs, day, colourOf, options)
     map.setSieges(siegeRings(state, nodes));
     map.setBlockades?.(blockadeMarks(state, nodes));
     map.setCapitals(capitalMarks(state, options?.me ?? null));
+    // the treasures and silver mines (options.engineMap: the engine's map, which knows them)
+    if (options?.engineMap) map.setRiches?.(richesMarks(options.engineMap, state, nodes));
 }
 
 // a country as the map shows it: in the colour and under the code of the new state it proclaimed, if it did (SCENARIO.md,

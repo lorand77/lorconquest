@@ -338,6 +338,20 @@ one Library.
 capital** that has its **Library**. The universities of 1440 begin founded where the scenario says (its SCENARIO.md,
 *Universities*: Prague, Vienna, Kraków, Heidelberg, Leipzig and more), each with its Library.
 
+**Rivals and the spread of ideas** — only where a scenario's *Research* says so (World 1440). Competition drives research, and what is
+known along the roads and coasts travels:
+
+- **Rivals.** Each **rival** adds **+10%** to your R per year, beside Libraries and Universities and adding up with them, **up to
+  +50%**. A rival is a neighbour — a country whose settlement shares a land route or a strait with one of yours — or an enemy you are
+  at war with, whose military power (§5) is **between half and twice your own**; never your own subject or your overlord. A giant
+  among small neighbours has none.
+- **Ideas spread.** A technology costs **10% less** for each of your **contacts** that already has it, **down to half** its cost. Your
+  contacts are your neighbours, by land route or strait, and every country with a port on a sea zone where you have a port. The arms
+  a people without them learns (§5, *Arms*) are not cheapened: they are learnt from those who have them already.
+
+Both are worked out on the **first of every month**, before that month's research: the rivals and the discount stand for the month.
+Your rivals and how many of your contacts know each technology are shown in your Research tab, and only to you.
+
 **Naming the tech.** A tech needs its parent unlocked first (the tree above). The **Trace italienne** may be chosen only
 **from 1520**, however far the research has come: it belongs to its age, the Italian Wars. Choosing another tech
 while one is being researched replaces it; the R already in store stays.
@@ -1258,6 +1272,27 @@ the leader the others gang up on, three quarters of it where nobody bows (§10) 
 short enough), is won sooner: **a third of the map's settlements** (rounded up: 149 of Europe's 445) — or the scenario's own number,
 where that is less — counted the same way and won the day it is reached, as a normal game is. The end year is the same, and everything measured against victory is
 measured against the short game's number.
+
+**The score.** A scenario may say that at the end year the highest **score** wins instead of the most settlements (World 1440, where
+Ming starts with a sixth of the world and would win by holding it). Reaching the scenario's number of settlements still wins at once.
+A country's **standing** is its share of the world's — of the countries still in the game — in six measures, weighted out of 100:
+
+| Measure | Weight | What counts |
+|---|---|---|
+| Land | 25 | settlements, as victory counts them (a subject's for its overlord too) |
+| People | 20 | its own and its subjects' |
+| Wealth | 20 | what its land yields a year (§2): its settlements' tax, its capitals' money and silver, before upkeep, interest and tribute — the army is counted on its own |
+| Research | 15 | its technologies at their cost in millions of R (§4); swords, cavalry, cannons and cogs at what a people without them pays to learn them (§5, Arms) — so 1, 1, 1.5 and 1; pikes and stone nothing |
+| Army | 10 | its military power (§5), **averaged**: each month the average moves a 120th of the way to today's |
+| Navy | 10 | its ships at their price, a cog 1, a carrack 2, a galleon 3.3, a man-of-war 5, averaged as the army is |
+
+times its **wealth per head** — that yield over its own people, against the world's — under a square root, kept between
+**0.5 and 2**. A country with all of everything, as rich a head as the rest, would stand at 100. Its **score** is its standing now
+**plus twice what it has gained** since the game began: standing + 2 × (standing − standing at the start). A country that holds what
+it had keeps its standing; one that grows from 2 to 7 scores 17; one that shrinks scores less than it stands at. A country risen in
+the game (§11) began at 0. The score is worked out on the first of every month: everyone sees each country's score, and only its
+own player what it is made of (its wealth and research tell of its money and techs). At the end year the highest score wins, then the
+most settlements, then the most people, then the lower code; a long or short game is scored the same way.
 
 **Starting wars, agreements and subjects** of a scenario count as if declared, signed and made in play: the wars are on from
 the first day, the agreements are in force, the subjects are subjects (a vassal counting its years from the start), a pact has the years it has left, an alliance 20 years (or the years the scenario says it has left),

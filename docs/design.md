@@ -647,6 +647,14 @@ would break that.
   state and checked on restore. A game's length is chosen as it is made (`Game.create(scenario, { seed, humans, length })`), so a
   replay from the seed is given it too (`games.game_length`, the replay data's `length`); every reader of the target asks
   `victoryOf(game)`, never the scenario's number.
+- **The score** (`victory.js`; RULES.md §10, *The score*), only where a scenario's Victory says the highest score wins (World 1440):
+  `state.score` keeps each country's standing at the start (`start`), the army and navy averages (`army`, `navy`) and the month's
+  table (`table`: points, standing, the six shares, the wealth-a-head factor), worked out on the first of each month and at
+  `Game.create`. An optional key, absent on every other map, so no `FORMAT` bump: a scored game saved before it had one takes it up
+  in `Game.restore`, its start counted from `Game.create` on the same seed. `scores(state)` adds each country's `points` where it
+  exists, so the end, the end screen, the standings and `rankHumans` read them from the one table. The view sends every country's
+  points to all and the parts to the country's own player alone: its wealth and research would tell its money and techs. The
+  computer players still aim for settlements.
 - **The map** (`map.js`) is the scenario as a graph: settlements and passes are places, keyed
   `"37"` and `"P3"`; land routes are legs, two either side of a pass, one per pair of places. A
   leg takes its route's years × 365 days, rounded to a whole day.
@@ -672,7 +680,9 @@ would break that.
   their share in battle, what they may learn and from whom — steel only from the Old World — swords and pikes with steel, no research
   banked while there is nothing to learn, no mercenaries or bankers, their rebels' stone; and the Great Dying, the epidemics region by region from an outsider's first reaching their towns or a
   neighbouring region's some years before, a
-  date in the state only once begun), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
+  date in the state only once begun), `research` (rivals and the spread of ideas, where a scenario has them: each country's `rivals` and
+  `known` worked out on the first of the month before its research, kept on the country and private to it as its techs are — optional
+  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a
   computer elector votes, a formula of the engine's like every computer answer), `relations` (who is allied, guaranteed, subject or
@@ -776,7 +786,7 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
 - **Layout:** as in LorCiv, the map fills the screen but for a sidebar on its right: at its top the name, the Light/Dark
   switch and the way back to the lobby, then the player's country, the date, pause and the speed (alone), the treasury and the other people, then
   the tabs in one row (an icon over each name) and the open tab's panel, and at the bottom Chat and Leave the game when there
-  are other people. The replay page has the same sidebar with its controls, the standing — by settlements, people or military power, as the game's scores (`mirror.js`, `scoreboard`) — and the events.
+  are other people. The replay page has the same sidebar with its controls, the standing — by settlements, people, military power or, where the end is scored, the score, as the game's scores (`mirror.js`, `scoreboard`) — and the events.
 - **The signed-in pages** have LorCiv's shell (`public/js/shell.js`): a top bar with the name, who is signed in and Log out,
   and a rail of sections on the left — Play (the lobby: a new game, rooms, games in progress, and in a column on its right, as in LorCiv, who is
   online — has the lobby or a game open, and whether playing, kept in memory by `socket.js` and sent to the lobby as it changes), My Profile with its two tabs
@@ -887,7 +897,8 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
   the Shop offers the courthouse, which makes it core at once, only at 100%.
 - **Scores:** a small board over the map's top right (`mirror.js`, `scoreboard`) — the five countries ahead and the player's
   own after them if not among them — with three tabs: Settlements (as victory counts them, with the target), People (their own
-  and their subjects') and Military (the power diplomacy weighs). It folds to its title, and shows the players' names in a game
+  and their subjects') and Military (the power diplomacy weighs), and a fourth, Score, where the end is scored, which it opens on;
+  its note gives the player's own score's parts (`scoreNote`). It folds to its title, and shows the players' names in a game
   with others; watchers have it too.
 - **A map that wraps round** (a world map: tools/map.js marks its svg `data-wrap` when its SCENARIO.md pairs zones *Across the map's
   edge*): `mapview.js` puts everything drawn in one group shown three times side by side, the view pans on past the sides

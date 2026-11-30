@@ -23,12 +23,21 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   country may found as new settlements — the command, a price, settlers from a port — rules, maps, M
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
-- [ ] #70 A different kind of scoring for winning on time, so a country that starts huge (Ming on the world map) does not win by
-  holding what it has: by gains since the start, by points (people, wealth, techs, wonders of the age…), by goals each country is
-  given, or a mix — and maybe the same score shown in the standings all game — rules, screen, M
 - [ ] #71 The spice trade for the Europeans: the pepper, cloves and cinnamon of the Indies (Calicut, Malacca, Ternate, Kotte…) worth a
   yearly income to whoever holds or blockades their ports, more by the Cape route than through the Mamluks' Red Sea — Portugal's
   reason to sail round Africa, as treasure is Castile's to cross the ocean; the computer drawn to it as to treasure — rules, maps, M
+- [ ] #72 The world map's land: mountains moved to where the ranges really are (the Andes, the Rockies, the Himalaya, the Zagros…), the grey
+  filled in as desert, jungle or mountain that armies cross slowly or not at all, and more mountain passes — maps, M
+- [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
+- [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
+  Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
+- [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
+  engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
+- [ ] #76 Leaving feudal society: reforms that end serfdom (abolish the peasants' dues) and open the way to a market economy — more
+  money made from each person as it really went (Holland and England ahead, the second serfdom east of the Elbe behind) — at a price:
+  unrest, the nobles' anger, years to take hold — rules, M
+- [ ] #77 Sugar and cotton: plantations in the Caribbean, Brazil and India — a yearly income from land that grows them, the cash crops
+  that paid for the Atlantic empires — rules, maps, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 
@@ -40,7 +49,7 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's
   corrections are in, the map redrawn with them (India +17 towns, the Middle East and Central Asia −12, Europe as it was; Ryukyu,
   Ternate, the Uzbeks at Chimgi-Tura; Cempoala on the Gulf): 375 settlements. Without the Oirat war Ming swings — 124 by 1650 in one game, 25 in the next
-  (Đại Việt 51) — and wins on time when it holds: count gains on time? its fall as an event (#65)? In this order:
+  (Đại Việt 51); the end is now scored (RULES.md §10, The score), so holding no longer wins it. In this order:
   1. World: Grand's frame: a projection for the globe in tools/make-base.js, the coastlines of the Old World, then the Americas and islands
   2. its settlements and states, tagged for the ~200 map too: Compact's Europe trimmed to ~90, the rest of the world in 1440
   3. grey land (deserts, the far north), sea zones, rivers and passes

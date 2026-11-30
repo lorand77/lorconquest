@@ -21,6 +21,7 @@ export function applyChanges(state, changes) {
     if ("mercenaries" in changes) state.mercenaries = changes.mercenaries;
     if ("victory" in changes) state.victory = changes.victory;
     if ("holding" in changes) state.holding = changes.holding;
+    if ("score" in changes) state.score = changes.score;
 }
 
 // one's own country's private changes (its treasury)
@@ -407,11 +408,15 @@ export const isSelected = (sel, hit) => Boolean(sel) && (hit.kind === "army" || 
 // not among them), each { rank, code, name, player, settlements, pop, you, winner }.
 export function endScreen({ me, end, table, names, players = {}, target, endYear }) {
     const name = (c) => names[c] ?? c;
-    const order = Object.keys(table).sort((a, b) => (b === end.winner) - (a === end.winner) || table[b].settlements - table[a].settlements || table[b].pop - table[a].pop || (a < b ? -1 : 1));
-    const row = (code) => ({ rank: order.indexOf(code) + 1, code, name: name(code), player: players[code] ?? null, settlements: table[code].settlements, pop: table[code].pop, you: code === me, winner: code === end.winner });
+    // where the end is scored (victory.js), by score after the winner
+    const scored = Object.values(table).some((r) => r.points !== undefined), points = (c) => (scored ? table[c].points ?? 0 : 0);
+    const order = Object.keys(table).sort((a, b) => (b === end.winner) - (a === end.winner) || points(b) - points(a) || table[b].settlements - table[a].settlements || table[b].pop - table[a].pop || (a < b ? -1 : 1));
+    const row = (code) => ({ rank: order.indexOf(code) + 1, code, name: name(code), player: players[code] ?? null, settlements: table[code].settlements, pop: table[code].pop,
+        ...(scored ? { points: table[code].points ?? 0 } : {}), you: code === me, winner: code === end.winner });
     const rows = order.slice(0, 10).map(row);
     if (table[me] && !rows.some((r) => r.you)) rows.push(row(me));
-    const how = (c) => (end.why === "end" ? `holding the most settlements when ${endYear} came, ${table[c]?.settlements ?? 0}`
+    const how = (c) => (end.why === "end" && scored ? `with the highest score when ${endYear} came, ${(table[c]?.points ?? 0).toFixed(1)}`
+        : end.why === "end" ? `holding the most settlements when ${endYear} came, ${table[c]?.settlements ?? 0}`
         : `holding ${table[c]?.settlements ?? 0} settlements of the ${target} needed`);
     const who = (c) => `${name(c)}${players[c] && c !== me ? ` (${players[c]})` : ""}`;
     if (end.abandoned) return { kind: "over", title: "Game over", subtitle: "Everyone has left the game.", final: true, rows };
@@ -496,17 +501,32 @@ export function pressGuard(later) {
 }
 
 // The live scoreboard (design.md, "The game screen"): the five countries ahead by `key` — "settlements" (as victory counts
-// them: vassals' 1, protectorates' ½, ties to the most people), "people" (their own and their subjects') or "military" (the
-// power diplomacy weighs) — and `me` after them if not among them. `table` is the engine's scores, `power` each country's
+// them: vassals' 1, protectorates' ½, ties to the most people), "people" (their own and their subjects'), "military" (the
+// power diplomacy weighs) or "score" (where the scenario scores the end: victory.js) — and `me` after them if not among them. `table` is the engine's scores, `power` each country's
 // military power, `alive` the countries still in the game. Rows: { rank, code, value, you }.
 export function scoreboard({ table, power, alive, me = null, key = "settlements", n = 5 }) {
-    const value = (c) => (key === "people" ? table[c].pop : key === "military" ? power[c] ?? 0 : table[c].settlements);
+    const value = (c) => (key === "people" ? table[c].pop : key === "military" ? power[c] ?? 0 : key === "score" ? table[c].points ?? 0 : table[c].settlements);
     const order = alive.filter((c) => table[c]).sort((a, b) => value(b) - value(a) || table[b].pop - table[a].pop || (a < b ? -1 : 1));
     const row = (c, i) => ({ rank: i + 1, code: c, value: value(c), you: c === me });
     const rows = order.slice(0, n).map(row);
     const mine = order.indexOf(me);
     if (mine >= n) rows.push(row(me, mine));
     return rows;
+}
+
+// a value on the scoreboard as shown: settlements whole or to a half, score to a tenth, the rest as men are
+export const scoreText = (key, v) => (key === "settlements" ? (Number.isInteger(v) ? String(v) : v.toFixed(1)) : key === "score" ? v.toFixed(1) : formatMen(Math.round(v)));
+// the note under the scoreboard for `key`; `victory` the line for settlements (victoryNote), `mine` one's own score's parts (the
+// engine's state.score row, sent privately: view.js), `endYear` the year the score decides
+export function scoreNote(key, { victory = "", mine = null, endYear } = {}) {
+    if (key === "settlements") return victory;
+    if (key === "people") return "their own and their subjects'";
+    if (key === "military") return "the strength of their armies";
+    const how = `share of the world now, plus twice the gain since the start, the highest in ${endYear} wins`;
+    if (!mine) return how;
+    const pct = (x) => `${(x * 100).toFixed(1)}%`;
+    return `${how}. Yours: ${mine.standing.toFixed(1)} now, ${mine.start.toFixed(1)} at the start — land ${pct(mine.land)}, people ${pct(mine.people)}, `
+        + `wealth ${pct(mine.wealth)}, research ${pct(mine.research)}, army ${pct(mine.army)}, navy ${pct(mine.navy)}, × ${mine.prosperity.toFixed(2)} for wealth a head`;
 }
 
 // Two fingers on the map (mapview.js): the view zoomed by how far apart they are now against when they touched down (`from`,
@@ -730,5 +750,48 @@ export function victoryNote(v, holding, name, date) {
     if (!v) return "";
     const held = v.hold ? `, held ${Math.round(v.hold / 365)} years` : "";
     const now = v.hold && holding ? ` — ${name(holding.country)} holds it: it wins on ${date(holding.since + v.hold)} if it still does` : "";
-    return `${v.settlements} to win${held}; at the start of ${v.endYear} the most win${now}`;
+    return `${v.settlements} to win${held}; at the start of ${v.endYear} ${v.score ? "the highest score wins" : "the most win"}${now}`;
+}
+
+// ---------- the riches and the Great Dying of a settlement (RULES.md §6, Treasure; §11, The Great Dying) ----------
+// `map` is the engine's (buildMap): its treasures, silver mines, first owners and the regions without immunity
+const yearOfDay = (day) => 1440 + Math.floor(day / 365);
+const pct = (share) => `${Math.round(share * 100)}%`;
+// a settlement's treasure — waiting while the lords who held it at the start still do, gone once they have lost it — and its silver
+// mine, open from its year: { treasure: { money, lords, waiting } | null, silver: { money, from, open } | null }, or null for neither
+export function richesOf(map, state, id) {
+    const t = map.treasure?.get(id), m = map.silver?.get(id);
+    if (!t && !m) return null;
+    const lords = map.startOwner?.get(id);
+    return { treasure: t ? { money: t, lords, waiting: state.settlements[id]?.owner === lords } : null,
+        silver: m ? { money: m.money, from: m.from, open: yearOfDay(state.day) >= m.from } : null };
+}
+// the map's marks for them: [{ id, x, y, kind: "gold" | "silver", dim }] — gold while a treasure waits, else silver for a mine (dim
+// before it opens), else a dim gold for a treasure gone
+export function richesMarks(map, state, nodes) {
+    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? [])])].sort((a, b) => a - b);
+    return ids.map((id) => {
+        const r = richesOf(map, state, id), n = nodes.get(String(id));
+        const kind = r.treasure?.waiting || !r.silver ? "gold" : "silver";
+        return { id, x: n.x, y: n.y, kind, dim: kind === "gold" ? !r.treasure.waiting : !r.silver.open };
+    });
+}
+// what a town's panel says of its riches: lines of text (`name` gives a country's name)
+export function richesLines(map, state, id, name) {
+    const r = richesOf(map, state, id), out = [];
+    if (r?.treasure) out.push(r.treasure.waiting ? `Treasure ${formatNumber(r.treasure.money)}: the first newcomer to take it by force from ${name(r.treasure.lords)} gets it.`
+        : `Treasure ${formatNumber(r.treasure.money)}: taken — ${name(r.treasure.lords)} no longer hold it.`);
+    if (r?.silver) out.push(r.silver.open ? `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it.`
+        : `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it from ${r.silver.from} (in ${r.silver.from - yearOfDay(state.day)} years).`);
+    return out;
+}
+// the Great Dying where a town's people have no immunity: where its region stands — not come yet, raging, or over; null elsewhere
+export function dyingNote(map, state, id) {
+    const region = map.noImmunity?.get(id)?.region;
+    if (!region) return null;
+    const since = typeof state.dying === "number" ? state.dying : state.dying?.[region.name];
+    if (since === undefined) return `No outsider has reached ${region.name} yet: the first to come brings the Great Dying — ${pct(region.first)} of its people a year for two years, then ${pct(region.then)}.`;
+    const y = yearOfDay(since);
+    if (state.day - since > 30 * 365) return `The Great Dying in ${region.name} began in ${y} and ended in ${y + 30}.`;
+    return `The Great Dying has reached ${region.name} (${y}): its towns lose ${pct(region.first)} of their people a year until ${y + 2}, then ${pct(region.then)} until ${y + 30}.`;
 }

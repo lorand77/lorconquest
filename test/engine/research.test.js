@@ -1,0 +1,73 @@
+// Rivals and the spread of ideas (RULES.md §4; research.js): where a scenario's Research says so, rivals of a military power between
+// half and twice one's own add 10% each to research, up to 50%; a technology costs 10% less for each contact that has it, down to half.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { Game, economyOf, techCost } from "../../src/engine/index.js";
+import { contactsOf, researchMonth, rivalBonus, rivalsOf, spreadShare } from "../../src/engine/research.js";
+import { viewFor } from "../../src/game/view.js";
+import { tinyScenario } from "../helpers/tiny.js";
+
+const withResearch = () => { const sc = tinyScenario(); sc.research = { rivals: true, spread: true }; return sc; };
+
+test("rivals: neighbours and enemies of between half and twice one's power, 10% each", () => {
+    const game = Game.create(withResearch());
+    // AAA (1200 + 400 swords: 1600) borders BBB (1200); CCC (400) is BBB's neighbour, a third of BBB's power
+    assert.deepEqual(rivalsOf(game, "AAA"), ["BBB"]);
+    assert.deepEqual(rivalsOf(game, "BBB"), ["AAA"]);
+    assert.deepEqual(game.state.countries.AAA.rivals, ["BBB"]);
+    assert.equal(rivalBonus(game.state.countries.AAA), 0.1);
+    // CCC: BBB is three times its power, DDD as strong: one rival
+    assert.deepEqual(rivalsOf(game, "CCC"), ["DDD"]);
+    // its R a year carries the bonus beside the libraries'
+    const e = economyOf(game, "AAA");
+    assert.equal(e.rivalry, 0.1);
+    assert.ok(Math.abs(e.rPerYear - (2 * 0.5 * e.investable + 10000) * 1.1) < 1e-6);
+    // an enemy far away counts as a rival too
+    game.state.wars.push("AAA|EEE");
+    game.state.armies[8].men.swords = 1000;
+    assert.deepEqual(rivalsOf(game, "AAA"), ["BBB", "EEE"]);
+    // never more than 50%
+    assert.equal(rivalBonus({ rivals: ["A", "B", "C", "D", "E", "F", "G"] }), 0.5);
+});
+
+test("ideas spread: 10% off a technology for each contact that has it, down to half", () => {
+    const game = Game.create(withResearch());
+    // AAA's contacts: BBB by land, CCC by the strait Three–Six; the ports One (north) and Four (south) are on different seas
+    assert.deepEqual(contactsOf(game, "AAA"), ["BBB", "CCC"]);
+    const full = techCost(game, "muskets");
+    assert.equal(techCost(game, "muskets", "AAA"), full);
+    game.state.countries.BBB.techs.push("muskets");
+    researchMonth(game);
+    assert.deepEqual(game.state.countries.AAA.known, { muskets: 1 });
+    assert.equal(techCost(game, "muskets", "AAA"), full * 0.9);
+    game.state.countries.CCC.techs.push("muskets");
+    researchMonth(game);
+    assert.equal(techCost(game, "muskets", "AAA"), full * 0.8);
+    assert.equal(spreadShare({ known: { muskets: 9 } }, "muskets"), 0.5);
+    assert.equal(spreadShare({ known: { cannons: 3 } }, "cannons"), 1);              // a people's arms: not cheapened
+    // the research unlocks at the discounted cost
+    const c = game.state.countries.AAA;
+    c.techs.push("handCannons", "arquebuses");
+    c.target = "muskets";
+    c.r = full * 0.8;
+    game.state.day = 30;
+    game.advance();
+    assert.ok(c.techs.includes("muskets"));
+});
+
+test("a map without them: no rivals, no discount, nothing kept", () => {
+    const game = Game.create(tinyScenario());
+    assert.equal(game.state.countries.AAA.rivals, undefined);
+    assert.equal(game.state.countries.AAA.known, undefined);
+    assert.equal(economyOf(game, "AAA").rivalry, 0);
+    game.state.countries.BBB.techs.push("muskets");
+    assert.equal(techCost(game, "muskets", "AAA"), techCost(game, "muskets"));
+});
+
+test("one's rivals and what one's contacts know are one's own", () => {
+    const game = Game.create(withResearch());
+    const v = viewFor(game.state, "AAA");
+    assert.deepEqual(v.countries.AAA.rivals, ["BBB"]);
+    assert.equal(v.countries.BBB.rivals, undefined);
+    assert.equal(v.countries.BBB.known, undefined);
+});

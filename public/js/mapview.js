@@ -111,10 +111,11 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     const labelLayer = layer("lc-labels");               // countries' codes where their land is now (mapdraw.js); the map's own are hidden
     svg.querySelector("#labels")?.setAttribute("display", "none");
     const premoveLayer = layer("lc-premoves");          // marches planned for a war to come (game.js, premoves)
+    const richesLayer = layer("lc-riches");             // treasures and silver mines, a coin by the town (mirror.js, richesMarks)
     const siegeLayer = layer("lc-sieges"), routeLayer = layer("lc-route"), postLayer = layer("lc-posts"), fleetLayer = layer("lc-fleets"), armyLayer = layer("lc-armies");
     const blockadeLayer = layer("lc-blockades"), battleLayer = layer("lc-battles");             // battle signs, over everything (mirror.js, addBattleSigns)
     const markers = new Map(), ships = new Map(), battles = new Map();      // army id -> <g>, fleet id -> <g>, battle sign id -> <g>
-    let capitalKey = null, capitalsShown = [];                       // the settlement groups marked as capitals now
+    let capitalKey = null, capitalsShown = [], richesKey = null;                       // the settlement groups marked as capitals now
 
     // a subject's stripes: one pattern for each pair of colours and kind, made the first time it is needed. In map units, so
     // they zoom with the land: broad for a vassal, thin for a protectorate, at 45°; a union's, even bands of its members' colours
@@ -363,6 +364,19 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
                     el("circle", { class: "lc-siege-track", cx: s.x, cy: s.y, r }),
                     el("circle", { class: "lc-siege", cx: s.x, cy: s.y, r, "stroke-dasharray": `${(c * s.frac).toFixed(1)} ${c.toFixed(1)}`, transform: `rotate(-90 ${s.x} ${s.y})` }),
                 ];
+            }));
+        },
+
+        // the treasures and silver mines: [{ id, x, y, kind, dim }] — a coin beside each town, gold or silver, dim when spent or not yet
+        // open; drawn again only when they change
+        setRiches(list) {
+            const key = list.map((r) => `${r.id}${r.kind}${r.dim ? "-" : ""}`).join();
+            if (key === richesKey) return;
+            richesKey = key;
+            richesLayer.replaceChildren(...list.map((r) => {
+                const g = el("g", { class: `lc-rich ${r.kind}${r.dim ? " dim" : ""}`, transform: `translate(${(r.x + 9).toFixed(1)} ${(r.y - 9).toFixed(1)})` });
+                g.append(el("circle", { r: 3.6 }), el("circle", { class: "lc-rich-inner", r: 1.6 }));
+                return g;
             }));
         },
 

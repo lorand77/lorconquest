@@ -317,10 +317,16 @@ const VICTORY = {}, EMPIRE = {};
     if (w) VICTORY.settlements = Number(w[1]); else err("SCENARIO.md: no 'Control or vassalize N settlements' line under Victory");
     if (y) VICTORY.endYear = Number(y[1]); else err("SCENARIO.md: no 'End date: YEAR' under Victory");
     if (h) EMPIRE.needed = Number(h[1]);                  // a scenario without it has no plain Empire proposal
+    // at the end date the highest score wins, not the most settlements (RULES.md, Victory, The score: victory.js)
+    if (/At the end date the highest score wins/.test(PROSE)) VICTORY.score = true;
     // a region held whole by one as large as victory would already have won: its coring could never be worth anything
     // (a region with Needs: the number it needs)
     for (const f of FORMABLES) if (w && (f.needs?.count ?? f.settlements.length) >= VICTORY.settlements - 1) err(`Special coring: ${f.name} needs ${f.needs?.count ?? f.settlements.length} settlements; victory is ${VICTORY.settlements}, so it could only be proclaimed as the game is won`);
 }
+// "## Research" (RULES.md §4, Rivals and the spread of ideas): "Rivals drive research" and "Ideas spread", each a switch
+const RESEARCH = {};
+if (/[Rr]ivals drive research/.test(PROSE)) RESEARCH.rivals = true;
+if (/[Ii]deas spread/.test(PROSE)) RESEARCH.spread = true;
 
 // how the game opens (RULES.md §10), if the scenario says: "### Wars", "### Agreements" and "### Subjects" tables under "## The
 // situation in …". Wars list the countries of each side; an agreement between several countries is one between each pair; a
@@ -1820,7 +1826,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

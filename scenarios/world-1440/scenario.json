@@ -33669,7 +33669,12 @@
  "wrap": true,
  "victory": {
   "settlements": 188,
-  "endYear": 1650
+  "endYear": 1650,
+  "score": true
+ },
+ "research": {
+  "rivals": true,
+  "spread": true
  },
  "empire": {
   "electors": [

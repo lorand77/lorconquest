@@ -1,0 +1,76 @@
+// Rivals and the spread of ideas (RULES.md §4), where a scenario's Research says so (World 1440): research driven by competition and
+// carried between neighbours, as Europe's crowded states drove each other on while an empire without a peer did not. A country's
+// rivals — its neighbours by land or strait and its enemies in war, of a military power between half and twice its own — add 10%
+// each to its R a year, up to 50%; a technology costs 10% less for each of its contacts — neighbours, and the owners of ports on a
+// sea zone it has a port on — that has it already, down to half. Worked out on the first of every month (day.js, before the month's
+// research) and kept on the country (`rivals`, `known`), private to it as its techs are.
+import { militaryPowerOf } from "./opinion.js";
+import { TECHS } from "./costs.js";
+import { isRebel, settlementsOf } from "./state.js";
+
+export const RIVAL_BONUS = 0.10, RIVAL_MAX = 0.5, RIVAL_RANGE = 2;
+export const SPREAD_SHARE = 0.10, SPREAD_FLOOR = 0.5;
+
+// the scenario's choice: { rivals, spread }, or null on a map without them
+export const researchRules = (game) => game.map.scenario.research ?? null;
+
+const inGame = (st, c) => st.countries[c] && !isRebel(st, c) && st.countries[c].out == null;
+
+// the countries whose settlements share a land route or a strait with its own, sorted
+function borderingOf(game, code) {
+    const st = game.state, out = new Set();
+    for (const r of game.map.scenario.routes) {
+        const a = st.settlements[r.from].owner, b = st.settlements[r.to].owner;
+        if (a === code && b !== code) out.add(b);
+        else if (b === code && a !== code) out.add(a);
+    }
+    return out;
+}
+
+// its rivals today: neighbours by land or strait and enemies in war — not its own subjects or overlord — whose military power is
+// between half and twice its own; sorted
+export function rivalsOf(game, code) {
+    const st = game.state, mine = militaryPowerOf(st, code), c = st.countries[code];
+    if (mine <= 0) return [];
+    const near = borderingOf(game, code);
+    for (const k of st.wars) { const [a, b] = k.split("|"); if (a === code) near.add(b); else if (b === code) near.add(a); }
+    return [...near].filter((o) => inGame(st, o) && o !== c.overlord && st.countries[o].overlord !== code)
+        .filter((o) => { const p = militaryPowerOf(st, o); return p * RIVAL_RANGE >= mine && p <= mine * RIVAL_RANGE; }).sort();
+}
+
+// its contacts: neighbours by land or strait, and the owners of ports on any sea zone it has a port on; sorted
+export function contactsOf(game, code) {
+    const st = game.state, out = borderingOf(game, code), zones = new Set();
+    for (const s of settlementsOf(st, code)) { const n = game.map.nodes.get(String(s.id)); if (n.port) zones.add(n.zone); }
+    if (zones.size) for (const s of Object.values(st.settlements)) {
+        if (s.owner === code) continue;
+        const n = game.map.nodes.get(String(s.id));
+        if (n.port && zones.has(n.zone)) out.add(s.owner);
+    }
+    return [...out].filter((o) => inGame(st, o)).sort();
+}
+
+// the month's rivals and spread, for every country in the game
+export function researchMonth(game) {
+    const rules = researchRules(game), st = game.state;
+    if (!rules) return;
+    for (const code of Object.keys(st.countries).sort()) {
+        const c = st.countries[code];
+        if (!inGame(st, code)) continue;
+        if (rules.rivals) c.rivals = rivalsOf(game, code);
+        if (rules.spread) {
+            const contacts = contactsOf(game, code), known = {};
+            for (const t of Object.keys(TECHS)) {
+                if (c.techs.includes(t)) continue;
+                const n = contacts.filter((o) => st.countries[o].techs.includes(t)).length;
+                if (n) known[t] = n;
+            }
+            c.known = known;
+        }
+    }
+}
+
+// what its rivals add to its R a year (0-0.5), from the month's count
+export const rivalBonus = (c) => Math.min(RIVAL_MAX, RIVAL_BONUS * (c?.rivals?.length ?? 0));
+// the share of a technology's cost it pays (0.5-1): 10% off for each contact that has it
+export const spreadShare = (c, tech) => (TECHS[tech] ? Math.max(SPREAD_FLOOR, 1 - SPREAD_SHARE * (c?.known?.[tech] ?? 0)) : 1);

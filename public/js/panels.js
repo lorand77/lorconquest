@@ -4,7 +4,7 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, techCost, trainingRoom } from "/engine/index.js";
+    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, trainingRoom } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -73,7 +73,7 @@ export function countryTab(ctx) {
         row(ctx, make("label", {}, "Research ", sliderLabel), slider),
         line(ctx, "Research a year", `${money(e.rPerYear)} R${e.libraries ? ` (${e.libraries} libraries: +${e.libraries * 5}%)` : ""}`),
         // with every tech done the slider only costs money: under 50% it adds to it instead (RULES.md §4)
-        !c.target && c.slider > 0 && !cheapestOpenTech(TECHS, c.techs, (t) => techCost(game, t), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
+        !c.target && c.slider > 0 && !cheapestOpenTech(TECHS, c.techs, (t) => techCost(game, t, me), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
 
     // the law: caps and the income it costs
     // the harshest two cost growth and peace at home too (RULES.md §9)
@@ -309,16 +309,20 @@ export function researchTab(ctx) {
     const out = [section(ctx, "Research",
         line(ctx, "R in store", n(c.r)),
         line(ctx, "R a year", n(e.rPerYear)),
+        // rivals and the spread of ideas, where the scenario has them (RULES.md §4)
+        ...(c.rivals ? [make("p", { class: "hint" }, c.rivals.length
+            ? `Rivals: ${c.rivals.map((r) => state.countries[r]?.name ?? r).join(", ")} — +${Math.round(rivalBonus(c) * 100)}% to your research (10% each, up to 50%).`
+            : "No rivals: no neighbour or enemy of between half and twice your military power to drive your research on (10% each, up to 50%).")] : []),
         make("p", { class: "hint" }, "Choose one tech at a time. It unlocks the moment your R covers its cost, which is taken from the store; unspent R banks."))];
     // a people without the arms of the rest (RULES.md §5, Arms) learns those first, each from a neighbour or an enemy that has it
     const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [], stoneAge = lacked.includes("steel");
     // nothing being researched: say so, and offer the cheapest tech open now at one click (R only piles up meanwhile)
     if (!c.target) {
-        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id), dateOf(state.day).year), open = next && [next];
+        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id, me), dateOf(state.day).year), open = next && [next];
         out.unshift(open
             ? make("div", { class: "notice" },
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
-                make("button", { class: "primary", onclick: act(ctx, () => ({ type: "research", tech: open[0] })) }, `Research ${TECH_NAMES[open[0]]} · ${money(techCost(game, open[0]))} R`))
+                make("button", { class: "primary", onclick: act(ctx, () => ({ type: "research", tech: open[0] })) }, `Research ${TECH_NAMES[open[0]]} · ${money(techCost(game, open[0], me))} R`))
             : stoneAge ? make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing to learn yet."), " Your people learn steel, horses, cannons and ships only from a neighbour or an enemy who has them."))
                 : Object.keys(TECHS).every((t) => c.techs.includes(t))
                     ? make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing."))
@@ -337,10 +341,10 @@ export function researchTab(ctx) {
     }
     const rows = Object.entries(TECHS).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
-        const cost = techCost(game, id), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge, target = c.target === id;
+        const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
         return make("div", { class: `tech${have ? " done" : ""}${target ? " target" : ""}` },
-            make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),
+            make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R${c.known?.[id] ? ` (−${Math.round((1 - spreadShare(c, id)) * 100)}%: ${c.known[id]} near know it)` : ""} · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),
             ...(target ? [bar] : []),
             ...(open && !target ? [make("button", { onclick: act(ctx, () => ({ type: "research", tech: id })) }, "Research")] : []),
             ...(target ? [make("span", { class: "hint" }, "being researched")] : []));

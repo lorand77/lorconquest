@@ -11,8 +11,16 @@
 // above it meanwhile); dropping below starts the clock again, as does another reaching it ahead. The end year is the same.
 // Or, on a map of 300 settlements or more, a short one: a third of the map's settlements, rounded up (or the scenario's number, if
 // that is less), won as soon as reached; the end year the same.
+//
+// A scenario whose Victory says so (World 1440) is won at the end year by the highest score, not the most settlements: a country's
+// share of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus twice what
+// that has gained since the start — so a country that starts huge does not win by holding what it has (RULES.md, Victory, The score).
+// Worked out on the first of every month and kept in the state (state.score), for the standings and the end.
 import { dayOf } from "./calendar.js";
-import { isRebel } from "./state.js";
+import { LEARNT_ARMS, SHIP_PRICE, TECHS } from "./costs.js";
+import { economyOf, popOf } from "./economy.js";
+import { militaryPowerOf } from "./opinion.js";
+import { fleetsOf, isRebel } from "./state.js";
 import { memo } from "./memo.js";
 
 // every country's score and total people
@@ -34,6 +42,8 @@ function scoresNow(state) {
             c = state.countries[c.overlord];
         }
     }
+    // where the end is scored, each country's score too (below)
+    if (state.score) for (const code of Object.keys(out)) out[code].points = state.score.table[code]?.points ?? 0;
     return out;
 }
 
@@ -66,6 +76,8 @@ export function checkVictory(game, events) {
     const best = (list) => list.sort((a, b) => table[b].settlements - table[a].settlements || table[b].pop - table[a].pop || (a < b ? -1 : 1))[0];
     const reached = codes.filter((c) => table[c].settlements >= v.settlements);
     const over = st.day >= dayOf(v.endYear);
+    // on time, where the scenario scores: the highest score, then as above
+    const bestScore = (list) => list.sort((a, b) => table[b].points - table[a].points || table[b].settlements - table[a].settlements || table[b].pop - table[a].pop || (a < b ? -1 : 1))[0];
     if (v.hold && !over) {
         const leader = reached.length ? best([...reached]) : null;
         if (st.holding && st.holding.country !== leader) {
@@ -80,6 +92,80 @@ export function checkVictory(game, events) {
         if (st.day - st.holding.since < v.hold) return;
     }
     if (!reached.length && !over) return;
-    st.winner = best(reached.length ? reached : codes);
-    events.push({ type: "victory", day: st.day, country: st.winner, settlements: table[st.winner].settlements, why: reached.length ? "reached" : "end" });
+    st.winner = reached.length ? best(reached) : v.score && st.score ? bestScore(codes) : best(codes);
+    events.push({ type: "victory", day: st.day, country: st.winner, settlements: table[st.winner].settlements, ...(st.score ? { points: table[st.winner].points } : {}),
+        why: reached.length ? "reached" : "end" });
+}
+
+// ---------- the score (RULES.md, Victory, The score) ----------
+// the measures and their weights, out of 100: a country with all of everything would stand at 100
+export const SCORE_WEIGHTS = { land: 25, people: 20, wealth: 20, research: 15, army: 10, navy: 10 };
+export const SCORE_MEASURES = Object.keys(SCORE_WEIGHTS);
+// what each point of standing gained since the start adds besides; the months the army and navy are averaged over; the bounds of
+// the wealth-per-head factor
+export const SCORE_GAIN = 2, SCORE_MONTHS = 120, PROSPERITY_MIN = 0.5, PROSPERITY_MAX = 2;
+// a technology's worth: its cost in millions of R (costs.js) — the arms of the start at what a people without them pays to learn them,
+// swords at steel's (pikes come with it), stone nothing
+export const techWorth = (t) => TECHS[t]?.cost ?? (t === "swords" ? LEARNT_ARMS.steel : LEARNT_ARMS[t]) ?? 0;
+const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
+const navyOf = (state, code) => sum(fleetsOf(state, code), (f) => sum(Object.keys(SHIP_PRICE), (k) => (f.ships[k] ?? 0) * SHIP_PRICE[k] / SHIP_PRICE.cogs));
+const inGame = (state, code) => state.countries[code].out == null;
+
+// every country's standing today: { code: { standing, prosperity, land, people, wealth, research, army, navy } }, the measures as
+// shares of the world's (0-1) — land and people as victory counts them, a subject's for its overlord too; wealth what its land
+// yields a year (tax, its capitals', silver: economy.js, settlementMoney), before upkeep and interest — gross, so that an army paid
+// for or dismissed does not swing it, the army being counted on its own;
+// research its technologies at their worth; army and navy the averages kept in `avg` (military power; ships at their price, a cog 1).
+// A country out of the game stands at 0.
+function standings(game, avg) {
+    const st = game.state, table = scores(st), codes = Object.keys(table).filter((c) => inGame(st, c));
+    const raw = {};
+    for (const c of codes) {
+        const own = popOf(st, c);
+        raw[c] = { land: table[c].settlements, people: table[c].pop, wealth: own > 0 ? economyOf(game, c).settlementMoney : 0,
+            research: sum(st.countries[c].techs, techWorth), army: avg.army[c] ?? 0, navy: avg.navy[c] ?? 0, own };
+    }
+    const total = {};
+    for (const k of [...SCORE_MEASURES, "own"]) total[k] = sum(codes, (c) => raw[c][k]);
+    const perHead = total.own > 0 ? total.wealth / total.own : 0;
+    const out = {};
+    for (const c of Object.keys(table)) {
+        const r = raw[c], row = { standing: 0, prosperity: 1 };
+        for (const k of SCORE_MEASURES) row[k] = r && total[k] > 0 ? r[k] / total[k] : 0;
+        if (r) {
+            row.prosperity = r.own > 0 && perHead > 0 ? Math.min(PROSPERITY_MAX, Math.max(PROSPERITY_MIN, Math.sqrt(r.wealth / r.own / perHead))) : 1;
+            row.standing = row.prosperity * sum(SCORE_MEASURES, (k) => SCORE_WEIGHTS[k] * row[k]);
+        }
+        out[c] = row;
+    }
+    return out;
+}
+
+// the month's score (day.js, on the first of the month; Game.create, as the game begins): the army and navy averages move a
+// 120th of the way to today's, then every country's standing and its points — standing + 2 × (standing − its standing at the
+// start); a country risen since the start began at 0
+export function scoreMonth(game) {
+    const st = game.state;
+    if (!st.score) return;
+    const { army, navy } = st.score;
+    for (const c of Object.keys(st.countries)) {
+        if (isRebel(st, c) || !inGame(st, c)) continue;
+        const a = militaryPowerOf(st, c), n = navyOf(st, c);
+        army[c] = army[c] === undefined ? a : army[c] + (a - army[c]) / SCORE_MONTHS;
+        navy[c] = navy[c] === undefined ? n : navy[c] + (n - navy[c]) / SCORE_MONTHS;
+    }
+    const now = standings(game, st.score), table = {};
+    for (const [c, row] of Object.entries(now)) table[c] = { ...row, start: st.score.start[c] ?? 0, points: row.standing + SCORE_GAIN * (row.standing - (st.score.start[c] ?? 0)) };
+    st.score.table = table;
+}
+
+// a scored game's score as it begins (Game.create), or as a game saved without one takes it up (Game.restore: `start`, the same
+// game as it began): its standings then are the start every gain is counted from
+export function startScore(game, start = game) {
+    if (!game.map.scenario.victory?.score) return;
+    const first = { army: {}, navy: {} };
+    for (const c of Object.keys(start.state.countries)) if (!isRebel(start.state, c)) { first.army[c] = militaryPowerOf(start.state, c); first.navy[c] = navyOf(start.state, c); }
+    const at = standings(start, first);
+    game.state.score = { start: Object.fromEntries(Object.entries(at).map(([c, r]) => [c, r.standing])), army: {}, navy: {}, table: {} };
+    scoreMonth(game);
 }

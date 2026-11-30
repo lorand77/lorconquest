@@ -1182,15 +1182,24 @@ the King of France. A person's electors vote as the person chooses; a computer's
 150,000 people or more, −50 for one at war with it, and −20 for one of another faith — or for itself if it is that country or the
 greater. Promises are paid when the votes are cast, whoever they go to. A majority of the votes cast wins; without one, the
 electors vote again between the two leaders. A tie goes to the reigning or late Emperor's country, then the larger people.
+## Research
+
+**Rivals drive research** and **ideas spread** ([the rules](#rules-4)). Each rival — a neighbour by land or strait, or an enemy in
+war, of a military power between half and twice your own — adds 10% to your research, up to 50%; each neighbour or port on your seas
+that already knows a technology takes 10% off its cost, down to half. Europe's crowded states drive each other on; an empire without
+a peer, as Ming is in 1440, does not — and what is known along the coasts and the roads reaches everyone in time.
+
 ## Victory
 
 > **Control or vassalize 188 settlements.** Protectorates count as half — unless you demand one become a vassal
 > and it agrees.
 
 **End date: 1650.** The game ends when a player reaches 188 — half the map, as on the other maps — or at the start of **1650** —
-210 years, about 2 hours 8 minutes of play. At the end date the player with the most settlements wins, counted the same way:
-controlled and vassalized settlements count 1, protectorates ½. A tie goes to the larger total population (own settlements and
-subjects).
+210 years, about 2 hours 8 minutes of play. At the end date the highest **score** wins ([the rules](#rules-10)): a country's share
+of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus twice what that
+has gained since 1440. Ming starts with a sixth of the world and six times the land of anyone else: on settlements it would win by
+holding what it has; on the score it must grow, as everyone must. A tie goes to the most settlements, then the larger total
+population (own settlements and subjects).
 
 ---
 

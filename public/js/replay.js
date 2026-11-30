@@ -8,7 +8,7 @@ import { requireUser } from "./auth.js";
 import { countryColour, countryLabels, inMapCodes, landFill, ownersKey, paintMap } from "./mapdraw.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, exportSpan, framePlan, frameOf, record, videoName, videoType } from "./mapcanvas.js";
-import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, addBattleSigns, buildLegs, formatMen, scoreboard, victoryNote } from "./mirror.js";
+import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, addBattleSigns, buildLegs, scoreNote, scoreText, scoreboard, victoryNote } from "./mirror.js";
 import { isPhone } from "./notices.js";
 import { createReplayer } from "./replayer.js";
 
@@ -59,15 +59,15 @@ function feed(events) {
     while ($("events").children.length > 150) $("events").lastChild.remove();
 }
 
-// the twelve ahead on the tab chosen — settlements (what wins), people (their own and their subjects') or military power (their
-// armies' strength, worked out only while that tab is open) — redrawn only when a row changes
+// the twelve ahead on the tab chosen — settlements (what wins), people (their own and their subjects'), military power (their
+// armies' strength, worked out only while that tab is open) or, where the end is scored, the score — redrawn only when a row changes
 let scoreKey = "settlements", scored = "";
 function standing() {
     const st = replayer.state;
     const alive = Object.keys(st.countries).filter((c) => !st.countries[c].rebel && (st.countries[c].out ?? null) === null);
     const power = scoreKey === "military" ? Object.fromEntries(alive.map((c) => [c, militaryPowerOf(st, c)])) : {};
     const rows = scoreboard({ table: scores(st), power, alive, key: scoreKey, n: 12 });
-    const show = (r) => (scoreKey === "settlements" ? (Number.isInteger(r.value) ? String(r.value) : r.value.toFixed(1)) : formatMen(Math.round(r.value)));
+    const show = (r) => scoreText(scoreKey, r.value);
     const key = scoreKey + "|" + rows.map((r) => `${r.code}:${show(r)}:${nameOf(r.code)}:${colourOf(r.code)}`).join(",");
     if (key === scored) return;
     scored = key;
@@ -76,14 +76,15 @@ function standing() {
         make("span", { class: "rank" }, String(r.rank)), make("span", { class: "swatch", style: `background:${colourOf(r.code)}` }),
         make("span", { class: "who" }, `${nameOf(r.code)}${player.has(r.code) ? ` (${player.get(r.code)})` : ""}`),
         make("span", { class: "val" }, show(r)))));
-    $("standing-note").textContent = scoreKey === "settlements" ? victoryNote(victoryOf(replayer.game), replayer.state.holding, nameOf, longDate) : scoreKey === "people" ? "their own and their subjects'" : "the strength of their armies";
+    $("standing-note").textContent = scoreNote(scoreKey, { victory: victoryNote(victoryOf(replayer.game), replayer.state.holding, nameOf, longDate), endYear: victoryOf(replayer.game)?.endYear });
 }
 for (const b of document.querySelectorAll("#standing-tabs button")) b.addEventListener("click", () => { scoreKey = b.dataset.score; standing(); });
+if (victoryOf(replayer.game)?.score) { $("standing-score").hidden = false; scoreKey = "score"; }
 
 function draw() {
     const now = ownersKey(replayer.state);
     if (now !== owners) { owners = now; map.colourLands(ownerOfLand, landFill(replayer.state, colourOf)); map.setLabels(countryLabels(replayer.state, scenario)); }
-    paintMap(map, replayer.state, nodes, zones, legs, replayer.day, colourOf, {});
+    paintMap(map, replayer.state, nodes, zones, legs, replayer.day, colourOf, { engineMap: replayer.game.map });
     $("date").textContent = longDate(replayer.day);
     if (!dragging) $("seek").value = replayer.day;     // not under a hand moving it
     standing();
