@@ -8,7 +8,7 @@
 //   buySharpshooters { pass, lots }  buyShips { kind, port, lots }
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
-//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}
+//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -20,6 +20,7 @@ import { capitalsOf, newFleet, isCore, ownerOf } from "./state.js";
 import { proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
+import { commerceError, lawAllowed } from "./commerce.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
 const near = (x, step) => Math.abs(x / step - Math.round(x / step)) < 1e-9;
@@ -58,6 +59,7 @@ export const countryCommands = {
         const c = mine(game, cmd), st = game.state;
         if (!Object.hasOwn(LAWS, cmd.law)) return refuse(`no law ${cmd.law}`);
         if (c.law === cmd.law) return refuse(`${LAWS[c.law].name} is already the law`);
+        if (!lawAllowed(c, cmd.law)) return refuse("the Feudal levy is gone under a commercial economy");
         // up after 5 years, down after 1 (RULES.md §9)
         if (st.day < lawChangeDay(c, cmd.law)) return refuse(`the law cannot change to ${LAWS[cmd.law].name} until ${longDate(lawChangeDay(c, cmd.law))}`);
         c.law = cmd.law;
@@ -98,6 +100,21 @@ export const countryCommands = {
         Object.assign(c, { religion: "protestant", reformed: st.day });
         c.treasury += money;
         return done([{ type: "reformation", day: st.day, country: c.code, settlements: n, money }]);
+    },
+
+    // a commercial economy adopted (RULES.md §2; commerce.js): for good; a country under the Feudal levy goes over to a Standing army
+    // at once, whatever its last change of law
+    adoptCommerce(game, cmd) {
+        const st = game.state, c = mine(game, cmd);
+        const why = commerceError(game, c.code);
+        if (why) return refuse(why);
+        c.commerce = st.day;
+        const events = [{ type: "commerce", day: st.day, country: c.code }];
+        if (!lawAllowed(c, c.law ?? "feudal")) {
+            Object.assign(c, { law: "standing", lawDay: st.day });
+            events.push({ type: "law", day: st.day, country: c.code, law: "standing" });
+        }
+        return done(events);
     },
 
     // a capital lost is replaced (RULES.md §2): the first one, then, in a union, each joined country's in turn — never by

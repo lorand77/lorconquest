@@ -156,3 +156,12 @@ test("every road is drawn through its own two lands only (and its pass's): whoev
         }
     }
 });
+
+test("the ships to cross a strait: 10 × x, or the scenario's own number", () => {
+    assert.equal(build().json.straitShips, 10);
+    const raised = build((d) => d.replace(/^\*\*x = 1\*\*/m, "**x = 1.5**"));
+    assert.deepEqual([raised.json.scaleX, raised.json.straitShips], [1.5, 15]);
+    const own = build((d) => d.replace(/^\*\*x = 1\*\*(.*)$/m, "**x = 1.5**$1\n\n**Ships to cross:** 10"));
+    assert.deepEqual([own.json.scaleX, own.json.straitShips], [1.5, 10]);
+    assert.match(own.doc, /Crossing a strait needs 10 ships \(this map's own number\)/);
+});

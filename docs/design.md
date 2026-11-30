@@ -682,7 +682,8 @@ would break that.
   neighbouring region's some years before, a
   date in the state only once begun), `research` (rivals and the spread of ideas, where a scenario has them: each country's `rivals` and
   `known` worked out on the first of the month before its research, kept on the country and private to it as its techs are — optional
-  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
+  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
+  yield on the tax in `economy`, its unrest in `events`' yearly roll, no Feudal levy in `setLaw`), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a
   computer elector votes, a formula of the engine's like every computer answer), `relations` (who is allied, guaranteed, subject or

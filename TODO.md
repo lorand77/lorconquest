@@ -33,9 +33,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
-- [ ] #76 Leaving feudal society: reforms that end serfdom (abolish the peasants' dues) and open the way to a market economy — more
-  money made from each person as it really went (Holland and England ahead, the second serfdom east of the Elbe behind) — at a price:
-  unrest, the nobles' anger, years to take hold — rules, M
 - [ ] #77 Sugar and cotton: plantations in the Caribbean, Brazil and India — a yearly income from land that grows them, the cash crops
   that paid for the Atlantic empires — rules, maps, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its

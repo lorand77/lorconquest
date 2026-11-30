@@ -3,7 +3,8 @@
 
 > **Scenario scaling.** `x` is a per-scenario cost multiplier. `x1.5MR` means `x × 1.5M` R.
 > `x` applies to **tech costs, starting treasury, the flat R bonus, the sharpshooter and cannon
-> counts in combat and the ships needed to cross a strait** (§5, §6, §8) — never to shop prices.
+> counts in combat and the ships needed to cross a strait** (§5, §6, §8; a scenario may give its own number of ships instead, as
+> World 1440 does: 10, its x raised to slow research and not shipping) — never to shop prices.
 > Each scenario sets its own `x`; the Central Europe: Balanced scenario is in [SCENARIO.md](../scenarios/mitteleuropa/SCENARIO.md).
 > **Money and R** are in the same unit as `M`: 0.1M is 100,000.
 > Town and city populations (10K / 20K) are the same in every scenario; what changes between
@@ -174,6 +175,21 @@ of it); only then may a Courthouse make it core. And each year your chance of a 
 **10% × the sum of the gaps of your settlements not core for you ÷ all the settlements you hold** — +3.3% for a realm a third
 of whose land is Catholic and not yet core under a Sunni ruler. Once core, the land is yours like any other: its faith no
 longer matters. A scenario without religions has none of this; of the scenarios, only Europe 1440 gives them.
+
+**A commercial economy** — only where a scenario's *Society* says it may be adopted (World 1440). From **1500**, a country with a
+**market in a quarter of its settlements** (rounded up) may adopt it, once and for good — but not a people without steel (§5,
+*Arms*), until it has learnt it: the end of serfdom and of the feudal levy,
+the peasants' dues turned into rents and wages. Then:
+
+- its **tax yields 2% more for each whole year since**, up to **+50%** (25 years) — the tax only, under any share its scenario gives
+  it (*Tax*: Ming's stays light), not workshops, capitals or silver;
+- the **Feudal levy** is no longer a law it may have (§9): under it, the country goes over to a **Standing army** at once, whatever its
+  last change of law;
+- for **10 years** its chance of a peasant uprising is **10% a year** higher (§11): the peasants and the lords who lost their dues.
+
+Everyone sees who has adopted it, and when. The computer adopts it at peace and out of debt: at once in a country its scenario says
+it took hold in (*Where commerce took hold*), elsewhere from 1575 at 1% a year — never for a person's country it looks after. A person
+may adopt it at any time it may be.
 
 **Bank:** deposits earn `0.25% per month` interest (≈3%/year compounded). Withdraw any time.
 Bank interest is **money only** — it never goes to research (§4).
@@ -722,7 +738,7 @@ and an army **merged** into another passes its cooldowns on (the longer of the t
 Fleets likewise.
 
 **Straits (dashed lines).** An army may cross only if you **control the sea zone completely** (see
-[Sea zones](../scenarios/mitteleuropa/SCENARIO.md#sea-zones)): **≥10 × x ships** of yours in it, and **no enemy ship at sea** in it
+[Sea zones](../scenarios/mitteleuropa/SCENARIO.md#sea-zones)): **≥10 × x ships** of yours in it (or the number its scenario gives: *Ships to cross*), and **no enemy ship at sea** in it
 when the crossing starts. Crossing takes **2 months**.
 
 **Counting the ships.** All the country's ships in the zone count — in port or at sea, not sailing. An
@@ -762,7 +778,7 @@ or not at all. Straits are crossed with no such penalty.
 ## 9. CONSCRIPTION LAWS
 
 After a change, a law allowing **more** soldiers may be chosen only after **5 years**; one allowing **fewer**, after **1
-year** — an emergency is cheap to leave. Every country starts at **Feudal levy**.
+year** — an emergency is cheap to leave. Every country starts at **Feudal levy** — gone for a country with a commercial economy (§2), whose gentlest law is the Standing army.
 
 | Law | Max army | Max navy | Total | Settlement money (§2) | Population growth (§2) | Uprising chance a year (§11) |
 |---|---|---|---|---|---|---|

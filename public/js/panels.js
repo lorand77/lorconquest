@@ -4,7 +4,8 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, trainingRoom } from "/engine/index.js";
+    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, trainingRoom,
+    COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -78,10 +79,11 @@ export function countryTab(ctx) {
     // the law: caps and the income it costs
     // the harshest two cost growth and peace at home too (RULES.md §9)
     const extra = (l) => `${l.growth < 1 ? (l.growth ? ", growth halved" : ", no growth") : ""}${l.unrest ? `, uprisings +${pct(l.unrest)} a year` : ""}`;
-    const law = select(ctx, Object.entries(LAWS).map(([k, l]) => [k, `${l.name}: army ${pct(l.army)}, navy ${pct(l.navy)}, income −${pct(l.penalty)}${extra(l)}`]), c.law);
+    // (no Feudal levy under a commercial economy: commerce.js)
+    const law = select(ctx, Object.entries(LAWS).filter(([k]) => lawAllowed(c, k)).map(([k, l]) => [k, `${l.name}: army ${pct(l.army)}, navy ${pct(l.navy)}, income −${pct(l.penalty)}${extra(l)}`]), c.law);
     // up after 5 years, down after 1: the first day each way, if it is still to come
     const order = Object.keys(LAWS), at = order.indexOf(c.law), later = (k) => (lawChangeDay(c, k) > day ? lawChangeDay(c, k) : null);
-    const down = at > 0 ? later(order[at - 1]) : null, up = at < order.length - 1 ? later(order[at + 1]) : null;
+    const down = at > 0 && lawAllowed(c, order[at - 1]) ? later(order[at - 1]) : null, up = at < order.length - 1 ? later(order[at + 1]) : null;
     const wait = [down && `a gentler law from ${longDate(down)}`, up && `a harsher one from ${longDate(up)}`].filter(Boolean).join("; ");
     law.addEventListener("change", act(ctx, () => ({ type: "setLaw", law: law.value })));
     out.push(section(ctx, "People and law",
@@ -135,6 +137,20 @@ export function countryTab(ctx) {
                 make("button", { class: "danger", onclick: async () => {
                     if (confirm(`Adopt the Reformation? Your country turns Protestant, and so do your core settlements of your faith. The church lands bring ${money(church)} at once. Your faith then counts −25 in Catholic countries' opinion of you and +15 in Protestants', and for 5 years peasants are likelier to rise (+5% a year). There is no going back.`)) { await ctx.send({ type: "adoptReformation" }); ctx.redraw(); }
                 } }, "Adopt the Reformation…")) : ""));
+    }
+
+    // a commercial economy (RULES.md §2; commerce.js), where the map has one: adopted, and what it adds; or what it needs; or the button
+    if (commerceAllowed(game)) {
+        const why = commerceError(game, me), bonus = commerceBonus(state, c), unrest = commerceUnrest(state, c);
+        const markets = Object.values(state.settlements).filter((s) => s.owner === me && s.market).length;
+        out.push(section(ctx, "Society", c.commerce != null
+            ? make("p", {}, `A commercial economy since ${longDate(c.commerce)}: your tax yields +${Math.round(bonus * 100)}%${bonus < COMMERCE_MAX ? `, 2% more each year up to +${Math.round(COMMERCE_MAX * 100)}%` : ""}.${unrest ? ` Peasants and lords are likelier to rise (+${Math.round(unrest * 100)}% a year) until ${longDate(c.commerce + COMMERCE_UNREST_YEARS * 365)}.` : ""}`)
+            : make("p", {}, `Feudal: your peasants owe their lords dues and service. From ${COMMERCE_FROM}, with a market in a quarter of your settlements (${markets} of ${marketsNeeded(state, me)}), you may end serfdom and the feudal levy.`),
+            c.commerce == null && why ? make("p", { class: "hint" }, `Not yet: ${why}.`) : "",
+            c.commerce == null && !why ? row(ctx, make("span", { class: "hint" }, "Your tax grows 2% a year, up to half as much again; the Feudal levy is gone; for 10 years uprisings are likelier."),
+                make("button", { class: "danger", onclick: async () => {
+                    if (confirm(`Adopt a commercial economy? Serfdom and the feudal levy end: your tax yields 2% more each year, up to +${Math.round(COMMERCE_MAX * 100)}% in ${Math.round(COMMERCE_MAX / 0.02)} years. Your law can no longer be the Feudal levy — under it now, you go over to a Standing army at once (−3% money). For ${COMMERCE_UNREST_YEARS} years peasants and lords are likelier to rise (+${Math.round(COMMERCE_UNREST * 100)}% a year). There is no going back.`)) { await ctx.send({ type: "adoptCommerce" }); ctx.redraw(); }
+                } }, "Adopt a commercial economy…")) : ""));
     }
 
     // a lost capital — the first, then in a union each joined country's in turn (setCapital names them in that order)

@@ -16,6 +16,7 @@ import { coringDays } from "./religion.js";
 import { dateOf, dayOf } from "./calendar.js";
 import { memo, memoTable } from "./memo.js";
 import { rivalBonus, spreadShare } from "./research.js";
+import { commerceBonus } from "./commerce.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
@@ -132,12 +133,14 @@ function economyBaseNow(game, code) {
     const owned = ownedBy(st, code), pop = sum(owned, (s) => s.pop);
     const soldiers = soldiersOf(st, code), mercenaries = mercenariesOf(st, code), rebels = rebelsOf(st, code);
     const civilians = Math.max(0, pop - soldiers - rebels);
-    const blocked = blockaded(game), revenue = game.map.revenue.get(code) ?? 1;
+    // a commercial economy's yield on the tax (commerce.js)
+    const blocked = blockaded(game), revenue = (game.map.revenue.get(code) ?? 1) * (1 + commerceBonus(st, st.countries[code]));
     let settlementMoney = 0;
     for (const s of owned) {
         const civ = pop ? civilians * s.pop / pop : 0;
         const core = isCore(st, s, code);
-        // the tax, of which a scenario's country may see only a share (RULES.md §2, Tax: Ming's light, fixed land tax)
+        // the tax, of which a scenario's country may see only a share (RULES.md §2, Tax: Ming's light, fixed land tax), and more of it under
+        // a commercial economy
         let money = civ * c.tax * (core ? 1 : 0.5) * revenue + (s.workshop ? WORKSHOP_MONEY : 0);
         if (s.market) money *= 1 + MARKET_BONUS;
         // a conquest pays as its people settle under the new owner (RULES.md §2, Conquest): nothing the day it falls, all of its

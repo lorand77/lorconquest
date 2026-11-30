@@ -4,7 +4,9 @@
 // year), and what happened, then the win rates by country, the commands the game refused, and
 // the time a game day took, and how much war and how armed the games were (warstats.js: five measures that do not depend on how
 // long a game lasts), and how settlements were lost (losses.js: by storm, siege or peace, and whether the loser's strength was near,
-// on another front, or not there at all). What it shows goes into experiments/.
+// on another front, or not there at all). Where a scenario scores the end (victory.js), each country's place by its score and by the
+// old count — the most settlements, then people — side by side: who the old count would have crowned, and who the score lifts or
+// drops the most. What it shows goes into experiments/.
 //
 //   node tools/simulate.js [--games 8] [--years 210] [--seed 1] [--scenario mitteleuropa] [--jobs 4] [--level hard] [--quiet] [--detail] [--by-era]
 //
@@ -74,9 +76,13 @@ export function simulate(scenario, { seed, years, slow = 0, level = "normal", em
     const st = game.state, table = scores(st);
     const owned = Object.entries(table).map(([code, s]) => ({ code, ...s })).sort((a, b) => b.settlements - a.settlements || b.pop - a.pop);
     const armies = armyList(st);
+    // the score against the old count (most settlements, then people): every country still in, its place by each
+    const inGame = owned.filter((o) => st.countries[o.code]?.out == null && o.settlements > 0);
+    const byScore = [...inGame].sort((a, b) => b.points - a.points || b.settlements - a.settlements || b.pop - a.pop);
+    const scored = st.score ? { oldWinner: inGame[0]?.code ?? null, leader: byScore[0]?.code ?? null, places: Object.fromEntries(inGame.map((o, i) => [o.code, { old: i + 1, score: byScore.indexOf(o) + 1, points: o.points, settlements: o.settlements }])) } : null;
     return {
         seed, day: game.day, date: formatDate(game.day), winner: st.winner?.country ?? st.winner ?? null, over: Boolean(st.winner), how,
-        count, starts, refused, top: owned.slice(0, 5), alive: owned.filter((o) => o.settlements > 0).length,
+        count, starts, refused, top: owned.slice(0, 5), scored, alive: owned.filter((o) => o.settlements > 0).length,
         wars: st.wars.length, warsAtEnd: st.wars.filter((w) => !w.split("|").some((c) => isRebel(st, c))).length, armies: armies.length, lastWar,
         aiMean: aiMs.reduce((a, b) => a + b, 0) / aiMs.length, aiMax: Math.max(...aiMs), dayMean: dayMs.reduce((a, b) => a + b, 0) / dayMs.length,
         aiSamples: Float32Array.from(aiMs),                // every day's time, to pool across games for the percentiles
@@ -132,6 +138,7 @@ if (isMainThread) {
                         : simulate(loadScenario(scenarioName, without), { seed, years, slow, level, empireLevel });
                     results.push(result);
                     if (!quiet) console.log(`seed ${result.seed}: ${result.over ? `${result.winner} won ${result.how === "time" ? "on time" : "by reaching the target"}` : "no winner"} ${result.date} | ${result.count.war} wars, ${result.count.peace} peaces, ${result.count.capture} captures | top ${result.top.slice(0, 3).map((t) => `${t.code} ${t.settlements}`).join(", ")} | ai ${result.aiMean.toFixed(2)} ms/day (max ${result.aiMax.toFixed(0)})`);
+                    if (result.scored) console.log(`    score: ${scoreLine(result.scored)}`);
                     if (detail) console.log(`    ${warLine(result.wars)}`);
                     if (result.timing) console.log(timingLines(result.timing));
                 }
@@ -168,9 +175,34 @@ function report(results, seconds) {
     // the AI's time for a whole day — every country that thinks that day, together — over every day of every game
     const all = Float32Array.from(results.flatMap((r) => [...r.aiSamples])).sort();
     const at = (q) => all[Math.min(all.length - 1, Math.floor(q * all.length))].toFixed(2);
+    if (results.some((r) => r.scored)) console.log(scoreSummary(results.filter((r) => r.scored)));
     console.log(`time: AI a day (all countries thinking that day together), over ${all.length} days: mean ${avg((r) => r.aiMean)} ms, median ${at(0.5)}, p95 ${at(0.95)}, p99 ${at(0.99)}, slowest ${all[all.length - 1].toFixed(0)} ms; engine ${avg((r) => r.dayMean)} ms a day (budget 100)`);
 }
 
+// one scored game: its top five by score, with each one's place by the old count, and who the old count would have crowned
+function scoreLine(sc) {
+    const top = Object.entries(sc.places).sort((a, b) => a[1].score - b[1].score).slice(0, 5);
+    return `${top.map(([c, p]) => `${c} ${p.points.toFixed(1)} (${p.settlements}s, ${p.old === p.score ? "same place" : `${ordinal(p.old)} by settlements`})`).join(", ")}`
+        + (sc.oldWinner === sc.leader ? " | first by settlements too" : ` | first by settlements: ${sc.oldWinner}`);
+}
+function ordinal(n) { return `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`; }
+
+// over the scored games: how often the old count would have crowned another, and the countries the score moves most — their average
+// place by each, among those in the top 20 by either in at least half the games
+function scoreSummary(results) {
+    // the leader by the score — the winner of a game played to its end on time — against the old count's
+    const n = results.length, changed = results.filter((r) => r.scored.oldWinner !== r.scored.leader);
+    const by = {};
+    for (const r of results) for (const [c, p] of Object.entries(r.scored.places)) {
+        const b = (by[c] ??= { n: 0, old: 0, score: 0, near: 0 });
+        b.n++; b.old += p.old; b.score += p.score; if (Math.min(p.old, p.score) <= 20) b.near++;
+    }
+    const rows = Object.entries(by).filter(([, b]) => b.near * 2 >= n).map(([c, b]) => ({ c, old: b.old / b.n, score: b.score / b.n, move: (b.old - b.score) / b.n }));
+    const fmt = (r) => `${r.c} ${r.move > 0 ? "+" : ""}${r.move.toFixed(1)} (${r.old.toFixed(1)} → ${r.score.toFixed(1)})`;
+    return [`the score against the old count (most settlements): another winner in ${changed.length} of ${n} games${changed.length ? ` (score / settlements: ${changed.map((r) => `${r.scored.leader} / ${r.scored.oldWinner}`).join(", ")})` : ""}`,
+        `  lifted most by the score (average place by settlements → by score): ${rows.filter((r) => r.move > 0).sort((a, b) => b.move - a.move).slice(0, 10).map(fmt).join(", ") || "none"}`,
+        `  dropped most: ${rows.filter((r) => r.move < 0).sort((a, b) => a.move - b.move).slice(0, 10).map(fmt).join(", ") || "none"}`].join("\n");
+}
 
 // what --slow found in one game: the AI's time by part and by why, and its slowest days
 function timingLines(t) {

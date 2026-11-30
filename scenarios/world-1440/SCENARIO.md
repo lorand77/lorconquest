@@ -22,7 +22,10 @@ map-base.svg and the data tables here were first made by
 
 Columns and blocks marked *generated* are rewritten by the script — edit the rest.
 
-**x = 1** (see the scenario scaling note in RULES.md)
+**x = 1.5** (see the scenario scaling note in RULES.md)
+
+**Ships to cross:** 10 — a strait, or each end of a sea lane, needs 10 ships here, not 10 × x (RULES.md §8): x is 1.5 to slow research,
+not shipping, and the navies of the world's small sea powers are 10 ships, their cap under the Feudal levy.
 
 **Army speed:** 232 map units per year — a route takes its length on the map ÷ this (RULES.md §8). One map unit is about 5.0 km,
 so an army covers about 1,150 km a year: the world's towns lie much farther apart than Europe's, and at Europe's pace a march
@@ -686,7 +689,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **Sailing:** 1 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (17 months).
 
-**Naval powers:** 57 countries, 745 ships. Crossing a strait needs 10 ships (10 × x) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
+**Naval powers:** 57 countries, 745 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
 
 | Country | Ports held | Home zones | Ships | Can cross straits? |
 |---|---|---|---|---|
@@ -800,7 +803,7 @@ left out), and the great states the rest of the world made in the age.
 ## Sea zones
 
 72 zones, split by the dashed lines in the sea. A fleet operates in one zone at a time (RULES.md §7). A port
-belongs to the zone its coast faces; crossing a strait needs 10 ships in the zone the strait lies in (RULES.md
+belongs to the zone its coast faces; crossing a strait needs 10 ships (*Ships to cross*, above) in the zone the strait lies in (RULES.md
 §8). *Zone, X and Y are data — X, Y is where the name is drawn, and the zone it names is the one around that
 point; the other columns are generated from the map.*
 
@@ -1188,6 +1191,26 @@ electors vote again between the two leaders. A tie goes to the reigning or late 
 war, of a military power between half and twice your own — adds 10% to your research, up to 50%; each neighbour or port on your seas
 that already knows a technology takes 10% off its cost, down to half. Europe's crowded states drive each other on; an empire without
 a peer, as Ming is in 1440, does not — and what is known along the coasts and the roads reaches everyone in time.
+
+## Society
+
+**A commercial economy may be adopted** from 1500 ([the rules](#rules-2)), by a country with steel and a market in a quarter of its settlements:
+the end of serfdom and of the feudal levy — the peasants' dues turned into rents and wages, land and labour bought and sold. Its tax
+grows 2% a year, up to half as much again; the Feudal levy is gone; for ten years the peasants and the lords who lost their dues are
+likelier to rise. Ming's light, fixed land tax stays light under it: the growth is of what its treasury sees.
+
+### Where commerce took hold
+
+The computer takes a commercial economy in these countries as soon as it may and is at peace; elsewhere it may from 1575, at 1% a year.
+A people without steel — the Americas' before they learn it — has none.
+
+| Countries | Why |
+|---|---|
+| BUR Burgundy | The Low Countries: Antwerp's market and Amsterdam's after it, wage labour, the draining and the leasing of land. |
+| ENG England | Enclosure, wool and the cloth trade; serfdom gone by 1500, rents and wages in its place. |
+| VEN Venice, GEN Genoa, FLO Florence, MIL Milan | The city republics and duchies of northern Italy: banks, bills of exchange, the putting-out of cloth. |
+| LUB Lübeck | The Hanse's head: a merchant town ruled by its merchants. |
+| POR Portugal | The crown's trade with Africa and the Indies, the Casa da Índia, Lisbon's factors. |
 
 ## Victory
 

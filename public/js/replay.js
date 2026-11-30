@@ -25,7 +25,7 @@ const make = (tag, props = {}, ...children) => {
 };
 
 // the events worth a line in the feed
-const WORTHY = new Set(["war", "peace", "capture", "victory", "holding", "holdBroken", "empire", "integrated", "subject", "freedom", "joins", "uprising", "risen", "bankruptcy", "treasure", "oceanOpen", "reformation", "proclaimed", "union", "eliminated"]);
+const WORTHY = new Set(["war", "peace", "capture", "victory", "holding", "holdBroken", "empire", "integrated", "subject", "freedom", "joins", "uprising", "risen", "bankruptcy", "treasure", "oceanOpen", "reformation", "commerce", "proclaimed", "union", "eliminated"]);
 
 // the requests run side by side, not one after another
 const id = Number(new URLSearchParams(location.search).get("id"));

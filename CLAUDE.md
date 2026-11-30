@@ -31,6 +31,8 @@ dependencies.
   country, wars, peaces, refused commands, timing, and five measures of war and arms that do not depend on a game's length
   (`tools/warstats.js`: war exposure, land churn, bloodiness, mobilization, military burden; `--detail` per game, `--by-era`), and how
   settlements were lost (`tools/losses.js`: storm, siege, peace, rebels; by force, whether the loser's strength was near, on another front or away).
+  Where the end is scored (World 1440), each game's top five by score with their places by the old count (most settlements), and over
+  the games who the score lifts or drops the most.
   `SIM_DEBUG=1` prints every refused command. What it showed: `experiments/`.
 - `node tools/strength.js [--baseline HEAD --candidate working --seeds 20 --years 210 --salt S]` — how strong the computer
   players are: the working copy's `src/ai` against a commit's, on today's engine, in matched games (each test country alone on

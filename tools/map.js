@@ -219,7 +219,11 @@ if (!XS) err("SCENARIO.md: no '**x = N**' line");
 // where winning takes more of them, scales it down — "**Warmonger scale:** 0.25"
 const WSCALE = firstMatch(/^\*\*Warmonger scale:\*\* (\d+(?:\.\d+)?)/);
 if (WSCALE !== null && WSCALE !== undefined && !(Number(WSCALE) > 0 && Number(WSCALE) <= 1)) err(`SCENARIO.md: the warmonger scale must be more than 0 and at most 1, not ${WSCALE}`);
-const STRAITN = Math.ceil(Number((10 * Number(XS ?? 1)).toFixed(6))); // ships needed to cross a strait: at least 10 × x (RULES.md §8), so rounded up
+// ships needed to cross a strait or for a sea lane: at least 10 × x (RULES.md §8), so rounded up — or the scenario's own number, where x
+// was raised for research and not for the sea (World 1440: "**Ships to cross:** 10")
+const SHIPSN = firstMatch(/^\*\*Ships to cross:\*\* (\d+)/);
+if (SHIPSN !== null && SHIPSN !== undefined && !(Number(SHIPSN) >= 1)) err(`SCENARIO.md: ships to cross must be a whole number of 1 or more, not ${SHIPSN}`);
+const STRAITN = SHIPSN ? Number(SHIPSN) : Math.ceil(Number((10 * Number(XS ?? 1)).toFixed(6)));
 if (!SPEED) err("SCENARIO.md: no '**Army speed:** N map units per year' line");
 const SPEEDN = Number(SPEED);
 const DELAY = {};                                     // months from RULES.md §8: crossing a river, each leg to or from a pass, a fleet's hop between zones
@@ -327,6 +331,8 @@ const VICTORY = {}, EMPIRE = {};
 const RESEARCH = {};
 if (/[Rr]ivals drive research/.test(PROSE)) RESEARCH.rivals = true;
 if (/[Ii]deas spread/.test(PROSE)) RESEARCH.spread = true;
+// "## Society" (RULES.md §2, A commercial economy): "A commercial economy may be adopted", with the countries where it took hold first
+const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
 
 // how the game opens (RULES.md §10), if the scenario says: "### Wars", "### Agreements" and "### Subjects" tables under "## The
 // situation in …". Wars list the countries of each side; an agreement between several countries is one between each pair; a
@@ -339,9 +345,11 @@ if (/[Ii]deas spread/.test(PROSE)) RESEARCH.spread = true;
 // "### Arms" (Countries, Fight at, Without, Why): peoples who fight at that share until they learn steel, and start without the arms
 // named (cavalry, cannons, cogs); "### No immunity" (Countries, Why): the peoples the Great Dying strikes (RULES.md §5, Arms; §11)
 // "### Revenue" (Country, Share, Why): a country whose treasury saw only that share of its people's tax (RULES.md §2, Tax)
+// "### Where commerce took hold" (Countries, Why) under "## Society": the countries a computer player takes a commercial economy in as
+// soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [];
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set();
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -469,6 +477,12 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (REVENUE.has(code)) err(`Revenue line ${r._line}: ${code} is listed twice`);
         REVENUE.set(code, share);
     }
+    for (const r of sub("Where commerce took hold")) {
+        const codes = codesIn(r.Countries ?? "");
+        if (!codes.length) err(`Where commerce took hold line ${r._line}: no country`);
+        for (const c of codes) COMMERCE_LEANS.add(c);
+    }
+    if (!COMMERCE && COMMERCE_LEANS.size) err("Where commerce took hold: the map has no commercial economy ('A commercial economy may be adopted')");
     for (const r of sub("Walls")) {
         for (const raw of (r.Settlements ?? "").split(",").map((x) => x.trim()).filter(Boolean)) {
             const id = Number(/^\d+/.exec(raw)?.[0]);
@@ -1826,7 +1840,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,
@@ -1997,7 +2011,7 @@ generated("overview",
     "| Pop | Countries |", "|---|---|",
     ...[...bypop.keys()].sort((a, b) => b - a).map((p) => `| ${Math.trunc(p / 1000)}K | ${bypop.get(p).length}: ${bypop.get(p).map(cname).join(" · ")} |`), "",
     sailing, "",
-    `**Naval powers:** ${naval.length} countries, ${ships} ships. Crossing a strait needs ${STRAITN} ships (10 × x) in the sea zone the strait lies in (RULES.md §8), `
+    `**Naval powers:** ${naval.length} countries, ${ships} ships. Crossing a strait needs ${STRAITN} ships (${SHIPSN ? "this map's own number" : "10 × x"}) in the sea zone the strait lies in (RULES.md §8), `
         + `so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail ${STRAITN} ships there. `
         + `A voyage by sea lane, to a port up to three zones off, needs ${STRAITN} at each end, and no enemy fleet at sea on the way.`, "",
     "| Country | Ports held | Home zones | Ships | Can cross straits? |", "|---|---|---|---|---|",

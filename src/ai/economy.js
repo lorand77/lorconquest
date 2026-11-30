@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, lawAllowed, marketsNeeded,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -121,6 +121,14 @@ export function economyOrders(game, code, fl, ctx) {
         }
     }
 
+    // a commercial economy (RULES.md §2; commerce.js), where the map has one: at peace and out of debt, at once in a country its scenario
+    // says it took hold in, elsewhere from 1575 at 1% a year — a chance at each think, on dice of its own; never for a person's country
+    // it looks after while they are away
+    if (!st.humans.includes(code) && !atWarNow && c.treasury >= 0 && !commerceError(game, code)) {
+        const leans = game.map.scenario.commerce.leans.includes(code), year = st.day / YEAR_DAYS + 1440;
+        if (leans || (year >= 1575 && dice(hash(`${st.seed}:${code}:${st.day}:commerce`))() < 0.01 * 15 / YEAR_DAYS)) cmd("adoptCommerce");
+    }
+
     // tax: none above 2 in peace, a little in war, more if the treasury needs it
     let tax = atWarNow ? 2.2 : 2.0;
     if (c.treasury < 0 && e.moneyPerYear < 0) tax = 3.0;
@@ -144,7 +152,8 @@ export function economyOrders(game, code, fl, ctx) {
     // and the two harshest only for a war fought for its life (lawFor) — if the money will carry them. Up when the rules allow
     // (five years after the last change); down from those two as soon as the danger passes and the rules allow (a year), from the
     // milder ones after a year of peace, so a war that comes back does not find it locked low for five years
-    const law = lawFor(game, code, e, enemies);
+    // (no Feudal levy under a commercial economy: a Standing army at the least)
+    const law = lawAllowed(c, lawFor(game, code, e, enemies)) ? lawFor(game, code, e, enemies) : "standing";
     if (law !== c.law && st.day >= lawChangeDay(c, law)) {
         const down = LAWS[law].army < LAWS[c.law ?? "feudal"].army, harsh = LAWS[c.law ?? "feudal"].unrest > 0;
         if (!down || harsh || (!atWarNow && st.day - peaceSince(st, code) >= YEAR_DAYS)) cmd("setLaw", { law });
@@ -192,6 +201,9 @@ export function economyOrders(game, code, fl, ctx) {
     if (libraries < MAX_LIBRARIES && fl.builder > 0.4) for (const s of own) if (bought < 2 && !s.library && buy("library", s)) { bought++; break; }
     for (const s of own) if (bought < 2 && !s.workshop && buy("workshop", s)) { bought++; break; }
     for (const s of own) if (bought < 2 && s.workshop && !s.market && buy("market", s)) { bought++; break; }
+    // where a commercial economy may come (commerce.js), the markets it needs from 1490, in the largest settlements without one
+    if (game.map.scenario.commerce && c.commerce == null && st.day >= dayOf(1490) && own.filter((s) => s.market).length < marketsNeeded(st, code))
+        for (const s of own) if (bought < 2 && !s.market && buy("market", s)) { bought++; break; }
     for (const s of own) if (bought < 2 && !s.walls && exposed(game, code, String(s.id)) && s.pop >= 20000 && fl.builder > 0.6 && buy("walls", s)) { bought++; break; }
     // a university where a city or a capital has its library, up to three — a builder's — and a star fort, once the trace italienne
     // is known: over the capital's walls, or in war over those of a city of 20,000 or more by the enemy — three a country, the great
