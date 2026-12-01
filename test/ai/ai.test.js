@@ -20,7 +20,8 @@ import { LOOK_DAYS, THINK_DAYS, dice, flavorOf, hash, looksOn, thinksOn } from "
 import { isMonthStart } from "../../src/engine/calendar.js";
 import { CAPITAL_SOLDIERS } from "../../src/engine/costs.js";
 import { check } from "../helpers/invariants.js";
-import { giveFleet, refused, setArmy, tinyGame } from "../helpers/tiny.js";
+import { giveFleet, refused, setArmy, tinyGame, tinyScenario } from "../helpers/tiny.js";
+import { dayOf } from "../../src/engine/calendar.js";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -545,6 +546,25 @@ test("navy: idle fleets in one place merge; a fleet blockades the enemy port of 
     assert.deepEqual(navyOrders(game, "AAA", { budget: 4000000 }).filter((o) => o.type === "buyShips").map((o) => [o.port, o.kind]), [[1, "cogs"]]);
     const { navalNeed } = await import("../../src/ai/navy.js");
     assert.equal(navalNeed(game, "AAA"), true);
+});
+
+test("a sea ban: the computer buys no ships for a country its scenario bans until the year, a person may", async () => {
+    const { navyOrders } = await import("../../src/ai/navy.js");
+    const setup = (humans = []) => {
+        const sc = tinyScenario();
+        sc.seaBans = { AAA: 1500 };
+        const game = Game.create(sc, { humans });
+        game.command({ type: "declareWar", country: "AAA", target: "BBB" });
+        giveFleet(game, "BBB", { cogs: 30 }, null, "north");
+        game.state.countries.AAA.treasury = 5000000;
+        return game;
+    };
+    const buys = (game) => navyOrders(game, "AAA", { budget: 4000000 }).filter((o) => o.type === "buyShips").length;
+    const game = setup();
+    assert.equal(buys(game), 0);
+    game.state.day = dayOf(1500);
+    assert.equal(buys(game), 1);                                                    // the ban lifted
+    assert.equal(buys(setup(["AAA"])), 1);                                          // a person's country, looked after while away: free
 });
 
 test("an army marching on a country it is no longer at war with stops; access given to an enemy of a friend is cancelled", async () => {

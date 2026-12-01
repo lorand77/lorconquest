@@ -362,3 +362,11 @@ export const oceanPorts = (game, code) => settlementsOf(game.state, code).filter
     const z = game.map.nodes.get(String(s.id)).zone;
     return z && overseasZones(game.map, z).size > 0;
 });
+
+// whether a computer country is under its scenario's sea ban today (SCENARIO.md, Sea bans: the Ming's haijin until 1567): it buys no
+// ships (navy.js). Only the computer's choice — a person playing the country is free, and so is the computer looking after a person's
+// country while they are away
+export const seaBanned = (game, code) => {
+    const until = game.map.scenario.seaBans?.[code];
+    return until !== undefined && !game.state.humans.includes(code) && game.state.day < dayOf(until);
+};

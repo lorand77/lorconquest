@@ -4,7 +4,7 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, trainingRoom,
+    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
@@ -72,9 +72,11 @@ export function countryTab(ctx) {
         row(ctx, make("label", {}, "Tax ", taxLabel), tax),
         make("p", { class: "hint" }, `The chance of peasants rising each year, at this tax kept all year and this law: ${pct((c.tax - 2) ** 2 * 0.25 + (LAWS[c.law]?.unrest ?? 0))}.`),
         row(ctx, make("label", {}, "Research ", sliderLabel), slider),
-        line(ctx, "Research a year", `${money(e.rPerYear)} R${e.libraries ? ` (${e.libraries} libraries: +${e.libraries * 5}%)` : ""}`),
+        line(ctx, "Research a year", `${money(e.rPerYear)} R${e.libraryShare !== undefined
+            ? (e.libraryShare ? ` (libraries in ${Math.round(e.libraryShare * 100)}% of your settlements: +${Math.round(e.libraryShare * 50)}%)` : "")
+            : e.libraries ? ` (${e.libraries} libraries: +${e.libraries * 5}%)` : ""}`),
         // with every tech done the slider only costs money: under 50% it adds to it instead (RULES.md §4)
-        !c.target && c.slider > 0 && !cheapestOpenTech(TECHS, c.techs, (t) => techCost(game, t, me), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
+        !c.target && c.slider > 0 && !cheapestOpenTech(techsOf(game), c.techs, (t) => techCost(game, t, me), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
 
     // the law: caps and the income it costs
     // the harshest two cost growth and peace at home too (RULES.md §9)
@@ -334,7 +336,7 @@ export function researchTab(ctx) {
     const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [], stoneAge = lacked.includes("steel");
     // nothing being researched: say so, and offer the cheapest tech open now at one click (R only piles up meanwhile)
     if (!c.target) {
-        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(TECHS, c.techs, (id) => techCost(game, id, me), dateOf(state.day).year), open = next && [next];
+        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(techsOf(game), c.techs, (id) => techCost(game, id, me), dateOf(state.day).year), open = next && [next];
         out.unshift(open
             ? make("div", { class: "notice" },
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
@@ -355,7 +357,8 @@ export function researchTab(ctx) {
         });
         out.push(section(ctx, "Arms to learn", make("p", { class: "hint" }, stoneAge ? `Until it has steel your army fights at ${Math.round(c.arms * 100)}%. The technologies below wait until every arm is learnt.` : "Each learnt from a neighbour by land that has it, beside your research."), ...arms));
     }
-    const rows = Object.entries(TECHS).map(([id, t]) => {
+    // (with this map's years: research.js, techsOf)
+    const rows = Object.entries(techsOf(game)).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
         const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));

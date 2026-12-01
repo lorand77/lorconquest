@@ -1344,6 +1344,7 @@
   <path class="sea-divider" d="M5344.9 722.11 L5708 722.11"/>
   <path class="sea-divider" d="M5519.22 1765.04 L5335.49 894.63"/>
   <path class="sea-divider" d="M2859.58 1572.46 L2871.26 2974"/>
+  <path class="sea-divider seam" d="M5708 0 L5708 2974"/>
   <text id="sea-norwegian-sea" class="sea-label" x="2884" y="245">Norwegian Sea</text>
   <text id="sea-white-sea" class="sea-label" x="3379" y="264">White Sea</text>
   <text id="sea-north-sea" class="sea-label" x="2852" y="468">North Sea</text>

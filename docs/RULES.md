@@ -368,6 +368,14 @@ known along the roads and coasts travels:
 Both are worked out on the **first of every month**, before that month's research: the rivals and the discount stand for the month.
 Your rivals and how many of your contacts know each technology are shown in your Research tab, and only to you.
 
+A scenario's *Research* may also say:
+
+- **Libraries count by the share of your land** that has one: **+50% × your settlements with a Library ÷ all your settlements**, in
+  place of +5% each up to 10 — a Library in every settlement gives the whole +50%, and any number may be built. Universities count as
+  above.
+- **Not before**: a technology may be researched only from the year its table gives, as the Trace italienne only from 1520 (World
+  1440: arquebuses from 1470, muskets from 1520).
+
 **Naming the tech.** A tech needs its parent unlocked first (the tree above). The **Trace italienne** may be chosen only
 **from 1520**, however far the research has come: it belongs to its age, the Italian Wars. Choosing another tech
 while one is being researched replaces it; the R already in store stays.

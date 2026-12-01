@@ -41,6 +41,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
 - [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
+- [ ] #82 The Ming's sea ban lifted by an event: "1567: the haijin is lifted, Yuegang opens to the sea trade", with a notice, ending
+  the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 

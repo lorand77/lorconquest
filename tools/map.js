@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import { CHARACTERS, WARLIKE } from "../src/ai/characters.js";
 import { RELIGIONS } from "../src/engine/religion.js";
+import { TECHS } from "../src/engine/costs.js";
 import { abbreviate } from "./abbreviations.js";
 import path from "node:path";
 
@@ -331,6 +332,8 @@ const VICTORY = {}, EMPIRE = {};
 const RESEARCH = {};
 if (/[Rr]ivals drive research/.test(PROSE)) RESEARCH.rivals = true;
 if (/[Ii]deas spread/.test(PROSE)) RESEARCH.spread = true;
+// "Libraries count by the share of your land": a library in every settlement +50%, not +5% for each up to 10 (RULES.md §4)
+if (/[Ll]ibraries count by the share of your land/.test(PROSE)) RESEARCH.libraryShare = true;
 // "## Society" (RULES.md §2, A commercial economy): "A commercial economy may be adopted", with the countries where it took hold first
 const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
 
@@ -349,7 +352,7 @@ const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set();
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {};
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -476,6 +479,20 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!(share > 0 && share < 1)) { err(`Revenue line ${r._line}: ${code}'s share is between 0 and 1, not '${r.Share}'`); continue; }
         if (REVENUE.has(code)) err(`Revenue line ${r._line}: ${code} is listed twice`);
         REVENUE.set(code, share);
+    }
+    // "### Not before" (Technology, From, Why) under Research: the year from which a technology may be researched (RULES.md §4)
+    for (const r of sub("Not before")) {
+        const tech = /\b([a-zA-Z]+)\b/.exec(r.Technology ?? "")?.[1], from = Number(r.From);
+        if (!TECHS[tech]) { err(`Not before line ${r._line}: no technology '${r.Technology}' (${Object.keys(TECHS).join(", ")})`); continue; }
+        if (!(from >= 1440 && from <= 1700)) { err(`Not before line ${r._line}: ${tech}'s year is '${r.From}'`); continue; }
+        (RESEARCH.from ??= {})[tech] = from;
+    }
+    // "### Sea bans" (Country, Until, Why): a country whose computer buys no ships until the year (src/ai/util.js, seaBanned)
+    for (const r of sub("Sea bans")) {
+        const code = codesIn(r.Country ?? "")[0], until = Number(r.Until);
+        if (!code) { err(`Sea bans line ${r._line}: no country`); continue; }
+        if (!(until > 1440 && until <= 1700)) { err(`Sea bans line ${r._line}: ${code}'s year is '${r.Until}'`); continue; }
+        SEA_BANS[code] = until;
     }
     for (const r of sub("Where commerce took hold")) {
         const codes = codesIn(r.Countries ?? "");
@@ -1484,8 +1501,20 @@ for (const k of [...PAIR.keys()].sort(byKey)) {
     const [a, b] = k.split("-").map(Number);
     o.push(`  <path id="edge-${k}" class="edge ${LC[a] === LC[b] ? "province" : "border"}" d="${chains(PAIR.get(k)).map(dLine).join(" ")}"/>`);
 }
+// on a map that wraps round (Across the map's edge), its edge is a divider too: the zones on its right meet other zones on its left, and
+// the screen shows the map side by side with itself (mapview.js), where nothing else would mark the line. Drawn down the right edge
+// wherever both edges are sea — the copies side by side put it at each seam
+const SEAM = [];
+if (EDGE.length) {
+    for (let y = 0; y < H; y++) {
+        const sea = !REG[y * W + W - 1] && !REG[y * W];
+        if (sea && (!SEAM.length || SEAM.at(-1)[1][1] !== y)) SEAM.push([[W, y], [W, y + 1]]);
+        else if (sea) SEAM.at(-1)[1][1] = y + 1;
+    }
+}
 o.push("</g>", '<g id="rivers">', ...RIVERS.map((r) => `  <path class="river" d="${dLine(r)}"/>`), "</g>", '<g id="sea-zones">',
     ...DIVIDERS.map((r) => `  <path class="sea-divider" d="${dLine(r)}"/>`),
+    ...SEAM.map((r) => `  <path class="sea-divider seam" d="${dLine(r)}"/>`),
     ...ZONES.map((z) => `  <text id="sea-${z.id}" class="sea-label" x="${z.x}" y="${z.y}">${esc(z.name)}</text>`), "</g>", '<g id="routes">');
 for (const e of [...LAND, ...STRAIT].sort(byKey)) o.push(`  <path id="route-${e}" class="route${STRAIT.has(e) ? " strait" : ""}" d="${dLine(DPATH.get(e))}"/>`);
 o.push("</g>", '<g id="mountains">');
@@ -1895,7 +1924,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

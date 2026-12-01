@@ -3,7 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Game, economyOf, techCost } from "../../src/engine/index.js";
-import { contactsOf, researchMonth, rivalBonus, rivalsOf, spreadShare } from "../../src/engine/research.js";
+import { contactsOf, researchMonth, rivalBonus, rivalsOf, spreadShare, techsOf } from "../../src/engine/research.js";
+import { dayOf } from "../../src/engine/calendar.js";
 import { viewFor } from "../../src/game/view.js";
 import { tinyScenario } from "../helpers/tiny.js";
 
@@ -70,4 +71,26 @@ test("one's rivals and what one's contacts know are one's own", () => {
     assert.deepEqual(v.countries.AAA.rivals, ["BBB"]);
     assert.equal(v.countries.BBB.rivals, undefined);
     assert.equal(v.countries.BBB.known, undefined);
+});
+
+test("libraries by the share of the land, and the years a technology waits for", () => {
+    const sc = withResearch();
+    sc.research.libraryShare = true;
+    sc.research.from = { arquebuses: 1470 };
+    const game = Game.create(sc), st = game.state;
+    // AAA: three settlements, a library in one: +50% ÷ 3, besides its rival's 10%
+    st.settlements[1].library = true;
+    const e = economyOf(game, "AAA");
+    assert.ok(Math.abs(e.libraryShare - 1 / 3) < 1e-9);
+    assert.ok(Math.abs(e.rPerYear - (2 * 0.5 * e.investable + 10000) * (1 + 0.5 / 3 + 0.1)) < 1e-6);
+    // every settlement may have one, past the ten that count elsewhere
+    assert.equal(game.command({ type: "buyBuilding", country: "AAA", building: "library", settlement: 2 }).ok, true);
+    // arquebuses wait for 1470 on this map; hand cannons do not
+    st.countries.AAA.techs.push("handCannons");
+    assert.match(game.command({ type: "research", country: "AAA", tech: "arquebuses" }).error, /from 1470/);
+    st.day = dayOf(1470);
+    assert.equal(game.command({ type: "research", country: "AAA", tech: "arquebuses" }).ok, true);
+    assert.equal(techsOf(game).arquebuses.from, 1470);
+    assert.equal(techsOf(game).fortifications.from, 1520);
+    assert.equal(techsOf(Game.create(tinyScenario())).arquebuses.from, undefined);
 });

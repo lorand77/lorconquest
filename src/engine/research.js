@@ -4,6 +4,10 @@
 // each to its R a year, up to 50%; a technology costs 10% less for each of its contacts — neighbours, and the owners of ports on a
 // sea zone it has a port on — that has it already, down to half. Worked out on the first of every month (day.js, before the month's
 // research) and kept on the country (`rivals`, `known`), private to it as its techs are.
+//
+// The same Research may say two more things (World 1440): that libraries count by the share of a country's land that has one — a
+// library in every settlement +50%, so learning is a matter of how thick it lies, not of how much land there is to put it in — and the
+// years before which a technology may not be researched, beside the trace italienne's own (costs.js, TECHS: from).
 import { militaryPowerOf } from "./opinion.js";
 import { TECHS } from "./costs.js";
 import { isRebel, settlementsOf } from "./state.js";
@@ -14,6 +18,12 @@ export const SPREAD_SHARE = 0.10, SPREAD_FLOOR = 0.5;
 
 // the scenario's choice: { rivals, spread }, or null on a map without them
 export const researchRules = (game) => game.map.scenario.research ?? null;
+// whether libraries count by the share of the land that has one (economy.js, learning)
+export const librariesByShare = (game) => Boolean(game.map.scenario.research?.libraryShare);
+// the year from which `tech` may be researched, or null: the scenario's, else the tech's own
+export const techFrom = (game, tech) => game.map.scenario.research?.from?.[tech] ?? TECHS[tech]?.from ?? null;
+// the tech tree with this game's years in it, for the screen's lists and the computer's choice
+export const techsOf = (game) => Object.fromEntries(Object.entries(TECHS).map(([k, t]) => [k, { ...t, ...(techFrom(game, k) ? { from: techFrom(game, k) } : {}) }]));
 
 const inGame = (st, c) => st.countries[c] && !isRebel(st, c) && st.countries[c].out == null;
 

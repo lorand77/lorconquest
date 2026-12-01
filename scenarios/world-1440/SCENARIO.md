@@ -1051,6 +1051,15 @@ Every coastal country not listed has the rule's.
 | TAI Taíno | 0 | Canoes and balsa rafts: no ship for the open sea. |
 | CAL Calusa | 0 | Canoes and balsa rafts: no ship for the open sea. |
 
+### Sea bans
+
+A country whose computer buys no ships until the year given — its fleet of the start sails on, its coast guard. A person playing it
+is free to build: the ban is the court's choice, theirs to make otherwise.
+
+| Country | Until | Why |
+|---|---|---|
+| MNG Ming | 1567 | The haijin: after Zheng He's last voyage (1433) private sea trade was forbidden, and by 1500 building a ship of more than two masts was a crime; the treasure fleet rotted in port. Lifted in 1567, when Yuegang opened to the trade. |
+
 ### Revenue
 
 A country whose treasury saw only part of what its people paid (RULES.md §2, *Tax*): its tax brings in this share. Workshops and the
@@ -1217,6 +1226,19 @@ electors vote again between the two leaders. A tie goes to the reigning or late 
 war, of a military power between half and twice your own — adds 10% to your research, up to 50%; each neighbour or port on your seas
 that already knows a technology takes 10% off its cost, down to half. Europe's crowded states drive each other on; an empire without
 a peer, as Ming is in 1440, does not — and what is known along the coasts and the roads reaches everyone in time.
+
+**Libraries count by the share of your land** that has one: a library in every settlement gives +50%, in half of them +25% — so a
+small realm thick with learning, Venice or Florence, reads as much as a great one with a library here and there. Universities count
+as on every map.
+
+### Not before
+
+Gunpowder's arms came in their own time, whatever a court spent: these may be researched only from the year given.
+
+| Technology | From | Why |
+|---|---|---|
+| arquebuses | 1470 | The matchlock, its trigger and serpentine, spread in the Burgundian and Italian wars of the 1470s. |
+| muskets | 1520 | The heavy musket of the Spanish tercios, from the Italian Wars of the 1520s. |
 
 ## Society
 

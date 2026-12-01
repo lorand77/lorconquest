@@ -34089,7 +34089,12 @@
  },
  "research": {
   "rivals": true,
-  "spread": true
+  "spread": true,
+  "libraryShare": true,
+  "from": {
+   "arquebuses": 1470,
+   "muskets": 1520
+  }
  },
  "commerce": {
   "leans": [
@@ -34102,6 +34107,9 @@
    "POR",
    "VEN"
   ]
+ },
+ "seaBans": {
+  "MNG": 1567
  },
  "empire": {
   "electors": [

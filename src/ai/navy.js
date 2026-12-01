@@ -17,13 +17,14 @@
 //              blockaded already, patrols, to fall on whatever comes out; outmatched, or with nothing left to do, it goes back
 //              to port (forces.js, fleetsHome, takes home any fleet with nothing to do);
 //   ships      against an enemy with more ships than its own where it holds a port, it builds the best kind it has, and only
-//              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only.
+//              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
+//              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
 // Fleets of its own idle at the same place are merged. Fleets in port cannot be fought (RULES.md §7): there is nothing to hunt.
 import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
-import { threatsOf } from "./util.js";
+import { seaBanned, threatsOf } from "./util.js";
 
 // the next zone on the shortest way from `from` to `to` across the sea zones its ships may enter (never the open ocean while it is closed
 // to them: engine naval.js, mayEnter), or null (first by id among equals)
@@ -101,6 +102,8 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     let mine = Object.values(st.fleets).filter((f) => f.owner === code).sort((a, b) => a.id - b.id);
     const ownPort = (z) => (zones.get(z)?.ports ?? []).filter((p) => st.settlements[p]?.owner === code).sort((a, b) => a - b)[0];
     const e = economyOf(game, code), c = st.countries[code];
+    // no ship bought under a sea ban (util.js, seaBanned): the money stays for the rest
+    const banned = seaBanned(game, code);
     let crewRoom = e.navyCap - e.crewAtSea;                // putting to sea takes crew, within the navy cap
     const putOut = (f) => { const need = shipCount(f) * CREW; if (need > crewRoom) return false; crewRoom -= need; return true; };
 
@@ -152,7 +155,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         }
         // cogs bought only for a strait: a landing is made with the fleet it has
         const port = ownPort(z), lots = Math.ceil(lack / 10), cost = lots * SHIP_PRICE.cogs;
-        if (port !== undefined && straitZones.has(z) && ctx.budget >= cost + 0.3 * e.settlementMoney) {
+        if (!banned && port !== undefined && straitZones.has(z) && ctx.budget >= cost + 0.3 * e.settlementMoney) {
             cmd("buyShips", { port, kind: "cogs", lots });
             ctx.budget -= cost;
         }
@@ -195,7 +198,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
             }
         }
         const lack = need - og(home) + (across < need ? need : 0), port = ownPort(home), kind = c.techs.includes("carracks") ? "carracks" : null;
-        if (lack > 0 && kind && port !== undefined) {
+        if (!banned && lack > 0 && kind && port !== undefined) {
             const cost = SHIP_PRICE[kind];
             if (ctx.budget >= cost) { cmd("buyShips", { port, kind, lots: 1 }); ctx.budget -= cost; }      // the riches of the Indies: no reserve kept back
         }
@@ -206,7 +209,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     for (const s of portsOf(game, code).sort((a, b) => a.id - b.id)) {
         const z = game.map.nodes.get(String(s.id)).zone;
         if (powerIn(st, foes, z) <= powerIn(st, [code], z)) continue;
-        if (ctx.budget >= SHIP_PRICE[kind] + 0.3 * e.settlementMoney) { cmd("buyShips", { port: s.id, kind, lots: 1 }); ctx.budget -= SHIP_PRICE[kind]; }
+        if (!banned && ctx.budget >= SHIP_PRICE[kind] + 0.3 * e.settlementMoney) { cmd("buyShips", { port: s.id, kind, lots: 1 }); ctx.budget -= SHIP_PRICE[kind]; }
         break;
     }
 

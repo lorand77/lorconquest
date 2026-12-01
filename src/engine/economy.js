@@ -15,7 +15,7 @@ import { armiesOf, armyList, atWar, capitalsOf, reformPassed, settlementsOf, isC
 import { coringDays } from "./religion.js";
 import { dateOf, dayOf } from "./calendar.js";
 import { memo, memoTable } from "./memo.js";
-import { rivalBonus, spreadShare } from "./research.js";
+import { librariesByShare, rivalBonus, spreadShare } from "./research.js";
 import { commerceBonus } from "./commerce.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
@@ -71,8 +71,10 @@ export function hireRoom(game, code, s) {
 export const librariesOf = (state, code) => Math.min(MAX_LIBRARIES, ownedBy(state, code).filter((s) => s.library).length);
 export const universitiesOf = (state, code) => Math.min(MAX_UNIVERSITIES, ownedBy(state, code).filter((s) => s.university).length);
 // what a country's libraries and universities add to its R (RULES.md §4): × 1.05 a library, up to ten, and 1.10 a university, up to three
-// libraries, universities and, where the scenario has them, rivals (research.js): bonuses that add up
-export const learning = (e) => 1 + LIBRARY_BONUS * e.libraries + UNIVERSITY_BONUS * (e.universities ?? 0) + (e.rivalry ?? 0);
+// libraries, universities and, where the scenario has them, rivals (research.js): bonuses that add up. Where libraries count by the
+// share of the land that has one (research.js), `libraryShare` (0-1) gives the libraries' part: the whole +50% for one in every settlement
+export const learning = (e) => 1 + (e.libraryShare !== undefined ? MAX_LIBRARIES * LIBRARY_BONUS * e.libraryShare : LIBRARY_BONUS * e.libraries)
+    + UNIVERSITY_BONUS * (e.universities ?? 0) + (e.rivalry ?? 0);
 
 // men on the army cap: regular soldiers, cannon crew, sharpshooters, and men in training — not mercenaries
 export function armySoldiersOf(state, code) {
@@ -160,10 +162,11 @@ function economyBaseNow(game, code) {
     const investable = Math.max(0, moneyPerYear);
     const libraries = librariesOf(st, code), universities = universitiesOf(st, code), armyCap = armyCapOf(st, code), armySoldiers = soldiers - crewAtSea(st, code);
     const rivalry = rivalBonus(st.countries[code]);
-    const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities, rivalry });
+    const libraryShare = librariesByShare(game) ? (owned.length ? owned.filter((s) => s.library).length / owned.length : 0) : undefined;
+    const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities, rivalry, libraryShare });
     return {
         pop, soldiers, armySoldiers, crewAtSea: crewAtSea(st, code), mercenaries, rebels, civilians,
-        settlementMoney, capitalMoney, silverMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry,
+        settlementMoney, capitalMoney, silverMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
         // how many men may still be raised: room under the army cap, and civilians to raise them from (RULES.md §8)
         armyCap, mercenaryCap: mercenaryCapOf(game, code), raiseRoom: Math.max(0, Math.min(armyCap - armySoldiers, civilians)), navyCap: navyCapOf(st, code), loanLimit: 2 * settlementMoney,
     };

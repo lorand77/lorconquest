@@ -316,6 +316,9 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   `farLand`), a treasure at a fifth of its gold; a portless foe is landed on through a port of its own over there, and its armies count a
   treasure still with its first lords in what a town is worth to march on (`war.js`); for such a landing it keeps carracks and cogs in separate
   fleets, sails one with no cogs over, never the home end's last ten, and buys carracks at home for what it lacks (`navy.js`).
+  **A sea ban** (SCENARIO.md, *Sea bans*: the Ming's haijin until 1567): the computer buys no ships for the country before the year, and
+  sails what it has (`util.js`, `seaBanned`) — the computer's choice only, not a rule: a person playing it, or the computer looking after
+  a person's country while they are away, may build.
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).
 - **The rest of what a player can do** (the same modules): a region it can proclaim it proclaims; in peace and free of loans it

@@ -21,6 +21,7 @@ import { proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
+import { librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
 const near = (x, step) => Math.abs(x / step - Math.round(x / step)) < 1e-9;
@@ -81,7 +82,8 @@ export const countryCommands = {
         if (lacked.includes("steel")) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
         if (unlocked(c, tech)) return refuse(`${tech} is already unlocked`);
         if (!unlocked(c, TECHS[tech].needs)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
-        if (TECHS[tech].from && game.state.day < dayOf(TECHS[tech].from)) return refuse(`${tech} may be researched from ${TECHS[tech].from}`);
+        const from = techFrom(game, tech);
+        if (from && game.state.day < dayOf(from)) return refuse(`${tech} may be researched from ${from}`);
         c.target = tech;
         const events = [];
         unlockTech(game, c.code, events);
@@ -202,7 +204,8 @@ export const countryCommands = {
             const pct = Math.floor((game.state.day - s.heldSince) / coring * 100);
             return refuse(`the people of ${cmd.settlement} are not compliant yet: ${pct}% — a courthouse once they are, after ${Math.round(coring / YEAR_DAYS)} years held`);
         }
-        if (cmd.building === "library" && ownedBy(game.state, c.code).filter((x) => x.library).length >= MAX_LIBRARIES) return refuse(`${MAX_LIBRARIES} libraries are the most that count`);
+        // (where libraries count by the share of the land with one, every settlement may have one: research.js)
+        if (cmd.building === "library" && !librariesByShare(game) && ownedBy(game.state, c.code).filter((x) => x.library).length >= MAX_LIBRARIES) return refuse(`${MAX_LIBRARIES} libraries are the most that count`);
         // a university: in a city or a capital, beside its library, three a country at most (RULES.md §3)
         if (cmd.building === "university") {
             if (!s.library) return refuse(`a university needs a library in ${cmd.settlement} first`);
