@@ -77,6 +77,10 @@ export function buildMap(scenario) {
         treasure: new Map(scenario.settlements.filter((s) => s.treasure).map((s) => [s.id, s.treasure])),
         silver: new Map(scenario.settlements.filter((s) => s.silver).map((s) => [s.id, { money: s.silver, from: s.silverFrom ?? 0 }])),
         startOwner: new Map(scenario.settlements.map((s) => [s.id, s.country])),
+        // the spice ports (RULES.md §6, Spices): what each pays a year to whoever holds it — or blockades it — by id: { money, kind }; and
+        // the countries the scenario says sail for the Indies, to whom it is worth twice as much
+        spice: new Map(scenario.settlements.filter((s) => s.spice).map((s) => [s.id, { money: s.spice, kind: s.spiceKind ?? "spices" }])),
+        indies: new Set(scenario.countries.filter((c) => c.indies).map((c) => c.code)),
         // the share of its people's tax a country's treasury sees, by code (RULES.md §2, Tax): 1 but where the scenario says less
         revenue: new Map(scenario.countries.filter((c) => c.revenue).map((c) => [c.code, c.revenue])),
         // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id, with the shares of

@@ -16,6 +16,9 @@
 //              out: it blockades the richest enemy port in the zone (halving its money, RULES.md §7), or, every port there
 //              blockaded already, patrols, to fall on whatever comes out; outmatched, or with nothing left to do, it goes back
 //              to port (forces.js, fleetsHome, takes home any fleet with nothing to do);
+//   spices     at war with the holder of a spice port (RULES.md §6, Spices) — one it sails for the Indies to take: util.js,
+//              spicePortsFor — it sends its strongest fleet there that is free and half again the holder's ships in that zone, a zone at a
+//              time, to blockade the port and take its money; once there, the port comes first among the ports it blockades;
 //   ships      against an enemy with more ships than its own where it holds a port, it builds the best kind it has, and only
 //              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
 //              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
@@ -24,7 +27,7 @@ import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
-import { seaBanned, threatsOf } from "./util.js";
+import { seaBanned, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
 
 // the next zone on the shortest way from `from` to `to` across the sea zones its ships may enter (never the open ocean while it is closed
 // to them: engine naval.js, mayEnter), or null (first by id among equals)
@@ -213,13 +216,36 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         break;
     }
 
+    // spices: the richest spice port of an enemy's, where no fleet of ours is yet, the strongest free fleet strong enough sent on its way
+    const voyaging = new Set(), spiceIds = new Set(game.map.spice.keys());
+    const target = spicePortsFor(game, code).find((p) => foes.includes(p.holder));
+    if (target) {
+        const zone = game.map.nodes.get(String(target.id)).zone;
+        const there = mine.some((f) => f.zone === zone);
+        const margin = spiceFirst(game, code) ? 1 : 1.5;
+        const free = mine.filter((f) => !keep.has(f.id) && !f.moving && !f.order && f.zone !== zone && fleetPower(f) >= margin * powerIn(st, foes, zone) + 10)
+            .sort((a, b) => fleetPower(b) - fleetPower(a) || a.id - b.id);
+        // (each think the fleet on its way is the strongest free one again, a zone nearer: it sails on until it is there)
+        if (!there && free.length) {
+            const f = free[0], next = hop(zones, f.zone, zone, (z) => mayEnter(game, code, z, f));
+            if (next) {
+                if (f.port && putOut(f)) cmd("sail", { fleet: f.id, zone: f.zone });
+                if (!f.port) cmd("sail", { fleet: f.id, zone: next });
+                voyaging.add(f.id);
+                keep.add(f.id);
+            }
+        }
+    }
+
     // at sea: blockade, or patrol, where our side is clearly the stronger; back to port where it is not
     const atSea = (f) => !f.port && !f.moving;
     const blockading = new Set(mine.filter((f) => f.order?.type === "blockade").map((f) => f.order.port));
     for (const f of mine) {
-        if (f.moving) continue;
+        if (f.moving || voyaging.has(f.id)) continue;
         const theirs = powerIn(st, foes, f.zone), ours = powerIn(st, [code], f.zone);
-        const enemyPorts = (zones.get(f.zone)?.ports ?? []).filter((p) => foes.includes(st.settlements[p]?.owner)).sort((a, b) => st.settlements[b].pop - st.settlements[a].pop || a - b);
+        // (a spice port first: its money is ours while we blockade it)
+        const enemyPorts = (zones.get(f.zone)?.ports ?? []).filter((p) => foes.includes(st.settlements[p]?.owner))
+            .sort((a, b) => spiceIds.has(b) - spiceIds.has(a) || st.settlements[b].pop - st.settlements[a].pop || a - b);
         const enemyAtSea = Object.values(st.fleets).some((x) => x.zone === f.zone && atSea(x) && foes.includes(x.owner));
         if ((enemyPorts.length || enemyAtSea) && ours >= 1.3 * theirs && ours > 0) {
             if (f.order) { keep.add(f.id); continue; }                       // already at it

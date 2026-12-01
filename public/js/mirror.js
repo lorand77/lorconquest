@@ -754,35 +754,45 @@ export function victoryNote(v, holding, name, date) {
 }
 
 // ---------- the riches and the Great Dying of a settlement (RULES.md §6, Treasure; §11, The Great Dying) ----------
-// `map` is the engine's (buildMap): its treasures, silver mines, first owners and the regions without immunity
+// `map` is the engine's (buildMap): its treasures, silver mines, spice ports, first owners and the regions without immunity
 const yearOfDay = (day) => 1440 + Math.floor(day / 365);
 const pct = (share) => `${Math.round(share * 100)}%`;
 // a settlement's treasure — waiting while the lords who held it at the start still do, gone once they have lost it — and its silver
-// mine, open from its year: { treasure: { money, lords, waiting } | null, silver: { money, from, open } | null }, or null for neither
-export function richesOf(map, state, id) {
-    const t = map.treasure?.get(id), m = map.silver?.get(id);
-    if (!t && !m) return null;
-    const lords = map.startOwner?.get(id);
+// mine, open from its year, and its spice trade (RULES.md §6, Spices) — `takerOf(id)` says who takes it now, its holder or an enemy
+// blockading it (the engine's spiceTaker): { treasure: { money, lords, waiting } | null, silver: { money, from, open } | null,
+// spice: { money, kind, taker, blockaded } | null }, or null for none
+export function richesOf(map, state, id, takerOf = () => state.settlements[id]?.owner) {
+    const t = map.treasure?.get(id), m = map.silver?.get(id), sp = map.spice?.get(id);
+    if (!t && !m && !sp) return null;
+    const lords = map.startOwner?.get(id), taker = sp ? takerOf(id) : null;
     return { treasure: t ? { money: t, lords, waiting: state.settlements[id]?.owner === lords } : null,
-        silver: m ? { money: m.money, from: m.from, open: yearOfDay(state.day) >= m.from } : null };
+        silver: m ? { money: m.money, from: m.from, open: yearOfDay(state.day) >= m.from } : null,
+        spice: sp ? { money: sp.money, kind: sp.kind, taker, blockaded: taker !== state.settlements[id]?.owner } : null };
 }
-// the map's marks for them: [{ id, x, y, kind: "gold" | "silver", dim }] — gold while a treasure waits, else silver for a mine (dim
-// before it opens), else a dim gold for a treasure gone
+// the map's marks for them: [{ id, x, y, kind: "gold" | "silver" | "spice", dim }] — a spice port's, else gold while a treasure waits,
+// else silver for a mine (dim before it opens), else a dim gold for a treasure gone
 export function richesMarks(map, state, nodes) {
-    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? [])])].sort((a, b) => a - b);
+    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? []), ...(map.spice?.keys() ?? [])])].sort((a, b) => a - b);
     return ids.map((id) => {
         const r = richesOf(map, state, id), n = nodes.get(String(id));
+        if (r.spice) return { id, x: n.x, y: n.y, kind: "spice", dim: false };
         const kind = r.treasure?.waiting || !r.silver ? "gold" : "silver";
         return { id, x: n.x, y: n.y, kind, dim: kind === "gold" ? !r.treasure.waiting : !r.silver.open };
     });
 }
-// what a town's panel says of its riches: lines of text (`name` gives a country's name)
-export function richesLines(map, state, id, name) {
-    const r = richesOf(map, state, id), out = [];
+// what a town's panel says of its riches: lines of text (`name` gives a country's name; `takerOf` as for richesOf)
+export function richesLines(map, state, id, name, takerOf) {
+    const r = richesOf(map, state, id, takerOf), out = [];
     if (r?.treasure) out.push(r.treasure.waiting ? `Treasure ${formatNumber(r.treasure.money)}: the first newcomer to take it by force from ${name(r.treasure.lords)} gets it.`
         : `Treasure ${formatNumber(r.treasure.money)}: taken — ${name(r.treasure.lords)} no longer hold it.`);
     if (r?.silver) out.push(r.silver.open ? `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it.`
         : `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it from ${r.silver.from} (in ${r.silver.from - yearOfDay(state.day)} years).`);
+    if (r?.spice) {
+        const sp = r.spice, double = map.indies?.has(sp.taker);
+        out.push(`Spice port (${sp.kind}): ${formatNumber(sp.money)} a year to whoever holds it — or to an enemy blockading it — twice that to a country that sails for the Indies.`);
+        out.push(sp.blockaded ? `Blockaded by ${name(sp.taker)}, who takes ${formatNumber(sp.money * (double ? 2 : 1))} a year of it.`
+            : `${name(sp.taker)} takes ${formatNumber(sp.money * (double ? 2 : 1))} a year of it.`);
+    }
     return out;
 }
 // the Great Dying where a town's people have no immunity: where its region stands — not come yet, raging, or over; null elsewhere

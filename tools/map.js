@@ -352,7 +352,7 @@ const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {};
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -422,6 +422,27 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (![treasure, silver, from].every(Number.isFinite) || (!treasure && !silver)) { err(`Treasure line ${r._line}: a treasure or a silver yield, in whole numbers`); continue; }
         if (silver && !from) err(`Treasure line ${r._line}: a silver mine needs the year it opened`);
         TREASURE.set(id, { ...(treasure ? { treasure } : {}), ...(silver ? { silver, silverFrom: from } : {}) });
+    }
+    // "### Spices" (Settlement, Spice, Money, Why): a port whose spice trade pays its holder — or whoever blockades it — a sum a year
+    // (RULES.md §6, Spices); twice that to a country that sails for the Indies
+    for (const r of sub("Spices")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, "")), kind = (r.Spice ?? "").trim().toLowerCase();
+        if (!S.has(id)) { err(`Spices line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
+        if (!S.get(id).port) err(`Spices line ${r._line}: ${S.get(id).name} is no port: a spice port must be one, to be blockaded`);
+        if (!(money > 0)) { err(`Spices line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), spice: money, spiceKind: kind || "spices" });
+    }
+    // "### First to the Indies" (Country, From, Why), with "Every other country that sails for the Indies: from YEAR": when the computer
+    // of each goes after the spice ports (src/ai/util.js, spicePortsFor)
+    for (const r of sub("First to the Indies")) {
+        const code = codesIn(r.Country ?? "")[0], from = Number(r.From);
+        if (!code || !(from >= 1440 && from <= 1700)) { err(`First to the Indies line ${r._line}: a country and a year`); continue; }
+        (INDIES_FIRST.countries ??= {})[code] = from;
+    }
+    {
+        const rest = /Every other country that sails for the Indies:\*?\*? from (\d{4})/.exec(PROSE);
+        if (INDIES_FIRST.countries && !rest) err("First to the Indies: no 'Every other country that sails for the Indies: from YEAR' line");
+        if (rest) INDIES_FIRST.rest = Number(rest[1]);
     }
     // "### Across the map's edge" (Right edge, Left edge, Why) under the sea zones: zones on the map's right edge next to zones on its left, the
     // Pacific one sea across the seam of a world map (TODO.md #63) — the map then wraps round on screen (public/js/mapview.js)
@@ -1924,7 +1945,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

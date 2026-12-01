@@ -9,8 +9,8 @@ export { agreementsBetween, allied, alliesOf, friendly, grantsAccess, guarantors
 export { ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, betrayalPenalty, nearVictory, areRivals, isAlliance, subjectPrice, subjectChance, bordering, demandChance, militaryPowerOf, need, neighboursOf, opinion, peaceAnswer, peaceCost, sizeOf, warScore } from "./opinion.js";
 export { COALITION_SCORE, coalitionError, GUARANTEE_DAYS, OFFER_DAYS, PACT_DAYS, PROPOSAL_DAYS, TRUCE_DAYS, germanStates, hreSettlementsOf, INTEGRATE_DAYS, integrateDays, integrateError, integratePrice, mayPropose, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, validateTerms, warJoiners } from "./diplomacy.js";
 export { GAME_LENGTHS, LONG_HOLD_DAYS, LONG_SHARE, SHORT_FROM, SHORT_SHARE, checkVictory, lengthsFor, longTarget, scores, shortTarget, victoryFor, victoryOf } from "./victory.js";
-export { TRAINING_SHARE, TRIBUTE, armyCapOf, hireRoom, mercenaryCapOf, mercenaryCompanies, armySoldiersOf, economyOf, trainingRoom, manpowerOf, mercenariesOf, navyCapOf, ownedBy, popOf, rebelsOf, soldiersOf, techCost } from "./economy.js";
-export { blockaded, contested, crossable, crewAtSea, fleetPower, shipCount, shipsIn, straitClear, voyage } from "./naval.js";
+export { TRAINING_SHARE, TRIBUTE, peopleCeiling, peopleRoom, armyCapOf, hireRoom, mercenaryCapOf, mercenaryCompanies, armySoldiersOf, economyOf, trainingRoom, manpowerOf, mercenariesOf, navyCapOf, ownedBy, popOf, rebelsOf, soldiersOf, techCost } from "./economy.js";
+export { spiceTaker, blockaded, contested, crossable, crewAtSea, fleetPower, shipCount, shipsIn, straitClear, voyage } from "./naval.js";
 export * from "./costs.js";
 export { COMMERCE_FROM, COMMERCE_GROWTH, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "./commerce.js";
 export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, librariesByShare, researchRules, rivalBonus, rivalsOf, spreadShare, techFrom, techsOf } from "./research.js";

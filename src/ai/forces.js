@@ -8,7 +8,7 @@
 // (tidyOrders).
 import { menOf } from "../engine/army.js";
 import { CANNON_PRICE, MERCENARY_PRICE, MERCENARY_UPKEEP, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SOLDIER_UPKEEP, WEAPON_PRICE } from "../engine/costs.js";
-import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, trainingRoom, lackedArms } from "../engine/index.js";
+import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, peopleRoom, trainingRoom, lackedArms } from "../engine/index.js";
 import { exposed, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
 import { routeFor } from "../engine/index.js";
 import { threatRatio } from "./economy.js";
@@ -225,7 +225,8 @@ export function forceOrders(game, code, fl, ctx) {
 
     // people: what is left of a hoard buys population, which pays tax, feeds the army cap and counts in the score
     const reserve = 0.3 * e.settlementMoney;
-    const peopleLots = Math.min(3, Math.floor((ctx.budget - 4 * reserve) / PEOPLE_PRICE));
+    // (as many as its settlements have room for: RULES.md §3, a town to 20,000 at most, a city to 40,000)
+    const peopleLots = Math.min(3, Math.floor((ctx.budget - 4 * reserve) / PEOPLE_PRICE), Math.floor(peopleRoom(game, code) / 1000));
     if (peopleLots > 0 && c.treasury > 0 && !lackedArms(st, code).includes("steel")) { cmd("buyPeople", { lots: peopleLots }); ctx.budget -= peopleLots * PEOPLE_PRICE; }
     return out;
 }

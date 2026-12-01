@@ -316,6 +316,13 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   `farLand`), a treasure at a fifth of its gold; a portless foe is landed on through a port of its own over there, and its armies count a
   treasure still with its first lords in what a town is worth to march on (`war.js`); for such a landing it keeps carracks and cogs in separate
   fleets, sails one with no cogs over, never the home end's last ten, and buys carracks at home for what it lacks (`navy.js`).
+  **The spice ports** (RULES.md §6, *Spices*): from 1492, with carracks, a country that sails for the Indies counts the holders of the
+  spice ports among its targets — what their ports would bring it a year (`util.js`, `spicePortsFor`), where its navy is half again
+  theirs (`diplomacy.js`, `spiceHoldersOf`) — and at war with one sends its strongest free fleet to the richest port, a zone a think,
+  to blockade it and take its money; a spice port comes first among the ports a fleet blockades (`navy.js`). Where the scenario names those *First to the
+  Indies* (World 1440: Portugal from 1490), they go from their year with a navy as strong as the holder's, the rest from the scenario's
+  later year (`util.js`, `spiceFirst`); and none makes peace with a holder while its fleet blockades the holder's spice port, unless the
+  war goes badly (`peaceTerms`).
   **A sea ban** (SCENARIO.md, *Sea bans*: the Ming's haijin until 1567): the computer buys no ships for the country before the year, and
   sails what it has (`util.js`, `seaBanned`) — the computer's choice only, not a rule: a person playing it, or the computer looking after
   a person's country while they are away, may build.
@@ -905,7 +912,9 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
   its note gives the player's own score's parts (`scoreNote`). It folds to its title, and shows the players' names in a game
   with others; watchers have it too.
 - **A map that wraps round** (a world map: tools/map.js marks its svg `data-wrap` when its SCENARIO.md pairs zones *Across the map's
-  edge*): `mapview.js` puts everything drawn in one group shown three times side by side, the view pans on past the sides
+  edge*): `mapview.js` shows everything drawn three times side by side, in two groups each with its two copies — the map, which
+  changes only when a land changes hands, and the layers over it (armies, fleets, sieges), which change every frame: a browser rebuilds
+  a group's copies whenever anything in it changes, and the whole world copied every frame stuttered (TODO.md #84) — the view pans on past the sides
   (`mirror.js`, `fitView` with `wrap`), and a click on a copy is hit-tested on the original under a moment's shifted viewBox; a fleet
   sailing across the seam follows a lane that runs off the one edge into the next copy.
 - **War on you:** a red banner across the top of the map (`mirror.js`, `warAlert`) — "⚔ War! Austria declares war on you",

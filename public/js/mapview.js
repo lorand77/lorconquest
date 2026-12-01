@@ -88,15 +88,19 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     svg.removeAttribute("width");
     svg.removeAttribute("height");
     const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number);
-    // a map that wraps round (tools/map.js marks it): everything drawn goes into one group, shown three times side by side — itself and a
-    // copy a map's width to either side — and the view pans on past the sides without end (mirror.js, fitView)
+    // a map that wraps round (tools/map.js marks it): what is drawn is shown three times side by side — itself and a copy a map's width
+    // to either side — and the view pans on past the sides without end (mirror.js, fitView). In two groups, each with its two copies: the
+    // map itself, which changes only when a land changes hands, and the layers drawn over it (armies, fleets, sieges…), which change
+    // every frame. A browser rebuilds the copies of a group whenever anything in it changes: were the armies in the map's group, the
+    // whole world would be copied twice over many times a second, and the game would stutter (TODO.md #84)
     const wrap = svg.getAttribute("data-wrap") === "true";
     let root = svg;
     if (wrap) {
-        root = el("g", { id: "lc-world" });
-        for (const child of [...svg.childNodes]) if (!(child.nodeName === "style" || child.nodeName === "defs")) root.appendChild(child);
-        svg.appendChild(root);
-        for (const dx of [-W, W]) { const copy = el("use", { href: "#lc-world", x: dx, y: 0 }); copy.setAttribute("class", "lc-copy"); svg.appendChild(copy); }
+        const world = el("g", { id: "lc-world" });
+        for (const child of [...svg.childNodes]) if (!(child.nodeName === "style" || child.nodeName === "defs")) world.appendChild(child);
+        root = el("g", { id: "lc-live" });
+        const copies = (id) => [-W, W].map((dx) => { const copy = el("use", { href: `#${id}`, x: dx, y: 0 }); copy.setAttribute("class", "lc-copy"); return copy; });
+        svg.append(world, ...copies("lc-world"), root, ...copies("lc-live"));
     }
     // the view is shaped like the box the map is shown in, so the box shows exactly the view, and kept on the map
     const aspect = () => { const r = svg.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r.width / r.height : W / H; };

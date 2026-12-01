@@ -116,7 +116,9 @@ ship sunk at sea kills its **50 crew**. Sharpshooters count too — each one kil
 is stormed or its pass is lost (§8) is one person lost. The loss is spread across all settlements
 you own **in proportion to their population**, so a 20K city loses twice as many people as a 10K
 town. Lost people come back
-only through growth or **Buy people**.
+only through growth or **Buy people** — which brings a town to 20,000 people at most and a city to 40,000, twice their people of the
+start (§3): bought people go to your settlements in proportion to their people, none past its ceiling, what one cannot take to the
+rest; a purchase they have no room for is refused. Growth (§2) goes on past it.
 **Mercenaries** are the exception: they are foreigners, and their dead cost you no people (§8).
 
 **Coring.** A settlement's people grow **compliant** with you as you hold it: from 0% when you take it to **100% after 20
@@ -275,7 +277,7 @@ country's lowest-numbered port.
 | **Muskets** (1000) | 0.1M | x3.5MR | ×2 |
 | **Cannons** (100) | 0.1M | unlocked | ×13 each, then ×1.2 — worth 15.6 men · manned by 10 of an army's soldiers each |
 | **Sharpshooters** (100) | 0.015M | x1MR | ×2.5 · rifles · bought and stationed at a mountain pass you own (§5, §8) |
-| **Buy people** (1000 pop) | 0.05M | — | |
+| **Buy people** (1000 pop) | 0.05M | — | spread over your settlements by their people; buying brings a town to **20,000** at most, a city to **40,000** — growth goes on past it |
 | **10 cogs** | 0.1M | unlocked | ×1 each |
 | **10 carracks** | 0.2M | x3MR | ×3 each |
 | **10 galleons** | 0.33M | x8MR | ×5 each |
@@ -564,6 +566,12 @@ scenario lists without immunity (§11, The Great Dying): it is the newcomers' pr
 — Potosí from 1545, Zacatecas from 1548: from 1 January of the year it opened, its holder earns its yield a year on top of the town's
 tax, whoever that is. The yield is the mine's own: no law's penalty (§9), harvest or blockade changes it, and a subject's tribute is
 counted on it as on the rest of its money.
+
+**Spices.** A scenario may make ports **spice ports** — Malacca, Calicut, Ternate on the world map — in its SCENARIO.md (*Spices*): each
+pays a sum a year, like a mine's yield and as free of tax, law and harvest. It goes to the port's holder — but while a country **at war
+with the holder blockades it** (§7), to that country instead: the one with the most ships blockading it, if several do. A country the
+scenario says **sails for the Indies** gets **twice** the sum, from its own spice ports and from those it blockades: the price in
+Europe's markets. The port's own money is halved by the blockade as any port's is.
 
 ---
 

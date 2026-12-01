@@ -8,8 +8,8 @@
 import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
 import { learnt, researchIdle } from "./arms.js";
 import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
-    HIRE_ROOM, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
-import { blockaded, crewAtSea } from "./naval.js";
+    HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
+import { blockaded, crewAtSea, spiceTaker } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
 import { armiesOf, armyList, atWar, capitalsOf, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
 import { coringDays } from "./religion.js";
@@ -22,6 +22,10 @@ const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
 
 export const ownedBy = (state, code) => settlementsOf(state, code);
+// the most people buying may bring a settlement to (RULES.md §3: PEOPLE_CEILING), by its kind on the map
+export const peopleCeiling = (game, id) => PEOPLE_CEILING[game.map.scenario.settlements.find((s) => s.id === Number(id))?.type] ?? PEOPLE_CEILING.town;
+// how many people a country may still buy: what its settlements lack of their ceilings
+export const peopleRoom = (game, code) => ownedBy(game.state, code).reduce((n, s) => n + Math.max(0, peopleCeiling(game, s.id) - s.pop), 0);
 export const popOf = (state, code) => sum(ownedBy(state, code), (s) => s.pop);
 // core manpower plus half of non-core (RULES.md §9): what the law's percentages apply to
 export const manpowerOf = (state, code) => sum(ownedBy(state, code), (s) => (isCore(state, s, code) ? s.pop : s.pop / 2));
@@ -156,7 +160,11 @@ function economyBaseNow(game, code) {
     // a silver mine's yield (RULES.md §6, Treasure): its holder's from the year it opened, whoever that is — no tax, law or harvest in it
     let silverMoney = 0;
     for (const s of owned) { const m = game.map.silver.get(s.id); if (m && st.day >= dayOf(m.from)) silverMoney += m.money; }
-    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney;
+    // the spice ports' money (RULES.md §6, Spices): its own unless an enemy blockades them, and those of others it blockades — twice as
+    // much to a country that sails for the Indies; no tax, law or harvest in it either
+    let spiceMoney = 0;
+    for (const [id, sp] of game.map.spice) if (spiceTaker(game, id) === code) spiceMoney += sp.money * (game.map.indies.has(code) ? SPICE_EUROPE : 1);
+    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + spiceMoney;
     const upkeep = soldiers * SOLDIER_UPKEEP, mercenaryUpkeep = mercenaries * MERCENARY_UPKEEP, interest = c.loans * LOAN_RATE;
     const moneyPerYear = settlementMoney - upkeep - mercenaryUpkeep - interest;
     const investable = Math.max(0, moneyPerYear);
@@ -166,7 +174,7 @@ function economyBaseNow(game, code) {
     const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities, rivalry, libraryShare });
     return {
         pop, soldiers, armySoldiers, crewAtSea: crewAtSea(st, code), mercenaries, rebels, civilians,
-        settlementMoney, capitalMoney, silverMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
+        settlementMoney, capitalMoney, silverMoney, spiceMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
         // how many men may still be raised: room under the army cap, and civilians to raise them from (RULES.md §8)
         armyCap, mercenaryCap: mercenaryCapOf(game, code), raiseRoom: Math.max(0, Math.min(armyCap - armySoldiers, civilians)), navyCap: navyCapOf(st, code), loanLimit: 2 * settlementMoney,
     };

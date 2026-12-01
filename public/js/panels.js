@@ -4,7 +4,7 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
+    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
@@ -286,7 +286,11 @@ export function shopTab(ctx) {
     const peopleLabel = () => `Buy ${n(Math.max(1, Math.floor(Number(pl.value) || 1)) * 1000)} people · ${money(Math.max(1, Math.floor(Number(pl.value) || 1)) * PEOPLE_PRICE)}`;
     const buyPeople = make("button", { onclick: act(ctx, () => ({ type: "buyPeople", lots: Math.max(1, Math.floor(Number(pl.value) || 1)) })) }, peopleLabel());
     pl.addEventListener("input", () => { buyPeople.textContent = peopleLabel(); });
-    out.push(section(ctx, "People", row(ctx, pl, make("span", {}, "× 1000"), buyPeople)));
+    // and how many more the settlements have room for (RULES.md §3: a town to 20,000 at most, a city to 40,000)
+    const peopleLeft = peopleRoom(game, me);
+    out.push(section(ctx, "People", row(ctx, pl, make("span", {}, "× 1000"), buyPeople),
+        make("p", { class: "hint" }, peopleLeft >= 1000 ? `Room for ${n(Math.floor(peopleLeft / 1000) * 1000)} more: buying brings a town to 20,000 people at most, a city to 40,000.`
+            : "Your settlements are full: buying brings a town to 20,000 people at most, a city to 40,000. They still grow.")));
 
     // sharpshooters at your passes
     const passes = game.map.scenario.passes.filter((p) => state.settlements[p.land]?.owner === me);

@@ -11022,7 +11022,9 @@
    "straits": [
     244,
     248
-   ]
+   ],
+   "spice": 100000,
+   "spiceKind": "spices"
   },
   {
    "id": 244,
@@ -11052,7 +11054,9 @@
    ],
    "straits": [
     243
-   ]
+   ],
+   "spice": 50000,
+   "spiceKind": "pepper"
   },
   {
    "id": 245,
@@ -11267,7 +11271,9 @@
    "borders": [],
    "straits": [
     250
-   ]
+   ],
+   "spice": 80000,
+   "spiceKind": "cloves"
   },
   {
    "id": 252,
@@ -11787,7 +11793,9 @@
     296,
     297
    ],
-   "straits": []
+   "straits": [],
+   "spice": 50000,
+   "spiceKind": "pepper"
   },
   {
    "id": 268,
@@ -12719,7 +12727,9 @@
     293,
     294
    ],
-   "straits": []
+   "straits": [],
+   "spice": 80000,
+   "spiceKind": "pepper"
   },
   {
    "id": 297,
@@ -12776,7 +12786,9 @@
    "borders": [
     299
    ],
-   "straits": []
+   "straits": [],
+   "spice": 50000,
+   "spiceKind": "cinnamon"
   },
   {
    "id": 299,
@@ -34110,6 +34122,12 @@
  },
  "seaBans": {
   "MNG": 1567
+ },
+ "indiesFirst": {
+  "countries": {
+   "POR": 1490
+  },
+  "rest": 1510
  },
  "empire": {
   "electors": [

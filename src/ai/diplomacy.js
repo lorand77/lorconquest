@@ -13,8 +13,8 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { dice, enemiesOf, farLand, hash, leaderFor, oceanPorts, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
-import { oceanOpen } from "../engine/naval.js";
+import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { crownOrders, promiseOrders } from "./empire.js";
 import { faithOpinion } from "../engine/religion.js";
 
@@ -42,6 +42,9 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
     // terms the rules allow (RULES.md §10, validateTerms) and the other side will take
     const ok = (terms) => !validateTerms(game, code, foe, terms) && peaceAnswer(game, foe, code, terms).accept;
     const mine = militaryPowerOf(st, code), theirs = militaryPowerOf(st, foe);
+    // a spice port of the foe's that our fleet blockades pays us while the war lasts (RULES.md §6, Spices): no peace of ours while it
+    // does, unless the war is going badly
+    if (score > -20 && [...game.map.spice.keys()].some((id) => st.settlements[id].owner === foe && spiceTaker(game, id) === code)) return null;
     // a front-runner winning a war fights on for three years before it offers terms: there is more to take
     if (score >= 20 && fl.racing && age < 3 * YEAR_DAYS) return null;
     if (score >= 20) {
@@ -154,6 +157,15 @@ function riches(game, t) {
     return ownSettlements(game.state, t).reduce((n, s) => n + (map.treasure.get(s.id) && map.startOwner.get(s.id) === t ? map.treasure.get(s.id) / 5 : 0)
         + (map.silver.get(s.id)?.money ?? 0) / 2, 0);
 }
+// the holders of the spice ports a country that sails for the Indies goes after (util.js, spicePortsFor), with what their ports would
+// bring it a year, counted as people as a mine is (half its money) — a war fought at sea: worth it only where its navy is half again the
+// holder's (navyPowerOf), for its fleets to blockade the ports and take their money (navy.js)
+// (one its scenario names first to the Indies, as strong as the holder will do: util.js, spiceFirst)
+function spiceHoldersOf(game, code) {
+    const st = game.state, out = new Map(), margin = spiceFirst(game, code) ? 1 : 1.5;
+    for (const p of spicePortsFor(game, code)) if (navyPowerOf(st, code) >= margin * navyPowerOf(st, p.holder) + 10) out.set(p.holder, (out.get(p.holder) ?? 0) + p.worth / 2);
+    return out;
+}
 
 // a neighbour worth attacking: weak enough, with nothing binding us to it, giving the most land next to ours — or, across the open
 // ocean, a country of the far side: all its land, and its riches, worth half again (OVERSEAS)
@@ -164,13 +176,16 @@ export function bestTarget(game, code, fl) {
     const leader = leaderFor(game, code, fl);
     let best = null;
     const near = neighboursOf(game, code), far = overseasOf(game, code).filter((t) => !near.includes(t)), farSide = farSideOf(game, code);
-    for (const t of [...near, ...far]) {
+    const spice = spiceHoldersOf(game, code), spiceOnly = [...spice.keys()].filter((t) => !near.includes(t) && !far.includes(t)).sort();
+    for (const t of [...near, ...far, ...spiceOnly]) {
         if (!st.countries[t] || bound(st, code, t)) continue;
         const { ours, theirs } = sideOf(game, code, t), s = spur(game, code, t, fl);
         if (ours < (fl.defending ? 3 : (t === leader ? 1.1 - 0.3 * fl.aggression : 1.5 - 0.4 * fl.aggression) * s.odds) * Math.max(theirs, 1)) continue;
         // (a neighbour on the far side's land — an empire next to our ports there — brings its riches too)
-        const gain = near.includes(t) ? ownSettlements(st, t).filter((s) => game.map.adj.get(String(s.id)).some((e) => own.has(e.to))).reduce((n, s) => n + worth(s), 0) + (farSide.has(t) ? OVERSEAS * riches(game, t) : 0)
-            : OVERSEAS * (ownSettlements(st, t).reduce((n, s) => n + worth(s), 0) + riches(game, t));
+        const gain = (near.includes(t) ? ownSettlements(st, t).filter((s) => game.map.adj.get(String(s.id)).some((e) => own.has(e.to))).reduce((n, s) => n + worth(s), 0) + (farSide.has(t) ? OVERSEAS * riches(game, t) : 0)
+            : far.includes(t) ? OVERSEAS * (ownSettlements(st, t).reduce((n, s) => n + worth(s), 0) + riches(game, t)) : 0)
+            // (and its spice ports, to blockade: spiceHoldersOf)
+            + (spice.get(t) ?? 0);
         // how much weaker it is counts up to three times: past that, every target is crushed alike, and the land and the grudge decide
         const score = gain * (ours / Math.max(theirs, 1)) * (rivals.has(t) ? 1.5 : 1) * (t === leader ? 2 : 1) * s.worth;
         if (gain > 0 && (!best || score > best.score || (score === best.score && t < best.target))) best = { target: t, score };

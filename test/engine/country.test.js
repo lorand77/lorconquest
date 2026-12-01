@@ -170,6 +170,24 @@ test("buying people spreads them over the settlements by their pop", () => {
     assert.equal(AAA(game).treasury, 5000000 - 50000);
 });
 
+test("buying people brings a town to 20,000 at most and a city to 40,000: what one cannot take goes to the rest", () => {
+    const game = tinyGame(), st = game.state;
+    rich(game);
+    st.settlements[2].pop = 19500;                                                  // Two, a town, nearly full
+    order(game, cmd("buyPeople", { lots: 4 }));
+    const [one, two, three] = [1, 2, 3].map((id) => st.settlements[id].pop);
+    assert.equal(two, 20000);
+    assert.ok(Math.abs(one + three - (20000 + 10000 + 3500)) < 1e-6);               // the 3500 Two could not take, shared by pop
+    assert.ok(Math.abs((one - 20000) / (three - 10000) - 2) < 1e-9);
+    // room now: One to 40,000, Three to 20,000 — no more than that is sold
+    assert.match(refused(game, cmd("buyPeople", { lots: 27 })), /room for 26 lots more/);
+    order(game, cmd("buyPeople", { lots: 26 }));
+    assert.match(refused(game, cmd("buyPeople", { lots: 1 })), /settlements are full/);
+    // growth goes on past the ceiling
+    for (let d = 0; d < 40; d++) game.advance();                                     // past the first of a month
+    assert.ok(st.settlements[2].pop > 20000);
+});
+
 test("equipping: new weapons from the reserve, the old back to it; cannons manned by the army's own soldiers", () => {
     const game = tinyGame(), c = AAA(game);
     order(game, cmd("buyWeapons", { weapon: "pikes", lots: 1 }));

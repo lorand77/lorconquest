@@ -41,6 +41,17 @@ export function blockaded(game) {
     return out;
 }
 
+// who takes a spice port's money this year (RULES.md §6, Spices): a country at war with its holder blockading it — the one with the
+// most ships there, then the lowest fleet — or else its holder
+export function spiceTaker(game, id) {
+    const st = game.state, s = st.settlements[id];
+    if (!s || !game.map.spice.has(Number(id))) return null;
+    const zone = game.map.nodes.get(String(id)).zone;
+    const by = fleetList(st).filter((f) => f.order?.type === "blockade" && f.order.port === Number(id) && atSea(f) && f.zone === zone && atWar(st, f.owner, s.owner))
+        .sort((a, b) => shipCount(b) - shipCount(a) || a.id - b.id)[0];
+    return by ? by.owner : s.owner;
+}
+
 // armies may cross a strait if their country has at least 10 × x ships in its zone (RULES.md §8) — ocean-going ones for a voyage
 // across the open ocean
 export const crossable = (game, country, zone, oceanGoing = false) => shipsIn(game.state, country, zone, oceanGoing) >= game.map.scenario.straitShips;

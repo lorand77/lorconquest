@@ -10,6 +10,11 @@ export const WEAPON_PRICE = { stone: 10000, swords: 25000, pikes: 30000, cavalry
 export const CANNON_PRICE = 100000;          // per 100
 export const SHARPSHOOTER_PRICE = 15000;     // per 100
 export const PEOPLE_PRICE = 50000;           // per 1000
+// what a spice port's money is worth to a country its scenario says sails for the Indies: the price in Europe's markets (RULES.md §6)
+export const SPICE_EUROPE = 2;
+// the most people a settlement may be brought to by buying them (RULES.md §3): twice a town's or a city's people of the start; growth
+// goes on past it
+export const PEOPLE_CEILING = { town: 20000, city: 40000 };
 export const MERCENARY_PRICE = 50000;        // per 1000
 export const SHIP_PRICE = { cogs: 100000, carracks: 200000, galleons: 330000, menOfWar: 500000 };   // per 10
 export const SHIP_POWER = { cogs: 1, carracks: 3, galleons: 5, menOfWar: 8 };

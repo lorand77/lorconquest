@@ -5,7 +5,7 @@
 // (docs/design.md, "The computer players"): the AI's commands are logged and a replay applies them without running it.
 import { combine } from "../engine/army.js";
 import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
-import { contested, mayEnter, straitClear } from "../engine/naval.js";
+import { contested, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
@@ -362,6 +362,22 @@ export const oceanPorts = (game, code) => settlementsOf(game.state, code).filter
     const z = game.map.nodes.get(String(s.id)).zone;
     return z && overseasZones(game.map, z).size > 0;
 });
+
+// the spice ports a country that sails for the Indies sends its ships after (RULES.md §6, Spices; navy.js, diplomacy.js): from 1492 with
+// carracks (the ocean open to it) — or, where its scenario names those first to the Indies (SCENARIO.md, First to the Indies), from
+// the year it gives one of them, with carracks, and from its year for the rest — every spice port held by another, the richest first:
+// [{ id, holder, worth }] — worth what it would take a year, twice the sum (SPICE_EUROPE)
+export const spiceFirst = (game, code) => game.map.scenario.indiesFirst?.countries?.[code] ?? null;
+export function spicePortsFor(game, code) {
+    if (!game.map.spice.size || !sailsForIndies(game, code)) return [];
+    const first = game.map.scenario.indiesFirst, year = 1440 + game.state.day / YEAR_DAYS;
+    if (first ? !game.state.countries[code].techs.includes("carracks") || year < (spiceFirst(game, code) ?? first.rest) : !oceanOpen(game, code)) return [];
+    const st = game.state, double = game.map.indies.has(code) ? 2 : 1;
+    return [...game.map.spice].map(([id, sp]) => ({ id, holder: st.settlements[id].owner, worth: sp.money * double }))
+        .filter((p) => p.holder !== code && st.countries[p.holder] && !st.countries[p.holder].rebel).sort((a, b) => b.worth - a.worth || a.id - b.id);
+}
+// a country's ships at sea and in port, by their power (naval.js, fleetPower): what it could send against another's
+export const navyPowerOf = (st, code) => Object.values(st.fleets).filter((f) => f.owner === code).reduce((n, f) => n + fleetPower(f), 0);
 
 // whether a computer country is under its scenario's sea ban today (SCENARIO.md, Sea bans: the Ming's haijin until 1567): it buys no
 // ships (navy.js). Only the computer's choice — a person playing the country is free, and so is the computer looking after a person's

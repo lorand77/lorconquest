@@ -1051,6 +1051,33 @@ Every coastal country not listed has the rule's.
 | TAI Taíno | 0 | Canoes and balsa rafts: no ship for the open sea. |
 | CAL Calusa | 0 | Canoes and balsa rafts: no ship for the open sea. |
 
+### Spices
+
+The spice ports of the Indies: each pays whoever holds it a sum a year, no tax in it — or, while a country at war with its holder
+blockades it, that country (RULES.md §6, Spices). To a country that sails for the Indies (*Sail for the Indies*) it is worth twice
+as much: the price of pepper at Lisbon, not at Calicut. Portugal's reason to sail round Africa, as treasure is Castile's to cross the
+ocean — and its way, the cartaz and the patrols that held the sea rather than the land.
+
+| Settlement | Spice | Money | Why |
+|---|---|---|---|
+| 243 Malacca | spices | 100,000 | The strait every spice passed through on its way west: pepper, cloves, nutmeg and mace, and the silks and porcelain of China. |
+| 296 Calicut | pepper | 80,000 | The Zamorin's port, the pepper market of Malabar where da Gama landed in 1498. |
+| 251 Ternate | cloves | 80,000 | The clove islands: Ternate and Tidore grew nearly all the world's cloves. |
+| 267 Cochin | pepper | 50,000 | Malabar's second pepper port, Portugal's first ally and fort in India (1503). |
+| 298 Kotte | cinnamon | 50,000 | Ceylon's cinnamon, the finest there was. |
+| 244 Samudera | pepper | 50,000 | Sumatra's pepper, shipped through Pasai and later Aceh. |
+
+### First to the Indies
+
+When the computer of a country that sails for the Indies goes after the spice ports: Portugal first, from 1490, with a navy as strong as
+the port holder's — the others only once it has shown the way, and with half again the holder's.
+
+| Country | From | Why |
+|---|---|---|
+| POR Portugal | 1490 | Henry the Navigator's captains down the coast of Africa, Dias round the Cape (1488), da Gama to Calicut (1498). |
+
+**Every other country that sails for the Indies:** from 1510
+
 ### Sea bans
 
 A country whose computer buys no ships until the year given — its fleet of the start sails on, its coast guard. A person playing it

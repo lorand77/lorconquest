@@ -15,7 +15,7 @@ import { afford, done, money, ownArmy, positive, refuse, whole } from "./command
 import { BUILDINGS, BUILDING_PRICE, CANNON_PRICE, DEFAULT_BAN_DAYS, LAWS, LOAN_CHUNK, lawChangeDay, MAX_LIBRARIES, MAX_UNIVERSITIES, MERCENARY_DAYS,
     MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTER_PRICE, SHARPSHOOTERS_PER_PASS, SHIPS, SHIP_PRICE, TECHS, TRAIN_CAPITAL_DAYS,
     TRAIN_OTHER_DAYS, WEAPON_PRICE } from "./costs.js";
-import { armyCapOf, armySoldiersOf, desert, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, ownedBy, techCost, trainingRoom, unlockTech } from "./economy.js";
+import { armyCapOf, armySoldiersOf, desert, economyOf, hireRoom, peopleCeiling, peopleRoom, mercenariesOf, mercenaryCapOf, ownedBy, techCost, trainingRoom, unlockTech } from "./economy.js";
 import { capitalsOf, newFleet, isCore, ownerOf } from "./state.js";
 import { proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
@@ -243,17 +243,31 @@ export const countryCommands = {
         return done();
     },
 
-    // 1000 people, spread over the country's settlements in proportion to their pop (RULES.md §3)
+    // 1000 people a lot, spread over the country's settlements in proportion to their pop — but none past its ceiling (twice a town's
+    // or a city's people of the start: PEOPLE_CEILING), what it cannot take going to the rest in the same proportion; refused if they
+    // have not room for them all (RULES.md §3)
     buyPeople(game, cmd) {
         const c = mine(game, cmd), owned = ownedBy(game.state, c.code);
         if (!positive(cmd.lots)) return refuse("buy a whole number of lots of 1000 people");
         if (lackedArms(game.state, c.code).includes("steel")) return refuse("no settlers come to a people without steel: learn it first");
         const total = owned.reduce((n, s) => n + s.pop, 0);
         if (!total) return refuse("you have no settlements");
+        const room = peopleRoom(game, c.code);
+        if (room < cmd.lots * 1000) return refuse(room < 1000 ? "your settlements are full: buying brings a town to 20,000 people at most, a city to 40,000"
+            : `your settlements have room for ${Math.floor(room / 1000)} lots more: buying brings a town to 20,000 people at most, a city to 40,000`);
         const why = afford(c, cmd.lots * PEOPLE_PRICE);
         if (why) return refuse(why);
         c.treasury -= cmd.lots * PEOPLE_PRICE;
-        for (const s of owned) s.pop += cmd.lots * 1000 * s.pop / total;
+        // in rounds: each settlement with room its share by pop, up to its ceiling; what is left over shared again among the rest
+        let left = cmd.lots * 1000;
+        for (let open = owned.filter((s) => s.pop < peopleCeiling(game, s.id)); left > 1e-6 && open.length; open = open.filter((s) => s.pop < peopleCeiling(game, s.id) - 1e-9)) {
+            const sum = open.reduce((n, s) => n + s.pop, 0), share = left;
+            for (const s of open) {
+                const add = Math.min(share * s.pop / sum, peopleCeiling(game, s.id) - s.pop);
+                s.pop += add;
+                left -= add;
+            }
+        }
         return done();
     },
 

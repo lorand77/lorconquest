@@ -9,6 +9,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
+- [ ] #84 The game freezes and unfreezes every few seconds, or several times a second (World 1440): find the slowdown — probably the
+  monthly score (victory.js, scoreMonth) or another change of the same days (research.js's month, the spice ports, commerce) — game, M.
+  Measured: the engine and computer take ~5 ms a day, ~40 ms on the first of a month — not it. Likely the wrap view: every army
+  moving each frame made the browser copy the whole world twice (mapview.js); split into the map and the live layers — to confirm by
+  playing. Besides: ~40 KB a day to each browser, mostly `memory` and `agreements` sent whole (view.js), worth sending as changes
+
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,
@@ -23,9 +29,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   country may found as new settlements — the command, a price, settlers from a port — rules, maps, M
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
-- [ ] #71 The spice trade for the Europeans: the pepper, cloves and cinnamon of the Indies (Calicut, Malacca, Ternate, Kotte…) worth a
-  yearly income to whoever holds or blockades their ports, more by the Cape route than through the Mamluks' Red Sea — Portugal's
-  reason to sail round Africa, as treasure is Castile's to cross the ocean; the computer drawn to it as to treasure — rules, maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
 - [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
   Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
@@ -43,6 +46,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
 - [ ] #82 The Ming's sea ban lifted by an event: "1567: the haijin is lifted, Yuegang opens to the sea trade", with a notice, ending
   the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
+- [ ] #83 A spice port given up in a peace: a holder long blockaded may cede the port by sea, beyond the reach a peace's land now
+  needs (RULES.md §10: marching or a voyage) — with #64's trading posts — rules, AI, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 
