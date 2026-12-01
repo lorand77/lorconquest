@@ -18,7 +18,10 @@
 // (a ring's own land is filled even–odd, but a cut of no width to reach such a sea leaves its outline touching itself).
 //
 // Land in data.js's WASTE rings is land nobody holds — the desert, the lands beyond the game — drawn grey (map-base.svg's
-// "waste" group): no settlement grows into it or stands in it, no road crosses it, and it is not sea.
+// "waste" group): no settlement grows into it or stands in it, no road crosses it, and it is not sea. A ring may name its kind
+// (["the Sahara", ring, "desert"]: desert, jungle, mountain, steppe, taiga), which tools/map.js paints in a colour of its own: each kind
+// is traced apart and written as a path "waste-<kind>"; a ring without one is "waste", grey. A ring with { within: true } after its
+// kind only paints its kind over the waste of the rings before it — the Rockies inside the north-west's — and takes no one's land.
 //
 // Running it again OVERWRITES map-base.svg and the data tables of SCENARIO.md: once you edit those by hand,
 // edit them and run tools/map.js only. Node built-ins only.
@@ -235,16 +238,21 @@ function pieces(test) {
 const SIDE4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 // ---------- waste: land in the WASTE rings, held by nobody ----------
 const WASTEPX = new Uint8Array(W * H);
-for (const [name, txt] of WASTE) {
+// the kinds, in order of first appearance: a ring's pixels carry its kind's number + 1 ("" for a ring that names none)
+const WASTE_KINDS = [...new Set(WASTE.map(([, , kind]) => kind ?? ""))];
+if (WASTE_KINDS.some((k) => k && !/^[a-z]+$/.test(k))) die(`WASTE: a kind is one word in small letters, not ${WASTE_KINDS.join(", ")}\n`);
+for (const [name, txt, kind = "", { within = false } = {}] of WASTE) {
+    const mark = WASTE_KINDS.indexOf(kind) + 1;
+    let painted = 0;
     const p = pts(txt).map(q => proj(...q));
     const e = p.map((q, i) => [p.at(i - 1), q]);
     for (let y = 0; y < H; y++) {
         const xs = crossings(e, y + 0.5);
         for (let k = 0; k + 1 < xs.length; k += 2) {
-            for (let x = Math.max(0, Math.trunc(xs[k] + 0.5)); x <= Math.min(W - 1, Math.trunc(xs[k + 1] + 0.5) - 1); x++) if (LAND[y * W + x]) WASTEPX[y * W + x] = 1;
+            for (let x = Math.max(0, Math.trunc(xs[k] + 0.5)); x <= Math.min(W - 1, Math.trunc(xs[k + 1] + 0.5) - 1); x++) if (LAND[y * W + x] && (!within || WASTEPX[y * W + x])) { WASTEPX[y * W + x] = mark; painted++; }
         }
     }
-    if (!WASTEPX.some(Boolean)) warn(`waste ${name} covers no land of the map\n`);
+    if (!painted) warn(`waste ${name} covers no land of the map${within ? " that is waste already" : ""}\n`);
 }
 for (const s of S.slice(1)) {
     if (LAND[s.y * W + s.x]) continue;                                  // a coastal town drawn just off the coast moves onto it
@@ -346,9 +354,10 @@ for (let c = 0; c < bucket.length; c++) {
         else OWN[i] = o;
     }
 }
-// the waste is traced as one more land, WID, and written apart (map-base.svg's "waste" group); no road leads into it
-const WID = S.length;
-for (let i = 0; i < W * H; i++) if (WASTEPX[i] && LAND[i]) OWN[i] = WID;
+// the waste is traced as more lands, WID and on, one for each kind, and written apart (map-base.svg's "waste" group); no road leads
+// into it
+const WID = S.length, isWasteId = (o) => o >= WID;
+for (let i = 0; i < W * H; i++) if (WASTEPX[i] && LAND[i]) OWN[i] = WID + WASTEPX[i] - 1;
 
 // ---------- preview ----------
 function countryRgb(c) {
@@ -385,7 +394,7 @@ function preview(file) {
     const set = (i, c) => px.set(c, 3 * i);
     for (let i = 0; i < W * H; i++) {
         const o = OWN[i];
-        set(i, o === WID ? [214, 208, 194] : o ? rgb.get(S[o].country) : [153, 217, 234]);
+        set(i, isWasteId(o) ? [214, 208, 194] : o ? rgb.get(S[o].country) : [153, 217, 234]);
     }
     for (let i = 0; i < W * H; i++) {
         const o = OWN[i];
@@ -397,7 +406,7 @@ function preview(file) {
         for (const j of right) {
             const p = OWN[j];
             if (!p) set(i, [0, 0, 0]);
-            else if (p !== o) set(i, p !== WID && o !== WID && S[p].country === S[o].country ? [170, 170, 170] : [60, 60, 60]);
+            else if (p !== o) set(i, !isWasteId(p) && !isWasteId(o) && S[p].country === S[o].country ? [170, 170, 170] : [60, 60, 60]);
         }
         if ((x && !OWN[i - 1]) || (y && !OWN[i - W])) set(i, [0, 0, 0]);
     }
@@ -752,7 +761,7 @@ for (const d of DIVIDERS) {
 // ---------- routes: lands that share an edge, passes, straits ----------
 function pairKey(u, v) { return [u, v].sort(byNumber).join("-"); }
 const NOR = new Set(NO_ROUTE.map(rt => pairKey(...rt.map(n => SID.get(n) ?? die(`NO_ROUTE: no settlement ${n}\n`)))));
-const ROUTE = new Set([...SHARED.keys()].filter(k => SHARED.get(k) >= 12 && !NOR.has(k) && !k.split("-").includes(String(WID))));
+const ROUTE = new Set([...SHARED.keys()].filter(k => SHARED.get(k) >= 12 && !NOR.has(k) && !k.split("-").some((x) => isWasteId(Number(x)))));
 const PASSOUT = [];
 for (const [id, la, lo, routes] of PASSES) {
     const [x, y] = proj(la, lo).map(Math.trunc);
@@ -781,8 +790,10 @@ let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width
     + `     edit it by hand from here on (Inkscape, with snapping) and run tools/map.js. One shape per settlement's land (id land-N),\n`
     + `     the rivers and the sea zone dividers. Neighbouring lands share exactly the same points; straight segments only. -->\n`
     + `<rect width="${W}" height="${H}" fill="#99d9ea"/>\n<g id="lands" fill="#ffffff" stroke="#7f7f7f" stroke-width="1">\n`;
-for (const l of [...POLY.keys()].sort(byNumber)) if (l !== WID) svg += `  <path id="land-${l}" d="${POLY.get(l).map(r => dl(r) + " Z").join(" ")}"/>\n`;
-if (POLY.has(WID)) svg += `</g>\n<g id="waste" fill="#d6d0c2" stroke="#7f7f7f" stroke-width="1">\n  <path id="waste" d="${POLY.get(WID).map(r => dl(r) + " Z").join(" ")}"/>\n`;
+for (const l of [...POLY.keys()].sort(byNumber)) if (!isWasteId(l)) svg += `  <path id="land-${l}" d="${POLY.get(l).map(r => dl(r) + " Z").join(" ")}"/>\n`;
+const WASTE_IDS = WASTE_KINDS.map((k, n) => [k, WID + n]).filter(([, id]) => POLY.has(id));
+if (WASTE_IDS.length) svg += `</g>\n<g id="waste" fill="#d6d0c2" stroke="#7f7f7f" stroke-width="1">\n`
+    + WASTE_IDS.map(([k, id]) => `  <path id="${k ? `waste-${k}` : "waste"}" d="${POLY.get(id).map(r => dl(r) + " Z").join(" ")}"/>\n`).join("");
 svg += `</g>\n<g id="rivers" fill="none" stroke="#00a2e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\n`;
 for (const [name, q] of RIVERLINES) svg += `  <path d="${dl(q)}"/><!-- ${name} -->\n`;
 svg += `</g>\n<g id="sea-zones" fill="none" stroke="#3d7f9c" stroke-width="1.5" stroke-dasharray="6 4">\n`;

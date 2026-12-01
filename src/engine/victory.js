@@ -21,7 +21,7 @@ import { LEARNT_ARMS, SHIP_PRICE, TECHS } from "./costs.js";
 import { economyOf, popOf } from "./economy.js";
 import { militaryPowerOf } from "./opinion.js";
 import { fleetsOf, isRebel } from "./state.js";
-import { memo } from "./memo.js";
+import { memo, withMemo } from "./memo.js";
 
 // every country's score and total people
 export function scores(state) { return memo("scores", "", () => scoresNow(state)); }
@@ -154,7 +154,8 @@ export function scoreMonth(game) {
         army[c] = army[c] === undefined ? a : army[c] + (a - army[c]) / SCORE_MONTHS;
         navy[c] = navy[c] === undefined ? n : navy[c] + (n - navy[c]) / SCORE_MONTHS;
     }
-    const now = standings(game, st.score), table = {};
+    // every country's economy, power and score asked once (memo.js): nothing changes while they are read
+    const now = withMemo(() => standings(game, st.score)), table = {};
     for (const [c, row] of Object.entries(now)) table[c] = { ...row, start: st.score.start[c] ?? 0, points: row.standing + SCORE_GAIN * (row.standing - (st.score.start[c] ?? 0)) };
     st.score.table = table;
 }

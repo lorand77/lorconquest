@@ -702,13 +702,24 @@ function parseD(d, what) {
 const rnd = (v) => Number(v.toFixed(2));
 const attr = (a, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(a)?.[1];
 const LANDS = new Map(), RIVERS = [], DIVIDERS = [];
-// land nobody holds (tools/make-base.js, WASTE): the paths with id "waste"; on the pixel grid it is land under an id of its own,
-// WASTE_ID — not sea, and no settlement's: no road, port or border of a land comes from it
-const WASTES = [], WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID;
+// land nobody holds (tools/make-base.js, WASTE): the paths with id "waste", or "waste-<kind>" for a kind of it (desert, jungle,
+// mountain, steppe, taiga: painted in its own colour); on the pixel grid it is all land under an id of its own, WASTE_ID — not sea,
+// and no settlement's: no road, port or border of a land comes from it
+const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID;
+const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4" };
 for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     const id = attr(m[1], "id"), d = attr(m[1], "d");
     if (d === undefined) continue;
-    if (id === "waste") { WASTES.push(...parseD(d, id)[0].map((ring) => ring.map((p) => [rnd(p[0]), rnd(p[1])]))); continue; }
+    const wm = id !== undefined && /^waste(?:-([a-z]+))?$/.exec(id);
+    if (wm) {
+        const rings = parseD(d, id)[0].map((ring) => ring.map((p) => [rnd(p[0]), rnd(p[1])]));
+        WASTES.push(...rings);
+        if (wm[1]) {
+            if (!WASTE_COLOURS[wm[1]]) err(`map-base.svg: no colour for the waste's kind '${wm[1]}' (${Object.keys(WASTE_COLOURS).join(", ")})`);
+            WASTE_KIND.set(wm[1], [...(WASTE_KIND.get(wm[1]) ?? []), ...rings]);
+        }
+        continue;
+    }
     const lm = id !== undefined && /^land-(\d+)$/.exec(id);
     if (lm) {
         const [r] = parseD(d, id);
@@ -1274,7 +1285,20 @@ function spread() {
         DQ = nq;
     }
 }
-for (let i = 0; i < W * H; i++) if (OCC[i] || !REG[i] || isWaste(REG[i])) { const x = i % W; obstacle(x, (i - x) / W); }
+// the waste of the mountain kind (the Tibetan plateau, the Rockies…: WASTE_KIND): mountains may stand on it, the rest of the waste
+// is as the sea to them
+const MTN_WASTE = new Uint8Array(W * H);
+if (WASTE_KIND.has("mountain")) {
+    const e = [];
+    for (const r of WASTE_KIND.get("mountain")) for (let i = 0; i < r.length; i++) e.push([r[i], r[(i + 1) % r.length]]);
+    for (let y = 0; y < H; y++) {
+        const py = y + 0.5, xs = [];
+        for (const [a, b] of e) if ((a[1] > py) !== (b[1] > py)) xs.push(a[0] + (py - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+        xs.sort(num);
+        for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.max(0, Math.trunc(xs[k] + 0.5)); x <= Math.min(W - 1, Math.trunc(xs[k + 1] + 0.5) - 1); x++) MTN_WASTE[y * W + x] = 1;
+    }
+}
+for (let i = 0; i < W * H; i++) if (OCC[i] || !REG[i] || (isWaste(REG[i]) && !MTN_WASTE[i])) { const x = i % W; obstacle(x, (i - x) / W); }
 spread();
 function mtnInside(ax, ay, x, y, grow) {
     const hw = MTN_W / 2, h = MTN_H;
@@ -1297,6 +1321,7 @@ function countryAt(x, y) {
     x = Math.trunc(x); y = Math.trunc(y);
     if (!inb(x, y)) return "";
     const id = REG[y * W + x];
+    if (MTN_WASTE[y * W + x]) return "~mountain";                 // the mountain waste: its own peaks keep to it
     return id && !isWaste(id) ? LC[id] : "";
 }
 let offsets = [[0, 0, 0]];
@@ -1328,6 +1353,34 @@ for (const peak of [...PEAKS].sort((a, b) => a[1] - b[1] || a[0] - b[0])) {
     spread();
 }
 placed.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+// the mountain waste filled with peaks of its own, scattered: a spot in every cell of a grid MTN_STEP across and down, moved about
+// in its cell by a hash of where it is, the spots tried in an order the hash sets too, each kept if a whole peak stands clear inside the
+// mountain — three rounds of it, the later ones filling the gaps. No two builds of the same map differ; the peaks are worked out afresh
+// at every build, not kept in SCENARIO.md's block.
+const MTN_STEP = [40, 32], MTN_ROUNDS = 3, wastePeaks = [];
+const hashOf = (...v) => { let h = 2166136261; for (const n of v) { h = Math.imul(h ^ (Math.trunc(n) & 0xffff), 16777619); h = Math.imul(h ^ (Math.trunc(n) >>> 16), 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ (h >>> 15)) >>> 0; };
+if (WASTE_KIND.has("mountain")) {
+    const inMtn = (x, y) => countryAt(x, y + MTN_H * 0.66) === "~mountain" && countryAt(x - MTN_W / 2, y + MTN_H) === "~mountain" && countryAt(x + MTN_W / 2, y + MTN_H) === "~mountain";
+    const [sx, sy] = MTN_STEP;
+    for (let round = 0; round < MTN_ROUNDS; round++) {
+        const spots = [];
+        for (let cy = 0; cy * sy < H - MTN_H; cy++) for (let cx = 0; cx * sx < W; cx++) {
+            const x = cx * sx + (hashOf(cx, cy, round, 1) % 1000) / 1000 * sx, y = cy * sy + (hashOf(cx, cy, round, 2) % 1000) / 1000 * sy;
+            if (inMtn(x, y)) spots.push([hashOf(cx, cy, round, 3), x, y]);
+        }
+        spots.sort((a, b) => a[0] - b[0]);
+        for (const [, x, y] of spots) {
+            if (!mtnClear(x, y)) continue;
+            wastePeaks.push([x, y]);
+            for (let v = Math.trunc(y) - 3; v <= Math.trunc(y + MTN_H) + 3; v++) for (let u = Math.trunc(x - MTN_W / 2) - 3; u <= Math.trunc(x + MTN_W / 2) + 3; u++) {
+                if (!inb(u, v) || !mtnInside(x, y, u + 0.5, v + 0.5, 1.0)) continue;
+                obstacle(u, v);
+                OCC[v * W + u] = 1;
+            }
+            spread();
+        }
+    }
+}
 
 // ---------- country codes, each in the clearest spot of its land (or the sea next to it) ----------
 // each settlement's short form (tools/abbreviations.js): cities first, then the larger, then by number
@@ -1416,9 +1469,11 @@ const dRings = (rings) => rings.map((r) => dLine(r) + " Z").join(" ");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const o = [];
 o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"${EDGE.length ? ' data-wrap="true"' : ""} font-family="Arial, Helvetica, sans-serif">`,
-    `<!-- Generated by tools/map.js from ${DIR}/SCENARIO.md and ${DIR}/map-base.svg. Do not edit: change those and rerun. -->`, `<style>\n${STYLE}${WASTES.length ? ".waste{fill:#d6d0c2}\n" : ""}</style>`,
+    `<!-- Generated by tools/map.js from ${DIR}/SCENARIO.md and ${DIR}/map-base.svg. Do not edit: change those and rerun. -->`, `<style>\n${STYLE}${WASTES.length ? ".waste{fill:#d6d0c2}\n" : ""}${[...WASTE_KIND.keys()].map((k) => `.waste.${k}{fill:${WASTE_COLOURS[k]}}\n`).join("")}</style>`,
     `<rect id="sea" class="sea" width="${W}" height="${H}"/>`,
     ...(WASTES.length ? [`<path id="waste" class="waste" d="${dRings(WASTES)}"/>`] : []),                  // land nobody holds, grey
+    // and over it each kind of it in its own colour: the desert sand, the jungle green…
+    ...[...WASTE_KIND.keys()].sort().map((k) => `<path id="waste-${k}" class="waste ${k}" data-kind="${k}" d="${dRings(WASTE_KIND.get(k))}"/>`),
     `<path id="landmass" class="landmass" d="${LIDS.map((id) => dRings(LANDS.get(id))).join(" ")}"/>`,   // under the lands: hides hairline seams between them
     '<g id="lands">');
 for (const id of LIDS) o.push(`  <path id="land-${id}" class="land ${LC[id]}" d="${dRings(LANDS.get(id))}"/>`);
@@ -1434,7 +1489,7 @@ o.push("</g>", '<g id="rivers">', ...RIVERS.map((r) => `  <path class="river" d=
     ...ZONES.map((z) => `  <text id="sea-${z.id}" class="sea-label" x="${z.x}" y="${z.y}">${esc(z.name)}</text>`), "</g>", '<g id="routes">');
 for (const e of [...LAND, ...STRAIT].sort(byKey)) o.push(`  <path id="route-${e}" class="route${STRAIT.has(e) ? " strait" : ""}" d="${dLine(DPATH.get(e))}"/>`);
 o.push("</g>", '<g id="mountains">');
-for (const [ax, ay] of placed) {
+for (const [ax, ay] of [...placed, ...wastePeaks]) {
     const hw = MTN_W / 2, h = MTN_H, sx = ax + MTN_W * 0.06, sy = ay + h * 0.34, sw = hw * 0.34;
     const pts = (...ps) => ps.map((p) => n(p[0]) + "," + n(p[1])).join(" ");
     o.push('  <g class="mountain">',

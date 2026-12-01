@@ -26,8 +26,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #71 The spice trade for the Europeans: the pepper, cloves and cinnamon of the Indies (Calicut, Malacca, Ternate, Kotte…) worth a
   yearly income to whoever holds or blockades their ports, more by the Cape route than through the Mamluks' Red Sea — Portugal's
   reason to sail round Africa, as treasure is Castile's to cross the ocean; the computer drawn to it as to treasure — rules, maps, M
-- [ ] #72 The world map's land: mountains moved to where the ranges really are (the Andes, the Rockies, the Himalaya, the Zagros…), the grey
-  filled in as desert, jungle or mountain that armies cross slowly or not at all, and more mountain passes — maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
 - [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
   Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
@@ -35,6 +33,14 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
 - [ ] #77 Sugar and cotton: plantations in the Caribbean, Brazil and India — a yearly income from land that grows them, the cash crops
   that paid for the Atlantic empires — rules, maps, M
+- [ ] #78 Nicer pop-ups for the great dates: 1492 (the ocean opens), 1500 (a commercial economy may be adopted) and 31 October 1517 (the
+  Reformation) — a card with a picture and a few lines of what it means for the player, not a plain notice — screen, S
+- [ ] #79 Achievements during a game: a button that checks which the player has earned so far, rather than only at the end
+  (achievements/analyze.js on the game up to today) — screen, achievements, M
+- [ ] #80 Better-looking land of no one's on the world map: the desert, jungle, mountain, steppe and taiga drawn with a texture of
+  their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
+- [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
+  stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 

@@ -669,7 +669,8 @@ counting until they arrive.
 **Marching time is proportional to distance.** Every route has a length — the length of its line on
 the map — and an army covers it at the army speed set by the scenario. A route twice as long takes
 twice as long. River crossings and mountain passes add their delays on top. A scenario of wide distances may cap any one march
-(its SCENARIO.md, *Longest march*: the world map's 12 months, for the few roads that run far round over grey land), and sail faster
+(its SCENARIO.md, *Longest march*: the world map's 12 months, for the few roads that run far round over grey land — land no one holds,
+which no army enters, painted on the world map as the desert, jungle, mountain, steppe or forest it is), and sail faster
 than the table's 2 months a zone (*Fleet speed*: the world map's 1 month, its zones being oceans).
 
 **Fleets move zone to zone.** A fleet is always in exactly one sea zone — at sea, or in one of that

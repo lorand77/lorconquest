@@ -7,6 +7,7 @@
 import { militaryPowerOf } from "./opinion.js";
 import { TECHS } from "./costs.js";
 import { isRebel, settlementsOf } from "./state.js";
+import { withMemo } from "./memo.js";
 
 export const RIVAL_BONUS = 0.10, RIVAL_MAX = 0.5, RIVAL_RANGE = 2;
 export const SPREAD_SHARE = 0.10, SPREAD_FLOOR = 0.5;
@@ -52,8 +53,12 @@ export function contactsOf(game, code) {
 
 // the month's rivals and spread, for every country in the game
 export function researchMonth(game) {
+    if (researchRules(game)) withMemo(() => researchMonthNow(game));
+}
+// (each country's power asked once, though it is every neighbour's rival or not: memo.js — what is written here, the rivals and what
+// the contacts know, is read by nothing asked in it)
+function researchMonthNow(game) {
     const rules = researchRules(game), st = game.state;
-    if (!rules) return;
     for (const code of Object.keys(st.countries).sort()) {
         const c = st.countries[code];
         if (!inGame(st, code)) continue;

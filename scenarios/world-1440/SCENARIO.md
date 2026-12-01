@@ -36,7 +36,7 @@ between two neighbours took twice as long as on the Central Europe map; at this 
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-375 settlements (58 cities, 317 towns) · 177 countries · 4,330,000 people · 723 land routes, 20 straits, 4 mountain passes
+375 settlements (58 cities, 317 towns) · 177 countries · 4,330,000 people · 723 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -638,6 +638,25 @@ generated from where the pass lies.*
 | P2 | 2903 | 679 | 21-31 | 31 Turin | SAV Savoy |
 | P3 | 2983 | 641 | 46-66 | 66 Munich | BMU Bavaria |
 | P4 | 2980 | 705 | 49-51 | 51 Bologna | PAP Papal States |
+| P5 | 2831 | 741 | 20-39 | 39 Barcelona | ARA Aragon |
+| P6 | 3058 | 627 | 67-69 | 69 Graz | STY Inner Austria |
+| P7 | 3157 | 588 | 70-76 | 70 Kraków | POL Poland |
+| P8 | 3182 | 602 | 72-77 | 72 Lwów | POL Poland |
+| P9 | 3225 | 707 | 81-85 | 85 Târgoviște | WAL Wallachia |
+| P10 | 3404 | 857 | 90-108 | 90 Konya | KAR Karaman |
+| P11 | 3568 | 735 | 119-132 | 119 Tbilisi | GEO Georgia |
+| P12 | 3621 | 922 | 117-125 | 117 Baghdad | QAR Qara Qoyunlu |
+| P13 | 4029 | 904 | 122-127, 127-129 | 127 Kabul | TIM Timurid Empire |
+| P14 | 4074 | 929 | 127-271 | 127 Kabul | TIM Timurid Empire |
+| P15 | 4023 | 1030 | 128-304 | 128 Kandahar | TIM Timurid Empire |
+| P16 | 4190 | 897 | 134-303 | 303 Srinagar | KSH Kashmir |
+| P17 | 4092 | 794 | 129-134 | 134 Kashgar | MOG Moghulistan |
+| P18 | 4361 | 1060 | 141-306 | 306 Kathmandu | NEP Nepal |
+| P19 | 4430 | 1080 | 140-308 | 308 Kamatapur | KMT Kamata |
+| P20 | 4716 | 972 | 148-169 | 169 Hanzhong | MNG Ming |
+| P21 | 4750 | 936 | 147-169 | 147 Xi'an | MNG Ming |
+| P22 | 1369 | 1996 | 354-355 | 354 Cusco | INC Inca |
+| P23 | 1281 | 1651 | 352-362 | 362 Quito | QTO Quito |
 
 ## Route bends
 
@@ -655,6 +674,13 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 `node tools/map.js scenarios/world-tmp mountains` moves any that touch something else.
 
 ```
+3071,206  3020,264  2947,323  4290,600  4334,633  3083,683  1523,703  4283,706
+4221,717  4180,724  4107,747  1442,754  1377,801  4086,812  1325,840  3749,876
+3706,879  1261,911  4189,911  2749,928  3985,928  4052,931  3636,933  2681,958
+3660,961  2648,982  3816,1033  4644,1033  4297,1035  775,1123  4735,1123  789,1175
+803,1240  3484,1386  3497,1437  2532,1449  3517,1499  3517,1532  1295,1564  1315,1618
+1265,1698  1261,1752  3484,1765  1253,1819  1279,1878  1307,1934  1349,1951  1428,2064
+1456,2113  1473,2166  1495,2235  1485,2313  3316,2350  1486,2379
 ```
 
 ## Overview
@@ -670,7 +696,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **Routes crossing a river (219):** 7-8, 7-10, 7-96, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-96, 74-75, 74-93, 74-96, 75-86, 75-93, 75-98, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-96, 93-98, 94-95, 94-98, 94-131, 94-132, 98-132, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 132-133, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 372-373 — +1 month to march for each crossing (RULES.md §8).
 
-**Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–0.64.
+**Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–1.00.
 
 | Pop | Countries |
 |---|---|
@@ -1566,7 +1592,11 @@ or borders.*
 
 [data.js](data.js) holds it all: Europe's coasts, rivers and towns imported from Europe 1440 and its sea zones from Europe Compact,
 the rest typed by hand — the coast of Asia and Africa spliced into Europe's mainland between Kanin and Cape Juby, the Americas and
-the great islands, the Caspian a lake inside the land, the deserts, steppes and forests nobody held drawn as grey land.
+the great islands, the Caspian a lake inside the land, the deserts, steppes and forests nobody held as land of no one's — each painted
+as what it is: desert sand, jungle green, the brown of the Tibetan plateau, the Rockies and the southern Andes, the pale olive of the
+steppes and the grey-green of the northern forests. No road crosses it. Mountains are drawn along the great ranges in the lands
+people held, and 19 passes more lead over them: the Khyber, the Bolan, the Hindu Kush, the Karakoram, the Darial, the Cilician Gates,
+the Zagros Gates, the Himalaya's, the Andes', the Carpathians'.
 `tools/make-base.js` drew map-base.svg from it on a Natural Earth projection, 5 km a map unit; from then on the map is edited by
 hand and rebuilt with `tools/map.js` alone.
 

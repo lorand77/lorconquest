@@ -338,7 +338,34 @@ const ISLAND_OWNER = {
     "Borneo": "Brunei", "Sri Lanka": "Kotte", "Taiwan": "Quanzhou", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
     "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Maisí", "Jamaica": "Maisí", "Puerto Rico": "Jaragua", "Sakhalin": "Liaoyang",
 };
-const PIECE_OWNER = [], SEEDS = {}, MOUNTAINS = [], FORMABLES = [];
+const PIECE_OWNER = [], SEEDS = {}, FORMABLES = [];
+// Mountains (decoration: tools/map.js moves one that touches something, or drops it): apexes along the world's great ranges, in the
+// lands of the settlements — the ranges in the waste are its mountain kind (WASTE, below)
+const MOUNTAINS = [
+  // the Pyrenees, the Cantabrian range, the Alps, the Apennines, the Dinaric Alps, the Carpathians, the Balkan range, Scandinavia's
+  ` 42.70 -0.90  42.60 1.20  43.05 -4.80  45.90 6.90  46.50 8.20  46.80 10.40  47.10 12.80  44.30 10.30  43.00 13.00  41.50 14.30
+    44.20 16.60  43.10 18.80  49.20 20.10  48.40 24.30  46.50 25.80  45.50 23.50  42.75 24.60  42.40 23.40  62.00 9.20  65.00 14.00
+    68.00 17.50 `,
+  // the Atlas; the Taurus, the Pontic range and the Caucasus; Armenia's highlands; the Zagros and the Elburz
+  ` 31.10 -7.60  32.80 -5.00  34.60 -1.50  37.40 32.80  38.00 36.50  40.70 39.00  43.20 42.00  42.80 44.80  42.00 46.80  39.60 42.80
+    39.00 44.50  34.30 47.20  32.30 49.50  30.00 52.30  28.50 55.00  36.30 51.30  36.50 53.80 `,
+  // the Hindu Kush and the Pamirs; the Himalaya; the Karakoram; the Tian Shan; the Altai
+  ` 35.30 70.00  34.70 67.50  38.50 73.20  30.60 79.80  29.40 82.20  28.40 84.60  27.90 87.00  27.80 89.40  28.10 92.00  35.80 76.50
+    42.20 75.00  42.80 78.50  43.20 82.00  43.60 85.50  48.70 89.00  47.50 92.00 `,
+  // the Hengduan, Yunnan's ranges and the Annamites; the Qinling and the Taihang; Korea's and Japan's mountains
+  ` 28.50 99.50  25.80 100.50  24.50 103.00  19.50 104.50  17.00 106.50  33.90 107.80  33.50 111.00  37.50 113.30  39.30 114.80
+    38.50 128.30  36.00 137.60  35.30 138.70  33.20 131.50 `,
+  // the Western and Eastern Ghats, the Vindhyas, the Arakan range
+  ` 17.00 73.80  14.00 74.70  11.50 76.00  9.50 77.20  18.50 83.00  23.20 78.50  22.00 93.60 `,
+  // the Ethiopian highlands, Kilimanjaro, the Drakensberg, the Fouta Djallon
+  ` 13.20 38.10  11.50 39.30  9.20 38.70  7.80 39.80  -3.10 37.30  -29.20 29.40  11.00 -12.00 `,
+  // the Sierra Madre and the volcanoes of Mexico; Guatemala's highlands; the Appalachians
+  ` 25.50 -106.20  23.20 -104.80  24.50 -100.20  19.00 -98.60  19.60 -101.50  17.40 -99.60  15.20 -91.00  35.60 -83.50  37.60 -80.40
+    39.80 -78.40  41.80 -75.40  44.20 -71.80 `,
+  // the Andes, from New Granada to the south of the Incas' land
+  ` 6.00 -75.30  3.00 -76.20  0.00 -78.20  -2.50 -78.70  -5.50 -79.00  -8.50 -77.70  -11.00 -76.40  -13.00 -74.50  -14.50 -71.80
+    -16.50 -70.00  -18.50 -68.80  -21.00 -67.80  -24.00 -67.50  -27.50 -68.80  -30.50 -70.00  -33.50 -70.00  -36.50 -70.80 `,
+];
 // Routes not to draw although the lands touch: the long sides of thin triangles — the town between is hardly further (tools/map.js)
 const NO_ROUTE = [
     ["Tenochtitlan", "Zaachila"], ["Xuanfu", "Shanhaiguan"], ["Liaoyang", "Xuanfu"], ["Soba", "Tegulet"],
@@ -351,36 +378,47 @@ const NO_ROUTE = [
 // through the sea, which stays sea. The oases and river valleys at their edges are left out: the Nile's, Mesopotamia's, the Tarim's.
 // ---------------------------------------------------------------------------------------------------------
 // (no patch of it small enough to look like a hole in someone's land: TODO.md #66 — the Thar, the Karakum and the other small
-// deserts went to their neighbours' towns)
+// deserts went to their neighbours' towns). Each ring says its kind — desert, jungle, mountain, steppe, taiga — which the map paints in
+// a colour of its own (TODO.md #72); the last rings only paint a kind inside the waste of those before them.
 const WASTE = [
   [ "the Sahara", ` 27.6 -13.6  29.5 -9.5   30.5 -5.0   32.0 -1.5   33.4 1.0    34.0 3.0    34.0 7.0    32.4 11.0   31.9 12.5   31.5 15.0
     30.5 18.5   31.5 21.0   31.6 25.0   30.5 29.0   29.0 30.5   26.0 31.5   24.0 32.5   22.0 31.3   19.5 30.5   17.5 32.0
     16.0 30.0   15.6 26.0   16.0 23.0   17.0 20.0   16.5 16.0   18.0 11.0   17.8 8.5    18.5 6.0    18.0 2.0    17.5 0.0
-    17.5 -3.0   17.0 -6.0   17.5 -10.0  18.5 -12.5  19.5 -15.5  21.0 -17.5  23.7 -16.5  26.1 -15.0 ` ],
+    17.5 -3.0   17.0 -6.0   17.5 -10.0  18.5 -12.5  19.5 -15.5  21.0 -17.5  23.7 -16.5  26.1 -15.0 `, "desert" ],
   [ "Arabia", ` 29.5 36.5  32.0 38.5  33.0 40.5  32.0 43.5  30.5 46.5  28.5 47.5  26.5 49.0  24.0 51.0  23.0 55.5  21.5 57.5  19.0 57.0
-    18.0 54.0  17.0 51.0  16.5 47.0  16.0 45.5  17.5 44.0  19.5 42.5  21.5 41.5  23.5 40.5  24.5 40.5  26.5 38.5  28.0 37.0 ` ],
-  [ "the Kazakh steppe", ` 46.0 60.0  49.0 60.0  50.0 72.0  47.0 78.0  45.5 74.0  45.0 69.5  46.0 63.0 ` ],
+    18.0 54.0  17.0 51.0  16.5 47.0  16.0 45.5  17.5 44.0  19.5 42.5  21.5 41.5  23.5 40.5  24.5 40.5  26.5 38.5  28.0 37.0 `, "desert" ],
+  [ "the Kazakh steppe", ` 46.0 60.0  49.0 60.0  50.0 72.0  47.0 78.0  45.5 74.0  45.0 69.5  46.0 63.0 `, "steppe" ],
   [ "Siberia", ` 59.5 69.0  60.2 63.0  64.0 52.0  69.0 51.5  80.0 51.5  80.0 200.0 58.0 200.0 50.0 160.0 47.0 147.0 55.0 145.5 55.0 141.3 46.3 141.0
     46.0 139.0  45.0 136.5  44.0 134.0  45.5 133.0  48.0 131.0  49.5 127.5  50.0 122.0  49.5 117.0  50.0 110.0  51.0 104.0
-    51.5 97.0   51.0 92.0   51.5 85.0   53.0 80.0   55.0 75.0   57.5 71.0 ` ],
-  [ "the Taklamakan", ` 40.5 77.0  41.5 80.0  41.8 84.0  41.0 88.0  40.5 92.0  39.0 92.0  37.5 88.0  37.0 82.0  37.5 78.5  39.0 77.0 ` ],
-  [ "the Gobi", ` 44.5 95.5  45.5 100.0  46.0 105.0  45.5 110.0  44.5 114.0  42.5 114.0  41.5 109.0  41.0 104.5  41.0 99.0  42.0 96.5 ` ],
+    51.5 97.0   51.0 92.0   51.5 85.0   53.0 80.0   55.0 75.0   57.5 71.0 `, "taiga" ],
+  [ "the Taklamakan", ` 40.5 77.0  41.5 80.0  41.8 84.0  41.0 88.0  40.5 92.0  39.0 92.0  37.5 88.0  37.0 82.0  37.5 78.5  39.0 77.0 `, "desert" ],
+  [ "the Gobi", ` 44.5 95.5  45.5 100.0  46.0 105.0  45.5 110.0  44.5 114.0  42.5 114.0  41.5 109.0  41.0 104.5  41.0 99.0  42.0 96.5 `, "desert" ],
   [ "the Tibetan plateau", ` 36.0 80.0  36.5 90.0  36.0 97.0  34.5 100.0  32.0 97.5  30.5 95.0  30.0 92.5  30.5 88.0  31.0 83.0  32.5 80.0
-    35.0 78.5 ` ],
+    35.0 78.5 `, "mountain" ],
   [ "the Kalahari and the Namib", ` -17.5 11.0  -18.0 16.0  -18.5 21.0  -20.0 25.5  -23.5 26.5  -26.0 25.0  -28.0 22.0  -30.0 20.0
-    -33.0 19.5  -35.0 18.0  -33.0 17.0  -26.0 13.5 ` ],
-  [ "the Congo forest", ` 3.5 17.0  3.0 24.0  1.0 28.0  -3.0 27.5  -6.0 24.0  -6.0 18.5  -3.0 16.0  1.0 15.5 ` ],
-  [ "Madagascar", ` -11.5 50.5  -11.5 43.0  -26.5 42.5  -26.5 48.5 ` ],
+    -33.0 19.5  -35.0 18.0  -33.0 17.0  -26.0 13.5 `, "desert" ],
+  [ "the Congo forest", ` 3.5 17.0  3.0 24.0  1.0 28.0  -3.0 27.5  -6.0 24.0  -6.0 18.5  -3.0 16.0  1.0 15.5 `, "jungle" ],
+  [ "Madagascar", ` -11.5 50.5  -11.5 43.0  -26.5 42.5  -26.5 48.5 `, "jungle" ],
   [ "Australia and New Guinea", ` -0.3 130.8  -1.0 150.0  -11.0 156.0  -44.0 155.0  -44.0 110.0  -21.0 110.0  -12.0 122.0  -9.5 127.5
-    -6.0 130.0 ` ],
+    -6.0 130.0 `, "desert" ],
   [ "the north and west of North America", ` 49.0 -126.0  55.0 -170.0  72.0 -185.0  84.0 -185.0  84.0 -10.0  72.0 -15.0  67.5 -26.0
     62.0 -38.0  58.5 -44.0  60.0 -55.0  52.0 -57.0  50.5 -62.0  49.0 -68.0  48.0 -72.0  47.0 -78.0  47.5 -84.0  49.0 -90.0  49.0 -97.0
-    37.0 -100.0 37.0 -104.0 36.8 -106.5 37.5 -108.0 37.0 -112.0 34.0 -114.0 32.0 -114.5 32.5 -118.0 40.0 -125.5 ` ],
+    37.0 -100.0 37.0 -104.0 36.8 -106.5 37.5 -108.0 37.0 -112.0 34.0 -114.0 32.0 -114.5 32.5 -118.0 40.0 -125.5 `, "taiga" ],
   [ "the Amazon and the Brazilian interior", ` 4.0 -67.0  3.0 -60.0  2.0 -55.0  -1.5 -52.0  -4.0 -48.0  -8.0 -47.0  -12.0 -44.5
     -17.0 -44.5  -21.0 -47.5  -21.5 -52.0  -19.0 -58.0  -20.0 -62.0  -18.0 -64.0  -14.0 -66.0  -12.0 -68.0  -8.0 -74.0  -3.0 -76.0
-    0.0 -75.0  2.0 -72.0 ` ],
+    0.0 -75.0  2.0 -72.0 `, "jungle" ],
   [ "the Pampas and Patagonia", ` -33.0 -69.0  -30.0 -64.0  -29.0 -59.5  -33.5 -58.5  -35.0 -56.0  -40.5 -61.5  -57.0 -62.0  -57.0 -78.0
-    -40.0 -78.0  -40.0 -71.5  -36.0 -70.5 ` ],
+    -40.0 -78.0  -40.0 -71.5  -36.0 -70.5 `, "steppe" ],
+  // the kinds of land inside the rings above, painted over them where the ring lies in the waste and nowhere else (within)
+  [ "New Guinea", ` -0.3 130.5  -1.0 151.0  -11.0 152.5  -10.8 141.0  -8.5 138.0  -6.0 130.5 `, "jungle", { within: true } ],
+  [ "the Great Plains", ` 56.0 -113.0  56.0 -99.0  49.0 -96.5  37.0 -99.5  37.0 -104.5  41.0 -105.0  45.0 -108.5  49.0 -112.5 `, "steppe", { within: true } ],
+  [ "the Great Basin and the deserts of the south-west", ` 44.0 -121.0  44.0 -112.0  41.0 -110.5  37.0 -109.5  33.5 -109.5  32.0 -114.8
+    34.0 -117.5  38.0 -119.0  42.0 -121.0 `, "desert", { within: true } ],
+  [ "the Rocky Mountains", ` 61.0 -135.0  61.0 -125.0  54.0 -118.0  49.0 -112.0  45.0 -108.0  41.0 -104.8  37.0 -104.2  37.0 -108.0
+    41.0 -110.5  45.0 -113.5  49.0 -117.0  54.0 -123.0  58.0 -131.0 `, "mountain", { within: true } ],
+  [ "the Sierra Nevada and the Cascades", ` 49.5 -122.5  49.5 -120.0  42.0 -120.0  38.0 -118.2  35.4 -117.8  35.4 -119.2  39.0 -121.0
+    42.0 -122.0  46.0 -121.8 `, "mountain", { within: true } ],
+  [ "the Andes of the south", ` -39.5 -70.0  -39.5 -73.5  -57.0 -74.0  -57.0 -66.5  -52.0 -70.5  -45.0 -70.5 `, "mountain", { within: true } ],
 ];
 
 // ---------------------------------------------------------------------------------------------------------
@@ -516,6 +554,25 @@ const PASSES = [
     ["P2", 45.26, 6.90, [["Turin", "Lyon"]]],                        // Mont Cenis, the Alps
     ["P3", 47.00, 11.50, [["Munich", "Verona"]]],                    // the Brenner
     ["P4", 44.10, 11.27, [["Bologna", "Florence"]]],                 // the Futa, the Apennines
+    ["P5", 42.47, 2.86, [["Barcelona", "Montpellier"]]],             // Le Perthus, the eastern Pyrenees
+    ["P6", 47.63, 15.83, [["Vienna", "Graz"]]],                      // the Semmering
+    ["P7", 49.43, 21.70, [["Kraków", "Buda"]]],                      // the Dukla, the Carpathians
+    ["P8", 48.80, 23.10, [["Lwów", "Kolozsvár"]]],                   // the Verecke, the Carpathians
+    ["P9", 44.00, 25.30, [["Sofia", "Târgoviște"]]],                 // the Danube's crossing over the Balkan range
+    ["P10", 37.28, 34.78, [["Konya", "Aleppo"]]],                    // the Cilician Gates, the Taurus
+    ["P11", 42.75, 44.62, [["Tbilisi", "Sarai"]]],                   // the Darial, the Caucasus
+    ["P12", 34.40, 46.40, [["Baghdad", "Isfahan"]]],                 // the Zagros Gates, on the road by Behistun
+    ["P13", 35.20, 68.90, [["Kabul", "Samarkand"], ["Kabul", "Tashkent"]]],   // the Hindu Kush
+    ["P14", 34.08, 71.10, [["Kabul", "Multan"]]],                    // the Khyber
+    ["P15", 29.60, 67.50, [["Kandahar", "Thatta"]]],                 // the Bolan
+    ["P16", 35.50, 77.80, [["Srinagar", "Kashgar"]]],                // the Karakoram
+    ["P17", 40.10, 73.60, [["Kashgar", "Tashkent"]]],                // the Terek, the Tian Shan
+    ["P18", 28.30, 85.40, [["Kathmandu", "Shigatse"]]],              // Kyirong, the Himalaya
+    ["P19", 27.40, 88.90, [["Lhasa", "Kamatapur"]]],                 // the Chumbi valley, the Himalaya
+    ["P20", 32.20, 105.60, [["Chengdu", "Hanzhong"]]],               // the Jianmen, the road to Shu
+    ["P21", 33.80, 108.00, [["Hanzhong", "Xi'an"]]],                 // the Qinling
+    ["P22", -13.40, -72.60, [["Cusco", "Vilcashuamán"]]],            // the Apurímac gorge, the Andes
+    ["P23", 2.00, -76.50, [["Quito", "Bacatá"]]],                    // the Andes of the north
 ];
 
 // Sea crossings for armies (dashed lines): settlement name pairs — an island's way to the mainland, the narrow seas

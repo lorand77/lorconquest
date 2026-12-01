@@ -10,6 +10,8 @@
 // frameOf are pure, tested in Node; the rest needs a browser.
 import { longDate } from "/engine/calendar.js";
 import { capitalMarks, countryColour, countryLabels, landFill } from "./mapdraw.js";
+// the colours of the kinds of land nobody holds — tools/map.js's WASTE_COLOURS, which the map's own style gives
+const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4" };
 
 // the days a timelapse shows: one frame every `yearsPerSecond × 365 ÷ fps` days from `from` to `to`, the last day always among them
 export function framePlan(from, to, yearsPerSecond, fps = 30) {
@@ -67,6 +69,8 @@ export function createMapCanvas(svg, scenario) {
     // land nobody holds (a map's grey waste, tools/map.js) and where the lands meet it
     const waste = svg.querySelector("#waste") ? path(svg.querySelector("#waste")) : null;
     const wasteEdge = svg.querySelector("#waste-edge") ? path(svg.querySelector("#waste-edge")) : null;
+    // and its kinds, each in its colour (tools/map.js, WASTE_COLOURS — the same colours as the map's own style)
+    const kinds = [...svg.querySelectorAll("path[data-kind]")].map((el) => ({ p: path(el), fill: WASTE_COLOURS[el.getAttribute("data-kind")] ?? "#d6d0c2" }));
     const stripes = new Map();
 
     // a subject's stripes, as a pattern 10 map units across turned 45°: broad for a vassal, thin for a protectorate; a union's, even
@@ -109,6 +113,7 @@ export function createMapCanvas(svg, scenario) {
         ctx.fillRect(0, 0, w, h);
         ctx.setTransform(k, 0, 0, k, ox, oy);
         if (waste) { ctx.fillStyle = "#d6d0c2"; ctx.fill(waste); }
+        for (const x of kinds) { ctx.fillStyle = x.fill; ctx.fill(x.p); }
         for (const l of lands) {
             const f = fillOf(owner(l.key));
             ctx.fillStyle = typeof f === "string" ? f : stripeOf(ctx, f);
