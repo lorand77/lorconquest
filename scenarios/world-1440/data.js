@@ -409,6 +409,22 @@ const WASTE = [
     0.0 -75.0  2.0 -72.0 `, "jungle" ],
   [ "the Pampas and Patagonia", ` -33.0 -69.0  -30.0 -64.0  -29.0 -59.5  -33.5 -58.5  -35.0 -56.0  -40.5 -61.5  -57.0 -62.0  -57.0 -78.0
     -40.0 -78.0  -40.0 -71.5  -36.0 -70.5 `, "steppe" ],
+  // the woodlands between the eastern peoples' towns, and Brazil's coast between the Tupi's (TODO.md #88): one town of 1440 coloured
+  // an area the size of France; the forest between them no one held
+  [ "the northern woodlands and the St Lawrence", ` 49.5 -82.0  49.5 -58.0  45.5 -58.0  44.0 -63.5  43.0 -66.5  42.3 -69.0  41.2 -69.5
+    40.9 -71.8  41.6 -73.2  43.8 -73.3  44.8 -74.6  45.4 -77.2  45.9 -80.0 `, "forest" ],
+  [ "the woods of the Hudson and the Jersey shore", ` 41.4 -71.0  40.2 -72.8  39.4 -73.6  38.6 -74.6  39.2 -75.4  40.4 -75.0  41.0 -74.3
+    41.6 -73.2 `, "forest" ],
+  [ "the Appalachian forest", ` 39.0 -79.2  37.2 -80.2  36.4 -82.0  37.6 -82.8  39.6 -80.6 `, "forest" ],
+  [ "the Ohio and the Great Lakes", ` 46.2 -80.6  46.2 -88.5  43.2 -91.6  39.6 -91.2  37.6 -88.2  38.4 -84.6  39.9 -81.6  41.8 -80.2
+    43.5 -79.6 `, "forest" ],
+  [ "the woods west of the Mississippi", ` 36.6 -93.6  36.6 -99.2  33.0 -99.2  30.4 -97.0  29.4 -94.6  31.0 -93.9  33.6 -93.2 `, "forest" ],
+  [ "the southern pine woods", ` 35.9 -75.2  34.4 -76.8  32.6 -79.4  30.7 -80.6  28.6 -79.8  28.4 -82.9  29.8 -84.4  30.4 -86.6  31.6 -85.6
+    32.6 -83.4  33.6 -81.4  35.0 -79.4  36.0 -77.8 `, "forest" ],
+  [ "the Atlantic forest of the north-east", ` -4.0 -37.5  -4.8 -34.0  -8.0 -33.8  -13.2 -37.6  -18.2 -38.4  -20.4 -39.8  -20.2 -42.4
+    -15.0 -44.8  -10.0 -45.0  -6.0 -42.5  -3.5 -41.0 `, "jungle" ],
+  [ "the Atlantic forest of the south", ` -24.0 -45.6  -25.6 -47.6  -28.6 -48.2  -29.4 -50.6  -27.6 -53.6  -25.6 -53.4  -24.2 -50.0
+    -23.6 -47.8 `, "jungle" ],
   // the kinds of land inside the rings above, painted over them where the ring lies in the waste and nowhere else (within)
   [ "New Guinea", ` -0.3 130.5  -1.0 151.0  -11.0 152.5  -10.8 141.0  -8.5 138.0  -6.0 130.5 `, "jungle", { within: true } ],
   [ "the Great Plains", ` 56.0 -113.0  56.0 -99.0  49.0 -96.5  37.0 -99.5  37.0 -104.5  41.0 -105.0  45.0 -108.5  49.0 -112.5 `, "steppe", { within: true } ],

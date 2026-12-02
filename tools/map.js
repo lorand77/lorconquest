@@ -754,7 +754,7 @@ const LANDS = new Map(), RIVERS = [], DIVIDERS = [];
 // mountain, steppe, taiga: painted in its own colour); on the pixel grid it is all land under an id of its own, WASTE_ID — not sea,
 // and no settlement's: no road, port or border of a land comes from it
 const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID;
-const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4" };
+const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4", forest: "#bccfa8" };
 for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     const id = attr(m[1], "id"), d = attr(m[1], "d");
     if (d === undefined) continue;

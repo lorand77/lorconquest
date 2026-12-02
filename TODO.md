@@ -51,11 +51,11 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
 - [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —
   learning from a country whose ships or ports reach it, not only a land neighbour — rules, S
-- [ ] #88 Native lands drawn smaller in North America (critic): one Mississippian or Algonquian town colours an area the size of France;
-  shrink them, or shade most of the eastern woodlands as unheld forest (taiga/jungle kinds of the waste) — maps, M
 - [ ] #90 More formables on the world map: the great states a player could dream of rebuilding — the Roman Empire as it was at its height
   (Italy, Gaul, Iberia, the Balkans, Anatolia, the Levant, Egypt, the Maghreb), the Caliphate, the Mongol Empire, Alexander's empire —
   besides the ones of the age it has (SCENARIO.md, Special coring) — maps, S
+- [ ] #92 Colony sites, stage 3: Siberia's inland sites (Tomsk 1604, Mangazeya 1601, Yakutsk 1632) — reached by land from a settlement
+  of one's own next to them, with roads across the unheld taiga (the Russians' river ways), not only by sea — maps, rules, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 

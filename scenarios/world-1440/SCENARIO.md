@@ -1663,7 +1663,8 @@ or borders.*
 the rest typed by hand — the coast of Asia and Africa spliced into Europe's mainland between Kanin and Cape Juby, the Americas and
 the great islands, the Caspian a lake inside the land, the deserts, steppes and forests nobody held as land of no one's — each painted
 as what it is: desert sand, jungle green, the brown of the Tibetan plateau, the Rockies and the southern Andes, the pale olive of the
-steppes and the grey-green of the northern forests. No road crosses it. Mountains are drawn along the great ranges in the lands
+steppes, the grey-green of the northern forests, and the woods of eastern North America and Brazil's coast between the
+few towns of their peoples, so that one town of 1440 does not colour an area the size of France. No road crosses it. Mountains are drawn along the great ranges in the lands
 people held, and 19 passes more lead over them: the Khyber, the Bolan, the Hindu Kush, the Karakoram, the Darial, the Cilician Gates,
 the Zagros Gates, the Himalaya's, the Andes', the Carpathians'.
 `tools/make-base.js` drew map-base.svg from it on a Natural Earth projection, 5 km a map unit; from then on the map is edited by

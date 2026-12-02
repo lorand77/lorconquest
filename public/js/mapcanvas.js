@@ -11,7 +11,7 @@
 import { longDate } from "/engine/calendar.js";
 import { capitalMarks, countryColour, countryLabels, landFill } from "./mapdraw.js";
 // the colours of the kinds of land nobody holds — tools/map.js's WASTE_COLOURS, which the map's own style gives
-const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4" };
+const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4", forest: "#bccfa8" };
 
 // the days a timelapse shows: one frame every `yearsPerSecond × 365 ÷ fps` days from `from` to `to`, the last day always among them
 export function framePlan(from, to, yearsPerSecond, fps = 30) {
