@@ -146,3 +146,40 @@ test("a post is founded with ships there: as many in the port's zone as a strait
     for (const f of Object.values(st.fleets)) if (f.owner === "DDD") f.ships.cogs = 10;
     assert.equal(validateTerms(game, "DDD", "BBB", { posts: [4] }), null);
 });
+
+test("a charter: a post of 25 years in a small port becomes its owner's, for five years of the port's yield", async () => {
+    const { charterError, charterPrice } = await import("../../src/engine/trade.js");
+    const { outOfReach } = await import("../../src/engine/diplomacy.js");
+    const game = posts(), st = game.state;
+    // Four, BBB's port and capital
+    st.tradePosts = { 4: [post("DDD", 0, 0)] };
+    st.day = 24 * 365;
+    assert.match(charterError(game, "DDD", 4), /after 25 years/);
+    st.day = 26 * 365;
+    assert.match(charterError(game, "DDD", 4), /a city: a town is chartered/);
+    game.map.scenario.settlements.find((x) => x.id === 4).type = "town";
+    st.settlements[4].pop = 12000;
+    assert.match(charterError(game, "DDD", 4), /capital/);
+    st.countries.BBB.capital = 5;
+    assert.equal(charterError(game, "DDD", 4), null);
+    const price = charterPrice(game, "BBB", "DDD", 4);
+    assert.ok(price >= 0.5 * 5 * (24000 + 80000) && price <= 2 * 5 * (24000 + 80000), String(price));
+    // granted by the holder (here a person's yes): the port DDD's, the money BBB's, no warmonger score
+    const g = posts(["BBB"]), gs = g.state;
+    g.map.scenario.settlements.find((x) => x.id === 4).type = "town";
+    Object.assign(gs.settlements[4], { pop: 12000 });
+    gs.countries.BBB.capital = 5;
+    gs.tradePosts = { 4: [post("DDD")] };
+    gs.day = 26 * 365;
+    order(g, { type: "proposeCharter", country: "DDD", with: "BBB", settlement: 4, money: 300000 });
+    const offer = gs.offers.find((o) => o.kind === "charter");
+    const events = order(g, { type: "answerOffer", country: "BBB", id: offer.id, accept: true });
+    assert.ok(events.some((e) => e.type === "charter"));
+    assert.equal(gs.settlements[4].owner, "DDD");
+    assert.equal(gs.countries.DDD.warmonger, 0);
+    // and in a war, a port with one's post is within reach for a peace
+    const w = posts(), ws = w.state;
+    ws.tradePosts = { 4: [post("DDD")] };
+    assert.deepEqual(outOfReach(w, "DDD", [4]), []);
+    assert.deepEqual(outOfReach(w, "DDD", [5]), [5]);                                 // (with Four in the same peace, Five too: the reach runs on)
+});

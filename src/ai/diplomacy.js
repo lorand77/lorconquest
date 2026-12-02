@@ -15,7 +15,7 @@ import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
 import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, postWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
-import { postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
+import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
 import { crownOrders, promiseOrders } from "./empire.js";
 import { faithOpinion } from "../engine/religion.js";
 
@@ -268,6 +268,15 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         const money = postPrice(game, post.holder, code, post.id);
         // (a country its scenario names first to the Indies saves for it: nine tenths of its treasury)
         if (money <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
+    }
+
+    // a charter (trade.js): a post of 25 years in a small port, made a colony where the holder will take what it can spare — the oldest first
+    if (postsAllowed(game)) for (const id of postsOf(st, code)) {
+        const holder = st.settlements[id].owner;
+        if (charterError(game, code, id) || foes.includes(holder) || !mayAsk(holder, "charter")) continue;
+        const money = charterPrice(game, holder, code, id);
+        if (money <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { ask("proposeCharter", holder, "charter", { with: holder, settlement: id, money }); cash -= money; }
+        break;
     }
 
     // war: choose a target, prepare for 40 days, declare if it is still a good idea

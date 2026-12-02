@@ -95,11 +95,12 @@ export function describeEvent(map, e) {
         case "joins": return `${e.country} joins the war against ${e.enemy}, on the ${e.side === "att" ? "attacking" : "defending"} side`;
         case "offer": return `${e.from} asks ${e.country}: ${e.what}${e.against ? ` against ${e.against}` : ""}`;
         case "post": return `${e.country} founds a trading post at ${place(String(e.settlement))}, ${e.holder}'s port${e.how === "peace" ? ", by the peace" : ""}${e.closed ? `, outbidding ${e.closed}` : ""}`;
+        case "charter": return `${e.holder} charters ${place(String(e.settlement))} to ${e.country} for ${fmt(e.money)}: its trading post a colony`;
         case "postSeized": return `${e.country} takes ${e.from}'s trading post at ${place(String(e.settlement))} by the peace`;
         case "postEnded": return `${e.country}'s trading post at ${place(String(e.settlement))} ${e.why === "cancelled" ? `is closed by ${e.holder}` : e.why === "abandoned" ? "is given up" : e.why === "taken" ? "is gone: the port is its own now" : e.why === "outbid" ? "is closed: another has outbid it" : "is gone"}`;
         case "lapsed": return `${e.from}'s ${e.kind === "call" ? "call to arms" : e.kind} to ${e.country} lapses${e.kind === "call" ? ": it joins" : ""}`;
         case "answer": {
-            const why = e.what === "peace" ? ` (war score ${e.score}, price ${e.cost})` : e.what === "post" ? ` — a trading post at ${place(String(e.settlement))} for ${fmt(e.money)}${e.price !== undefined ? ` (its price ${fmt(e.price)})` : ""}` : e.bar !== undefined ? ` (opinion ${e.opinion} + need ${Math.round(e.need)} against ${e.bar})` : "";
+            const why = e.what === "peace" ? ` (war score ${e.score}, price ${e.cost})` : ["post", "charter"].includes(e.what) ? ` — ${e.what === "post" ? "a trading post at" : "a charter of"} ${place(String(e.settlement))} for ${fmt(e.money)}${e.price !== undefined ? ` (its price ${fmt(e.price)})` : ""}` : e.bar !== undefined ? ` (opinion ${e.opinion} + need ${Math.round(e.need)} against ${e.bar})` : "";
             return `${e.country} ${e.accepted ? "accepts" : "refuses"} ${e.from}'s proposal: ${e.what}${e.against ? ` against ${e.against}` : ""}${e.years ? ` for ${e.years} years` : ""}${why}`;
         }
         case "agreement": return `${e.a} and ${e.b} sign a ${e.kind === "guarantee" ? `guarantee (${e.a} guarantees ${e.b})` : e.kind === "access" ? `military access (${e.a} gives it to ${e.b})` : e.kind === "pact" ? "non-aggression pact" : `${e.kind} alliance${e.years ? ` for ${e.years} years` : ""}`}${e.why ? ` ${e.why}` : ""}`;
@@ -139,6 +140,7 @@ export function eventCountries(e) {
         case "agreement": case "expired": return [e.a, e.b];
         case "post": case "postEnded": return [e.country, e.holder].filter(Boolean);
         case "postSeized": return [e.country, e.from, e.holder].filter(Boolean);
+        case "charter": return [e.country, e.holder];
         case "subject": case "freedom": return [e.country, e.overlord];
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];

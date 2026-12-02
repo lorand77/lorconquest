@@ -3,7 +3,7 @@
 // them, agreements with what to expect, demands — and the Empire, a section of its own. Like panels.js it only sends commands; the numbers (opinion,
 // war score, the bar an agreement must reach, the chance of a demand) are the engine's own, worked out in the browser from
 // the state it holds. Nothing here changes the game.
-import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError } from "/engine/index.js";
+import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, CHARTER_YEARS, charterError, charterPrice } from "/engine/index.js";
 import { formatNumber } from "./mirror.js";
 
 // a settlement by its name alone, as peace terms show it (names are unique within a scenario)
@@ -45,6 +45,7 @@ function offerText(ctx, o) {
     if (o.kind === "empire") return `${who(o.from)} demands the Empire: join as its protectorate, or join the League against it.`;
     if (o.kind === "union") { const u = union(o.from, o.to); return `${who(o.from)} proposes a union, ${u.name}: ${u.into === o.from ? `your country becomes part of ${who(o.from)}` : `${who(o.from)} becomes part of your country`} — land, armies, treasury and research — and you rule it together, to win or lose as one.`; }
     if (o.kind === "post") return `${who(o.from)} asks for a trading post at ${town(ctx, o.settlement)}, paying ${n(o.money)}: 10,000 a year and a quarter of the port's spice money go to them, their fleets and armies may use the port, and you become contacts. A war between you closes it; cancelling it later breaks an agreement.${postsAt(ctx.state, o.settlement).length >= POSTS_A_PORT ? ` The port has ${POSTS_A_PORT} posts already: a yes closes ${who(postToClose(ctx.state, o.settlement).owner)}'s, which paid least — breaking your agreement with it.` : ""} No answer by ${longDate(o.deadline)} is a no.`;
+    if (o.kind === "charter") return `${who(o.from)}, whose trading post at ${town(ctx, o.settlement)} has stood ${CHARTER_YEARS} years, asks for a charter: the port becomes theirs, for ${n(o.money)}. No answer by ${longDate(o.deadline)} is a no.`;
     if (o.kind === "integrate") return `${who(o.from)} asks to integrate you: your land, armies and treasury become its own, and you are out of the game.`;
     const t = o.terms ?? {};
     const parts = [t.take?.length && `it takes ${t.take.map((id) => town(ctx, id)).join(", ")}`, t.give?.length && `it gives you ${t.give.map((id) => town(ctx, id)).join(", ")}`,
@@ -403,6 +404,8 @@ function postSection(ctx, t, atWar, human) {
     const line = (id, p) => {
         const mineThere = p.owner === me, open = postOpen(state, id, p.owner);
         return row(ctx, mk("span", {}, `${mineThere ? "Your" : `${them.name}'s`} trading post at ${town(ctx, id)}${open ? "" : " — closed while you are at war"}`),
+            // a post of 25 years in a small port: a charter, the port yours for its price (trade.js)
+            ...(mineThere && !charterError(game, me, Number(id)) ? [mk("button", { onclick: act(ctx, () => ({ type: "proposeCharter", with: t, settlement: Number(id), money: charterPrice(game, t, me, Number(id)) })) }, `Ask for a charter: ${n(charterPrice(game, t, me, Number(id)))}`)] : []),
             mineThere ? mk("button", { onclick: act(ctx, () => ({ type: "abandonPost", settlement: Number(id) })) }, "Give it up")
                 : mk("button", { class: "danger", onclick: async () => { if (confirm(`Close ${them.name}'s trading post at ${town(ctx, id)}? It breaks an agreement.`)) { await ctx.send({ type: "cancelPost", settlement: Number(id), owner: t }); ctx.redraw(); } } }, "Close it (breaks an agreement)"));
     };

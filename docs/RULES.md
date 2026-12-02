@@ -966,6 +966,11 @@ your own in the port's sea zone, in port or at sea, as a strait's crossing needs
   keeps the rest. The port is a port of the owner's for
   its **fleets** (they may put in) and for its **armies**, which may enter it, set out from it on a sea lane and land at it (§8) — the
   port alone, not the land around it. And the two are **contacts** (§4) for the spread of ideas and of guns.
+- **A charter.** A post that has stood **25 years** in a port that is a **town** — not a city, not the holder's capital, nor all it
+  has — may become a **colony**: the owner asks for a charter, and the port becomes its own for **five years of what the port
+  yields** × (1 − the holder's opinion ÷ 100), between half and twice; a computer grants it for that from a country it thinks no
+  worse of than 0, and not its rival; a person is asked. Bombay, Madras, Macau. It changes hands as in a peace — no conquest, no
+  warmonger score. And in a war, **a port where you have a post is within your reach** for a peace (§10, Peace terms), wherever it lies.
 - **Losing one.** A **war** between the owner and the port's holder **closes** it until peace: no money, no port. The holder may
   **cancel** a post at any time: that **breaks an agreement** (§10). The owner may give it up, breaking nothing. A post is gone when
   its owner takes the port itself, or is out of the game; a port that changes hands otherwise keeps it, the new holder's now.

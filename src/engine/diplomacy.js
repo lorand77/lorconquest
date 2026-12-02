@@ -358,6 +358,8 @@ export function outOfReach(game, gainer, ids) {
     const reached = new Set(), seen = new Set(), todo = [];
     for (const key in st.settlements) if (mine.has(st.settlements[key].owner)) { seen.add(key); todo.push(key); }
     for (const id of want) if (st.settlements[id]?.siege?.by === gainer && !seen.has(id)) { seen.add(id); reached.add(id); todo.push(id); }
+    // a port where the gainer has a trading post (trade.js): within its reach, by its ships
+    for (const id of postsOf(st, gainer).map(String)) if (want.has(id) && !seen.has(id)) { seen.add(id); reached.add(id); todo.push(id); }
     while (todo.length) {
         const at = todo.pop();
         for (const e of [...(game.map.adj.get(at) ?? []), ...portsInReach(game.map, at).map((to) => ({ to }))]) {

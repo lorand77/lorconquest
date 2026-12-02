@@ -61,14 +61,15 @@ export const wallDefence = (s, cannons, x) => {
 // was the old owner's last port, all its fleets are paid off (§7). It keeps its walls, library, workshop, market, university and star fort,
 // and stays core for every country that had it core, so retaking it makes it core again.
 export function capture(game, s, country, events, how) {
-    const from = s.owner, st0 = game.state;
-    if (how !== "peace") recordCapture(game, s, from, country);
+    // (a charter — a port ceded for money, trade.js — is no conquest either: as a peace)
+    const from = s.owner, st0 = game.state, byForce = how !== "peace" && how !== "charter";
+    if (byForce) recordCapture(game, s, from, country);
     // a treasure (RULES.md §6, Treasure; the scenario's SCENARIO.md): taken by force from the lords who held the town at the start, its
     // gold is the taker's at once — Cortés's in Tenochtitlan, Pizarro's in Cusco — each time those lords lose it; never one of the
     // land's own peoples' (those without immunity, arms.js): the newcomers' prize
     const treasure = game.map.treasure.get(s.id), taker = st0.countries[country];
     firstContact(game, s, country, events);
-    if (how !== "peace" && treasure && taker && !taker.rebel && !withoutImmunity(game, country) && from === game.map.startOwner.get(s.id)) {
+    if (byForce && treasure && taker && !taker.rebel && !withoutImmunity(game, country) && from === game.map.startOwner.get(s.id)) {
         taker.treasury += treasure;
         events.push({ type: "treasure", day: st0.day, settlement: s.id, country, from, money: treasure });
     }

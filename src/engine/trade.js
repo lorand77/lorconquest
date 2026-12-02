@@ -74,6 +74,36 @@ export function postShipsError(game, from, id) {
 // how many of `code`'s posts are at spice ports
 export const spicePostsOf = (game, code) => postsOf(game.state, code).filter((id) => game.map.spice.has(id)).length;
 
+// ---------- charters: a post grown into a colony (RULES.md §10, Trading posts) ----------
+// a post held 25 years in a port that is a town — no city — may become its owner's — Bombay, Madras, Macau — the holder paid five years
+// of what the port yields (× its opinion, as a post's price), or in a peace
+export const CHARTER_YEARS = 25, CHARTER_PRICE_YEARS = 5;
+// why `from` may not have the port `id` chartered to it, or null
+export function charterError(game, from, id) {
+    const st = game.state, s = st.settlements[id], p = postAt(st, id, from);
+    if (!postsAllowed(game)) return "this map has no trading posts";
+    if (!p) return `you have no trading post at ${id}`;
+    if (st.day - p.since < CHARTER_YEARS * 365) return `a post becomes a colony after ${CHARTER_YEARS} years: yours at ${id} has stood ${Math.floor((st.day - p.since) / 365)}`;
+    if (game.map.scenario.settlements.find((x) => x.id === Number(id))?.type === "city") return `${id} is a city: a town is chartered, not a city`;
+    if (atWar(st, from, s.owner)) return `you are at war with ${s.owner}: in war, a port is had in the peace`;
+    if ((st.countries[s.owner].capital === Number(id)) || (st.countries[s.owner].seats ?? []).some((x) => x.at === Number(id))) return `${id} is ${s.owner}'s capital`;
+    if (Object.values(st.settlements).filter((x) => x.owner === s.owner).length < 2) return `${id} is all ${s.owner} has`;
+    return null;
+}
+// what the holder asks for it: five years of what the port yields — its people's tax at 2 and its spice money — × (1 − its opinion of
+// the asker ÷ 100), between half and twice
+export function charterPrice(game, holder, from, id) {
+    const s = game.state.settlements[id], yields = Math.max(10000, s.pop * 2 + (game.map.spice.get(Number(id))?.money ?? 0));
+    const factor = Math.min(2, Math.max(0.5, 1 - opinion(game, holder, from) / 100));
+    return Math.round(CHARTER_PRICE_YEARS * yields * factor / 1000) * 1000;
+}
+// a computer holder's answer: yes for the price from a country it thinks no worse of than 0, and not its rival — a town given up is no
+// post sold
+export function charterAnswer(game, holder, from, id, money) {
+    const op = opinion(game, holder, from), price = charterPrice(game, holder, from, id);
+    return { accept: money >= price && op >= 0 && !areRivals(game, holder, from), price, opinion: Math.round(op) };
+}
+
 // the post a newcomer outbidding would close in a full port: the one that paid least, then the youngest
 export const postToClose = (state, id) => [...postsAt(state, id)].sort((a, b) => a.paid - b.paid || b.since - a.since || (a.owner < b.owner ? -1 : 1))[0] ?? null;
 

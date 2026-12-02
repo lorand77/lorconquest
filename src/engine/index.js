@@ -12,7 +12,7 @@ export { GAME_LENGTHS, LONG_HOLD_DAYS, LONG_SHARE, SHORT_FROM, SHORT_SHARE, chec
 export { TRAINING_SHARE, TRIBUTE, peopleCeiling, peopleRoom, armyCapOf, hireRoom, mercenaryCapOf, mercenaryCompanies, armySoldiersOf, economyOf, trainingRoom, manpowerOf, mercenariesOf, navyCapOf, ownedBy, popOf, rebelsOf, soldiersOf, techCost } from "./economy.js";
 export { spiceTaker, blockaded, contested, crossable, crewAtSea, fleetPower, shipCount, shipsIn, straitClear, voyage } from "./naval.js";
 export * from "./costs.js";
-export { OUTBID, POSTS_A_PORT, POST_MAX, POST_MONEY, POST_SPICE_SHARE, hasOpenPost, postAt, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, spiceShares } from "./trade.js";
+export { OUTBID, POSTS_A_PORT, POST_MAX, POST_MONEY, POST_SPICE_SHARE, hasOpenPost, postAt, postError, postOpen, postPrice, CHARTER_YEARS, charterError, charterPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, spiceShares } from "./trade.js";
 export { COMMERCE_FROM, COMMERCE_GROWTH, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "./commerce.js";
 export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, librariesByShare, researchRules, rivalBonus, rivalsOf, spreadShare, techFrom, techsOf, gunClosed, gunpowder } from "./research.js";
 export { CREW_PER_CANNON, WEAPONS, MULTIPLIER, menOf, militaryPower, power } from "./army.js";

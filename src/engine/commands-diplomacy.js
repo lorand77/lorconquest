@@ -20,6 +20,7 @@
 //   proposePost { with, settlement, money }   a trading post in a port of theirs, for money (trade.js) — in a full port, outbidding the
 //                                    post that paid least; cancelPost { settlement, owner }: the holder ends one in its port (a broken
 //                                    agreement); abandonPost { settlement }: the owner gives one up
+//   proposeCharter { with, settlement, money }   the port of a post of 25 years made the post owner's, for money (trade.js)
 import { YEAR_DAYS } from "./calendar.js";
 import { done, refuse } from "./command-util.js";
 import { OFFER_DAYS, addAgreement, coalitionError, signCoalition, banWar, defendEmpire, freeSubject, refuseDefence, joinByChoice, callStands, declareWar, demandSubject, withinDemandReach, evictClosed, hreSettlementsOf, integrate, integrateError, makePeace, mayPropose, notePropose, proposeEmpire, removeAgreements, punishBreak,
@@ -29,7 +30,8 @@ import { banError, candidatesOf, electorsOf, promiseError, proposeReform, reform
 import { ALLIANCE_YEARS, agreementAnswer, isAlliance, peaceAnswer } from "./opinion.js";
 import { hasAgreement, isVassal, overlordOf, wouldCycle } from "./relations.js";
 import { atWar, isGermanState, isRebel } from "./state.js";
-import { endPost, grantPost, postAnswer, postAt, postError, postShipsError } from "./trade.js";
+import { charterAnswer, charterError, endPost, grantPost, postAnswer, postAt, postError, postShipsError } from "./trade.js";
+import { capture } from "./fighting.js";
 
 const KINDS = ["defensive", "military", "guarantee", "pact", "access"];
 const isHuman = (st, c) => st.humans.includes(c);
@@ -74,6 +76,16 @@ function grant(game, from, to, id, money, events) {
     st.countries[to].treasury += money;
     const closed = grantPost(game, id, from, events, "treaty", money);
     if (closed) punishBreak(game, to, events, closed);
+}
+
+// a port chartered: paid for, and its owner's — as a peace hands a town over, no conquest; its post is gone with it at the month's end
+function charter(game, from, to, id, money, events) {
+    const st = game.state;
+    st.countries[from].treasury -= money;
+    st.countries[to].treasury += money;
+    events.push({ type: "charter", day: st.day, country: from, holder: to, settlement: id, money });
+    capture(game, st.settlements[id], from, events, "charter");
+    evictClosed(game, events);
 }
 
 // the agreement signed: a pact for 10 years, a guarantee for 20, an alliance for the years proposed
@@ -198,6 +210,25 @@ export const diplomacyCommands = {
         const a = postAnswer(game, c, cmd.country, id, money), events = [];
         events.push({ type: "answer", day: st.day, country: c, from: cmd.country, what: "post", settlement: id, money, accepted: a.accept, price: a.price, opinion: a.opinion });
         if (a.accept) grant(game, cmd.country, c, id, money, events);
+        return done(events);
+    },
+
+    // a post of 25 years in a small port, made a colony: the port ceded to the post's owner for money (RULES.md §10, Trading posts) —
+    // a computer answers by its price, a person is asked
+    proposeCharter(game, cmd) {
+        const st = game.state, id = Number(cmd.settlement), holder = st.settlements[id]?.owner;
+        const { c, error } = other(game, cmd, holder);
+        if (error) return refuse(error);
+        const why = charterError(game, cmd.country, id);
+        if (why) return refuse(why);
+        const money = Math.max(0, Math.floor(Number(cmd.money) || 0));
+        if (st.countries[cmd.country].treasury < money) return refuse("you cannot pay that much");
+        if (isHuman(st, c)) return asking(game, "charter", cmd.country, c, { settlement: id, money }, { settlement: id });
+        if (!mayPropose(game, cmd.country, c, "charter")) return refuse(`you asked ${c} for a charter less than 5 years ago`);
+        notePropose(game, cmd.country, c, "charter");
+        const a = charterAnswer(game, c, cmd.country, id, money), events = [];
+        events.push({ type: "answer", day: st.day, country: c, from: cmd.country, what: "charter", settlement: id, money, accepted: a.accept, price: a.price, opinion: a.opinion });
+        if (a.accept) charter(game, cmd.country, c, id, money, events);
         return done(events);
     },
 
@@ -377,6 +408,9 @@ export const diplomacyCommands = {
             // (and its ships still there)
             if (accept && !postError(game, offer.from, offer.settlement, { full: false }) && !postShipsError(game, offer.from, offer.settlement) && st.settlements[offer.settlement]?.owner === offer.to && !atWar(st, offer.from, offer.to)
                 && st.countries[offer.from].treasury >= offer.money) grant(game, offer.from, offer.to, offer.settlement, offer.money, events);
+        } else if (offer.kind === "charter") {
+            if (accept && !charterError(game, offer.from, offer.settlement) && st.settlements[offer.settlement]?.owner === offer.to && st.countries[offer.from].treasury >= offer.money)
+                charter(game, offer.from, offer.to, offer.settlement, offer.money, events);
         } else if (offer.kind === "peace") {
             if (accept && atWar(st, offer.from, offer.to) && !isVassal(st, offer.from) && !isVassal(st, offer.to) && !validateTerms(game, offer.from, offer.to, offer.terms)) makePeace(game, offer.from, offer.to, offer.terms, events);
         } else if (offer.kind === "demand") {
