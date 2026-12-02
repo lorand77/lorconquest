@@ -4,6 +4,7 @@
 // The dice are the AI's own, seeded from the game's seed, the country, the day and a label — never the game's state.rng
 // (docs/design.md, "The computer players"): the AI's commands are logged and a replay applies them without running it.
 import { combine } from "../engine/army.js";
+import { postError, postsAllowed, postsOf } from "../engine/trade.js";
 import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
 import { contested, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
@@ -386,3 +387,28 @@ export const seaBanned = (game, code) => {
     const until = game.map.scenario.seaBans?.[code];
     return until !== undefined && !game.state.humans.includes(code) && game.state.day < dayOf(until);
 };
+
+// where a country that sails for the Indies wants a trading post (RULES.md §10, trade.js; diplomacy.js): { id, holder } or null. At the
+// richest spice port it goes after (spicePortsFor) where it has none, if a voyage from a port of its own or a post of its reaches it —
+// its own zone or two beyond; else at a port two zones along the shortest way there, the stepping stone a voyage reaches and sets out
+// from again: the biggest such port of another's with no post in it
+export function postWanted(game, code) {
+    if (!postsAllowed(game)) return null;
+    const st = game.state, map = game.map, zoneOf = (id) => map.nodes.get(String(id)).zone;
+    // (a full port too, to be outbid: diplomacy.js pays what it takes, if it can)
+    const target = spicePortsFor(game, code).find((p) => !postError(game, code, p.id, { full: false }));
+    if (!target) return null;
+    const home = new Set([...settlementsOf(st, code).filter((s) => map.nodes.get(String(s.id)).port).map((s) => zoneOf(s.id)), ...postsOf(st, code).map(zoneOf)]);
+    if (!home.size) return null;
+    // the shortest way by sea from the nearest of them to the target's zone
+    const to = zoneOf(target.id), back = new Map([...home].map((z) => [z, null])), queue = [...home];
+    while (queue.length && !back.has(to)) { const z = queue.shift(); for (const n of [...(map.sea.next.get(z) ?? [])].sort()) if (!back.has(n)) { back.set(n, z); queue.push(n); } }
+    if (!back.has(to)) return null;
+    const way = [];
+    for (let z = to; z !== null; z = back.get(z)) way.unshift(z);
+    if (way.length <= 3) return { id: target.id, holder: target.holder };
+    const free = (z) => (map.zones.get(z)?.ports ?? []).map((id) => st.settlements[id]).filter((s) => s && !postError(game, code, s.id))
+        .sort((a, b) => b.pop - a.pop || a.id - b.id);
+    for (const z of [way[2], way[1]]) { const s = free(z)[0]; if (s) return { id: s.id, holder: s.owner }; }
+    return null;
+}

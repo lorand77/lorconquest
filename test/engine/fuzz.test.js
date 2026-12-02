@@ -180,6 +180,8 @@ function randomCommand(game, r) {
         case "proclaim": return { ...a, region: pick(game.map.scenario.formables).id };
         case "adoptReformation": return a;                                            // (refused on a map without religions)
         case "adoptCommerce": return a;                                               // (refused on a map without it)
+        case "proposePost": return { ...a, with: pick(Object.keys(st.countries)), settlement: place?.id, money: int(0, 300000) };   // (refused on a map without posts)
+        case "cancelPost": case "abandonPost": return { ...a, settlement: place?.id };
         case "sail": return r() < 0.3 ? { ...a, fleet: fleet?.id, port: place?.id } : { ...a, fleet: fleet?.id, zone: pick(zones) };
         case "blockade": return { ...a, fleet: fleet?.id, port: pick(Object.values(st.settlements)).id };
         case "patrol": case "hold": return { ...a, fleet: fleet?.id };
@@ -226,5 +228,5 @@ test("random play: 45 countries giving every kind of command keep the state sane
     const never = COMMAND_TYPES.filter((t) => !accepted.has(t));
     // (joinWar needs a protectorate at war, which random play seldom makes: subjects.test.js covers it; a union two people at
     // peace with the same enemies: union.test.js)
-    assert.deepEqual(never.filter((t) => !["stormPost", "setCapital", "proclaim", "blockade", "cancelAccess", "proposeEmpire", "integrate", "joinWar", "proposeUnion", "adoptReformation", "adoptCommerce", "promise", "electorVote", "reformVote", "ban", "proposeReform"].includes(t)), [], "never accepted");
+    assert.deepEqual(never.filter((t) => !["stormPost", "setCapital", "proclaim", "blockade", "cancelAccess", "proposeEmpire", "integrate", "joinWar", "proposeUnion", "adoptReformation", "adoptCommerce", "proposePost", "cancelPost", "abandonPost", "promise", "electorVote", "reformVote", "ban", "proposeReform"].includes(t)), [], "never accepted");
 });

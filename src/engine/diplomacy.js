@@ -8,6 +8,7 @@
 // at the start, and the people each has taken — for the war score and the warmonger score at the peace.
 
 import { YEAR_DAYS, longDate } from "./calendar.js";
+import { POST_MAX, grantPost, postError, postsAllowed, postsOf, seizeError, seizePost } from "./trade.js";
 import { money } from "./command-util.js";
 import { BUILDING_PRICE } from "./costs.js";
 import { popOf } from "./economy.js";
@@ -374,16 +375,27 @@ export function outOfReach(game, gainer, ids) {
 export function validateTerms(game, mine, other, terms) {
     const st = game.state, t = terms ?? {};
     // lists, each naming a thing once: a settlement given twice would count twice in the price (opinion.js, peaceCost)
-    for (const key of ["take", "give", "release"]) {
+    for (const key of ["take", "give", "release", "posts", "seize"]) {
         if (t[key] === undefined || t[key] === null) continue;
         if (!Array.isArray(t[key])) return `${key} is a list`;
         if (key !== "release" && !t[key].every(Number.isInteger)) return `${key} names settlements by their numbers`;
+        if ((key === "posts" || key === "seize") && t[key].length && !postsAllowed(game)) return "this map has no trading posts";
         if (key === "release" && !t[key].every((c) => typeof c === "string")) return "release names countries by their codes";
         if (new Set(t[key]).size !== t[key].length) return `${key} names something twice`;
     }
     for (const [key, owner] of [["take", other], ["give", mine]]) {
         for (const id of t[key] ?? []) if (st.settlements[id]?.owner !== owner) return `${id} is not ${owner}'s`;
     }
+    // trading posts in the loser's ports (trade.js): wherever they are — a post is had by sea, not by marching — within the cap
+    for (const id of t.posts ?? []) {
+        if (st.settlements[id]?.owner !== other) return `${id} is not ${other}'s`;
+        if ((t.take ?? []).includes(id)) return `${id} is taken whole: no post is wanted there`;
+        const why = postError(game, mine, id);
+        if (why) return why;
+    }
+    // and the loser's own posts in others' ports, handed to the winner (trade.js, seizePost)
+    for (const id of t.seize ?? []) { const why = seizeError(game, mine, other, id); if (why) return why; }
+    if (postsOf(st, mine).length + (t.posts ?? []).length + (t.seize ?? []).length > POST_MAX) return `you would have more than ${POST_MAX} trading posts`;
     // only what lies within the receiver's reach: next to its land or its subjects', under its siege, or joined to them through
     // the others of the same peace — no town across the map (RULES.md §10, Peace)
     for (const [key, gainer] of [["take", mine], ["give", other]]) {
@@ -446,6 +458,8 @@ export function makePeace(game, mine, other, terms, events) {
     } : null;
     const gained = {};
     for (const id of t.take ?? []) { capture(game, st.settlements[id], mine, events, "peace"); gained[id] = mine; }
+    for (const id of t.posts ?? []) grantPost(game, id, mine, events, "peace");
+    for (const id of t.seize ?? []) seizePost(game, id, other, mine, events);
     for (const id of t.give ?? []) { capture(game, st.settlements[id], other, events, "peace"); gained[id] = other; }
     if (t.money) { st.countries[other].treasury -= t.money; st.countries[mine].treasury += t.money; }
     // the wars between the two, and between their vassals, end — before any subject is freed, so that one freed by this peace

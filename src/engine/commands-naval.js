@@ -6,6 +6,7 @@
 //   blockade { fleet, port }      blockade an enemy port in the fleet's zone    patrol { fleet }    hold { fleet }
 //   splitFleet { fleet, ships: { cogs: 4, ... } }    mergeFleet { fleet, into }
 import { CREW_PER_SHIP, SHIPS } from "./costs.js";
+import { hasOpenPost } from "./trade.js";
 import { done, ownFleet, refuse, whole } from "./command-util.js";
 import { inheritCooldowns } from "./battle.js";
 import { economyOf } from "./economy.js";
@@ -22,7 +23,8 @@ export const navalCommands = {
         // into a port of the country, in the fleet's own zone
         if (cmd.port !== undefined) {
             const s = st.settlements[cmd.port], node = game.map.nodes.get(String(cmd.port));
-            if (!s || !node?.port || s.owner !== fleet.owner) return refuse(`${cmd.port} is not a port of ${fleet.owner}'s`);
+            // (or one with an open trading post of its: trade.js)
+            if (!s || !node?.port || (s.owner !== fleet.owner && !hasOpenPost(st, fleet.owner, s.id))) return refuse(`${cmd.port} is not a port of ${fleet.owner}'s, nor has it a trading post there`);
             if (node.zone !== fleet.zone) return refuse(`${cmd.port} lies in another sea zone`);
             if (fleet.port === s.id) return refuse(`fleet ${fleet.id} is already in ${s.id}`);
             fleet.port = s.id;

@@ -17,6 +17,9 @@
 //   proposeReform {}                 the Emperor or the Archbishop of Mainz puts the next reform to the Diet at once (empire.js)
 //   reformVote { yes }               how a person votes on reforms in the Diet (null: as a computer would)
 //   ban { target }                   the Emperor puts a German state under the imperial ban: a war of execution (diplomacy.js)
+//   proposePost { with, settlement, money }   a trading post in a port of theirs, for money (trade.js) — in a full port, outbidding the
+//                                    post that paid least; cancelPost { settlement, owner }: the holder ends one in its port (a broken
+//                                    agreement); abandonPost { settlement }: the owner gives one up
 import { YEAR_DAYS } from "./calendar.js";
 import { done, refuse } from "./command-util.js";
 import { OFFER_DAYS, addAgreement, coalitionError, signCoalition, banWar, defendEmpire, freeSubject, refuseDefence, joinByChoice, callStands, declareWar, demandSubject, withinDemandReach, evictClosed, hreSettlementsOf, integrate, integrateError, makePeace, mayPropose, notePropose, proposeEmpire, removeAgreements, punishBreak,
@@ -26,6 +29,7 @@ import { banError, candidatesOf, electorsOf, promiseError, proposeReform, reform
 import { ALLIANCE_YEARS, agreementAnswer, isAlliance, peaceAnswer } from "./opinion.js";
 import { hasAgreement, isVassal, overlordOf, wouldCycle } from "./relations.js";
 import { atWar, isGermanState, isRebel } from "./state.js";
+import { endPost, grantPost, postAnswer, postAt, postError } from "./trade.js";
 
 const KINDS = ["defensive", "military", "guarantee", "pact", "access"];
 const isHuman = (st, c) => st.humans.includes(c);
@@ -60,6 +64,16 @@ function agreementError(game, cmd, to, kind) {
     const [a, b] = kind === "access" ? [to, cmd.country] : [cmd.country, to];
     if (hasAgreement(st, kind, a, b)) return `${kind === "pact" ? "a pact" : `that ${kind}`} already stands`;
     return null;
+}
+
+// a trading post granted for money: paid, and founded — in a full port, the post that paid least closed for it: the holder breaks its
+// agreement with that post's owner
+function grant(game, from, to, id, money, events) {
+    const st = game.state;
+    st.countries[from].treasury -= money;
+    st.countries[to].treasury += money;
+    const closed = grantPost(game, id, from, events, "treaty", money);
+    if (closed) punishBreak(game, to, events, closed);
 }
 
 // the agreement signed: a pact for 10 years, a guarantee for 20, an alliance for the years proposed
@@ -120,7 +134,7 @@ export const diplomacyCommands = {
         if (error) return refuse(error);
         if (!atWar(st, cmd.country, c)) return refuse(`you are not at war with ${c}`);
         if (isVassal(st, c)) return refuse(`${c} is a vassal: treat with its overlord`);
-        const terms = { take: cmd.terms?.take ?? [], give: cmd.terms?.give ?? [], money: cmd.terms?.money ?? 0, makeSubject: cmd.terms?.makeSubject ?? null, becomeSubject: cmd.terms?.becomeSubject ?? null, release: cmd.terms?.release ?? [] };
+        const terms = { take: cmd.terms?.take ?? [], give: cmd.terms?.give ?? [], money: cmd.terms?.money ?? 0, makeSubject: cmd.terms?.makeSubject ?? null, becomeSubject: cmd.terms?.becomeSubject ?? null, release: cmd.terms?.release ?? [], posts: cmd.terms?.posts ?? [], seize: cmd.terms?.seize ?? [] };
         const bad = validateTerms(game, cmd.country, c, terms);
         if (bad) return refuse(bad);
         const events = [];
@@ -163,6 +177,48 @@ export const diplomacyCommands = {
         const a = agreementAnswer(game, c, cmd.country, "defensive"), events = [];
         events.push({ type: "answer", day: st.day, country: c, from: cmd.country, what: "coalition", against: cmd.against, accepted: a.accept, opinion: a.opinion, need: a.need, bar: a.bar });
         if (a.accept) signCoalition(game, cmd.country, c, cmd.against, events);
+        return done(events);
+    },
+
+    // a trading post asked of a port's holder, for money paid when it is granted (RULES.md §10, Trading posts): a computer answers by
+    // the price it sets (trade.js, postAnswer); a person is asked
+    proposePost(game, cmd) {
+        const st = game.state, id = Number(cmd.settlement), holder = st.settlements[id]?.owner;
+        const { c, error } = other(game, cmd, holder);
+        if (error) return refuse(error);
+        // (a full port too: the money must outbid the post that paid least: trade.js, postPrice)
+        const why = postError(game, cmd.country, id, { full: false });
+        if (why) return refuse(why);
+        if (atWar(st, cmd.country, c)) return refuse(`you are at war with ${c}: a post is won in a peace`);
+        const money = Math.max(0, Math.floor(Number(cmd.money) || 0));
+        if (st.countries[cmd.country].treasury < money) return refuse("you cannot pay that much");
+        if (isHuman(st, c)) return asking(game, "post", cmd.country, c, { settlement: id, money }, { settlement: id });
+        if (!mayPropose(game, cmd.country, c, "post")) return refuse(`you asked ${c} for a trading post less than 5 years ago`);
+        notePropose(game, cmd.country, c, "post");
+        const a = postAnswer(game, c, cmd.country, id, money), events = [];
+        events.push({ type: "answer", day: st.day, country: c, from: cmd.country, what: "post", settlement: id, money, accepted: a.accept, price: a.price, opinion: a.opinion });
+        if (a.accept) grant(game, cmd.country, c, id, money, events);
+        return done(events);
+    },
+
+    // the holder ends a trading post in its port: it breaks an agreement (RULES.md §10)
+    cancelPost(game, cmd) {
+        const st = game.state, id = Number(cmd.settlement), p = postAt(st, id, cmd.owner);
+        if (!p || st.settlements[id]?.owner !== cmd.country) return refuse(`there is no trading post of ${cmd.owner}'s in a port of yours at ${cmd.settlement}`);
+        const events = [];
+        endPost(game, id, p.owner, events, "cancelled");
+        punishBreak(game, cmd.country, events, p.owner);
+        evictClosed(game, events);
+        return done(events);
+    },
+
+    // its owner gives a trading post up: nothing broken
+    abandonPost(game, cmd) {
+        const st = game.state, id = Number(cmd.settlement);
+        if (!postAt(st, id, cmd.country)) return refuse(`you have no trading post at ${cmd.settlement}`);
+        const events = [];
+        endPost(game, id, cmd.country, events, "abandoned");
+        evictClosed(game, events);
         return done(events);
     },
 
@@ -316,6 +372,10 @@ export const diplomacyCommands = {
             if (accept && !coalitionError(game, offer.from, offer.to, offer.against)) signCoalition(game, offer.from, offer.to, offer.against, events);
         } else if (offer.kind === "agreement") {
             if (accept && !isVassal(st, offer.from) && !agreementError(game, { country: offer.from }, offer.to, offer.agreement)) sign(game, offer.agreement, offer.from, offer.to, events, offer.years);
+        } else if (offer.kind === "post") {
+            // as things stand now: a post still to be had, the money still there, not at war
+            if (accept && !postError(game, offer.from, offer.settlement, { full: false }) && st.settlements[offer.settlement]?.owner === offer.to && !atWar(st, offer.from, offer.to)
+                && st.countries[offer.from].treasury >= offer.money) grant(game, offer.from, offer.to, offer.settlement, offer.money, events);
         } else if (offer.kind === "peace") {
             if (accept && atWar(st, offer.from, offer.to) && !isVassal(st, offer.from) && !isVassal(st, offer.to) && !validateTerms(game, offer.from, offer.to, offer.terms)) makePeace(game, offer.from, offer.to, offer.terms, events);
         } else if (offer.kind === "demand") {

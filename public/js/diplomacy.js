@@ -3,7 +3,7 @@
 // them, agreements with what to expect, demands — and the Empire, a section of its own. Like panels.js it only sends commands; the numbers (opinion,
 // war score, the bar an agreement must reach, the chance of a demand) are the engine's own, worked out in the browser from
 // the state it holds. Nothing here changes the game.
-import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore } from "/engine/index.js";
+import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postToClose, postsAllowed, postsAt, postsOf, seizeError } from "/engine/index.js";
 import { formatNumber } from "./mirror.js";
 
 // a settlement by its name alone, as peace terms show it (names are unique within a scenario)
@@ -44,6 +44,7 @@ function offerText(ctx, o) {
     if (o.kind === "demand") return `${who(o.from)} demands that you become its ${o.subject}.`;
     if (o.kind === "empire") return `${who(o.from)} demands the Empire: join as its protectorate, or join the League against it.`;
     if (o.kind === "union") { const u = union(o.from, o.to); return `${who(o.from)} proposes a union, ${u.name}: ${u.into === o.from ? `your country becomes part of ${who(o.from)}` : `${who(o.from)} becomes part of your country`} — land, armies, treasury and research — and you rule it together, to win or lose as one.`; }
+    if (o.kind === "post") return `${who(o.from)} asks for a trading post at ${town(ctx, o.settlement)}, paying ${n(o.money)}: 10,000 a year and a quarter of the port's spice money go to them, their fleets and armies may use the port, and you become contacts. A war between you closes it; cancelling it later breaks an agreement.${postsAt(ctx.state, o.settlement).length >= POSTS_A_PORT ? ` The port has ${POSTS_A_PORT} posts already: a yes closes ${who(postToClose(ctx.state, o.settlement).owner)}'s, which paid least — breaking your agreement with it.` : ""} No answer by ${longDate(o.deadline)} is a no.`;
     if (o.kind === "integrate") return `${who(o.from)} asks to integrate you: your land, armies and treasury become its own, and you are out of the game.`;
     const t = o.terms ?? {};
     const parts = [t.take?.length && `it takes ${t.take.map((id) => town(ctx, id)).join(", ")}`, t.give?.length && `it gives you ${t.give.map((id) => town(ctx, id)).join(", ")}`,
@@ -364,6 +365,7 @@ function dealWith(ctx, t) {
                     : mk("p", { class: "hint" }, `No other country that borders ${them.name} may join one with you now.`)));
     }
     out.push(section(ctx, "Agreements", ...(atWar ? [mk("p", { class: "hint" }, "Not while at war.")] : rows), mk("p", { class: "hint" }, "The same proposal to the same country once in 5 years.")));
+    if (postsAllowed(game)) out.push(postSection(ctx, t, atWar, human));
 
     // demands
     if (!atWar && (!them.overlord || (them.overlord === me && them.subjectKind === "protectorate"))) {
@@ -394,6 +396,34 @@ function rivalsLine(ctx, t) {
     return mk("p", { class: yours ? "bad" : "" }, `Rivals: ${rivals.map((c) => (c === me ? "you" : state.countries[c].name)).join(", ")}${yours ? " — it will never agree to become your subject on demand, only in a peace after a crushing defeat" : ""}.`);
 }
 
+// trading posts (RULES.md §10; trade.js): yours in its ports and its in yours, each to give up or to cancel; and one asked for in a
+// port of its, for money — a computer's price shown
+function postSection(ctx, t, atWar, human) {
+    const { state, game, me, make: mk } = ctx, them = state.countries[t], posts = state.tradePosts ?? {};
+    const line = (id, p) => {
+        const mineThere = p.owner === me, open = postOpen(state, id, p.owner);
+        return row(ctx, mk("span", {}, `${mineThere ? "Your" : `${them.name}'s`} trading post at ${town(ctx, id)}${open ? "" : " — closed while you are at war"}`),
+            mineThere ? mk("button", { onclick: act(ctx, () => ({ type: "abandonPost", settlement: Number(id) })) }, "Give it up")
+                : mk("button", { class: "danger", onclick: async () => { if (confirm(`Close ${them.name}'s trading post at ${town(ctx, id)}? It breaks an agreement.`)) { await ctx.send({ type: "cancelPost", settlement: Number(id), owner: t }); ctx.redraw(); } } }, "Close it (breaks an agreement)"));
+    };
+    const standing = Object.entries(posts).flatMap(([id, list]) => list.filter((p) => (p.owner === me && state.settlements[id]?.owner === t) || (p.owner === t && state.settlements[id]?.owner === me)).map((p) => line(id, p)));
+    // (a full port too: bought only by outbidding the post that paid least — its price says so)
+    const ports = Object.values(state.settlements).filter((s) => s.owner === t && !postError(game, me, s.id, { full: false })).sort((a, b) => b.pop - a.pop || a.id - b.id);
+    if (!ports.length || atWar) return section(ctx, "Trading posts", ...standing, mk("p", { class: "hint" }, atWar ? "A post is asked for in peace — or won in the peace that ends this war." : `No port of ${them.name}'s where you may found one (at most ${POST_MAX} a country, one a port).`));
+    if (ctx.ui.post?.with !== t || !ports.some((s) => s.id === ctx.ui.post.at)) ctx.ui.post = { with: t, at: ports[0].id, money: null };
+    const draft = ctx.ui.post, priceOf = (id) => postPrice(game, t, me, id);
+    const full = (id) => postsAt(state, id).length >= POSTS_A_PORT, outbids = (id) => (full(id) ? ` — full: outbids ${state.countries[postToClose(state, id).owner]?.name ?? postToClose(state, id).owner}` : "");
+    const at = mk("select", {}, ...ports.map((s) => mk("option", { value: String(s.id), selected: s.id === draft.at ? "selected" : undefined }, `${town(ctx, s.id)} (${n(s.pop)}${game.map.spice.has(s.id) ? ", spices" : ""}${postsAt(state, s.id).length ? `, ${postsAt(state, s.id).length} post${postsAt(state, s.id).length > 1 ? "s" : ""}` : ""})`)));
+    const money = mk("input", { type: "number", min: 0, step: 1000, value: draft.money ?? priceOf(draft.at) });
+    const hintText = () => `${human ? "a person will answer" : `its price: ${n(priceOf(draft.at))}`}${outbids(draft.at)}`;
+    const hint = mk("span", { class: "hint" }, hintText());
+    at.addEventListener("change", () => { draft.at = Number(at.value); draft.money = null; money.value = String(priceOf(draft.at)); hint.textContent = hintText(); });
+    money.addEventListener("input", () => { draft.money = Math.max(0, Number(money.value) || 0); });
+    return section(ctx, "Trading posts", ...standing,
+        row(ctx, at, money, mk("button", { onclick: act(ctx, () => ({ type: "proposePost", with: t, settlement: Number(at.value), money: Math.max(0, Number(money.value) || 0) })) }, "Ask for a trading post"), hint),
+        mk("p", { class: "hint" }, `A post pays you 10,000 a year and a quarter of the port's spice money (up to ${POSTS_A_PORT} nations a port, half the spice at most between them), lets your fleets put in and your armies sail from and land at it, and makes you contacts. A war between you closes it. The price rises a quarter for each post you have, half again if your navy is twice theirs; in a full port, outbidding costs half again, and half again what the post closed had paid.`));
+}
+
 // a peace with terms: what to take and give, money, a subject — and what the other side makes of it
 function peaceForm(ctx, t) {
     const { state, game, me, make: mk } = ctx, them = state.countries[t];
@@ -403,13 +433,19 @@ function peaceForm(ctx, t) {
     const theirs = reachable(t, me), mine = reachable(me, t);
     const human = state.humans.includes(t);
     // the terms being drawn up live in ctx.ui, not in the form: the panel is rebuilt as the war score moves, almost daily
-    if (ctx.ui.peace?.with !== t) ctx.ui.peace = { with: t, take: [], give: [], money: 0, subject: "", giveOpen: false };
+    if (ctx.ui.peace?.with !== t) ctx.ui.peace = { with: t, take: [], give: [], money: 0, subject: "", giveOpen: false, posts: [] };
     const draft = ctx.ui.peace;
     const checks = (list, label, kept) => list.map((s) => {
         const box = mk("input", { type: "checkbox", value: String(s.id), checked: kept.includes(s.id) ? "checked" : undefined });
         return [s.id, box, mk("label", { class: "check" }, box, ` ${label(s)}`)];
     });
     const takes = checks(theirs, (s) => `${town(ctx, s.id)} (${n(s.pop)})`, draft.take), gives = checks(mine, (s) => `${town(ctx, s.id)} (${n(s.pop)})`, draft.give);
+    // trading posts in their ports, wherever they lie (trade.js): had by sea, not by marching
+    const postPorts = postsAllowed(game) ? Object.values(state.settlements).filter((s) => s.owner === t && !postError(game, me, s.id)) : [];
+    const postBoxes = checks(postPorts, (s) => `a post at ${town(ctx, s.id)}${game.map.spice.has(s.id) ? " (spices)" : ""}`, draft.posts ?? []);
+    // and its own posts in others' ports, to be yours (trade.js, seizePost)
+    const seizable = postsAllowed(game) ? postsOf(state, t).filter((id) => !seizeError(game, me, t, id)).map((id) => state.settlements[id]) : [];
+    const seizeBoxes = checks(seizable, (s) => `its post at ${town(ctx, s.id)}${game.map.spice.has(s.id) ? " (spices)" : ""}`, draft.seize ?? []);
     // money either way: who pays, and how much (a positive amount; the terms keep it signed, + they pay you)
     const payer = mk("select", {}, mk("option", { value: "they", selected: draft.money >= 0 ? "selected" : undefined }, "They pay you"),
         mk("option", { value: "you", selected: draft.money < 0 ? "selected" : undefined }, "You pay them"));
@@ -422,13 +458,15 @@ function peaceForm(ctx, t) {
         theirsToo && ["becomeSubject:vassal", `you become ${them.name}'s vassal`], theirsToo && ["becomeSubject:protectorate", `you become ${them.name}'s protectorate`]].filter(Boolean).map(([v, l]) => mk("option", { value: v, selected: v === draft.subject ? "selected" : undefined }, l)));
     const preview = mk("p", { class: "preview" }, "");
     const terms = () => {
-        const t2 = { take: takes.filter(([, b]) => b.checked).map(([id]) => id), give: gives.filter(([, b]) => b.checked).map(([id]) => id), money: (payer.value === "you" ? -1 : 1) * Math.max(0, Number(money.value) || 0) };
+        const t2 = { take: takes.filter(([, b]) => b.checked).map(([id]) => id), give: gives.filter(([, b]) => b.checked).map(([id]) => id), money: (payer.value === "you" ? -1 : 1) * Math.max(0, Number(money.value) || 0),
+            ...(postBoxes.length ? { posts: postBoxes.filter(([, b]) => b.checked).map(([id]) => id) } : {}),
+            ...(seizeBoxes.length ? { seize: seizeBoxes.filter(([, b]) => b.checked).map(([id]) => id) } : {}) };
         if (subject.value) { const [k, v] = subject.value.split(":"); t2[k] = v; }
         return t2;
     };
     const update = () => {
         const now = terms();
-        Object.assign(draft, { take: now.take, give: now.give, money: now.money, subject: subject.value });
+        Object.assign(draft, { take: now.take, give: now.give, money: now.money, subject: subject.value, posts: now.posts ?? [], seize: now.seize ?? [] });
         // terms the engine would refuse whoever answers, such as taking its last settlement
         const bad = validateTerms(game, me, t, terms());
         if (bad) { preview.textContent = `Not possible: ${bad}.`; preview.className = "preview bad"; return; }
@@ -439,7 +477,7 @@ function peaceForm(ctx, t) {
             : `War score ${a.score.toFixed(1)} against a price of ${a.cost.toFixed(1)}: ${a.accept ? "it will accept" : "it will refuse"}.`;
         preview.className = `preview ${a.accept ? "good" : "bad"}`;
     };
-    for (const [, b] of [...takes, ...gives]) b.addEventListener("change", update);
+    for (const [, b] of [...takes, ...gives, ...postBoxes, ...seizeBoxes]) b.addEventListener("change", update);
     money.addEventListener("input", update);
     payer.addEventListener("change", update);
     subject.addEventListener("change", update);
@@ -449,6 +487,7 @@ function peaceForm(ctx, t) {
     return [section(ctx, `Peace with ${them.name}`,
         mk("details", { open: "open" }, mk("summary", {}, `Take from ${them.name}`), mk("div", { class: "checks" }, ...takes.map((x) => x[2]))),
         giveBox,
+        ...(postBoxes.length || seizeBoxes.length ? [mk("details", {}, mk("summary", {}, "Trading posts"), mk("div", { class: "checks" }, ...postBoxes.map((x) => x[2]), ...seizeBoxes.map((x) => x[2])))] : []),
         row(ctx, payer, money),
         row(ctx, mk("span", { class: "hint" }, `Your treasury: ${n(treasury)}. Offer `),
             mk("button", { onclick: offer(0.25) }, "¼"), mk("button", { onclick: offer(0.5) }, "½"), mk("button", { onclick: offer(1) }, "all")),

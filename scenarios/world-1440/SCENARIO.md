@@ -1289,6 +1289,11 @@ the end of serfdom and of the feudal levy — the peasants' dues turned into ren
 grows 2% a year, up to half as much again; the Feudal levy is gone; for ten years the peasants and the lords who lost their dues are
 likelier to rise. Ming's light, fixed land tax stays light under it: the growth is of what its treasury sees.
 
+**Trading posts may be founded** ([the rules](#rules-10)): a country's post in another's port — the Portuguese feitoria at Goa,
+Malacca or Macau — bought from the port's holder or won in a peace, up to 3 nations a port and 5 a country, a full port's post
+outbid, a loser's post handed over in a peace. It pays its owner 10,000 a year and a quarter of the port's spice money (half at most
+between them), is a port of its own for its fleets and its armies' voyages, and makes the two contacts.
+
 ### Where commerce took hold
 
 The computer takes a commercial economy in these countries as soon as it may and is at peace; elsewhere it may from 1575, at 1% a year.

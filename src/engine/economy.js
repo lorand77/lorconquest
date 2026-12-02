@@ -17,6 +17,7 @@ import { dateOf, dayOf } from "./calendar.js";
 import { memo, memoTable } from "./memo.js";
 import { librariesByShare, rivalBonus, spreadShare } from "./research.js";
 import { commerceBonus } from "./commerce.js";
+import { postMoney, spiceShares } from "./trade.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
@@ -162,8 +163,16 @@ function economyBaseNow(game, code) {
     for (const s of owned) { const m = game.map.silver.get(s.id); if (m && st.day >= dayOf(m.from)) silverMoney += m.money; }
     // the spice ports' money (RULES.md §6, Spices): its own unless an enemy blockades them, and those of others it blockades — twice as
     // much to a country that sails for the Indies; no tax, law or harvest in it either
+    // — less the shares the open trading posts there take, which are their owners' (trade.js: a quarter each, half at most together);
+    // and each open post of its own pays it a sum
     let spiceMoney = 0;
-    for (const [id, sp] of game.map.spice) if (spiceTaker(game, id) === code) spiceMoney += sp.money * (game.map.indies.has(code) ? SPICE_EUROPE : 1);
+    const mult = game.map.indies.has(code) ? SPICE_EUROPE : 1;
+    for (const [id, sp] of game.map.spice) {
+        const taker = spiceTaker(game, id), { owners, share } = spiceShares(st, id), others = owners.filter((o) => o !== taker);
+        if (taker === code) spiceMoney += sp.money * (1 - share * others.length) * mult;
+        else if (others.includes(code)) spiceMoney += sp.money * share * mult;
+    }
+    spiceMoney += postMoney(st, code);
     settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + spiceMoney;
     const upkeep = soldiers * SOLDIER_UPKEEP, mercenaryUpkeep = mercenaries * MERCENARY_UPKEEP, interest = c.loans * LOAN_RATE;
     const moneyPerYear = settlementMoney - upkeep - mercenaryUpkeep - interest;

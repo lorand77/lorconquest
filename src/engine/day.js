@@ -13,6 +13,7 @@ import { armyList, isAlive, isRebel, withPlacesIndexed } from "./state.js";
 import { attrition } from "./supply.js";
 import { checkVictory, scoreMonth } from "./victory.js";
 import { researchMonth } from "./research.js";
+import { postsMonth } from "./trade.js";
 import { eliminations } from "./elimination.js";
 
 export function advanceDay(game) {
@@ -45,6 +46,7 @@ export function advanceDay(game) {
         attrition(game, events);
         if (st.day % YEAR_DAYS === 0) yearly(game, events);
         researchMonth(game);
+        postsMonth(game, events);
         monthly(game, events);
         scoreMonth(game);
         rebelRecruits(game);

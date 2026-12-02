@@ -336,6 +336,8 @@ if (/[Ii]deas spread/.test(PROSE)) RESEARCH.spread = true;
 if (/[Ll]ibraries count by the share of your land/.test(PROSE)) RESEARCH.libraryShare = true;
 // "## Society" (RULES.md §2, A commercial economy): "A commercial economy may be adopted", with the countries where it took hold first
 const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
+// "Trading posts may be founded" (RULES.md §10, Trading posts: src/engine/trade.js)
+const TRADE_POSTS = /Trading posts may be founded/.test(PROSE);
 
 // how the game opens (RULES.md §10), if the scenario says: "### Wars", "### Agreements" and "### Subjects" tables under "## The
 // situation in …". Wars list the countries of each side; an agreement between several countries is one between each pair; a
@@ -1953,7 +1955,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

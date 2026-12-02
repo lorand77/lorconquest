@@ -3,7 +3,7 @@
 // server, whose engine decides; the copy of the engine here only previews (routes and their days). Between ticks
 // marching armies glide, from their march's start and end days.
 import { Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS } from "/engine/index.js";
-import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, richesLines } from "./mirror.js";
+import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, postLine, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
 import { isPhone, kindOf, loadMarch, loadNotices, loadWrap, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices, wrapChoice } from "./notices.js";
@@ -921,6 +921,8 @@ function placePanel(key) {
     if (s.siege) out.push(make("p", { class: "siege" }, `Besieged by ${country(s.siege.by).name}: it falls ${longDate(s.siege.end)} unless relieved.`));
     // its riches and, in the Americas, its Great Dying (mirror.js: richesLines, dyingNote)
     for (const line of richesLines(game.map, state, s.id, (c) => country(c)?.name ?? c, (id) => spiceTaker(game, id))) out.push(make("p", { class: "riches" }, line));
+    const post = postLine(state, s.id, (c) => country(c)?.name ?? c, (a, b) => state.wars.includes([a, b].sort().join("|")));
+    if (post) out.push(make("p", { class: "riches" }, post));
     const dying = dyingNote(game.map, state, s.id);
     if (dying) out.push(make("p", { class: "hint" }, dying));
     const comply = complianceBlock(ctx, s);                   // a settlement not core for its owner: how far its people comply

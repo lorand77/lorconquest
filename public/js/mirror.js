@@ -22,6 +22,7 @@ export function applyChanges(state, changes) {
     if ("victory" in changes) state.victory = changes.victory;
     if ("holding" in changes) state.holding = changes.holding;
     if ("score" in changes) state.score = changes.score;
+    if ("tradePosts" in changes) state.tradePosts = changes.tradePosts ?? undefined;
 }
 
 // one's own country's private changes (its treasury)
@@ -799,6 +800,23 @@ export function richesLines(map, state, id, name, takerOf) {
     }
     return out;
 }
+// the trading posts (RULES.md §10; the engine's trade.js), for the map: [{ id, x, y, owner, open, n }] — a flag of each owner's beside
+// the port, the n-th of the port's set a little to the right, dim while the two are at war (`atWar(a, b)`)
+export function tradePostMarks(state, nodes, atWar = () => false) {
+    return Object.entries(state.tradePosts ?? {}).flatMap(([id, list]) => {
+        const node = nodes.get(String(id)), holder = state.settlements[id]?.owner;
+        return node ? list.map((p, n) => ({ id: Number(id), x: node.x, y: node.y, owner: p.owner, open: holder !== p.owner && !atWar(p.owner, holder), n })) : [];
+    }).sort((a, b) => a.id - b.id || a.n - b.n);
+}
+// what a town's panel says of the trading posts in it (`name` gives a country's name): a line, or null
+export function postLine(state, id, name, atWar = () => false) {
+    const list = state.tradePosts?.[id] ?? [];
+    if (!list.length) return null;
+    const holder = state.settlements[id]?.owner;
+    const each = list.map((p) => `${name(p.owner)}'s since ${1440 + Math.floor(p.since / 365)}${atWar(p.owner, holder) ? " (closed: at war)" : ""}`);
+    return `Trading post${list.length > 1 ? "s" : ""}: ${each.join(", ")} — their fleets and armies may use the port; each takes 10,000 a year and a share of any spice money (a quarter, half at most together).`;
+}
+
 // the Great Dying where a town's people have no immunity: where its region stands — not come yet, raging, or over; null elsewhere
 export function dyingNote(map, state, id) {
     const region = map.noImmunity?.get(id)?.region;

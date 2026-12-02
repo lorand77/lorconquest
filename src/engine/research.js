@@ -67,6 +67,8 @@ export function contactsOf(game, code) {
     // the ships of others in its seas — at sea or in a port there (the Portuguese at Canton and Tanegashima) — and its enemies in war
     if (zones.size) for (const f of Object.values(st.fleets)) if (f.owner !== code && zones.has(f.zone)) out.add(f.owner);
     for (const k of st.wars) { const [a, b] = k.split("|"); if (a === code) out.add(b); else if (b === code) out.add(a); }
+    // and a trading post makes its owner and the port's holder contacts (trade.js)
+    for (const [id, list] of Object.entries(st.tradePosts ?? {})) for (const p of list) { const holder = st.settlements[id]?.owner; if (p.owner === code && holder) out.add(holder); else if (holder === code) out.add(p.owner); }
     out.delete(code);
     return [...out].filter((o) => inGame(st, o)).sort();
 }

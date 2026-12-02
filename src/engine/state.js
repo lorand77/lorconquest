@@ -195,8 +195,10 @@ export const reformPassed = (st, key) => (st.empire?.reforms ?? 0) > REFORM_ORDE
 
 // overlord's, its allies' (either kind), a country's that gives it military access, or an enemy's
 export function canEnter(game, country, key) {
-    const owner = ownerOf(game, key), st = game.state;
+    const owner = ownerOf(game, key), st = game.state, post = (st.tradePosts?.[key] ?? []).find((p) => p.owner === country);
     return owner === country || atWar(st, country, owner) || friendly(st, country, owner) || grantsAccess(st, owner, country)
+        // a trading post of its own there, open (trade.js): the port, and only the port, as if its own
+        || (post?.owner === country && owner !== country && !atWar(st, country, owner))
         // the Imperial Circles: every German state gives the Emperor military access — to each settlement of the Empire's land
         || (reformPassed(st, "circles") && st.empire.emperor === country && game.map.hre.has(game.map.nodes.get(key).land));
 }

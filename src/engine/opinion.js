@@ -142,7 +142,9 @@ export function peaceCost(game, mine, other, terms) {
     const pop = (ids) => sum(ids, (id) => st.settlements[id].pop) / base * 100;
     // a year of the payer's money — never less than a quarter of what its settlements yield: one deep in debt, earning nothing a
     // year, does not sell a peace for a handful of coins
-    const asked = pop(terms.take ?? []) + (terms.money > 0 ? 10 * terms.money / yearOf(game, other) : 0)
+    // a trading post in a port of the loser's (trade.js) costs it a quarter of what giving up the port would
+    // and a post of its own handed over, an eighth
+    const asked = pop(terms.take ?? []) + pop(terms.posts ?? []) / 4 + pop(terms.seize ?? []) / 8 + (terms.money > 0 ? 10 * terms.money / yearOf(game, other) : 0)
         + pop((terms.release ?? []).flatMap((c) => Object.values(st.settlements).filter((s) => s.owner === c).map((s) => s.id)));
     const paid = terms.money < 0 ? 10 * -terms.money / Math.max(yearOf(game, mine), yearOf(game, other)) : 0;
     let cost = asked - (terms.makeSubject ? Math.min(paid, asked) : paid) - pop(terms.give ?? []);

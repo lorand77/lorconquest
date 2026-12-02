@@ -13,8 +13,9 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, postWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
+import { postError, postPrice, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
 import { crownOrders, promiseOrders } from "./empire.js";
 import { faithOpinion } from "../engine/religion.js";
 
@@ -66,6 +67,16 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
             const tried = { ...terms, release: [...terms.release, s] };
             if (ok(tried)) terms.release = tried.release;
         }
+        // a trading post in one of its ports (trade.js), for a country that sails for the Indies: its spice ports first, then the rest by
+        // their people — had by sea, wherever they lie
+        if (postsAllowed(game) && sailsForIndies(game, code) && game.map.scenario.countries.some((x) => x.indies)) {
+            const ports = ownSettlements(st, foe).filter((s) => game.map.nodes.get(String(s.id)).port && !terms.take.includes(s.id) && !postError(game, code, s.id))
+                .sort((a, b) => game.map.spice.has(b.id) - game.map.spice.has(a.id) || b.pop - a.pop || a.id - b.id);
+            for (const s of ports.slice(0, 1)) { const tried = { ...terms, posts: [s.id] }; if (ok(tried)) terms.posts = tried.posts; }
+            // and a post of the loser's in another's port, a spice port first (the Dutch at Malacca)
+            const theirs = postsOf(st, foe).filter((id) => !seizeError(game, code, foe, id)).sort((a, b) => game.map.spice.has(b) - game.map.spice.has(a) || a - b);
+            for (const id of theirs.slice(0, 1)) { const tried = { ...terms, seize: [id] }; if (ok(tried)) terms.seize = tried.seize; }
+        }
         // the loser as our subject, if we are twice its size and minded to rule
         if (fl.aggression > 0.4 && sizeOf(st, code) >= 2 * sizeOf(st, foe)) {
             const kind = ["vassal", "protectorate"].find((k) => ok({ ...terms, makeSubject: k }));
@@ -73,7 +84,7 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
         }
         // a siege of ours that is about to pay off is worth waiting for; money alone is not worth a war that is being won
         const closing = ownSettlements(st, foe).some((s) => s.siege?.by === code && s.siege.end - st.day <= 200);
-        if (closing || (!terms.take.length && !terms.makeSubject)) return age >= 2 * YEAR_DAYS && !closing ? terms : null;
+        if (closing || (!terms.take.length && !terms.makeSubject && !terms.posts?.length && !terms.seize?.length)) return age >= 2 * YEAR_DAYS && !closing ? terms : null;
         return terms;
     }
     // even: a plain peace after two years — at once for a first holding its lead in the endgame; a war it began across the open
@@ -246,6 +257,15 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         if (!terms) continue;
         ask("proposePeace", foe, "peace", { with: foe, terms });
         break;
+    }
+
+    // trading posts (RULES.md §10, trade.js) — one a think, where it may be had for money: for a country that sails for the Indies, at the
+    // richest spice port it has none at and is not at war over, else at a port on the way there that brings it within a voyage of it
+    // (util.js, postWanted); paid only from what it can spare, half its treasury at most
+    const post = postWanted(game, code);
+    if (post && !foes.includes(post.holder) && mayAsk(post.holder, "post")) {
+        const money = postPrice(game, post.holder, code, post.id);
+        if (money <= 0.5 * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
     }
 
     // war: choose a target, prepare for 40 days, declare if it is still a good idea

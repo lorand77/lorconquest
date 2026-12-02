@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import scenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "json" };
 import { Game, buildMap } from "../../src/engine/index.js";
-import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, wrapCopies } from "../../public/js/mirror.js";
+import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, wrapCopies, tradePostMarks, postLine } from "../../public/js/mirror.js";
 
 test("a day's changes and private parts go into the copy of the state", () => {
     const state = { day: 3, countries: { BAV: { code: "BAV", name: "Bavaria" } }, settlements: { 48: { owner: "ULM" } }, armies: { 37: { id: 37 }, 48: { id: 48 } }, wars: [] };
@@ -585,4 +585,15 @@ test("the copies a wrapped map needs: only past an edge the view reaches, none w
     assert.deepEqual(wrapCopies({ x: 4500, w: 2000 }, 5708, true), { left: false, right: true });
     assert.deepEqual(wrapCopies({ x: -300, w: 2000 }, 5708, true), { left: true, right: false });
     assert.deepEqual(wrapCopies({ x: 4500, w: 2000 }, 5708, false), { left: false, right: false });
+});
+
+test("trading posts on the map and in a town's panel: a flag of the owner's, dim while at war", () => {
+    const nodes = new Map([["4", { x: 100, y: 50 }]]);
+    const state = { tradePosts: { 4: [{ owner: "POR", since: 365 * 70, paid: 0 }, { owner: "ENG", since: 365 * 90, paid: 0 }] }, settlements: { 4: { owner: "CLT" } }, wars: [] };
+    assert.deepEqual(tradePostMarks(state, nodes), [{ id: 4, x: 100, y: 50, owner: "POR", open: true, n: 0 }, { id: 4, x: 100, y: 50, owner: "ENG", open: true, n: 1 }]);
+    assert.equal(tradePostMarks(state, nodes, () => true)[0].open, false);
+    assert.match(postLine(state, 4, (c) => ({ POR: "Portugal", ENG: "England", CLT: "Calicut" })[c]), /^Trading posts: Portugal's since 1510, England's since 1530 —/);
+    assert.match(postLine(state, 4, (c) => c, () => true), /POR's since 1510 \(closed: at war\)/);
+    assert.equal(postLine(state, 5, (c) => c), null);
+    assert.deepEqual(tradePostMarks({ settlements: {} }, nodes), []);
 });

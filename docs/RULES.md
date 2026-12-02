@@ -940,6 +940,33 @@ one side a vassal or protectorate of the other, releasing subjects. If you have 
 your enemy's settlements, you dictate the terms. Settlements stay with whoever holds them when
 peace is signed, unless the terms move them. Signing peace starts a **truce**.
 
+### Trading posts
+
+Only where a scenario says **trading posts may be founded** (World 1440). A **trading post** is one country's post in a **port**
+of another's — the Portuguese feitoria at Goa, Malacca or Macau — **never in the port of a country you border** by land or strait (a
+neighbour's port is taken, not traded in). Up to **3** nations' posts in a port, as at Surat or Canton; one of each; at most **5** a
+country.
+
+- **Getting one.** By **treaty**: you propose a post in one of its ports to the holder, offering a sum of money, paid when it is
+  granted. A person is asked (6 months; no answer is a no); a computer grants it if the money is at least its **price** — **two
+  years of what the port yields** (its people's tax at 2, and its spice money: §6), at least 10,000 a year, × (1 − its opinion of you
+  ÷ 100), kept between half and twice that; **a quarter more for each post you have** already, anywhere, and **half again if your
+  navy is twice its own** — the holders play the newcomers off — unless it thinks worse of you than −50 or you are its rival. The same
+  proposal to the same country once in 5 years.
+- **Outbidding.** A port with 3 posts takes a fourth only by **outbidding**: half again the price, and half again what the post that
+  paid least paid (the youngest of equals). Granting it closes that post — the holder **breaks its agreement** with that post's owner.
+- **In a peace** (§10, Peace terms): posts in the loser's ports, wherever they lie — a post is had by sea, not by marching — each
+  weighing in the price as a quarter of the port's people would; and the loser's own posts in others' ports, **handed to the winner**
+  as old as they were (the Dutch at Malacca), each weighing an eighth.
+- **What it gives,** while the two are **not at war**: **10,000 a year**, and a **quarter of the port's spice money** — the posts there
+  together at most half, shared equally — twice that, as the spice money, to a country that sails for the Indies; the port's holder
+  keeps the rest. The port is a port of the owner's for
+  its **fleets** (they may put in) and for its **armies**, which may enter it, set out from it on a sea lane and land at it (§8) — the
+  port alone, not the land around it. And the two are **contacts** (§4) for the spread of ideas and of guns.
+- **Losing one.** A **war** between the owner and the port's holder **closes** it until peace: no money, no port. The holder may
+  **cancel** a post at any time: that **breaks an agreement** (§10). The owner may give it up, breaking nothing. A post is gone when
+  its owner takes the port itself, or is out of the game; a port that changes hands otherwise keeps it, the new holder's now.
+
 ### Warmongers
 Every country has a **warmonger score**, starting at 0 and shown to everyone. It rises when you
 go to war for gain:

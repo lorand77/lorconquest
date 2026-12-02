@@ -132,10 +132,11 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     svg.querySelector("#labels")?.setAttribute("display", "none");
     const premoveLayer = layer("lc-premoves");          // marches planned for a war to come (game.js, premoves)
     const richesLayer = layer("lc-riches");             // treasures and silver mines, a coin by the town (mirror.js, richesMarks)
+    const tradePostLayer = layer("lc-tradeposts");      // trading posts, a flag by the port (mirror.js, tradePostMarks)
     const siegeLayer = layer("lc-sieges"), routeLayer = layer("lc-route"), postLayer = layer("lc-posts"), fleetLayer = layer("lc-fleets"), armyLayer = layer("lc-armies");
     const blockadeLayer = layer("lc-blockades"), battleLayer = layer("lc-battles");             // battle signs, over everything (mirror.js, addBattleSigns)
     const markers = new Map(), ships = new Map(), battles = new Map();      // army id -> <g>, fleet id -> <g>, battle sign id -> <g>
-    let capitalKey = null, capitalsShown = [], richesKey = null;                       // the settlement groups marked as capitals now
+    let capitalKey = null, capitalsShown = [], richesKey = null, tradePostsKey = null;                       // the settlement groups marked as capitals now
 
     // a subject's stripes: one pattern for each pair of colours and kind, made the first time it is needed. In map units, so
     // they zoom with the land: broad for a vassal, thin for a protectorate, at 45°; a union's, even bands of its members' colours
@@ -401,6 +402,21 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
             richesLayer.replaceChildren(...list.map((r) => {
                 const g = el("g", { class: `lc-rich ${r.kind}${r.dim ? " dim" : ""}`, transform: `translate(${(r.x + 9).toFixed(1)} ${(r.y - 9).toFixed(1)})` });
                 g.append(el("circle", { r: 3.6 }), el("circle", { class: "lc-rich-inner", r: 1.6 }));
+                return g;
+            }));
+        },
+
+        // the trading posts: [{ id, x, y, owner, open }] — a small flag in the owner's colour above the port, dim while closed; drawn again
+        // only when they change
+        setTradePosts(list, colourOf) {
+            const key = list.map((p) => `${p.id}${p.owner}${p.n}${p.open ? "" : "-"}${colourOf(p.owner)}`).join();
+            if (key === tradePostsKey) return;
+            tradePostsKey = key;
+            tradePostLayer.replaceChildren(...list.map((p) => {
+                const g = el("g", { class: `lc-tradepost${p.open ? "" : " dim"}`, transform: `translate(${(p.x - 10 + 4 * (p.n ?? 0)).toFixed(1)} ${(p.y - 14).toFixed(1)})` });
+                const flag = el("path", { class: "lc-tradepost-flag", d: "M0 0 L0 9 M0 0 L6 2 L0 4" });
+                flag.style.fill = colourOf(p.owner);
+                g.append(flag);
                 return g;
             }));
         },

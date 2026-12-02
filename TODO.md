@@ -9,6 +9,10 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
+- [ ] #91 Check how subjects count in the score (victory.js, standings): land and people count a vassal's whole and a protectorate's
+  land half for the overlord (as victory does), but wealth, research, army and navy only a country's own — so a realm of vassals may
+  score less than one of provinces; decide, test, and say so in RULES.md (The score) — rules, S
+
 
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
@@ -23,7 +27,7 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #64 Settlement sites for colonizers: empty places on the world maps' coasts (Havana, Goa, Batavia, the Cape, Manila…) that a
   country may found as new settlements — the command, a price, settlers from a port — rules, maps, M. The critic: Brazil's sugar
   coast, New England, New France and Russia's Siberia were new towns, not old ones taken — "found a settlement on unheld land next to
-  your own, at a high price"; options given: A (towns on empty coasts) or B (trading posts in others' ports)
+  your own, at a high price". Trading posts (B) are done (RULES.md §10, Trading posts); left: A, new towns on empty coasts
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
@@ -43,8 +47,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
 - [ ] #82 The Ming's sea ban lifted by an event: "1567: the haijin is lifted, Yuegang opens to the sea trade", with a notice, ending
   the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
-- [ ] #83 A spice port given up in a peace: a holder long blockaded may cede the port by sea, beyond the reach a peace's land now
-  needs (RULES.md §10: marching or a voyage) — with #64's trading posts — rules, AI, M
 - [ ] #86 The Great Dying's gaps (critic): the Caribbean to Mexico is 2 years (historically 1492 → 1520), North America's 7 (de Soto 1539,
   New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
 - [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —

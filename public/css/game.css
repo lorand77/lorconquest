@@ -656,4 +656,6 @@ body.legal { max-width: 760px; margin: 2em auto; padding: 0 1em; }
 .map .lc-rich.spice circle { fill: #c8552c; stroke: #5e1f0a; }
 .map .lc-rich .lc-rich-inner { fill: none; stroke-width: 0.6px; }
 .map .lc-rich.dim { opacity: 0.4; }
+.map .lc-tradepost-flag { stroke: #222; stroke-width: 0.8px; pointer-events: none; }
+.map .lc-tradepost.dim { opacity: 0.4; }
 .riches { color: #b8860b; }
