@@ -945,12 +945,13 @@ peace is signed, unless the terms move them. Signing peace starts a **truce**.
 Only where a scenario says **trading posts may be founded** (World 1440). A **trading post** is one country's post in a **port**
 of another's — the Portuguese feitoria at Goa, Malacca or Macau — **never in the port of a country you border** by land or strait (a
 neighbour's port is taken, not traded in). Up to **3** nations' posts in a port, as at Surat or Canton; one of each; at most **5** a
-country.
+country, and of them at most **2 at spice ports** (§6), room left for others.
 
 - **Getting one.** By **treaty**: you propose a post in one of its ports to the holder, offering a sum of money, paid when it is
   granted. A person is asked (6 months; no answer is a no); a computer grants it if the money is at least its **price** — **two
   years of what the port yields** (its people's tax at 2, and its spice money: §6), at least 10,000 a year, × (1 − its opinion of you
-  ÷ 100), kept between half and twice that; **a quarter more for each post you have** already, anywhere, and **half again if your
+  ÷ 100), kept between half and twice that; **half for your first post** (a newcomer's price), and **a quarter more for each post you
+  have** already, anywhere, and **half again if your
   navy is twice its own** — the holders play the newcomers off — unless it thinks worse of you than −50 or you are its rival. The same
   proposal to the same country once in 5 years.
 - **Outbidding.** A port with 3 posts takes a fourth only by **outbidding**: half again the price, and half again what the post that

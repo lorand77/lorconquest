@@ -265,7 +265,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     const post = postWanted(game, code);
     if (post && !foes.includes(post.holder) && mayAsk(post.holder, "post")) {
         const money = postPrice(game, post.holder, code, post.id);
-        if (money <= 0.5 * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
+        // (a country its scenario names first to the Indies saves for it: nine tenths of its treasury)
+        if (money <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
     }
 
     // war: choose a target, prepare for 40 days, declare if it is still a good idea

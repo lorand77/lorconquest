@@ -421,7 +421,7 @@ function postSection(ctx, t, atWar, human) {
     money.addEventListener("input", () => { draft.money = Math.max(0, Number(money.value) || 0); });
     return section(ctx, "Trading posts", ...standing,
         row(ctx, at, money, mk("button", { onclick: act(ctx, () => ({ type: "proposePost", with: t, settlement: Number(at.value), money: Math.max(0, Number(money.value) || 0) })) }, "Ask for a trading post"), hint),
-        mk("p", { class: "hint" }, `A post pays you 10,000 a year and a quarter of the port's spice money (up to ${POSTS_A_PORT} nations a port, half the spice at most between them), lets your fleets put in and your armies sail from and land at it, and makes you contacts. A war between you closes it. The price rises a quarter for each post you have, half again if your navy is twice theirs; in a full port, outbidding costs half again, and half again what the post closed had paid.`));
+        mk("p", { class: "hint" }, `A post pays you 10,000 a year and a quarter of the port's spice money (up to ${POSTS_A_PORT} nations a port, half the spice at most between them), lets your fleets put in and your armies sail from and land at it, and makes you contacts. A war between you closes it. Your first post costs half; the price rises a quarter for each post you have, half again if your navy is twice theirs; at most 2 of your posts at spice ports; in a full port, outbidding costs half again, and half again what the post closed had paid.`));
 }
 
 // a peace with terms: what to take and give, money, a subject — and what the other side makes of it

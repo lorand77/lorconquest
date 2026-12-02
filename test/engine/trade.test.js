@@ -22,8 +22,9 @@ const post = (owner, paid = 0, since = 0) => ({ owner, since, paid });
 test("a post bought from a computer holder: for its price, not less", () => {
     const game = posts(), st = game.state;
     const price = postPrice(game, "BBB", "DDD", 4);
-    // two years of Four's yield — 20,000 people's tax at 2 and its 80,000 of spice — between half and twice that by opinion
-    assert.ok(price >= 0.5 * 2 * 120000 && price <= 2 * 2 * 120000, String(price));
+    // two years of Four's yield — 20,000 people's tax at 2 and its 80,000 of spice — between half and twice that by opinion, and half
+    // again for a first post
+    assert.ok(price >= 0.5 * 0.5 * 2 * 120000 && price <= 0.5 * 2 * 2 * 120000, String(price));
     const low = order(game, { type: "proposePost", country: "DDD", with: "BBB", settlement: 4, money: Math.floor(price / 2) });
     assert.equal(low.find((e) => e.type === "answer").accepted, false);
     assert.deepEqual(postsAt(st, 4), []);
@@ -52,9 +53,9 @@ test("where a post may be: a port of a country one does not border, one a nation
 test("the holder plays the buyers off: a quarter more for each post they have, half again for a navy it fears", () => {
     const game = posts(), st = game.state, base = postPrice(game, "BBB", "DDD", 4);
     st.tradePosts = { 1: [post("DDD")] };
-    assert.equal(postPrice(game, "BBB", "DDD", 4), Math.round(base * 1.25 / 1000) * 1000);
+    assert.ok(Math.abs(postPrice(game, "BBB", "DDD", 4) - base / 0.5 * 1.25) <= 1000);              // no newcomer now, and one post
     giveFleet(game, "DDD", { carracks: 10 }, null, "south");
-    assert.equal(postPrice(game, "BBB", "DDD", 4), Math.round(base * 1.25 * 1.5 / 1000) * 1000);
+    assert.ok(Math.abs(postPrice(game, "BBB", "DDD", 4) - base / 0.5 * 1.25 * 1.5) <= 1000);
 });
 
 test("several nations a port: the spice shared out, a quarter each, half at most together", () => {
@@ -122,4 +123,12 @@ test("in a peace: a post in the loser's port wherever it lies, or the loser's ow
     g.state.settlements[4].owner = "DDD";
     for (let d = 0; d < 40; d++) g.advance();
     assert.deepEqual(postsAt(g.state, 4), []);
+});
+
+test("at most two posts a country at spice ports", () => {
+    const game = posts(), st = game.state;
+    for (const id of [1, 4]) st.settlements[id] && (game.map.spice.set(id, { money: 50000, kind: "pepper" }));
+    game.map.spice.set(6, { money: 50000, kind: "pepper" });
+    st.tradePosts = { 1: [post("DDD")], 6: [post("DDD")] };
+    assert.match(refused(game, { type: "proposePost", country: "DDD", with: "BBB", settlement: 4, money: 1e6 }), /2 trading posts at spice ports/);
 });

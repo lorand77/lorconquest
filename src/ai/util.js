@@ -396,6 +396,7 @@ export function postWanted(game, code) {
     if (!postsAllowed(game)) return null;
     const st = game.state, map = game.map, zoneOf = (id) => map.nodes.get(String(id)).zone;
     // (a full port too, to be outbid: diplomacy.js pays what it takes, if it can)
+    // (none past its 2 at spice ports — trade.js, SPICE_POSTS_MAX: then it wants no more)
     const target = spicePortsFor(game, code).find((p) => !postError(game, code, p.id, { full: false }));
     if (!target) return null;
     const home = new Set([...settlementsOf(st, code).filter((s) => map.nodes.get(String(s.id)).port).map((s) => zoneOf(s.id)), ...postsOf(st, code).map(zoneOf)]);
@@ -407,7 +408,8 @@ export function postWanted(game, code) {
     const way = [];
     for (let z = to; z !== null; z = back.get(z)) way.unshift(z);
     if (way.length <= 3) return { id: target.id, holder: target.holder };
-    const free = (z) => (map.zones.get(z)?.ports ?? []).map((id) => st.settlements[id]).filter((s) => s && !postError(game, code, s.id))
+    // (never in a port of a country that sails for the Indies itself: Europe's Atlantic powers are rivals on the way, not stepping stones)
+    const free = (z) => (map.zones.get(z)?.ports ?? []).map((id) => st.settlements[id]).filter((s) => s && !map.indies.has(s.owner) && !postError(game, code, s.id))
         .sort((a, b) => b.pop - a.pop || a.id - b.id);
     for (const z of [way[2], way[1]]) { const s = free(z)[0]; if (s) return { id: s.id, holder: s.owner }; }
     return null;

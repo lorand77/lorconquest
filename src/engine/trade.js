@@ -1,7 +1,8 @@
 // Trading posts (RULES.md §10, Trading posts), where a scenario's Trade says they may be founded (World 1440): a country's post in
 // another's port — the Portuguese feitoria at Goa, Malacca or Macau, the factories of the Dutch and the English: trade overseas, never
 // in the port of a country one borders by land or strait. Up to 3 nations' posts in a port, as at Surat or Canton; at most 5 a country.
-// Got by treaty, the port's holder paid its price — which it raises for a buyer with posts already, or a navy it fears — or in a peace;
+// Got by treaty, the port's holder paid its price — half for a buyer's first post, more for one with posts already, or a navy it
+// fears — or in a peace; at most 2 a country at spice ports;
 // a full port's holder may be paid to close the post that paid least for a newcomer's (outbidding), and a peace may hand a loser's post
 // to the winner (the Dutch at Malacca). While its owner and the port's holder are not at war a post pays its owner a sum a year and a
 // share of the port's spice money — a quarter, the posts there together at most half — is a port of its own for its fleets and its
@@ -13,6 +14,8 @@ import { opinion, areRivals } from "./opinion.js";
 import { fleetPower } from "./naval.js";
 
 export const POST_MONEY = 10000, POST_SPICE_SHARE = 0.25, POST_SPICE_MOST = 0.5, POST_MAX = 5, POSTS_A_PORT = 3, POST_PRICE_YEARS = 2;
+// at most this many of a country's posts at spice ports, room left for others; a country's first post at half the price
+export const SPICE_POSTS_MAX = 2, NEWCOMER = 0.5;
 // what outbidding must offer: half again the price, and half again what the post it would close paid
 export const OUTBID = 1.5;
 
@@ -55,9 +58,13 @@ export function postError(game, from, id, { full = true } = {}) {
     // trade overseas, not between neighbours: a neighbour's port is taken, not traded in
     if (borders(game, from, s.owner)) return `you border ${s.owner} by land or strait: a trading post is founded only in the port of a country you do not border`;
     if (postsOf(st, from).length >= POST_MAX) return `you have ${POST_MAX} trading posts, the most a country may`;
+    if (game.map.spice.has(Number(id)) && spicePostsOf(game, from) >= SPICE_POSTS_MAX) return `you have ${SPICE_POSTS_MAX} trading posts at spice ports, the most a country may`;
     if (full && postsAt(st, id).length >= POSTS_A_PORT) return `${id} has ${POSTS_A_PORT} nations' trading posts, the most a port has: outbid one`;
     return null;
 }
+// how many of `code`'s posts are at spice ports
+export const spicePostsOf = (game, code) => postsOf(game.state, code).filter((id) => game.map.spice.has(id)).length;
+
 // the post a newcomer outbidding would close in a full port: the one that paid least, then the youngest
 export const postToClose = (state, id) => [...postsAt(state, id)].sort((a, b) => a.paid - b.paid || b.since - a.since || (a.owner < b.owner ? -1 : 1))[0] ?? null;
 
@@ -69,7 +76,8 @@ export function postPrice(game, holder, from, id) {
     const st = game.state, s = st.settlements[id], yields = Math.max(10000, s.pop * 2 + (game.map.spice.get(Number(id))?.money ?? 0));
     const op = opinion(game, holder, from), factor = Math.min(2, Math.max(0.5, 1 - op / 100));
     const navy = (c) => Object.values(st.fleets).filter((f) => f.owner === c).reduce((n, f) => n + fleetPower(f), 0);
-    const fear = navy(from) >= 2 * Math.max(1, navy(holder)) ? 1.5 : 1, already = 1 + 0.25 * postsOf(st, from).length;
+    // (a country with no post yet is a newcomer, and pays half: the first factories were won cheap)
+    const mine = postsOf(st, from).length, fear = navy(from) >= 2 * Math.max(1, navy(holder)) ? 1.5 : 1, already = mine ? 1 + 0.25 * mine : NEWCOMER;
     const price = Math.round(POST_PRICE_YEARS * yields * factor * fear * already / 1000) * 1000;
     if (postsAt(st, id).length < POSTS_A_PORT) return price;
     const out = postToClose(st, id);
