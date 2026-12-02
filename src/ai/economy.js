@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, lawAllowed, marketsNeeded, techFrom,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, lawAllowed, marketsNeeded, techFrom, gunClosed,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -67,7 +67,7 @@ function nextTech(game, code) {
     // a people of iron without horses, cannons or ships: each as it meets one who has it, before its guns
     const lesson = lacked.length ? learnableArms(game, code)[0] : undefined;
     if (lesson) return lesson;
-    const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(techFrom(game, t) && game.state.day < dayOf(techFrom(game, t)));
+    const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(techFrom(game, t) && game.state.day < dayOf(techFrom(game, t))) && !gunClosed(game, code, t);
     // a country with ports on the open ocean (RULES.md §8), one that sails for the Indies, crosses it from 1492 only with carracks: from
     // 1460 it researches them first
     if (game.state.day >= CARRACKS_FROM && open("carracks") && sailsForIndies(game, code) && oceanPorts(game, code).length) return "carracks";

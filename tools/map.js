@@ -501,6 +501,14 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (REVENUE.has(code)) err(`Revenue line ${r._line}: ${code} is listed twice`);
         REVENUE.set(code, share);
     }
+    // "### Gunpowder" (Countries, Why) under Research: the countries that may research arquebuses and muskets on their own; every other
+    // learns each once a contact of its has it (RULES.md §4; research.js, gunClosed)
+    for (const r of sub("Gunpowder")) {
+        const codes = codesIn(r.Countries ?? "");
+        if (!codes.length) { err(`Gunpowder line ${r._line}: no country`); continue; }
+        (RESEARCH.gunpowder ??= { home: [], techs: ["arquebuses", "muskets"] }).home.push(...codes);
+    }
+    if (RESEARCH.gunpowder) RESEARCH.gunpowder.home = [...new Set(RESEARCH.gunpowder.home)].sort();
     // "### Not before" (Technology, From, Why) under Research: the year from which a technology may be researched (RULES.md §4)
     for (const r of sub("Not before")) {
         const tech = /\b([a-zA-Z]+)\b/.exec(r.Technology ?? "")?.[1], from = Number(r.From);

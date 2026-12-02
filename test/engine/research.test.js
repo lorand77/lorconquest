@@ -6,7 +6,7 @@ import { Game, economyOf, techCost } from "../../src/engine/index.js";
 import { contactsOf, researchMonth, rivalBonus, rivalsOf, spreadShare, techsOf } from "../../src/engine/research.js";
 import { dayOf } from "../../src/engine/calendar.js";
 import { viewFor } from "../../src/game/view.js";
-import { tinyScenario } from "../helpers/tiny.js";
+import { giveFleet, tinyScenario } from "../helpers/tiny.js";
 
 const withResearch = () => { const sc = tinyScenario(); sc.research = { rivals: true, spread: true }; return sc; };
 
@@ -93,4 +93,30 @@ test("libraries by the share of the land, and the years a technology waits for",
     assert.equal(techsOf(game).arquebuses.from, 1470);
     assert.equal(techsOf(game).fortifications.from, 1520);
     assert.equal(techsOf(Game.create(tinyScenario())).arquebuses.from, undefined);
+});
+
+test("gunpowder: where it was made it is researched freely; elsewhere once a contact has it", () => {
+    const sc = withResearch();
+    sc.research.gunpowder = { home: ["BBB"], techs: ["arquebuses", "muskets"] };
+    const game = Game.create(sc), st = game.state;
+    for (const c of ["AAA", "BBB", "EEE"]) st.countries[c].techs.push("handCannons");
+    assert.equal(game.command({ type: "research", country: "BBB", tech: "arquebuses" }).ok, true);
+    // EEE, far from BBB: closed until one of its contacts has arquebuses
+    assert.match(game.command({ type: "research", country: "EEE", tech: "arquebuses" }).error, /learnt from those who have it/);
+    assert.equal(techsOf(game, "EEE").arquebuses.closed, true);
+    st.countries.BBB.techs.push("arquebuses");
+    researchMonth(game);
+    assert.match(game.command({ type: "research", country: "EEE", tech: "arquebuses" }).error, /learnt from those who have it/);
+    // at war with BBB: an enemy is a contact
+    st.wars.push("BBB|EEE");
+    researchMonth(game);
+    assert.equal(game.command({ type: "research", country: "EEE", tech: "arquebuses" }).ok, true);
+    // and so are the ships of another in its seas
+    st.wars.length = 0;
+    const g2 = Game.create(sc);
+    g2.state.countries.BBB.techs.push("handCannons", "arquebuses");
+    g2.state.countries.AAA.techs.push("handCannons");
+    giveFleet(g2, "BBB", { cogs: 10 }, null, "north");                              // AAA's port One is in the north
+    researchMonth(g2);
+    assert.equal(g2.state.countries.AAA.known.arquebuses >= 1, true);
 });

@@ -690,7 +690,8 @@ would break that.
   their share in battle, what they may learn and from whom — steel only from the Old World — swords and pikes with steel, no research
   banked while there is nothing to learn, no mercenaries or bankers, their rebels' stone; and the Great Dying, the epidemics region by region from an outsider's first reaching their towns or a
   neighbouring region's some years before, a
-  date in the state only once begun), `research` (rivals and the spread of ideas, where a scenario has them: each country's `rivals` and
+  date in the state only once begun), `research` (rivals, the spread of ideas and where gunpowder was made, where a scenario has them —
+  a gun not made at home closed until a contact has it, `gunClosed`, from the month's `known`: each country's `rivals` and
   `known` worked out on the first of the month before its research, kept on the country and private to it as its techs are — optional
   keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
   yield on the tax in `economy`, its unrest in `events`' yearly roll, no Feudal levy in `setLaw`), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by

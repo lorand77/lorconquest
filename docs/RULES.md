@@ -364,7 +364,8 @@ known along the roads and coasts travels:
   at war with, whose military power (§5) is **between half and twice your own**; never your own subject or your overlord. A giant
   among small neighbours has none.
 - **Ideas spread.** A technology costs **10% less** for each of your **contacts** that already has it, **down to half** its cost. Your
-  contacts are your neighbours, by land route or strait, and every country with a port on a sea zone where you have a port. The arms
+  contacts are your neighbours, by land route or strait, every country with a port on a sea zone where you have a port or a fleet
+  there (at sea or in a port of it), and every country you are at war with. The arms
   a people without them learns (§5, *Arms*) are not cheapened: they are learnt from those who have them already.
 
 Both are worked out on the **first of every month**, before that month's research: the rivals and the discount stand for the month.
@@ -375,6 +376,9 @@ A scenario's *Research* may also say:
 - **Libraries count by the share of your land** that has one: **+50% × your settlements with a Library ÷ all your settlements**, in
   place of +5% each up to 10 — a Library in every settlement gives the whole +50%, and any number may be built. Universities count as
   above.
+- **Gunpowder**: the countries where the handgun was made (World 1440: Europe and the Ottomans) may research **arquebuses** and
+  **muskets** on their own; every other country may only once a **contact** of its (above) has the one it would research — counted
+  on the first of the month with the rest. A gun already being researched goes on.
 - **Not before**: a technology may be researched only from the year its table gives, as the Trace italienne only from 1520 (World
   1440: arquebuses from 1470, muskets from 1520).
 

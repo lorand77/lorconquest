@@ -7,7 +7,11 @@
 //
 // The same Research may say two more things (World 1440): that libraries count by the share of a country's land that has one — a
 // library in every settlement +50%, so learning is a matter of how thick it lies, not of how much land there is to put it in — and the
-// years before which a technology may not be researched, beside the trace italienne's own (costs.js, TECHS: from).
+// years before which a technology may not be researched, beside the trace italienne's own (costs.js, TECHS: from). And where gunpowder's
+// handguns were made (World 1440: Europe and the Ottomans): every other country may research arquebuses and muskets only once one of its
+// contacts has them — they travelled by war, trade and neighbours, to Persia after Chaldiran, India with Babur, Ming and Japan from the
+// Portuguese. A country's contacts: its neighbours by land or strait, the countries with ports on its seas or ships sailing them, and
+// its enemies in war.
 import { militaryPowerOf } from "./opinion.js";
 import { TECHS } from "./costs.js";
 import { isRebel, settlementsOf } from "./state.js";
@@ -23,7 +27,9 @@ export const librariesByShare = (game) => Boolean(game.map.scenario.research?.li
 // the year from which `tech` may be researched, or null: the scenario's, else the tech's own
 export const techFrom = (game, tech) => game.map.scenario.research?.from?.[tech] ?? TECHS[tech]?.from ?? null;
 // the tech tree with this game's years in it, for the screen's lists and the computer's choice
-export const techsOf = (game) => Object.fromEntries(Object.entries(TECHS).map(([k, t]) => [k, { ...t, ...(techFrom(game, k) ? { from: techFrom(game, k) } : {}) }]));
+// — for `code`, a gun it may not yet learn for want of a contact who has it marked closed (gunClosed)
+export const techsOf = (game, code = null) => Object.fromEntries(Object.entries(TECHS).map(([k, t]) => [k, { ...t, ...(techFrom(game, k) ? { from: techFrom(game, k) } : {}),
+    ...(code && gunClosed(game, code, k) ? { closed: true } : {}) }]));
 
 const inGame = (st, c) => st.countries[c] && !isRebel(st, c) && st.countries[c].out == null;
 
@@ -58,7 +64,20 @@ export function contactsOf(game, code) {
         const n = game.map.nodes.get(String(s.id));
         if (n.port && zones.has(n.zone)) out.add(s.owner);
     }
+    // the ships of others in its seas — at sea or in a port there (the Portuguese at Canton and Tanegashima) — and its enemies in war
+    if (zones.size) for (const f of Object.values(st.fleets)) if (f.owner !== code && zones.has(f.zone)) out.add(f.owner);
+    for (const k of st.wars) { const [a, b] = k.split("|"); if (a === code) out.add(b); else if (b === code) out.add(a); }
+    out.delete(code);
     return [...out].filter((o) => inGame(st, o)).sort();
+}
+
+// where the scenario says gunpowder's handguns were made: { home: [codes], techs: [the techs] }, or null
+export const gunpowder = (game) => game.map.scenario.research?.gunpowder ?? null;
+// why `code` may not research `tech` for want of a contact who has it (as of the month's count, `known`), or null
+export function gunClosed(game, code, tech) {
+    const g = gunpowder(game), c = game.state.countries[code];
+    if (!g || !g.techs.includes(tech) || g.home.includes(code) || c?.known?.[tech]) return null;
+    return `${TECHS[tech] ? tech : "it"} must be learnt from those who have it: none of your neighbours, trading partners or enemies has it yet`;
 }
 
 // the month's rivals and spread, for every country in the game
@@ -73,7 +92,7 @@ function researchMonthNow(game) {
         const c = st.countries[code];
         if (!inGame(st, code)) continue;
         if (rules.rivals) c.rivals = rivalsOf(game, code);
-        if (rules.spread) {
+        if (rules.spread || rules.gunpowder) {
             const contacts = contactsOf(game, code), known = {};
             for (const t of Object.keys(TECHS)) {
                 if (c.techs.includes(t)) continue;

@@ -76,7 +76,7 @@ export function countryTab(ctx) {
             ? (e.libraryShare ? ` (libraries in ${Math.round(e.libraryShare * 100)}% of your settlements: +${Math.round(e.libraryShare * 50)}%)` : "")
             : e.libraries ? ` (${e.libraries} libraries: +${e.libraries * 5}%)` : ""}`),
         // with every tech done the slider only costs money: under 50% it adds to it instead (RULES.md §4)
-        !c.target && c.slider > 0 && !cheapestOpenTech(techsOf(game), c.techs, (t) => techCost(game, t, me), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
+        !c.target && c.slider > 0 && !cheapestOpenTech(techsOf(game, me), c.techs, (t) => techCost(game, t, me), dateOf(state.day).year) ? make("p", { class: "bad" }, "Nothing is left to research: at 0% the slider adds to your money instead.") : ""));
 
     // the law: caps and the income it costs
     // the harshest two cost growth and peace at home too (RULES.md §9)
@@ -340,7 +340,7 @@ export function researchTab(ctx) {
     const lacked = lackedArms(state, me), learnable = lacked.length ? learnableArms(game, me) : [], stoneAge = lacked.includes("steel");
     // nothing being researched: say so, and offer the cheapest tech open now at one click (R only piles up meanwhile)
     if (!c.target) {
-        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(techsOf(game), c.techs, (id) => techCost(game, id, me), dateOf(state.day).year), open = next && [next];
+        const next = stoneAge ? learnable[0] : learnable[0] ?? cheapestOpenTech(techsOf(game, me), c.techs, (id) => techCost(game, id, me), dateOf(state.day).year), open = next && [next];
         out.unshift(open
             ? make("div", { class: "notice" },
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
@@ -362,13 +362,15 @@ export function researchTab(ctx) {
         out.push(section(ctx, "Arms to learn", make("p", { class: "hint" }, stoneAge ? `Until it has steel your army fights at ${Math.round(c.arms * 100)}%. The technologies below wait until every arm is learnt.` : "Each learnt from a neighbour by land that has it, beside your research."), ...arms));
     }
     // (with this map's years: research.js, techsOf)
-    const rows = Object.entries(techsOf(game)).map(([id, t]) => {
+    const rows = Object.entries(techsOf(game, me)).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
-        const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge, target = c.target === id;
+        const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge && !t.closed, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
         return make("div", { class: `tech${have ? " done" : ""}${target ? " target" : ""}` },
             make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R${c.known?.[id] ? ` (−${Math.round((1 - spreadShare(c, id)) * 100)}%: ${c.known[id]} near know it)` : ""} · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),
             ...(target ? [bar] : []),
+            // a gun this land did not make, learnt only once a neighbour, trading partner or enemy has it (research.js, gunClosed)
+            ...(!have && t.closed && !target ? [make("span", { class: "hint" }, "learnt from those who have it: none of your neighbours, trading partners or enemies has it yet")] : []),
             ...(open && !target ? [make("button", { onclick: act(ctx, () => ({ type: "research", tech: id })) }, "Research")] : []),
             ...(target ? [make("span", { class: "hint" }, "being researched")] : []));
     });

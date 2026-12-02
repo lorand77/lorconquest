@@ -45,9 +45,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
 - [ ] #83 A spice port given up in a peace: a holder long blockaded may cede the port by sea, beyond the reach a peace's land now
   needs (RULES.md §10: marching or a voyage) — with #64's trading posts — rules, AI, M
-- [ ] #85 Gunpowder by region, not one date worldwide (critic): arquebuses and muskets learnt from those who have them outside Europe and
-  the Ottoman lands — Persia after 1514, India with Babur (1526), Ming from the Portuguese (1520s–40s), Japan at Tanegashima (1543) — by
-  the Arms' "learn it from a neighbour" rule or regional Not before dates — rules, maps, M
 - [ ] #86 The Great Dying's gaps (critic): the Caribbean to Mexico is 2 years (historically 1492 → 1520), North America's 7 (de Soto 1539,
   New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
 - [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —

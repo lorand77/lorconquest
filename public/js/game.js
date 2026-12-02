@@ -578,7 +578,7 @@ function renderScores() {
 // nothing being researched: a banner at the top offering the cheapest tech open now, until one is chosen or put off
 function renderAsk() {
     const c = me ? country(me) : null;
-    const tech = c?.techs && !c.target && !askLater && !state.winner ? cheapestOpenTech(techsOf(game), c.techs, (id) => techCost(game, id, me), dateOf(state.day).year) : null;
+    const tech = c?.techs && !c.target && !askLater && !state.winner ? cheapestOpenTech(techsOf(game, me), c.techs, (id) => techCost(game, id, me), dateOf(state.day).year) : null;
     const key = tech ? `${tech}|${Math.floor(c.r / 1000)}` : "";
     if (key === asked) return;
     asked = key;

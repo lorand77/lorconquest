@@ -1258,6 +1258,21 @@ a peer, as Ming is in 1440, does not — and what is known along the coasts and 
 small realm thick with learning, Venice or Florence, reads as much as a great one with a library here and there. Universities count
 as on every map.
 
+### Gunpowder
+
+Where the handgun was made, and from where it spread: these may research **arquebuses** and **muskets** on their own; every other
+country only once a contact of its has them — a neighbour by land or strait, a country with ports on its seas or ships sailing them,
+or an enemy in war ([the rules](#rules-4)). Persia had them from the Ottomans after Chaldiran (1514), India with Babur (1526), Ming
+from the Portuguese in the 1520s–40s, Japan from a Portuguese ship at Tanegashima (1543).
+
+| Countries | Why |
+|---|---|
+| NOR, SWE, DEN, LIV, TEU, ENG, SCO, FRA, ANJ, BUR, BRI, SAV | The arquebus of the Burgundian and Italian wars, Europe's north and west. |
+| CAS, ARA, POR, GRA, MIL, VEN, GEN, FLO, PAP, NAP | Iberia and Italy: the arquebusiers of the Italian Wars, the Spanish musket. |
+| LUB, BRA, SAX, COL, TRI, MAI, PAL, BMU, BOH, AUS, STY, SWI | The Empire: the Hussites' handguns, the Landsknechts. |
+| POL, LIT, HUN, WAL, MOL, MOS, NOV | Central and eastern Europe: the Black Army of Hungary, Muscovy's pishchal'niki. |
+| OTT, BYZ | The Ottomans: the Janissaries' tüfek from the late 1400s. |
+
 ### Not before
 
 Gunpowder's arms came in their own time, whatever a court spent: these may be researched only from the year given.

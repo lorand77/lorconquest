@@ -21,7 +21,7 @@ import { proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
-import { librariesByShare, techFrom } from "./research.js";
+import { gunClosed, librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
 const near = (x, step) => Math.abs(x / step - Math.round(x / step)) < 1e-9;
@@ -82,6 +82,8 @@ export const countryCommands = {
         if (lacked.includes("steel")) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
         if (unlocked(c, tech)) return refuse(`${tech} is already unlocked`);
         if (!unlocked(c, TECHS[tech].needs)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
+        const closed = gunClosed(game, c.code, tech);
+        if (closed) return refuse(closed);
         const from = techFrom(game, tech);
         if (from && game.state.day < dayOf(from)) return refuse(`${tech} may be researched from ${from}`);
         c.target = tech;
