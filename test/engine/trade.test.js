@@ -15,6 +15,8 @@ function posts(humans = []) {
     sc.settlements.find((s) => s.id === 4).spice = 80000;
     const game = Game.create(sc, { humans });
     for (const c of Object.values(game.state.countries)) c.treasury = 5000000;
+    // the buyers' ships at sea in the south, Four's zone: a post is founded with ships there
+    for (const c of ["DDD", "EEE"]) giveFleet(game, c, { cogs: 10 }, null, "south");
     return game;
 }
 const post = (owner, paid = 0, since = 0) => ({ owner, since, paid });
@@ -51,10 +53,12 @@ test("where a post may be: a port of a country one does not border, one a nation
 });
 
 test("the holder plays the buyers off: a quarter more for each post they have, half again for a navy it fears", () => {
-    const game = posts(), st = game.state, base = postPrice(game, "BBB", "DDD", 4);
+    const game = posts(), st = game.state;
+    for (const [id, f] of Object.entries(st.fleets)) if (f.owner === "DDD") delete st.fleets[id];     // no navy to fear, at first
+    const base = postPrice(game, "BBB", "DDD", 4);
     st.tradePosts = { 1: [post("DDD")] };
     assert.ok(Math.abs(postPrice(game, "BBB", "DDD", 4) - base / 0.5 * 1.25) <= 1000);              // no newcomer now, and one post
-    giveFleet(game, "DDD", { carracks: 10 }, null, "south");
+    giveFleet(game, "DDD", { carracks: 20 }, null, "south");
     assert.ok(Math.abs(postPrice(game, "BBB", "DDD", 4) - base / 0.5 * 1.25 * 1.5) <= 1000);
 });
 
@@ -75,7 +79,7 @@ test("what a post gives: the port for fleets and armies — closed by war", () =
     st.tradePosts = { 4: [post("DDD")] };
     assert.equal(canEnter(game, "DDD", "4"), true);
     assert.equal(canEnter(game, "DDD", "5"), false);
-    const f = giveFleet(game, "DDD", { cogs: 10 }, null, "south");
+    const f = Object.values(st.fleets).find((x) => x.owner === "DDD");
     order(game, { type: "sail", country: "DDD", fleet: f.id, port: 4 });
     assert.equal(st.fleets[f.id].port, 4);
     game.command({ type: "declareWar", country: "DDD", target: "BBB" });
@@ -131,4 +135,14 @@ test("at most two posts a country at spice ports", () => {
     game.map.spice.set(6, { money: 50000, kind: "pepper" });
     st.tradePosts = { 1: [post("DDD")], 6: [post("DDD")] };
     assert.match(refused(game, { type: "proposePost", country: "DDD", with: "BBB", settlement: 4, money: 1e6 }), /2 trading posts at spice ports/);
+});
+
+test("a post is founded with ships there: as many in the port's zone as a strait's crossing needs", () => {
+    const game = posts(), st = game.state;
+    for (const f of Object.values(st.fleets)) if (f.owner === "DDD") f.ships.cogs = 9;
+    assert.match(refused(game, { type: "proposePost", country: "DDD", with: "BBB", settlement: 4, money: 1e6 }), /with ships there: 10 of yours in .*you have 9/);
+    game.command({ type: "declareWar", country: "DDD", target: "BBB" });
+    assert.match(validateTerms(game, "DDD", "BBB", { posts: [4] }), /with ships there/);
+    for (const f of Object.values(st.fleets)) if (f.owner === "DDD") f.ships.cogs = 10;
+    assert.equal(validateTerms(game, "DDD", "BBB", { posts: [4] }), null);
 });

@@ -29,7 +29,7 @@ import { banError, candidatesOf, electorsOf, promiseError, proposeReform, reform
 import { ALLIANCE_YEARS, agreementAnswer, isAlliance, peaceAnswer } from "./opinion.js";
 import { hasAgreement, isVassal, overlordOf, wouldCycle } from "./relations.js";
 import { atWar, isGermanState, isRebel } from "./state.js";
-import { endPost, grantPost, postAnswer, postAt, postError } from "./trade.js";
+import { endPost, grantPost, postAnswer, postAt, postError, postShipsError } from "./trade.js";
 
 const KINDS = ["defensive", "military", "guarantee", "pact", "access"];
 const isHuman = (st, c) => st.humans.includes(c);
@@ -187,7 +187,7 @@ export const diplomacyCommands = {
         const { c, error } = other(game, cmd, holder);
         if (error) return refuse(error);
         // (a full port too: the money must outbid the post that paid least: trade.js, postPrice)
-        const why = postError(game, cmd.country, id, { full: false });
+        const why = postError(game, cmd.country, id, { full: false }) ?? postShipsError(game, cmd.country, id);
         if (why) return refuse(why);
         if (atWar(st, cmd.country, c)) return refuse(`you are at war with ${c}: a post is won in a peace`);
         const money = Math.max(0, Math.floor(Number(cmd.money) || 0));
@@ -374,7 +374,8 @@ export const diplomacyCommands = {
             if (accept && !isVassal(st, offer.from) && !agreementError(game, { country: offer.from }, offer.to, offer.agreement)) sign(game, offer.agreement, offer.from, offer.to, events, offer.years);
         } else if (offer.kind === "post") {
             // as things stand now: a post still to be had, the money still there, not at war
-            if (accept && !postError(game, offer.from, offer.settlement, { full: false }) && st.settlements[offer.settlement]?.owner === offer.to && !atWar(st, offer.from, offer.to)
+            // (and its ships still there)
+            if (accept && !postError(game, offer.from, offer.settlement, { full: false }) && !postShipsError(game, offer.from, offer.settlement) && st.settlements[offer.settlement]?.owner === offer.to && !atWar(st, offer.from, offer.to)
                 && st.countries[offer.from].treasury >= offer.money) grant(game, offer.from, offer.to, offer.settlement, offer.money, events);
         } else if (offer.kind === "peace") {
             if (accept && atWar(st, offer.from, offer.to) && !isVassal(st, offer.from) && !isVassal(st, offer.to) && !validateTerms(game, offer.from, offer.to, offer.terms)) makePeace(game, offer.from, offer.to, offer.terms, events);

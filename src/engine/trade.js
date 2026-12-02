@@ -1,6 +1,7 @@
 // Trading posts (RULES.md §10, Trading posts), where a scenario's Trade says they may be founded (World 1440): a country's post in
 // another's port — the Portuguese feitoria at Goa, Malacca or Macau, the factories of the Dutch and the English: trade overseas, never
 // in the port of a country one borders by land or strait. Up to 3 nations' posts in a port, as at Surat or Canton; at most 5 a country.
+// Founded only with ships of one's own in the port's sea zone, as many as a strait's crossing needs.
 // Got by treaty, the port's holder paid its price — half for a buyer's first post, more for one with posts already, or a navy it
 // fears — or in a peace; at most 2 a country at spice ports;
 // a full port's holder may be paid to close the post that paid least for a newcomer's (outbidding), and a peace may hand a loser's post
@@ -11,7 +12,7 @@
 // the oldest first — a key that is there only once a post has been founded.
 import { atWar, isRebel } from "./state.js";
 import { opinion, areRivals } from "./opinion.js";
-import { fleetPower } from "./naval.js";
+import { fleetPower, shipsIn } from "./naval.js";
 
 export const POST_MONEY = 10000, POST_SPICE_SHARE = 0.25, POST_SPICE_MOST = 0.5, POST_MAX = 5, POSTS_A_PORT = 3, POST_PRICE_YEARS = 2;
 // at most this many of a country's posts at spice ports, room left for others; a country's first post at half the price
@@ -62,6 +63,14 @@ export function postError(game, from, id, { full = true } = {}) {
     if (full && postsAt(st, id).length >= POSTS_A_PORT) return `${id} has ${POSTS_A_PORT} nations' trading posts, the most a port has: outbid one`;
     return null;
 }
+// why `from` may not found a post at `id` today for want of ships there, or null: as many of its own ships in the port's sea zone as a
+// strait's crossing needs (the scenario's Ships to cross: 10 on the world map), in port or at sea — the Portuguese came with a squadron
+export function postShipsError(game, from, id) {
+    const zone = game.map.nodes.get(String(id))?.zone, need = game.map.scenario.straitShips, have = zone ? shipsIn(game.state, from, zone) : 0;
+    if (have >= need) return null;
+    return `a trading post is founded with ships there: ${need} of yours in ${game.map.zones.get(zone)?.name ?? zone}, the port's sea zone — you have ${have}`;
+}
+
 // how many of `code`'s posts are at spice ports
 export const spicePostsOf = (game, code) => postsOf(game.state, code).filter((id) => game.map.spice.has(id)).length;
 

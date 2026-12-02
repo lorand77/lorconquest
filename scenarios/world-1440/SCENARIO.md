@@ -1291,7 +1291,7 @@ likelier to rise. Ming's light, fixed land tax stays light under it: the growth 
 
 **Trading posts may be founded** ([the rules](#rules-10)): a country's post in another's port — the Portuguese feitoria at Goa,
 Malacca or Macau — bought from the port's holder or won in a peace, up to 3 nations a port and 5 a country, a full port's post
-outbid, a loser's post handed over in a peace. It pays its owner 10,000 a year and a quarter of the port's spice money (half at most
+outbid, a loser's post handed over in a peace — always with 10 ships of one's own in the port's sea zone. It pays its owner 10,000 a year and a quarter of the port's spice money (half at most
 between them), is a port of its own for its fleets and its armies' voyages, and makes the two contacts.
 
 ### Where commerce took hold

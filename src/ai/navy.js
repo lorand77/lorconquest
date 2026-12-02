@@ -19,6 +19,8 @@
 //   spices     at war with the holder of a spice port (RULES.md §6, Spices) — one it sails for the Indies to take: util.js,
 //              spicePortsFor — it sends its strongest fleet there that is free and half again the holder's ships in that zone, a zone at a
 //              time, to blockade the port and take its money; once there, the port comes first among the ports it blockades;
+//   posts      where it wants a trading post (util.js, postWanted) and could pay for it, a fleet of as many ships as the post needs
+//              there (trade.js, postShipsError) sails to the port's zone, a zone at a think, and stays — diplomacy.js asks once it is there;
 //   ships      against an enemy with more ships than its own where it holds a port, it builds the best kind it has, and only
 //              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
 //              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
@@ -27,7 +29,8 @@ import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
-import { seaBanned, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
+import { postWanted, seaBanned, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
+import { postPrice } from "../engine/trade.js";
 
 // the next zone on the shortest way from `from` to `to` across the sea zones its ships may enter (never the open ocean while it is closed
 // to them: engine naval.js, mayEnter), or null (first by id among equals)
@@ -228,6 +231,25 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         // (each think the fleet on its way is the strongest free one again, a zone nearer: it sails on until it is there)
         if (!there && free.length) {
             const f = free[0], next = hop(zones, f.zone, zone, (z) => mayEnter(game, code, z, f));
+            if (next) {
+                if (f.port && putOut(f)) cmd("sail", { fleet: f.id, zone: f.zone });
+                if (!f.port) cmd("sail", { fleet: f.id, zone: next });
+                voyaging.add(f.id);
+                keep.add(f.id);
+            }
+        }
+    }
+
+    // a trading post: the ships it needs in the port's zone (trade.js, postShipsError), the strongest free fleet big enough sent there
+    const want = postWanted(game, code);
+    if (want && postPrice(game, want.holder, code, want.id) <= c.treasury) {
+        const zone = game.map.nodes.get(String(want.id)).zone, need = game.map.scenario.straitShips;
+        const there = mine.filter((f) => f.zone === zone && !f.moving);
+        if (there.reduce((n, f) => n + shipCount(f), 0) >= need) for (const f of there) keep.add(f.id);
+        else {
+            const f = mine.filter((x) => !keep.has(x.id) && !voyaging.has(x.id) && !x.moving && !x.order && x.zone !== zone && shipCount(x) >= need)
+                .sort((a, b) => fleetPower(b) - fleetPower(a) || a.id - b.id)[0];
+            const next = f && hop(zones, f.zone, zone, (z) => mayEnter(game, code, z, f));
             if (next) {
                 if (f.port && putOut(f)) cmd("sail", { fleet: f.id, zone: f.zone });
                 if (!f.port) cmd("sail", { fleet: f.id, zone: next });

@@ -8,7 +8,7 @@
 // at the start, and the people each has taken — for the war score and the warmonger score at the peace.
 
 import { YEAR_DAYS, longDate } from "./calendar.js";
-import { POST_MAX, SPICE_POSTS_MAX, grantPost, postError, postsAllowed, postsOf, seizeError, seizePost } from "./trade.js";
+import { POST_MAX, SPICE_POSTS_MAX, grantPost, postError, postShipsError, postsAllowed, postsOf, seizeError, seizePost } from "./trade.js";
 import { money } from "./command-util.js";
 import { BUILDING_PRICE } from "./costs.js";
 import { popOf } from "./economy.js";
@@ -390,11 +390,11 @@ export function validateTerms(game, mine, other, terms) {
     for (const id of t.posts ?? []) {
         if (st.settlements[id]?.owner !== other) return `${id} is not ${other}'s`;
         if ((t.take ?? []).includes(id)) return `${id} is taken whole: no post is wanted there`;
-        const why = postError(game, mine, id);
+        const why = postError(game, mine, id) ?? postShipsError(game, mine, id);
         if (why) return why;
     }
     // and the loser's own posts in others' ports, handed to the winner (trade.js, seizePost)
-    for (const id of t.seize ?? []) { const why = seizeError(game, mine, other, id); if (why) return why; }
+    for (const id of t.seize ?? []) { const why = seizeError(game, mine, other, id) ?? postShipsError(game, mine, id); if (why) return why; }
     if (postsOf(st, mine).length + (t.posts ?? []).length + (t.seize ?? []).length > POST_MAX) return `you would have more than ${POST_MAX} trading posts`;
     const spiceNow = postsOf(st, mine).filter((id) => game.map.spice.has(id)).length, spiceNew = [...(t.posts ?? []), ...(t.seize ?? [])].filter((id) => game.map.spice.has(id)).length;
     if (spiceNew && spiceNow + spiceNew > SPICE_POSTS_MAX) return `you would have more than ${SPICE_POSTS_MAX} trading posts at spice ports`;

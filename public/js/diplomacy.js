@@ -3,7 +3,7 @@
 // them, agreements with what to expect, demands — and the Empire, a section of its own. Like panels.js it only sends commands; the numbers (opinion,
 // war score, the bar an agreement must reach, the chance of a demand) are the engine's own, worked out in the browser from
 // the state it holds. Nothing here changes the game.
-import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postToClose, postsAllowed, postsAt, postsOf, seizeError } from "/engine/index.js";
+import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError } from "/engine/index.js";
 import { formatNumber } from "./mirror.js";
 
 // a settlement by its name alone, as peace terms show it (names are unique within a scenario)
@@ -415,7 +415,8 @@ function postSection(ctx, t, atWar, human) {
     const full = (id) => postsAt(state, id).length >= POSTS_A_PORT, outbids = (id) => (full(id) ? ` — full: outbids ${state.countries[postToClose(state, id).owner]?.name ?? postToClose(state, id).owner}` : "");
     const at = mk("select", {}, ...ports.map((s) => mk("option", { value: String(s.id), selected: s.id === draft.at ? "selected" : undefined }, `${town(ctx, s.id)} (${n(s.pop)}${game.map.spice.has(s.id) ? ", spices" : ""}${postsAt(state, s.id).length ? `, ${postsAt(state, s.id).length} post${postsAt(state, s.id).length > 1 ? "s" : ""}` : ""})`)));
     const money = mk("input", { type: "number", min: 0, step: 1000, value: draft.money ?? priceOf(draft.at) });
-    const hintText = () => `${human ? "a person will answer" : `its price: ${n(priceOf(draft.at))}`}${outbids(draft.at)}`;
+    // (and whether its ships are there yet: trade.js, postShipsError)
+    const hintText = () => `${human ? "a person will answer" : `its price: ${n(priceOf(draft.at))}`}${outbids(draft.at)}${postShipsError(game, me, draft.at) ? ` — ${postShipsError(game, me, draft.at)}` : ""}`;
     const hint = mk("span", { class: "hint" }, hintText());
     at.addEventListener("change", () => { draft.at = Number(at.value); draft.money = null; money.value = String(priceOf(draft.at)); hint.textContent = hintText(); });
     money.addEventListener("input", () => { draft.money = Math.max(0, Number(money.value) || 0); });

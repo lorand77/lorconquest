@@ -945,7 +945,9 @@ peace is signed, unless the terms move them. Signing peace starts a **truce**.
 Only where a scenario says **trading posts may be founded** (World 1440). A **trading post** is one country's post in a **port**
 of another's — the Portuguese feitoria at Goa, Malacca or Macau — **never in the port of a country you border** by land or strait (a
 neighbour's port is taken, not traded in). Up to **3** nations' posts in a port, as at Surat or Canton; one of each; at most **5** a
-country, and of them at most **2 at spice ports** (§6), room left for others.
+country, and of them at most **2 at spice ports** (§6), room left for others. A post is founded only **with ships there**: as many of
+your own in the port's sea zone, in port or at sea, as a strait's crossing needs (§8: 10 × x, or the scenario's *Ships to cross* —
+10 on the world map) — when it is asked for, when a person's yes comes, and when a peace hands it over.
 
 - **Getting one.** By **treaty**: you propose a post in one of its ports to the holder, offering a sum of money, paid when it is
   granted. A person is asked (6 months; no answer is a no); a computer grants it if the money is at least its **price** — **two

@@ -15,7 +15,7 @@ import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
 import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, postWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
-import { postError, postPrice, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
+import { postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
 import { crownOrders, promiseOrders } from "./empire.js";
 import { faithOpinion } from "../engine/religion.js";
 
@@ -263,7 +263,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // richest spice port it has none at and is not at war over, else at a port on the way there that brings it within a voyage of it
     // (util.js, postWanted); paid only from what it can spare, half its treasury at most
     const post = postWanted(game, code);
-    if (post && !foes.includes(post.holder) && mayAsk(post.holder, "post")) {
+    // (once its ships are there: trade.js, postShipsError — navy.js sends them)
+    if (post && !foes.includes(post.holder) && !postShipsError(game, code, post.id) && mayAsk(post.holder, "post")) {
         const money = postPrice(game, post.holder, code, post.id);
         // (a country its scenario names first to the Indies saves for it: nine tenths of its treasury)
         if (money <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
