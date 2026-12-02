@@ -4,7 +4,7 @@
 // shows the two choices and changes them.
 import { requireUser } from "./auth.js";
 import { mountShell } from "./shell.js";
-import { loadMarch, loadNotices, marchChoice, noticeChecklist, resetNotices } from "./notices.js";
+import { loadMarch, loadNotices, loadWrap, marchChoice, noticeChecklist, resetNotices, wrapChoice } from "./notices.js";
 
 const $ = (id) => document.getElementById(id);
 mountShell(await requireUser());
@@ -28,6 +28,9 @@ const make = (tag, props = {}, ...children) => {
 };
 const drawNotices = () => $("notice-list").replaceChildren(noticeChecklist(make, loadNotices()));
 const drawMarch = () => $("march-choice").replaceChildren(marchChoice(make, loadMarch()));
+const drawWrap = () => $("wrap-choice").replaceChildren(wrapChoice(make, loadWrap()));
+drawWrap();
+window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.wrap") drawWrap(); });
 drawMarch();
 window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.march") drawMarch(); });
 $("notice-reset").addEventListener("click", () => { resetNotices(); drawNotices(); });

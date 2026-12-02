@@ -333,6 +333,10 @@ export function fitView(view, W, H, aspect, wrap = false) {
     return { x, y, w, h };
 }
 
+// which copies of a map that wraps round (mapview.js) a view needs: { left, right } — the one beyond the left edge while the view reaches
+// past it, the right likewise; neither when the wrapped view is off
+export const wrapCopies = (view, W, wrap) => ({ left: Boolean(wrap) && view.x < 0, right: Boolean(wrap) && view.x + view.w > W });
+
 // the weapons the screen offers first, the best first
 export const BEST_FIRST = ["muskets", "arquebuses", "cavalry", "handCannons", "pikes", "swords", "stone"];
 

@@ -914,7 +914,9 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
 - **A map that wraps round** (a world map: tools/map.js marks its svg `data-wrap` when its SCENARIO.md pairs zones *Across the map's
   edge*): `mapview.js` shows everything drawn three times side by side, in two groups each with its two copies — the map, which
   changes only when a land changes hands, and the layers over it (armies, fleets, sieges), which change every frame: a browser rebuilds
-  a group's copies whenever anything in it changes, and the whole world copied every frame stuttered (TODO.md #84) — the view pans on past the sides
+  a group's copies whenever anything in it changes, and the whole world copied every frame stuttered (TODO.md #84) —
+  a copy drawn only while the view reaches past the edge it lies beyond, and none at all where the player turns the wrapped view off
+  (`notices.js`, `WRAP_KEY`: kept in the browser; the map then ends at its edges, and fleets and sea lanes still cross the seam) — the view pans on past the sides
   (`mirror.js`, `fitView` with `wrap`), and a click on a copy is hit-tested on the original under a moment's shifted viewBox; a fleet
   sailing across the seam follows a lane that runs off the one edge into the next copy.
 - **War on you:** a red banner across the top of the map (`mirror.js`, `warAlert`) — "⚔ War! Austria declares war on you",

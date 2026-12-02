@@ -3,7 +3,8 @@
 // wheel or the +/- buttons to zoom, never out past the map's edges (mirror.js, fitView); a click (no drag) is reported as what it hit: an army, a place (a settlement
 // or pass marker), a land, or the sea; a right-click as onCancel (to deselect). Two fingers pinch to zoom. Pointer events, so mouse and touch take one path. Zoomed out, a settlement shows only the
 // short form in its marker; zoomed in to twice the whole map or more, its name too (the svg gets the class "zoomed").
-import { BATTLE_MS, fitView, pinchView } from "./mirror.js";
+import { BATTLE_MS, fitView, pinchView, wrapCopies } from "./mirror.js";
+import { loadWrap } from "./notices.js";
 
 const NS = "http://www.w3.org/2000/svg";
 // names show from this zoom on: the whole map's width over the width in view
@@ -93,13 +94,18 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     // map itself, which changes only when a land changes hands, and the layers drawn over it (armies, fleets, sieges…), which change
     // every frame. A browser rebuilds the copies of a group whenever anything in it changes: were the armies in the map's group, the
     // whole world would be copied twice over many times a second, and the game would stutter (TODO.md #84)
-    const wrap = svg.getAttribute("data-wrap") === "true";
+    // Whether the copies are shown at all is the player's choice, kept in this browser (notices.js, WRAP_KEY): with them off the map ends
+    // at its edges as any other does — only the picture; fleets and sea lanes cross the seam as ever. And a copy is drawn only while the
+    // view reaches past the edge it lies beyond: anywhere but by the seam none is, and zooming and panning cost no more than on any map
+    const wrapMap = svg.getAttribute("data-wrap") === "true";
+    let wrap = wrapMap && loadWrap();
     let root = svg;
-    if (wrap) {
+    const copyEls = [];
+    if (wrapMap) {
         const world = el("g", { id: "lc-world" });
         for (const child of [...svg.childNodes]) if (!(child.nodeName === "style" || child.nodeName === "defs")) world.appendChild(child);
         root = el("g", { id: "lc-live" });
-        const copies = (id) => [-W, W].map((dx) => { const copy = el("use", { href: `#${id}`, x: dx, y: 0 }); copy.setAttribute("class", "lc-copy"); return copy; });
+        const copies = (id) => [-W, W].map((dx) => { const copy = el("use", { href: `#${id}`, x: dx, y: 0 }); copy.setAttribute("class", "lc-copy"); copyEls.push([copy, dx]); return copy; });
         svg.append(world, ...copies("lc-world"), root, ...copies("lc-live"));
     }
     // the view is shaped like the box the map is shown in, so the box shows exactly the view, and kept on the map
@@ -108,6 +114,16 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     const setView = () => {
         view = fitView(view, W, H, aspect(), wrap);
         svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+        // the copy beyond the left edge only while the view reaches past it, the right one likewise (mirror.js, wrapCopies); with the
+        // wrapped view off they are not on the page at all
+        const need = wrapCopies(view, W, wrap);
+        if (!wrap) for (const [copy] of copyEls) copy.remove();
+        // back on: the map's copies, then the layers over it, then theirs — in that order, so the layers stay over the map
+        else if (copyEls.some(([copy]) => !copy.isConnected)) svg.append(...copyEls.slice(0, 2).map(([c]) => c), root, ...copyEls.slice(2).map(([c]) => c));
+        if (wrap) for (const [copy, dx] of copyEls) {
+            const seen = dx < 0 ? need.left : need.right;
+            if ((copy.getAttribute("display") !== "none") !== seen) copy.setAttribute("display", seen ? "inline" : "none");
+        }
         svg.classList.toggle("zoomed", W / view.w >= NAMES_FROM);
     };
 
@@ -257,6 +273,11 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     }
 
     return {
+        // the copies of a map that wraps round shown or not (notices.js, WRAP_KEY): the view kept on the map when they are not
+        setWrap(on) {
+            wrap = wrapMap && on;
+            setView();
+        },
         zoom: (factor) => zoomAt(factor, view.x + view.w / 2, view.y + view.h / 2),
 
         // move the view by a share of its width (the arrow keys: a fifth), and show the whole map

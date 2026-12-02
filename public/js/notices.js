@@ -1,5 +1,5 @@
 // The notices over the game's map (design.md, "The game screen"): which kinds pop up, chosen by the player and kept in this
-// browser (with the march click below, the only things kept there besides the colours: public/privacy.html), and how many at once. Every notice is in the
+// browser (with the march click and the wrapped map below, the only things kept there besides the colours: public/privacy.html), and how many at once. Every notice is in the
 // Events tab whatever is chosen; this is only what interrupts. The Customize page and the game's ⚙ edit the same choice.
 //
 // A notice belongs to a kind (kindOf); a kind is on or off, by default as the screen suits — a phone shows fewer. At most 3
@@ -32,6 +32,25 @@ export function marchChoice(make, current, changed = () => {}) {
         return make("label", { class: "notice-kind" }, r, make("span", {}, label));
     }));
 }
+// Whether a map that wraps round (the world's) is shown wrapped, its far side beyond each edge, kept in this browser too: on unless turned
+// off. Only the picture — fleets and sea lanes cross the seam whatever is chosen (mapview.js)
+export const WRAP_KEY = "lorconquest.wrap";
+export function loadWrap(storage = globalThis.localStorage) {
+    let v = null;
+    try { v = storage?.getItem(WRAP_KEY); } catch { v = null; }
+    return v !== "off";
+}
+export function saveWrap(on, storage = globalThis.localStorage) {
+    try { storage?.setItem(WRAP_KEY, on ? "on" : "off"); } catch { /* private browsing: kept for this page only */ }
+}
+// the choice as a checkbox: each change saved at once, `changed(on)` told
+export function wrapChoice(make, current, changed = () => {}) {
+    const box = make("input", { type: "checkbox", checked: current ? "checked" : undefined });
+    box.addEventListener("change", () => { saveWrap(box.checked); changed(box.checked); });
+    return make("div", { class: "notice-kinds" }, make("label", { class: "notice-kind" }, box,
+        make("span", {}, "Show the world map wrapped round: past its right edge you see its left side again, as on a globe. Turned off, the map simply stops at its edges — fleets and armies still sail across the Pacific between them, as before")));
+}
+
 // what a click on `to` does with the choice made: "ask", or march with storm true or false
 export const marchFor = (choice, enemyTown) => (choice === "ask" ? "ask" : { storm: choice === "storm" && enemyTown });
 

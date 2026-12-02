@@ -6,7 +6,7 @@ import { Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountr
 import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
-import { isPhone, kindOf, loadMarch, loadNotices, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices } from "./notices.js";
+import { isPhone, kindOf, loadMarch, loadNotices, loadWrap, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices, wrapChoice } from "./notices.js";
 import { armyMarkers as drawArmies, countryColour, countryLabels, faithFill, faithOfLand, faithsKey, fleetMarkers as drawFleets, inMapCodes, landFill, mapCode, ownersKey, paintMap } from "./mapdraw.js";
 import { TECH_NAMES, armyEquipment, complianceBlock, countryTab, fleetPanel, money, researchTab, shopTab } from "./panels.js";
 import { diplomacyTab } from "./diplomacy.js";
@@ -115,6 +115,7 @@ async function start() {
     window.addEventListener("storage", (e) => {                                                     // changed in another tab
         if (e.key === null || e.key === "lorconquest.notices") prefs = loadNotices();
         if (e.key === null || e.key === "lorconquest.march") marchClick = loadMarch();
+        if (e.key === null || e.key === "lorconquest.wrap") map.setWrap?.(loadWrap());
     });
     $("pause").addEventListener("click", togglePause);
     $("pause").hidden = $("pb-pause").hidden = !me;
@@ -979,6 +980,7 @@ function noticeMenu() {
     const menu = $("notice-menu");
     if (!menu.hidden) { menu.hidden = true; return; }
     const draw = () => menu.replaceChildren(make("h3", {}, "A click on a destination, with an army selected"), marchChoice(make, marchClick, (v) => { marchClick = v; }),
+        ...(game.map.scenario.wrap ? [make("h3", {}, "The map"), wrapChoice(make, loadWrap(), (on) => map.setWrap(on))] : []),
         make("h3", {}, "Notices over the map"), noticeChecklist(make, prefs),
         make("div", { class: "row" },
             make("button", { onclick: () => { resetNotices(); prefs = loadNotices(); draw(); } }, "Defaults for this screen"),

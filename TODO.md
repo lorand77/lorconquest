@@ -9,11 +9,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #84 The game freezes and unfreezes every few seconds, or several times a second (World 1440): find the slowdown — probably the
-  monthly score (victory.js, scoreMonth) or another change of the same days (research.js's month, the spice ports, commerce) — game, M.
-  Measured: the engine and computer take ~5 ms a day, ~40 ms on the first of a month — not it. Likely the wrap view: every army
-  moving each frame made the browser copy the whole world twice (mapview.js); split into the map and the live layers — to confirm by
-  playing. Besides: ~40 KB a day to each browser, mostly `memory` and `agreements` sent whole (view.js), worth sending as changes
 
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
@@ -26,7 +21,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
 - [ ] #64 Settlement sites for colonizers: empty places on the world maps' coasts (Havana, Goa, Batavia, the Cape, Manila…) that a
-  country may found as new settlements — the command, a price, settlers from a port — rules, maps, M
+  country may found as new settlements — the command, a price, settlers from a port — rules, maps, M. The critic: Brazil's sugar
+  coast, New England, New France and Russia's Siberia were new towns, not old ones taken — "found a settlement on unheld land next to
+  your own, at a high price"; options given: A (towns on empty coasts) or B (trading posts in others' ports)
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
@@ -48,6 +45,18 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
 - [ ] #83 A spice port given up in a peace: a holder long blockaded may cede the port by sea, beyond the reach a peace's land now
   needs (RULES.md §10: marching or a voyage) — with #64's trading posts — rules, AI, M
+- [ ] #85 Gunpowder by region, not one date worldwide (critic): arquebuses and muskets learnt from those who have them outside Europe and
+  the Ottoman lands — Persia after 1514, India with Babur (1526), Ming from the Portuguese (1520s–40s), Japan at Tanegashima (1543) — by
+  the Arms' "learn it from a neighbour" rule or regional Not before dates — rules, maps, M
+- [ ] #86 The Great Dying's gaps (critic): the Caribbean to Mexico is 2 years (historically 1492 → 1520), North America's 7 (de Soto 1539,
+  New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
+- [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —
+  learning from a country whose ships or ports reach it, not only a land neighbour — rules, S
+- [ ] #88 Native lands drawn smaller in North America (critic): one Mississippian or Algonquian town colours an area the size of France;
+  shrink them, or shade most of the eastern woodlands as unheld forest (taiga/jungle kinds of the waste) — maps, M
+- [ ] #90 More formables on the world map: the great states a player could dream of rebuilding — the Roman Empire as it was at its height
+  (Italy, Gaul, Iberia, the Balkans, Anatolia, the Levant, Egypt, the Maghreb), the Caliphate, the Mongol Empire, Alexander's empire —
+  besides the ones of the age it has (SCENARIO.md, Special coring) — maps, S
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 
@@ -70,6 +79,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
      and silver mines (Potosí 1545, Zacatecas 1548); the Americas' own wars and characters; regions, achievements; the balance runs
   6. then Old World: Grand (cut), World (tier 1 only) and Old World (cut)
 - [ ] #44 Music — screen, M
+- [ ] #89 The Atlantic slave trade (critic): the largest forced migration of the age, shaping West and Central Africa and the Americas
+  after 1500 — not modelled; to be decided whether and how a game should show it — rules, M
 - [ ] #68 Buildings and traits that differ by country: a country's or a culture's own buildings (a madrasa, a pagoda, a temple of the
   sun…) and traits (the Ottomans' janissaries, the steppe's horse archers, Venice's arsenal…), given by the scenario — rules, maps, L
 

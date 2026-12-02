@@ -61,3 +61,14 @@ test("a click on a destination with an army: ask, march at once, or march and st
     assert.equal(marchFor("ask", true), "ask");
     assert.deepEqual([marchFor("march", true), marchFor("storm", true), marchFor("storm", false)], [{ storm: false }, { storm: true }, { storm: false }]);
 });
+
+test("a map that wraps round is shown wrapped unless turned off, kept in the browser", async () => {
+    const { loadWrap, saveWrap } = await import("../../public/js/notices.js");
+    const store = new Map(), storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+    assert.equal(loadWrap(storage), true);
+    saveWrap(false, storage);
+    assert.deepEqual([store.get("lorconquest.wrap"), loadWrap(storage)], ["off", false]);
+    saveWrap(true, storage);
+    assert.equal(loadWrap(storage), true);
+    assert.equal(loadWrap({ getItem: () => { throw new Error("blocked"); } }), true);
+});

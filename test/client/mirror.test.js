@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import scenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "json" };
 import { Game, buildMap } from "../../src/engine/index.js";
-import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert } from "../../public/js/mirror.js";
+import { BATTLE_MS, hotkey, integrateTarget, victoryNote, addBattleSigns, battlePoint, battleSize, halfArmy, halfFleet, hireAll, recruitAll, holdLine, pauseButton, protectorateNews, sheetAfter, applyChanges, applyPrivate, along, armingCost, armyPoint, bestArming, modernising, outdatedMen, pikesToMuskets, buildLegs, cheapestOpenTech, compliance, endScreen, fitView, formatMen, isSelected, pinchView, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, wrapCopies } from "../../public/js/mirror.js";
 
 test("a day's changes and private parts go into the copy of the state", () => {
     const state = { day: 3, countries: { BAV: { code: "BAV", name: "Bavaria" } }, settlements: { 48: { owner: "ULM" } }, armies: { 37: { id: 37 }, 48: { id: 48 } }, wars: [] };
@@ -578,4 +578,11 @@ test("a town's riches and its Great Dying: what its panel says, and the coin the
     const mine = { ...later, day: 106 * 365 };
     assert.deepEqual(richesMarks(map, mine, nodes).map((r) => [r.kind, r.dim]), [["gold", true], ["silver", false]]);
     assert.match(dyingNote(map, { ...later, day: 112 * 365 }, 1), /began in 1521 and ended in 1551/);
+});
+
+test("the copies a wrapped map needs: only past an edge the view reaches, none with the wrapped view off", () => {
+    assert.deepEqual(wrapCopies({ x: 100, w: 2000 }, 5708, true), { left: false, right: false });
+    assert.deepEqual(wrapCopies({ x: 4500, w: 2000 }, 5708, true), { left: false, right: true });
+    assert.deepEqual(wrapCopies({ x: -300, w: 2000 }, 5708, true), { left: true, right: false });
+    assert.deepEqual(wrapCopies({ x: 4500, w: 2000 }, 5708, false), { left: false, right: false });
 });
