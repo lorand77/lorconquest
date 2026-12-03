@@ -36,7 +36,7 @@ between two neighbours took twice as long as on the Central Europe map; at this 
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-390 settlements (58 cities, 332 towns) · 177 countries · 4,330,000 people · 728 land routes, 20 straits, 23 mountain passes
+398 settlements (58 cities, 340 towns) · 181 countries · 4,390,000 people · 751 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -102,7 +102,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | KAR | Karaman | 90 Konya | #e8c49a | 90 | 10K | 400 | — | — |
 | TRE | Trebizond | 91 Trebizond |  | 91 | 10K | 400 | 5 | — |
 | AQQ | Aq Qoyunlu | 92 Diyarbakır | #dcb0b0 | 92 | 10K | 400 | — | — |
-| MOS | Muscovy | 93 Moscow | #b0dca0 | 93, 94, 95 | 40K | 1,600 | — | — |
+| MOS | Muscovy | 93 Moscow | #b0dca0 | 93, 94, 95, 380, 381 | 60K | 2,400 | — | — |
 | NOV | Novgorod | 96 Novgorod | #dcc090 | 96, 97 | 30K | 1,200 | — | — |
 | GHO | Great Horde | 132 Sarai | #e8de9c | 98, 132, 133 | 30K | 1,200 | — | — |
 | MRC | Morocco | 99 Fez | #e0a888 | 99, 100 | 30K | 1,200 | — | — |
@@ -150,6 +150,10 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | SUN | Sunda | 247 Pakuan |  | 247 | 10K | 400 | — | — |
 | BRN | Brunei | 248 Brunei |  | 248 | 10K | 400 | 5 | — |
 | TER | Ternate | 251 Ternate |  | 251 | 10K | 400 | 5 | — |
+| BAN | Banda | 376 Banda Neira |  | 376 | 10K | 400 | 5 | — |
+| TVE | Tver | 377 Tver | #c8b4d8 | 377 | 10K | 400 | — | — |
+| RYA | Ryazan | 378 Ryazan |  | 378 | 10K | 400 | — | — |
+| PSK | Pskov | 379 Pskov |  | 379 | 10K | 400 | — | — |
 | TON | Tondo | 249 Tondo |  | 249 | 10K | 400 | 5 | — |
 | LUW | Luwu | 250 Malangke |  | 250 | 10K | 400 | 5 | — |
 | LOD | Lodis | 270 Lahore |  | 255, 270 | 30K | 1,200 | — | — |
@@ -256,8 +260,8 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 4 | Åbo | SWE | town | port |  | 3153 | 355 | 3, 96 |  |
 | 5 | Copenhagen | DEN | town | port |  | 2995 | 454 |  | 6 |
 | 6 | Aarhus | DEN | town | port |  | 2960 | 444 | 56 | 5 |
-| 7 | Riga | LIV | town | port |  | 3189 | 430 | 8, 10, 73, 96 |  |
-| 8 | Reval | LIV | town | port |  | 3194 | 380 | 7, 96 |  |
+| 7 | Riga | LIV | town | port |  | 3189 | 430 | 8, 10, 73, 379 |  |
+| 8 | Reval | LIV | town | port |  | 3194 | 380 | 7, 379 |  |
 | 9 | Danzig | TEU | town | port |  | 3098 | 484 | 10, 71 |  |
 | 10 | Königsberg | TEU | town | port |  | 3131 | 475 | 7, 9, 70, 73 |  |
 | 11 | London | ENG | city | port |  | 2788 | 543 | 12 | 23 |
@@ -322,9 +326,9 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 70 | Kraków | POL | city |  |  | 3126 | 574 | 10, 61, 67, 71, 72, 76 |  |
 | 71 | Poznań | POL | town |  |  | 3074 | 524 | 9, 58, 60, 61, 70 |  |
 | 72 | Lwów | POL | town |  |  | 3196 | 579 | 70, 73, 75, 77, 86 |  |
-| 73 | Vilnius | LIT | town |  |  | 3210 | 475 | 7, 10, 72, 74, 75, 96 |  |
-| 74 | Smolensk | LIT | town |  |  | 3321 | 473 | 73, 75, 93, 96 |  |
-| 75 | Kiev | LIT | town |  |  | 3305 | 566 | 72, 73, 74, 86, 93, 98 |  |
+| 73 | Vilnius | LIT | town |  |  | 3210 | 475 | 7, 10, 72, 74, 75, 379 |  |
+| 74 | Smolensk | LIT | town |  |  | 3321 | 473 | 73, 75, 93, 96, 377, 378, 379 |  |
+| 75 | Kiev | LIT | town |  |  | 3305 | 566 | 72, 73, 74, 86, 98, 378 |  |
 | 76 | Buda | HUN | city |  |  | 3113 | 630 | 67, 70, 77, 78, 79 |  |
 | 77 | Kolozsvár | HUN | town |  |  | 3192 | 646 | 72, 76, 79, 85, 86 |  |
 | 78 | Zagreb | HUN | town |  |  | 3061 | 667 | 45, 69, 76, 79 |  |
@@ -342,12 +346,12 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 90 | Konya | KAR | town |  |  | 3362 | 844 | 87, 88, 89, 108 |  |
 | 91 | Trebizond | TRE | town | port |  | 3488 | 779 | 89, 92, 98, 108, 119 |  |
 | 92 | Diyarbakır | AQQ | town |  |  | 3502 | 843 | 91, 108, 116, 117, 119 |  |
-| 93 | Moscow | MOS | city |  |  | 3410 | 453 | 74, 75, 94, 95, 96, 98 |  |
-| 94 | Vladimir | MOS | town |  |  | 3454 | 445 | 93, 95, 98, 131, 132 |  |
-| 95 | Vologda | MOS | town |  |  | 3436 | 381 | 93, 94, 96, 97, 131 |  |
-| 96 | Novgorod | NOV | city |  |  | 3300 | 395 | 4, 7, 8, 73, 74, 93, 95, 97 |  |
-| 97 | Kholmogory | NOV | town |  |  | 3445 | 280 | 95, 96, 131 |  |
-| 98 | Azak | GHO | town | port |  | 3467 | 639 | 75, 91, 93, 94, 119, 132 |  |
+| 93 | Moscow | MOS | city |  |  | 3410 | 453 | 74, 94, 95, 377, 378 |  |
+| 94 | Vladimir | MOS | town |  |  | 3454 | 445 | 93, 95, 378, 380 |  |
+| 95 | Vologda | MOS | town |  |  | 3436 | 381 | 93, 94, 96, 97, 377, 380 |  |
+| 96 | Novgorod | NOV | city |  |  | 3300 | 395 | 4, 74, 95, 97, 377, 379 |  |
+| 97 | Kholmogory | NOV | town |  |  | 3445 | 280 | 95, 96, 380, 381, 397 |  |
+| 98 | Azak | GHO | town | port |  | 3467 | 639 | 75, 91, 119, 132, 378 |  |
 | 99 | Fez | MRC | city |  |  | 2682 | 930 | 100, 101 | 33 |
 | 100 | Marrakesh | MRC | town |  |  | 2624 | 985 | 99 |  |
 | 101 | Tlemcen | TLE | town |  |  | 2750 | 911 | 99, 102 |  |
@@ -379,9 +383,9 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 127 | Kabul | TIM | town |  |  | 4037 | 919 | 121, 122, 128, 129, 134, 271, 303 |  |
 | 128 | Kandahar | TIM | town |  |  | 3984 | 985 | 115, 121, 127, 257, 271, 304 |  |
 | 129 | Tashkent | TRX | town |  |  | 4009 | 767 | 122, 123, 127, 134 |  |
-| 130 | Chimgi-Tura | UZB | town |  |  | 3858 | 423 | 131, 133, 134, 136 |  |
-| 131 | Kazan | KAZ | town |  |  | 3598 | 452 | 94, 95, 97, 130, 132, 133 |  |
-| 132 | Sarai | GHO | town |  |  | 3556 | 606 | 94, 98, 119, 131, 133 |  |
+| 130 | Chimgi-Tura | UZB | town |  |  | 3858 | 423 | 131, 133, 134, 136, 381, 396, 397 |  |
+| 131 | Kazan | KAZ | town |  |  | 3598 | 452 | 130, 132, 133, 380, 381 |  |
+| 132 | Sarai | GHO | town |  |  | 3556 | 606 | 98, 119, 131, 133, 378, 380 |  |
 | 133 | Astrakhan | GHO | town |  |  | 3616 | 655 | 119, 123, 124, 130, 131, 132 |  |
 | 134 | Kashgar | MOG | town |  |  | 4138 | 808 | 127, 129, 130, 135, 136, 139, 303 |  |
 | 135 | Turfan | MOG | town |  |  | 4352 | 730 | 134, 136, 139 |  |
@@ -567,12 +571,12 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 315 | Mogadishu | AJU | town | port |  | 3638 | 1648 | 313, 317, 324 |  |
 | 316 | Mombasa | MOM | town | port |  | 3527 | 1783 | 317, 318, 324 |  |
 | 317 | Malindi | MLN | town | port |  | 3538 | 1768 | 315, 316 |  |
-| 318 | Kilwa | KIL | town | port |  | 3521 | 1896 | 316, 319, 321, 324 |  |
-| 319 | Sofala | KIL | town | port |  | 3426 | 2148 | 318, 320, 321 |  |
-| 320 | Great Zimbabwe | ZIM | town |  |  | 3353 | 2150 | 319, 321, 323, 387 |  |
+| 318 | Kilwa | KIL | town | port |  | 3521 | 1896 | 316, 319, 321, 324, 395 |  |
+| 319 | Sofala | KIL | town | port |  | 3426 | 2148 | 318, 320, 321, 395 |  |
+| 320 | Great Zimbabwe | ZIM | town |  |  | 3353 | 2150 | 319, 321, 323, 391 |  |
 | 321 | Zvongombe | MUT | town |  |  | 3363 | 2061 | 318, 319, 320, 323, 324 |  |
-| 322 | Mbanza Kongo | KON | town |  |  | 3037 | 1836 | 323, 338 |  |
-| 323 | Kabasa | NDO | town |  |  | 3067 | 1902 | 320, 321, 322, 324 |  |
+| 322 | Mbanza Kongo | KON | town |  |  | 3037 | 1836 | 323, 338, 394 |  |
+| 323 | Kabasa | NDO | town |  |  | 3067 | 1902 | 320, 321, 322, 324, 394 |  |
 | 324 | Mubende | KIT | town |  |  | 3370 | 1683 | 309, 310, 315, 316, 318, 321, 323, 325, 335 |  |
 | 325 | Bornu | KNB | town |  |  | 3007 | 1402 | 324, 326, 335, 336, 338 |  |
 | 326 | Kano | HAU | town |  |  | 2927 | 1427 | 325, 327, 333, 334, 336 |  |
@@ -615,31 +619,39 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 363 | Guapondelig | CNR | town |  |  | 1233 | 1761 | 359, 360, 362 |  |
 | 364 | Copiapó | DIA | town |  |  | 1456 | 2310 | 357, 365, 367 |  |
 | 365 | Arauco | MAP | town | port |  | 1458 | 2533 | 364 |  |
-| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367, 385 |  |
-| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366, 385 |  |
+| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367, 389 |  |
+| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366, 389 |  |
 | 368 | Jaragua | TAI | town | port |  | 1388 | 1281 |  | 369 |
 | 369 | Maisí | TAI | town | port |  | 1348 | 1241 |  | 368 |
-| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371, 379 |  |
-| 371 | Werowocomoco | ALG | town |  |  | 1389 | 855 | 370, 372, 379 |  |
+| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371, 385 |  |
+| 371 | Werowocomoco | ALG | town |  |  | 1389 | 855 | 370, 372, 385 |  |
 | 372 | Coosa | COS | town |  |  | 1224 | 918 | 371, 373, 375 |  |
 | 373 | Natchez | NAT | town |  |  | 1086 | 986 | 347, 372, 374 |  |
 | 374 | Pecos | PUE | town |  |  | 853 | 896 | 344, 347, 373 |  |
 | 375 | Mound Key | CAL | town | port |  | 1238 | 1101 | 372 |  |
-| 376 | Gaspé | — | site | port |  | 1680 | 605 |  |  |
-| 377 | Port Royal | — | site | port |  | 1638 | 691 |  |  |
-| 378 | Plymouth | — | site | port |  | 1529 | 753 |  |  |
-| 379 | New Amsterdam | — | site | port |  | 1461 | 780 | 370, 371 |  |
-| 380 | St Augustine | — | site | port |  | 1261 | 1025 |  |  |
-| 381 | Monterey | — | site | port |  | 573 | 873 |  |  |
-| 382 | York Factory | — | site | port |  | 1302 | 433 |  |  |
-| 383 | Bahia | — | site | port |  | 2021 | 1983 |  |  |
-| 384 | Recife | — | site | port |  | 2084 | 1876 |  |  |
-| 385 | São Vicente | — | site | port |  | 1892 | 2232 | 366, 367 |  |
-| 386 | Buenos Aires | — | site | port |  | 1708 | 2474 |  |  |
-| 387 | Cape Town | — | site | port |  | 3115 | 2456 | 320 |  |
-| 388 | Fort Dauphin | — | site | port |  | 3649 | 2254 |  |  |
-| 389 | Okhotsk | — | site | port |  | 5080 | 376 |  |  |
-| 390 | Swan River | — | site | port |  | 4910 | 2414 |  |  |
+| 376 | Banda Neira | BAN | town | port |  | 5275 | 1798 |  |  |
+| 377 | Tver | TVE | town |  |  | 3379 | 429 | 74, 93, 95, 96 |  |
+| 378 | Ryazan | RYA | town |  |  | 3448 | 476 | 74, 75, 93, 94, 98, 132, 380 |  |
+| 379 | Pskov | PSK | town |  |  | 3254 | 409 | 7, 8, 73, 74, 96 |  |
+| 380 | Nizhny Novgorod | MOS | town |  |  | 3512 | 441 | 94, 95, 97, 131, 132, 378 |  |
+| 381 | Cherdyn | MOS | town |  |  | 3694 | 356 | 97, 130, 131 |  |
+| 382 | Quebec | — | site | port |  | 1554 | 645 |  |  |
+| 383 | Port Royal | — | site | port |  | 1638 | 691 |  |  |
+| 384 | Plymouth | — | site | port |  | 1529 | 753 |  |  |
+| 385 | New Amsterdam | — | site | port |  | 1461 | 780 | 370, 371 |  |
+| 386 | St Augustine | — | site | port |  | 1261 | 1025 |  |  |
+| 387 | Bahia | — | site | port |  | 2021 | 1983 |  |  |
+| 388 | Recife | — | site | port |  | 2084 | 1876 |  |  |
+| 389 | São Vicente | — | site | port |  | 1892 | 2232 | 366, 367 |  |
+| 390 | Buenos Aires | — | site | port |  | 1708 | 2474 |  |  |
+| 391 | Cape Town | — | site | port |  | 3115 | 2456 | 320 |  |
+| 392 | Fort Dauphin | — | site | port |  | 3649 | 2254 |  |  |
+| 393 | Okhotsk | — | site | port |  | 5080 | 376 | 398 |  |
+| 394 | Luanda | — | site | port |  | 3022 | 1891 | 322, 323 |  |
+| 395 | Mozambique Island | — | site | port |  | 3539 | 2032 | 318, 319 |  |
+| 396 | Tomsk | — | site |  |  | 4178 | 437 | 130, 398 |  |
+| 397 | Mangazeya | — | site |  |  | 4046 | 233 | 97, 130, 398 |  |
+| 398 | Yakutsk | — | site |  |  | 4828 | 323 | 393, 396, 397 |  |
 
 ## Mountain passes
 
@@ -703,13 +715,13 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 <!-- generated:overview -->
 **Cities (20K):** 11, 15, 27, 32, 33, 39, 41, 43, 44, 45, 48, 49, 50, 52, 57, 59, 65, 67, 70, 76, 80, 84, 93, 96, 99, 102, 104, 107, 108, 116, 117, 121, 122, 125, 126, 142, 143, 144, 145, 146, 147, 148, 149, 154, 204, 210, 223, 230, 245, 269, 270, 272, 274, 282, 285, 289, 339, 354 — all other settlements are towns (10K).
 
-**HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 15 of the 177 countries.
+**HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 15 of the 181 countries.
 
-**Ports (122):** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 20, 23, 24, 25, 28, 29, 30, 33, 39, 40, 41, 42, 45, 47, 48, 52, 53, 54, 55, 56, 57, 82, 84, 88, 91, 98, 102, 103, 105, 111, 114, 115, 118, 144, 152, 153, 154, 162, 163, 174, 175, 178, 191, 192, 196, 212, 216, 218, 220, 221, 222, 225, 226, 227, 232, 241, 243, 244, 246, 248, 249, 250, 251, 258, 264, 267, 276, 277, 283, 288, 294, 295, 296, 297, 298, 299, 304, 314, 315, 316, 317, 318, 319, 338, 340, 358, 359, 360, 361, 365, 366, 368, 369, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390 — on the coast; grow +0.5% more (RULES.md §2).
+**Ports (122):** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 20, 23, 24, 25, 28, 29, 30, 33, 39, 40, 41, 42, 45, 47, 48, 52, 53, 54, 55, 56, 57, 82, 84, 88, 91, 98, 102, 103, 105, 111, 114, 115, 118, 144, 152, 153, 154, 162, 163, 174, 175, 178, 191, 192, 196, 212, 216, 218, 220, 221, 222, 225, 226, 227, 232, 241, 243, 244, 246, 248, 249, 250, 251, 258, 264, 267, 276, 277, 283, 288, 294, 295, 296, 297, 298, 299, 304, 314, 315, 316, 317, 318, 319, 338, 340, 358, 359, 360, 361, 365, 366, 368, 369, 375, 376, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395 — on the coast; grow +0.5% more (RULES.md §2).
 
-**On a river (124):** 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 79, 86, 92, 98, 104, 105, 108, 117, 118, 131, 132, 133, 140, 141, 143, 145, 146, 147, 149, 151, 158, 165, 166, 171, 172, 176, 181, 182, 184, 185, 186, 188, 197, 198, 199, 200, 228, 234, 235, 236, 238, 239, 252, 253, 254, 271, 272, 273, 274, 275, 276, 277, 304, 305, 308, 309, 321, 322, 327, 328, 329, 330, 332, 333, 334, 352, 353, 373, 374, 376, 386 — within 24px of a river on the map; grow +0.5% more (RULES.md §2).
+**On a river (126):** 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 79, 86, 92, 98, 104, 105, 108, 117, 118, 131, 132, 133, 140, 141, 143, 145, 146, 147, 149, 151, 158, 165, 166, 171, 172, 176, 181, 182, 184, 185, 186, 188, 197, 198, 199, 200, 228, 234, 235, 236, 238, 239, 252, 253, 254, 271, 272, 273, 274, 275, 276, 277, 304, 305, 308, 309, 321, 322, 327, 328, 329, 330, 332, 333, 334, 352, 353, 373, 374, 377, 380, 382, 390 — within 24px of a river on the map; grow +0.5% more (RULES.md §2).
 
-**Routes crossing a river (220):** 7-8, 7-10, 7-96, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-96, 74-75, 74-93, 74-96, 75-86, 75-93, 75-98, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-96, 93-98, 94-95, 94-98, 94-131, 94-132, 98-132, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 132-133, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 367-385, 372-373 — +1 month to march for each crossing (RULES.md §8).
+**Routes crossing a river (225):** 7-8, 7-10, 7-379, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-379, 74-75, 74-93, 74-96, 74-377, 74-378, 74-379, 75-86, 75-98, 75-378, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-377, 94-95, 95-380, 97-380, 98-132, 98-378, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 131-380, 132-133, 132-378, 132-380, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 367-389, 372-373 — +1 month to march for each crossing (RULES.md §8).
 
 **Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–1.00.
 
@@ -721,16 +733,16 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | 90K | 1: FRA France |
 | 80K | 4: CAS Castile · OTT Ottoman Empire · MAM Mamluk Sultanate · BAH Bahmani Sultanate |
 | 70K | 1: ENG England |
-| 60K | 4: ARA Aragon · JOS Joseon · JAU Jaunpur · BEN Bengal Sultanate |
+| 60K | 5: ARA Aragon · MOS Muscovy · JOS Joseon · JAU Jaunpur · BEN Bengal Sultanate |
 | 50K | 3: HUN Hungary · QAR Qara Qoyunlu · TIM Timurid Empire |
-| 40K | 9: BUR Burgundy · VEN Venice · POL Poland · MOS Muscovy · TRX Transoxiana · FRS Fars · DVT Đại Việt · AYU Ayutthaya · GUJ Gujarat Sultanate |
+| 40K | 8: BUR Burgundy · VEN Venice · POL Poland · TRX Transoxiana · FRS Fars · DVT Đại Việt · AYU Ayutthaya · GUJ Gujarat Sultanate |
 | 30K | 18: DEN Denmark · POR Portugal · PAP Papal States · NAP Naples · BOH Bohemia · LIT Lithuania · NOV Novgorod · GHO Great Horde · MRC Morocco · TUN Tunis · MJP Majapahit · LOD Lodis · DEL Delhi Sultanate · MLW Malwa · MEW Mewar · ETH Ethiopia · INC Inca · CHM Chimor |
 | 20K | 30: NOR Norway · SWE Sweden · LIV Livonian Order · TEU Teutonic Order · GRA Granada · MIL Milan · GEN Genoa · FLO Florence · LUB Lübeck · COL Cologne · AUS Austria · BYZ Byzantium · YEM Rasulid Yemen · HOR Hormuz · MOG Moghulistan · OIR Oirats · TIB Tibet · OUC Ōuchi · CHA Champa · KHM Khmer Empire · LXA Lan Xang · AVA Ava · MMO Möng Mao · HAN Hanthawaddy · ORI Gajapati Orissa · ADA Adal · KIL Kilwa · MAL Mali · AZT Triple Alliance · TAI Taíno |
-| 10K | 104: SCO Scotland · BRI Brittany · ANJ Anjou · SAV Savoy · BRA Brandenburg · SAX Saxony · TRI Trier · MAI Mainz · PAL Palatinate · BMU Bavaria · SWI Swiss Confederacy · STY Inner Austria · WAL Wallachia · MOL Moldavia · KAR Karaman · TRE Trebizond · AQQ Aq Qoyunlu · TLE Tlemcen · HEJ Sharifate of Mecca · ZAY Zaydi Imamate · OMN Imamate of Oman · GEO Georgia · SHI Shirvan · UZB Uzbek Khanate · KAZ Khanate of Kazan · NYU Northern Yuan · KDL Kara Del · JIA Jianzhou Jurchens · RYU Ryukyu · SHM Shimazu · LNA Lan Na · ARK Arakan · MLC Malacca · SAM Samudera Pasai · SUN Sunda · BRN Brunei · TER Ternate · TON Tondo · LUW Luwu · JSL Jaisalmer · CHP Champaner · COC Cochin · KHA Khandesh · CLT Calicut · VND Venad · KOT Kotte · JAF Jaffna · GWA Gwalior · KSH Kashmir · SND Sindh · AHO Ahom · NEP Nepal · GON Gondwana · KMT Kamata · ALW Alodia · AJU Ajuran · MOM Mombasa · MLN Malindi · MUT Mutapa · ZIM Zimbabwe · NDO Ndongo · KON Kongo · KIT Kitara · KNB Kanem-Bornu · HAU Kano · SON Songhai · TUA Timbuktu · MSI Mossi · JOL Jolof · EDO Benin · OYO Oyo · DAR Darfur · AIR Aïr · BON Bono · LOA Loango · TCH Tochtepec · TOT Totonacs · TLX Tlaxcala · PUR Purépecha · ZCT Zacatecos · MIX Tututepec · ZAP Zaachila · HUA Huastec · MAY Mayapan · QUI K'iche' · ITZ Itza · PIP Cuzcatlan · ZAQ Hunza · MUI Bacatá · COA Colla · CRC Charka · CHI Chincha · QTO Quito · CNR Cañari · DIA Diaguita · MAP Mapuche · TUP Tupinambá · GUA Guaraní · IRO Haudenosaunee · ALG Chesapeake Algonquians · COS Coosa · NAT Natchez · PUE Pueblo · CAL Calusa |
+| 10K | 108: SCO Scotland · BRI Brittany · ANJ Anjou · SAV Savoy · BRA Brandenburg · SAX Saxony · TRI Trier · MAI Mainz · PAL Palatinate · BMU Bavaria · SWI Swiss Confederacy · STY Inner Austria · WAL Wallachia · MOL Moldavia · KAR Karaman · TRE Trebizond · AQQ Aq Qoyunlu · TLE Tlemcen · HEJ Sharifate of Mecca · ZAY Zaydi Imamate · OMN Imamate of Oman · GEO Georgia · SHI Shirvan · UZB Uzbek Khanate · KAZ Khanate of Kazan · NYU Northern Yuan · KDL Kara Del · JIA Jianzhou Jurchens · RYU Ryukyu · SHM Shimazu · LNA Lan Na · ARK Arakan · MLC Malacca · SAM Samudera Pasai · SUN Sunda · BRN Brunei · TER Ternate · BAN Banda · TVE Tver · RYA Ryazan · PSK Pskov · TON Tondo · LUW Luwu · JSL Jaisalmer · CHP Champaner · COC Cochin · KHA Khandesh · CLT Calicut · VND Venad · KOT Kotte · JAF Jaffna · GWA Gwalior · KSH Kashmir · SND Sindh · AHO Ahom · NEP Nepal · GON Gondwana · KMT Kamata · ALW Alodia · AJU Ajuran · MOM Mombasa · MLN Malindi · MUT Mutapa · ZIM Zimbabwe · NDO Ndongo · KON Kongo · KIT Kitara · KNB Kanem-Bornu · HAU Kano · SON Songhai · TUA Timbuktu · MSI Mossi · JOL Jolof · EDO Benin · OYO Oyo · DAR Darfur · AIR Aïr · BON Bono · LOA Loango · TCH Tochtepec · TOT Totonacs · TLX Tlaxcala · PUR Purépecha · ZCT Zacatecos · MIX Tututepec · ZAP Zaachila · HUA Huastec · MAY Mayapan · QUI K'iche' · ITZ Itza · PIP Cuzcatlan · ZAQ Hunza · MUI Bacatá · COA Colla · CRC Charka · CHI Chincha · QTO Quito · CNR Cañari · DIA Diaguita · MAP Mapuche · TUP Tupinambá · GUA Guaraní · IRO Haudenosaunee · ALG Chesapeake Algonquians · COS Coosa · NAT Natchez · PUE Pueblo · CAL Calusa |
 
 **Sailing:** 1 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (17 months).
 
-**Naval powers:** 57 countries, 745 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
+**Naval powers:** 58 countries, 750 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
 
 | Country | Ports held | Home zones | Ships | Can cross straits? |
 |---|---|---|---|---|
@@ -781,6 +793,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | SAM Samudera Pasai | 244 | Bay of Bengal | 5 | no — too few ships for 243-244, 292-299 |
 | BRN Brunei | 248 | South China Sea | 5 | no — too few ships for 153-249, 191-192, 243-248 |
 | TER Ternate | 251 | Banda Sea | 5 | no — too few ships for 250-251 |
+| BAN Banda | 376 | Banda Sea | 5 | no — too few ships for 250-251 |
 | TON Tondo | 249 | South China Sea | 5 | no — too few ships for 153-249, 191-192, 243-248 |
 | LUW Luwu | 250 | Banda Sea | 5 | no — too few ships for 250-251 |
 | COC Cochin | 267 | Arabian Sea | 5 | no — too few ships for 111-314 |
@@ -823,7 +836,7 @@ left out), and the great states the rest of the world made in the age.
 | **Hanseatic League** | its leading towns, under Lübeck | 7–9, 57, 59 | 5 | — | Hanseatic League, HSL, #a07850 |
 | **Crown of Poland** | Poland and Royal Prussia (1466) | 9, 70–72 | 4 | — | — |
 | **Polish-Lithuanian Commonwealth** | Poland and Lithuania joined at Lublin (1569) | 7–10, 70–75 | 10 | — | Poland-Lithuania, PLC, #e05aa0 |
-| **Tsardom of Russia** | the Russian lands gathered by Moscow (1547) | 93–97 | 5 | — | Russia, RUS, #6fb07a |
+| **Tsardom of Russia** | the Russian lands gathered by Moscow (1547), and the Tatar khanates and Sibir it claimed as the heir of the Horde | 93–97, 130, 131, 133, 377–381 | 13 | Moscow, Novgorod and 8 in all | Russia, RUS, #6fb07a |
 | **Rum** | Anatolia whole under the house of Osman (1515) | 87–90 | 4 | — | — |
 | **Restored Empire** | the Empire of the Romans as the Palaiologoi dreamt it: Thrace, Macedonia and Greece | 80, 82–84 | 4 | — | Eastern Roman Empire, ERE, #7a5c9e |
 | **The Maghreb** | North Africa from the Atlantic to Tripoli, as the Almohads held it | 99–103 | 5 | — | Maghreb, MGH, #c89050 |
@@ -882,24 +895,24 @@ point; the other columns are generated from the map.*
 | Atlantic | 2430 | 1134 | 41, 42 | — | North Atlantic, Gulf of Cádiz, South Atlantic, Mid-Atlantic Ocean |
 | South Atlantic | 2580 | 2257 | — | — | Atlantic, Gulf of Guinea, South Atlantic Ocean |
 | Eastern Indian Ocean | 4488 | 2032 | 298 | — | Southern Indian Ocean, Java Sea, Bay of Bengal, Indian Ocean |
-| Southern Indian Ocean | 4761 | 2415 | 390 | — | Eastern Indian Ocean, Pacific Ocean, Banda Sea |
-| Mozambique Channel | 3547 | 2099 | 319 | — | Indian Ocean |
+| Southern Indian Ocean | 4761 | 2415 | — | — | Eastern Indian Ocean, Pacific Ocean, Banda Sea |
+| Mozambique Channel | 3547 | 2099 | 319, 395 | — | Indian Ocean |
 | Coast of Mexico | 845 | 1382 | — | — | North Pacific, Eastern Pacific, Gulf of California |
-| North Pacific | 435 | 841 | 381 | — | Coast of Mexico, South Pacific, North-West Pacific, Pacific Ocean, Eastern Bering Sea |
+| North Pacific | 435 | 841 | — | — | Coast of Mexico, South Pacific, North-West Pacific, Pacific Ocean, Eastern Bering Sea |
 | South Pacific | 325 | 2257 | — | — | North Pacific, Pacific Ocean, Eastern Pacific |
 | North-West Pacific | 5633 | 641 | — | — | North Pacific, Pacific Ocean, Bering Sea, Sea of Okhotsk |
 | Pacific Ocean | 5638 | 1359 | — | — | Southern Indian Ocean, North Pacific, South Pacific, North-West Pacific, Western Pacific, Sea of Japan, Banda Sea |
-| Gulf of Guinea | 2917 | 1808 | 338, 387 | — | South Atlantic, Indian Ocean |
+| Gulf of Guinea | 2917 | 1808 | 338, 391, 394 | — | South Atlantic, Indian Ocean |
 | North Atlantic Ocean | 2279 | 576 | — | — | North Atlantic, Mid-Atlantic Ocean, Western North Atlantic |
 | Mid-Atlantic Ocean | 2242 | 1134 | — | — | Atlantic, North Atlantic Ocean, South Atlantic Ocean, Sargasso Sea |
 | South Atlantic Ocean | 2329 | 2144 | — | — | South Atlantic, Mid-Atlantic Ocean, Sargasso Sea, Western South Atlantic |
-| Western North Atlantic | 2008 | 641 | 376, 377 | — | North Atlantic Ocean, Sargasso Sea, Labrador Sea |
-| Sargasso Sea | 1651 | 1066 | 378, 379, 380 | — | Mid-Atlantic Ocean, South Atlantic Ocean, Western North Atlantic, Western South Atlantic, Caribbean Sea, Gulf of Mexico |
-| Western South Atlantic | 2016 | 2257 | 366, 383, 384, 385, 386 | — | South Atlantic Ocean, Sargasso Sea, Eastern Pacific |
+| Western North Atlantic | 2008 | 641 | 382, 383 | — | North Atlantic Ocean, Sargasso Sea, Labrador Sea |
+| Sargasso Sea | 1651 | 1066 | 384, 385, 386 | — | Mid-Atlantic Ocean, South Atlantic Ocean, Western North Atlantic, Western South Atlantic, Caribbean Sea, Gulf of Mexico |
+| Western South Atlantic | 2016 | 2257 | 366, 387, 388, 389, 390 | — | South Atlantic Ocean, Sargasso Sea, Eastern Pacific |
 | Caribbean Sea | 1327 | 1359 | 368, 369 | 368-369 | Sargasso Sea, Gulf of Mexico |
 | Gulf of Mexico | 1077 | 1134 | 340, 375 | — | Sargasso Sea, Caribbean Sea |
 | Labrador Sea | 1925 | 334 | — | — | Western North Atlantic, Hudson Bay, Arctic Ocean |
-| Hudson Bay | 1453 | 365 | 382 | — | Labrador Sea, Arctic Ocean |
+| Hudson Bay | 1453 | 365 | — | — | Labrador Sea, Arctic Ocean |
 | Arctic Ocean | 1176 | 59 | — | — | Labrador Sea, Hudson Bay, Eastern Bering Sea |
 | Barents Sea | 3386 | 112 | — | — | Norwegian Sea, White Sea, Siberian Sea |
 | Siberian Sea | 4609 | 59 | — | — | Barents Sea, Bering Sea |
@@ -908,16 +921,16 @@ point; the other columns are generated from the map.*
 | Western Pacific | 5293 | 1247 | 212, 218, 222 | 221-222 | Pacific Ocean, East China Sea, South China Sea, Celebes Sea, Banda Sea |
 | Eastern Pacific | 1078 | 2032 | 358, 359, 360, 361, 365 | — | Coast of Mexico, South Pacific, Western South Atlantic |
 | Gulf of California | 694 | 1089 | — | — | Coast of Mexico |
-| Sea of Okhotsk | 5227 | 468 | 389 | — | North-West Pacific, Sea of Japan |
+| Sea of Okhotsk | 5227 | 468 | 393 | — | North-West Pacific, Sea of Japan |
 | Sea of Japan | 5190 | 796 | 216 | 206-220 | Pacific Ocean, Sea of Okhotsk, East China Sea |
 | East China Sea | 5104 | 1044 | 144, 152, 174, 175, 220, 221 | — | Western Pacific, Sea of Japan, Yellow Sea, South China Sea |
 | Yellow Sea | 5021 | 897 | 162, 163, 196 | — | East China Sea |
 | South China Sea | 4937 | 1427 | 153, 154, 178, 191, 192, 225, 226, 227, 232, 246, 248, 249 | 153-249, 191-192, 243-248 | Western Pacific, East China Sea, Celebes Sea, Java Sea, Bay of Bengal |
 | Celebes Sea | 5114 | 1628 | — | — | Western Pacific, South China Sea, Java Sea |
 | Java Sea | 4909 | 1808 | — | 245-250, 246-247 | Eastern Indian Ocean, South China Sea, Celebes Sea, Banda Sea |
-| Banda Sea | 5218 | 1808 | 250, 251 | 250-251 | Southern Indian Ocean, Pacific Ocean, Western Pacific, Java Sea |
+| Banda Sea | 5218 | 1808 | 250, 251, 376 | 250-251 | Southern Indian Ocean, Pacific Ocean, Western Pacific, Java Sea |
 | Bay of Bengal | 4450 | 1359 | 241, 243, 244, 276, 277, 299 | 243-244, 292-299 | Eastern Indian Ocean, South China Sea |
-| Indian Ocean | 3958 | 1920 | 315, 316, 317, 318, 388 | — | Eastern Indian Ocean, Mozambique Channel, Gulf of Guinea, Arabian Sea |
+| Indian Ocean | 3958 | 1920 | 315, 316, 317, 318, 392 | — | Eastern Indian Ocean, Mozambique Channel, Gulf of Guinea, Arabian Sea |
 | Arabian Sea | 3971 | 1359 | 111, 114, 258, 264, 267, 283, 288, 294, 295, 296, 297, 304, 314 | 111-314 | Indian Ocean, Persian Gulf, Red Sea |
 | Persian Gulf | 3723 | 1089 | 115, 118 | — | Arabian Sea |
 | Red Sea | 3497 | 1247 | — | — | Arabian Sea |
@@ -1017,6 +1030,7 @@ Subjects from the first day, as if made so in play (RULES.md §10, Subjects): a 
 | HEJ Sharifate of Mecca | MAM Mamluk Sultanate | protectorate | The sharifs of Mecca held the holy cities under the Mamluk sultan, who named them. |
 | OUC Ōuchi | JPN Ashikaga Japan | protectorate | The Ōuchi, shugo of the western provinces under the Ashikaga — until the Ōnin War. |
 | SHM Shimazu | JPN Ashikaga Japan | protectorate | The Shimazu, shugo of Satsuma. |
+| RYA Ryazan | MOS Muscovy | protectorate | Moscow's client principality: Vasily II took the boy prince of Ryazan to Moscow to raise him in 1456, and Vasily III annexed it in 1521. |
 | NYU Northern Yuan | OIR Oirats | protectorate | Taisun Khan, of Chinggis's line, the khan of the Oirats' making and their puppet. |
 | KDL Kara Del | MNG Ming | protectorate | Hami, the Ming's guard on the Silk Road, its princes invested from Beijing. |
 
@@ -1078,9 +1092,33 @@ ocean — and its way, the cartaz and the patrols that held the sea rather than 
 | 243 Malacca | spices | 100,000 | The strait every spice passed through on its way west: pepper, cloves, nutmeg and mace, and the silks and porcelain of China. |
 | 296 Calicut | pepper | 80,000 | The Zamorin's port, the pepper market of Malabar where da Gama landed in 1498. |
 | 251 Ternate | cloves | 80,000 | The clove islands: Ternate and Tidore grew nearly all the world's cloves. |
+| 376 Banda Neira | nutmeg | 80,000 | The only place in the world that grew nutmeg and mace; the Dutch took it in 1621. |
 | 267 Cochin | pepper | 50,000 | Malabar's second pepper port, Portugal's first ally and fort in India (1503). |
 | 298 Kotte | cinnamon | 50,000 | Ceylon's cinnamon, the finest there was. |
 | 244 Samudera | pepper | 50,000 | Sumatra's pepper, shipped through Pasai and later Aceh. |
+
+### Furs
+
+The furs of the north (RULES.md §6, *Furs*): the sables, foxes and ermines Muscovy's treasury lived on — by the 1640s a tenth of its
+income — and the beaver of North America, which paid for New France and New Netherland. Each of these pays its holder a sum a year,
+as a silver mine does — a colony site from the day it is founded: the yasak, the tribute in furs taken from the peoples of the taiga,
+the trade of the river forts, and the beaver pelts the Haudenosaunee and the Huron brought down to the
+St Lawrence and the Hudson.
+
+| Settlement | Money | Why |
+|---|---|---|
+| 397 Mangazeya | 50,000 | "Gold-boiling" Mangazeya on the Taz, the fur market of the north from 1601, reached by the Pomors' sea route. |
+| 398 Yakutsk | 50,000 | The Lena's sables, the richest of all; the Yakuts paid their yasak at the fort from 1632. |
+| 396 Tomsk | 30,000 | The upper Ob's furs, and the fort that held the southern taiga against the Kyrgyz from 1604. |
+| 393 Okhotsk | 10,000 | The sables and sea otters of the Pacific shore, Russia's from 1647. |
+| 97 Kholmogory | 10,000 | The Dvina's Pomors, who hunted the White Sea and traded with the peoples beyond the Urals. |
+| 381 Cherdyn | 15,000 | Great Perm, the fur country beyond the Kama, and the Stroganovs' road over the Urals. |
+| 130 Chimgi-Tura | 10,000 | The khans of Sibir, who took their yasak in sables from the Khanty and the Mansi. |
+| 131 Kazan | 10,000 | The Volga's fur fair, where the north's pelts met the merchants of Persia and Bukhara. |
+| 382 Quebec | 30,000 | Champlain's habitation (1608), New France's fur post, fed by the Huron's canoes. |
+| 385 New Amsterdam | 20,000 | The Dutch West India Company's beaver trade up the Hudson to Fort Orange. |
+| 383 Port Royal | 10,000 | Acadia's first post (1605), for the Mi'kmaq's furs. |
+| 370 Onondaga | 10,000 | The Haudenosaunee's council fire, and the beaver that drove their wars. |
 
 ### First to the Indies
 
@@ -1156,6 +1194,8 @@ cannons), as if built in play. Every other settlement begins without.
 
 | Settlements | Why |
 |---|---|
+| 93 Moscow | The Kremlin's white stone walls of 1367: Tokhtamysh took them only by a trick in 1382, and the Tatars who came after burnt the suburbs and went home. |
+| 379 Pskov | The Krom and its five rings of stone, which held against Stefan Batory's great siege of 1581. |
 | 84 Constantinople | The Theodosian Walls, unbroken for a thousand years until the cannons of 1453. |
 | 67 Vienna | The walls that held against Suleiman in 1529. |
 | 45 Venice | The lagoon itself: no enemy took the city in a thousand years. |
@@ -1309,10 +1349,17 @@ Malacca or Macau — bought from the port's holder or won in a peace, up to 3 na
 outbid, a loser's post handed over in a peace — always with 10 ships of one's own in the port's sea zone. It pays its owner 10,000 a year and a quarter of the port's spice money (half at most
 between them), is a port of its own for its fleets and its armies' voyages, and makes the two contacts.
 
-**Colony sites** ([the rules](#rules-2)): fifteen empty places on unheld coasts, each a town a country may found with ten ships in its
-sea zone, 200,000 and 2,000 settlers — Gaspé, Port Royal, Plymouth, New Amsterdam and St Augustine on North America's east coast,
-Monterey and York Factory west and north, Bahia, Recife and São Vicente on Brazil's, Buenos Aires on the Plate, Cape Town, Fort
-Dauphin on Madagascar, Okhotsk and Swan River. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
+**Colony sites** ([the rules](#rules-2)): seventeen empty places on unheld land, each a town a country may found with ten ships in its
+sea zone (or, inland, from a town on a road to it), 200,000 and 2,000 settlers, a walled town at once that grows 3% a year to 10,000 — Quebec up the St Lawrence, Port Royal, Plymouth, New Amsterdam and St Augustine on North
+America's east coast, Bahia, Recife and São Vicente on Brazil's, Buenos Aires on the Plate, Luanda below Kongo, Cape Town,
+Mozambique Island off Africa's east coast, Fort Dauphin on Madagascar, and Okhotsk — and inland, founded by land from a town on a
+road to them rather than with ships, Siberia's river forts, its fur towns (*Furs*): Tomsk (1604) from Chimgi-Tura, the old seat of
+Sibir, Mangazeya (1601) from Chimgi-Tura or from Kholmogory by the Pomors' way, Yakutsk (1632) from Tomsk or Mangazeya, and Okhotsk (1647) by land from Yakutsk too (a coast is founded by land only from a colony) — each founded before 1650. Whoever takes
+Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
+
+**Uprisings rise by region** ([the rules](#rules-11)): peasants rise in a town and the towns within two roads of it, each raising 3% of
+its own people, not 3% of the whole country at its capital — an empire's peasants are no greater a danger than a small realm's where
+its garrisons stand. The great risings that overthrew the Ming in the 1640s are to come as the scenario's own events (TODO.md #65).
 
 ### Where commerce took hold
 
@@ -1372,9 +1419,9 @@ table.*
 
 | Religion | Countries | Why |
 |---|---|---|
-| Orthodox | BYZ, WAL, MOL, MOS, NOV, TRE, GEO, ETH, ALW | Byzantium and the Romanian principalities, the Russian lands, Trebizond and Georgia. The churches of Ethiopia and Nubia, Miaphysite: of the Orthodox on this map. |
+| Orthodox | BYZ, WAL, MOL, MOS, NOV, TVE, RYA, PSK, TRE, GEO, ETH, ALW | Byzantium and the Romanian principalities, the Russian lands, Trebizond and Georgia. The churches of Ethiopia and Nubia, Miaphysite: of the Orthodox on this map. |
 | Hussite | BOH | Utraquist Bohemia between kings, the Compacts of Basel only four years old. |
-| Sunni | OTT, KAR, AQQ, GHO, KAZ, UZB, MOG, TIM, TRX, FRS, SHI, GRA, MRC, TLE, TUN, MAM, HEJ, YEM, HOR, OMN, DEL, LOD, JAU, BEN, MLW, GUJ, KHA, BAH, KSH, SND, MLC, SAM, BRN, ADA, AJU, MOM, MLN, KIL, MAL, SON, TUA, KNB, HAU, AIR | The Ottomans and the Turkmen, the Horde's khanates, the Timurids, the Maghreb, Egypt and Arabia. The Ibadi imams of Oman, of neither branch: counted with the Sunni. The sultans of India, most of their people Hindu (below). The new Muslim ports of the Indies. Adal and the Swahili towns. The Sahel's rulers; their peoples mostly kept the old faiths (below). |
+| Sunni | OTT, KAR, AQQ, GHO, KAZ, UZB, MOG, TIM, TRX, FRS, SHI, GRA, MRC, TLE, TUN, MAM, HEJ, YEM, HOR, OMN, DEL, LOD, JAU, BEN, MLW, GUJ, KHA, BAH, KSH, SND, MLC, SAM, BRN, ADA, AJU, MOM, MLN, BAN, KIL, MAL, SON, TUA, KNB, HAU, AIR | The Ottomans and the Turkmen, the Horde's khanates, the Timurids, the Maghreb, Egypt and Arabia. The Ibadi imams of Oman, of neither branch: counted with the Sunni. The sultans of India, most of their people Hindu (below). The new Muslim ports of the Indies. Adal and the Swahili towns. The Sahel's rulers; their peoples mostly kept the old faiths (below). |
 | Shia | QAR, ZAY | The Black Sheep Turkmen, and the Zaydi imams of Yemen's highlands. |
 | Hindu | VIJ, ORI, CLT, VND, JAF, MEW, GWA, NEP, GON, KMT, MJP, SUN, CHA, JSL, CHP, COC | The kingdoms of India and of the Hindu Indies. |
 | Buddhist | TIB, KDL, KHM, AYU, LNA, LXA, AVA, MMO, HAN, ARK, KOT, JPN, OUC, SHM, RYU | Tibet and Hami, the Theravada kingdoms of Southeast Asia and Lanka, and Japan. |
@@ -1459,7 +1506,10 @@ Europe Compact's.*
 | KAR | Opportunist | The beylik of Karaman, the Ottomans' rival in Anatolia, ready to strike when they were busy. |
 | TRE | Diplomat | The Grand Komnenoi, who lived by marrying their daughters to their neighbours. |
 | AQQ | Conqueror | The White Sheep Turkmen, whose Uzun Hasan took Tabriz and Baghdad from the Black Sheep. |
-| MOS | Conqueror | Vasily II's Muscovy, which gathered the Russian lands. |
+| MOS | Opportunist | Vasily II's Muscovy, which gathered the Russian lands one by one, each when it was weakest — Novgorod after Shelon, Tver when Lithuania would not help it. |
+| TVE | Diplomat | Boris of Tver, who played Moscow against Lithuania and married his daughter to Ivan III. |
+| RYA | Defender | The grand princes of Ryazan, on the steppe's edge, who kept their seat by keeping close to Moscow. |
+| PSK | Merchant | Lord Pskov, the little republic of the Hanse's trade behind the stoutest walls of Rus. |
 | NOV | Merchant | Lord Novgorod the Great, a republic of the fur trade. |
 | GHO | Opportunist | Küchük Muhammad's horde, raiding north and west. |
 | MRC | Zealot | The Marinids and their Wattasid viziers, at war with Portugal for Tangier. |
@@ -1507,6 +1557,7 @@ Europe Compact's.*
 | SUN | Defender | The Sundanese kingdom of western Java. |
 | BRN | Merchant | The sultanate of Borneo's coast. |
 | TER | Merchant | The sultans-to-be of Ternate, masters of the cloves the whole world wanted. |
+| BAN | Merchant | The orang kaya, the merchant elders of the nutmeg islands, who sold to every ship and bowed to no king. |
 | TON | Merchant | Tondo's trade with China. |
 | LUW | Defender | The oldest kingdom of Sulawesi. |
 | DEL | Defender | The Sayyids, who ruled little more than Delhi. |
@@ -1622,6 +1673,7 @@ country never agrees to become its rival's subject on demand (RULES.md §10). Th
 | LIT Lithuania – LIV Livonian Order | The Livonian Order's long border war with Lithuania. |
 | LIT Lithuania – MOS Muscovy | For the Russian lands between them, war after war from 1492. |
 | MOS Muscovy – NOV Novgorod | Moscow against the republic, until Ivan III took it in 1478. |
+| MOS Muscovy – TVE Tver | The two grand princes' hundred years' struggle for Vladimir's throne, until Ivan III took Tver in 1485. |
 | MOS Muscovy – GHO Great Horde | The Tatar yoke, until the Ugra in 1480. |
 | DEN Denmark – SWE Sweden | The Kalmar Union's kings against the Swedish nobility, until 1523. |
 | DEN Denmark – LUB Lübeck | The Danish kings against the Hansa, for the Sound and the Baltic trade. |

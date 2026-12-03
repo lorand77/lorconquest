@@ -152,7 +152,8 @@ const S = new Map();                                  // id -> { name country ci
         if (site && r.Country !== "—") err(`settlement ${id}: a site is no one's: its Country is —`);
         if (!site && !CN.has(r.Country)) err(`settlement ${id}: unknown country '${r.Country}'`);
         if (!/^(town|city|site)$/.test(r.Type)) err(`settlement ${id}: Type must be town, city or site`);
-        if (site && r.Port !== "port") err(`settlement ${id}: a site is a port: it is founded from the sea`);
+        // (founded from the sea, a port — or by land, from a town on a road to it: an inland site with a border, Siberia's)
+        if (site && r.Port !== "port" && !ids(r.Borders).length) err(`settlement ${id}: a site is a port or has a road: it is founded from the sea or by land`);
         if (!/^(port|)$/.test(r.Port)) err(`settlement ${id}: Port must be 'port' or empty`);
         // 'Italy': Imperial Italy — land of the Empire, whose holders are no German states for the crown (RULES.md §10, The Emperor)
         if (!/^(HRE|Italy|)$/.test(r.HRE)) err(`settlement ${id}: HRE must be 'HRE', 'Italy' or empty`);
@@ -344,6 +345,8 @@ if (/[Ll]ibraries count by the share of your land/.test(PROSE)) RESEARCH.library
 const COMMERCE = /A commercial economy may be adopted/.test(PROSE);
 // "Trading posts may be founded" (RULES.md §10, Trading posts: src/engine/trade.js)
 const TRADE_POSTS = /Trading posts may be founded/.test(PROSE);
+// "Uprisings rise by region" (RULES.md §11): a town and those within two roads, 3% of each one's people (src/engine/events.js)
+const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 
 // how the game opens (RULES.md §10), if the scenario says: "### Wars", "### Agreements" and "### Subjects" tables under "## The
 // situation in …". Wars list the countries of each side; an agreement between several countries is one between each pair; a
@@ -439,6 +442,13 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!S.get(id).port) err(`Spices line ${r._line}: ${S.get(id).name} is no port: a spice port must be one, to be blockaded`);
         if (!(money > 0)) { err(`Spices line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), spice: money, spiceKind: kind || "spices" });
+    }
+    // "### Furs" (Settlement, Money, Why): a town — or a colony site, once founded — whose furs pay its holder a sum a year (RULES.md §6, Furs)
+    for (const r of sub("Furs")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, ""));
+        if (!S.has(id)) { err(`Furs line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
+        if (!(money > 0)) { err(`Furs line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), fur: money });
     }
     // "### First to the Indies" (Country, From, Why), with "Every other country that sails for the Indies: from YEAR": when the computer
     // of each goes after the spice ports (src/ai/util.js, spicePortsFor)
@@ -1963,7 +1973,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

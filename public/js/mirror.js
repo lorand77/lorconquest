@@ -765,22 +765,23 @@ const pct = (share) => `${Math.round(share * 100)}%`;
 // a settlement's treasure — waiting while the lords who held it at the start still do, gone once they have lost it — and its silver
 // mine, open from its year, and its spice trade (RULES.md §6, Spices) — `takerOf(id)` says who takes it now, its holder or an enemy
 // blockading it (the engine's spiceTaker): { treasure: { money, lords, waiting } | null, silver: { money, from, open } | null,
-// spice: { money, kind, taker, blockaded } | null }, or null for none
+// spice: { money, kind, taker, blockaded } | null, fur: money | null } (RULES.md §6, Furs), or null for none
 export function richesOf(map, state, id, takerOf = () => state.settlements[id]?.owner) {
-    const t = map.treasure?.get(id), m = map.silver?.get(id), sp = map.spice?.get(id);
-    if (!t && !m && !sp) return null;
+    const t = map.treasure?.get(id), m = map.silver?.get(id), sp = map.spice?.get(id), fur = map.fur?.get(id);
+    if (!t && !m && !sp && !fur) return null;
     const lords = map.startOwner?.get(id), taker = sp ? takerOf(id) : null;
     return { treasure: t ? { money: t, lords, waiting: state.settlements[id]?.owner === lords } : null,
         silver: m ? { money: m.money, from: m.from, open: yearOfDay(state.day) >= m.from } : null,
-        spice: sp ? { money: sp.money, kind: sp.kind, taker, blockaded: taker !== state.settlements[id]?.owner } : null };
+        spice: sp ? { money: sp.money, kind: sp.kind, taker, blockaded: taker !== state.settlements[id]?.owner } : null, fur: fur ?? null };
 }
-// the map's marks for them: [{ id, x, y, kind: "gold" | "silver" | "spice", dim }] — a spice port's, else gold while a treasure waits,
-// else silver for a mine (dim before it opens), else a dim gold for a treasure gone
+// the map's marks for them: [{ id, x, y, kind: "gold" | "silver" | "spice" | "fur", dim }] — a spice port's, else gold while a treasure waits,
+// else silver for a mine (dim before it opens), else fur for a fur town (dim while a site not yet founded), else a dim gold for a treasure gone
 export function richesMarks(map, state, nodes) {
-    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? []), ...(map.spice?.keys() ?? [])])].sort((a, b) => a - b);
+    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? []), ...(map.spice?.keys() ?? []), ...(map.fur?.keys() ?? [])])].sort((a, b) => a - b);
     return ids.map((id) => {
         const r = richesOf(map, state, id), n = nodes.get(String(id));
         if (r.spice) return { id, x: n.x, y: n.y, kind: "spice", dim: false };
+        if (r.fur && !r.silver && !r.treasure?.waiting) return { id, x: n.x, y: n.y, kind: "fur", dim: !state.settlements[id] };
         const kind = r.treasure?.waiting || !r.silver ? "gold" : "silver";
         return { id, x: n.x, y: n.y, kind, dim: kind === "gold" ? !r.treasure.waiting : !r.silver.open };
     });
@@ -792,6 +793,7 @@ export function richesLines(map, state, id, name, takerOf) {
         : `Treasure ${formatNumber(r.treasure.money)}: taken — ${name(r.treasure.lords)} no longer hold it.`);
     if (r?.silver) out.push(r.silver.open ? `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it.`
         : `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it from ${r.silver.from} (in ${r.silver.from - yearOfDay(state.day)} years).`);
+    if (r?.fur) out.push(`Furs: ${formatNumber(r.fur)} a year to whoever holds it${state.settlements[id] ? "" : ", once founded"}.`);
     if (r?.spice) {
         const sp = r.spice, double = map.indies?.has(sp.taker);
         out.push(`Spice port (${sp.kind}): ${formatNumber(sp.money)} a year to whoever holds it — or to an enemy blockading it — twice that to a country that sails for the Indies.`);

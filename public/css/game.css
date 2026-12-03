@@ -654,6 +654,7 @@ body.legal { max-width: 760px; margin: 2em auto; padding: 0 1em; }
 .map .lc-rich.gold circle { fill: #f2c230; stroke: #7a5800; }
 .map .lc-rich.silver circle { fill: #dfe3e8; stroke: #5c6470; }
 .map .lc-rich.spice circle { fill: #c8552c; stroke: #5e1f0a; }
+.map .lc-rich.fur circle { fill: #8a5a32; stroke: #3d2410; }
 .map .lc-rich .lc-rich-inner { fill: none; stroke-width: 0.6px; }
 .map .lc-rich.dim { opacity: 0.4; }
 .map .lc-tradepost-flag { stroke: #222; stroke-width: 0.8px; pointer-events: none; }

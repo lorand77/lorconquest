@@ -222,6 +222,14 @@ test("a silver mine pays whoever holds it from the year it opened, outside tax a
     assert.equal(economyOf(game, "AAA").silverMoney, 30000);
 });
 
+test("a fur town pays whoever holds it its sum a year, outside tax and law", () => {
+    const game = tinyGame(1, (sc) => { sc.settlements[6].fur = 40000; }), plain = tinyGame();      // Seven (DDD's)
+    assert.equal(economyOf(game, "DDD").furMoney, 40000);
+    close(economyOf(game, "DDD").settlementMoney, economyOf(plain, "DDD").settlementMoney + 40000);
+    game.state.settlements[7].owner = "EEE";
+    assert.deepEqual([economyOf(game, "DDD").furMoney, economyOf(game, "EEE").furMoney], [0, 40000]);
+});
+
 test("a scenario's country that sees only a share of its tax: that share of the tax, the workshops and the capital's own in full", () => {
     const plain = tinyGame(), game = tinyGame(1, (sc) => { sc.countries.find((c) => c.code === "AAA").revenue = 0.6; });
     const a = economyOf(plain, "AAA"), b = economyOf(game, "AAA");

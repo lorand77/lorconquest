@@ -13,7 +13,7 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { dice, enemiesOf, farLand, hash, leaderFor, navyPowerOf, oceanPorts, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { dice, enemiesOf, farLand, hash, landSiteWanted, leaderFor, navyPowerOf, oceanPorts, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { colonyError, colonyPrice } from "../engine/colony.js";
 import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
@@ -162,12 +162,12 @@ function farSideOf(game, code) {
     const map = game.map, st = game.state;
     return new Set(oceanPorts(game, code).flatMap((s) => [...farLand(map, map.nodes.get(String(s.id)).zone)]).filter((id) => st.settlements[id]).map((id) => st.settlements[id].owner));
 }
-// the riches that draw the newcomers (RULES.md §6, Treasure), counted as people: a treasure still with its first lords, a silver mine
+// the riches that draw the newcomers (RULES.md §6, Treasure), counted as people: a treasure still with its first lords, a silver mine or a fur town
 const OVERSEAS = 1.5;
 function riches(game, t) {
     const map = game.map;
     return ownSettlements(game.state, t).reduce((n, s) => n + (map.treasure.get(s.id) && map.startOwner.get(s.id) === t ? map.treasure.get(s.id) / 5 : 0)
-        + (map.silver.get(s.id)?.money ?? 0) / 2, 0);
+        + ((map.silver.get(s.id)?.money ?? 0) + (map.fur?.get(s.id) ?? 0)) / 2, 0);
 }
 // the holders of the spice ports a country that sails for the Indies goes after (util.js, spicePortsFor), with what their ports would
 // bring it a year, counted as people as a mine is (half its money) — a war fought at sea: worth it only where its navy is half again the
@@ -271,8 +271,9 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         if (money <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { ask("proposePost", post.holder, "post", { with: post.holder, settlement: post.id, money }); cash -= money; }
     }
 
-    // a colony (colony.js): founded at the site it goes to, once its fleet is there and the money with it (navy.js sends the fleet)
-    const site = siteWanted(game, code);
+    // a colony (colony.js): founded at a site on a road from its own land (util.js, landSiteWanted), or at the site its fleet goes to,
+    // once the fleet is there and the money with it (navy.js sends the fleet)
+    const site = landSiteWanted(game, code) ?? siteWanted(game, code);
     if (site && !colonyError(game, code, site.id) && colonyPrice(st, code) <= (spiceFirst(game, code) ? 0.9 : 0.5) * cash) { cmd("foundColony", { settlement: site.id }); cash -= colonyPrice(st, code); }
 
     // a charter (trade.js): a post of 25 years in a small port, made a colony where the holder will take what it can spare — the oldest first

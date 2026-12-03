@@ -18,6 +18,7 @@ import { memo, memoTable } from "./memo.js";
 import { librariesByShare, rivalBonus, spreadShare } from "./research.js";
 import { commerceBonus } from "./commerce.js";
 import { postMoney, spiceShares } from "./trade.js";
+import { COLONY_GROWN, COLONY_GROWTH } from "./colony.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
@@ -161,6 +162,9 @@ function economyBaseNow(game, code) {
     // a silver mine's yield (RULES.md §6, Treasure): its holder's from the year it opened, whoever that is — no tax, law or harvest in it
     let silverMoney = 0;
     for (const s of owned) { const m = game.map.silver.get(s.id); if (m && st.day >= dayOf(m.from)) silverMoney += m.money; }
+    // the furs' (RULES.md §6, Furs): a fur town's sum, its holder's, as a mine's — no tax, law or harvest in it
+    let furMoney = 0;
+    for (const s of owned) furMoney += game.map.fur?.get(s.id) ?? 0;
     // the spice ports' money (RULES.md §6, Spices): its own unless an enemy blockades them, and those of others it blockades — twice as
     // much to a country that sails for the Indies; no tax, law or harvest in it either
     // — less the shares the open trading posts there take, which are their owners' (trade.js: a quarter each, half at most together);
@@ -173,7 +177,7 @@ function economyBaseNow(game, code) {
         else if (others.includes(code)) spiceMoney += sp.money * share * mult;
     }
     spiceMoney += postMoney(st, code);
-    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + spiceMoney;
+    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + furMoney + spiceMoney;
     const upkeep = soldiers * SOLDIER_UPKEEP, mercenaryUpkeep = mercenaries * MERCENARY_UPKEEP, interest = c.loans * LOAN_RATE;
     const moneyPerYear = settlementMoney - upkeep - mercenaryUpkeep - interest;
     const investable = Math.max(0, moneyPerYear);
@@ -183,7 +187,7 @@ function economyBaseNow(game, code) {
     const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities, rivalry, libraryShare });
     return {
         pop, soldiers, armySoldiers, crewAtSea: crewAtSea(st, code), mercenaries, rebels, civilians,
-        settlementMoney, capitalMoney, silverMoney, spiceMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
+        settlementMoney, capitalMoney, silverMoney, furMoney, spiceMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
         // how many men may still be raised: room under the army cap, and civilians to raise them from (RULES.md §8)
         armyCap, mercenaryCap: mercenaryCapOf(game, code), raiseRoom: Math.max(0, Math.min(armyCap - armySoldiers, civilians)), navyCap: navyCapOf(st, code), loanLimit: 2 * settlementMoney,
     };
@@ -263,10 +267,11 @@ function bankrupt(game, code, events) {
 export function monthly(game, events) {
     const st = game.state, x = game.map.x;
     // population grows 1% a year, 0.5% more on a river or the coast — by the owner's law, halved under Mass levy, none under
-    // Scrape the barrel (RULES.md §9)
+    // Scrape the barrel (RULES.md §9); a young colony (colony.js: founded) 3% while under 10,000, the settlers who keep coming
     for (const s of Object.values(st.settlements)) {
         const n = game.map.nodes.get(String(s.id)), law = LAWS[st.countries[s.owner]?.law ?? "feudal"] ?? LAWS.feudal;
-        s.pop *= 1 + (0.01 + (n.river || n.port ? 0.005 : 0)) * law.growth / 12;
+        const rate = s.founded !== undefined && s.pop < COLONY_GROWN ? COLONY_GROWTH : 0.01 + (n.river || n.port ? 0.005 : 0);
+        s.pop *= 1 + rate * law.growth / 12;
     }
     mercenariesMonth(game);
     for (const code of realCountries(st)) {

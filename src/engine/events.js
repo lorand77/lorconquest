@@ -60,6 +60,7 @@ export function yearly(game, events) {
 export function uprising(game, code, events) {
     const st = game.state, c = st.countries[code], owned = ownedBy(st, code);
     if (!owned.length) return;
+    if (game.map.scenario.regionalUprisings) return regionalUprising(game, code, owned, events);
     const home = st.settlements[c.capital]?.owner === code ? st.settlements[c.capital] : [...owned].sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
     const n = Math.round(0.03 * popOf(st, code));
     const bands = Object.keys(st.countries).filter((x) => st.countries[x].rebel && st.countries[x].of === code && !st.countries[x].faith).sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
@@ -74,6 +75,42 @@ export function uprising(game, code, events) {
     const army = joined ? joinArmy(st, rebel, String(home.id), { men }) : newArmy(st, rebel, String(home.id), men);
     events.push({ type: "uprising", day: st.day, country: code, rebels: rebel, army: army.id, men: n, at: home.id, ...(joined ? { joined: true } : {}) });
     settle(game, String(home.id), events);
+}
+
+// where a scenario says uprisings rise by region (World 1440: an empire's peasants rise in a province, not all at once): the uprising
+// breaks out in one of the country's towns, drawn by the game's dice, and that town and the country's towns within two roads of it each
+// raise 3% of their own people, a band in each, which falls on its own town — joining the country's rebels already up, as above. So a
+// great empire's peasants are no greater a danger than a small one's, where its garrisons stand
+function regionalUprising(game, code, owned, events) {
+    const st = game.state, c = st.countries[code];
+    const ids = owned.map((s) => s.id).sort((a, b) => a - b), start = ids[Math.min(ids.length - 1, Math.floor(random(st) * ids.length))];
+    // the region: by land route, two roads out, through the country's own towns
+    const near = new Map([[start, 0]]), queue = [start];
+    while (queue.length) {
+        const id = queue.shift(), d = near.get(id);
+        if (d >= 2) continue;
+        for (const r of game.map.scenario.routes) {
+            if (r.type !== "land") continue;
+            const other = r.from === id ? r.to : r.to === id ? r.from : null;
+            if (other !== null && !near.has(other) && st.settlements[other]?.owner === code) { near.set(other, d + 1); queue.push(other); }
+        }
+    }
+    const bands = Object.keys(st.countries).filter((x) => st.countries[x].rebel && st.countries[x].of === code && !st.countries[x].faith).sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)));
+    const joined = bands.length > 0, rebel = joined ? bands[0] : `REB${++st.rebels}`;
+    if (!joined) {
+        st.countries[rebel] = { code: rebel, name: `Rebels of ${c.name}`, capital: null, rebel: true, of: code, treasury: 0, raised: {}, holding: null };
+        st.wars.push(warKey(rebel, code));
+        st.wars.sort();
+    }
+    for (const id of [...near.keys()].sort((a, b) => a - b)) {
+        const s = st.settlements[id], n = Math.round(0.03 * s.pop);
+        if (n < 1) continue;
+        const men = emptyMen();
+        men[meleeOf(c)] = n;
+        const army = joinArmy(st, rebel, String(id), { men });
+        events.push({ type: "uprising", day: st.day, country: code, rebels: rebel, army: army.id, men: n, at: id, ...(joined ? { joined: true } : {}) });
+        settle(game, String(id), events);
+    }
 }
 
 // a religious uprising (RULES.md §11): the people of another faith than their ruler's rise where they live — a band of 3% of each

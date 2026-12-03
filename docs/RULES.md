@@ -131,14 +131,17 @@ with that part, **every** settlement of it becomes your core, held or not — ea
 in full. And a region may be **the Emperor's alone** (the Kaiserreich of Europe 1440): only the Emperor may proclaim it, with Imperial
 Authority at least as the scenario says, and proclaiming it makes the imperial crown **hereditary** (§10).
 
-**Colonies.** A scenario may have **colony sites** (World 1440: Gaspé, Port Royal, Plymouth, New Amsterdam, St Augustine, Monterey, York
-Factory, Bahia, Recife, São Vicente, Buenos Aires, Cape Town, Fort Dauphin, Okhotsk, Swan River): empty places on unheld coasts, drawn
+**Colonies.** A scenario may have **colony sites** (World 1440: Quebec, Port Royal, Plymouth, New Amsterdam, St Augustine, Bahia,
+Recife, São Vicente, Buenos Aires, Luanda, Cape Town, Mozambique Island, Fort Dauphin, Okhotsk on the coasts; Tomsk, Mangazeya and Yakutsk
+inland, in Siberia): empty places on unheld land, drawn
 as an empty marker on their own small land. A site is **no one's**: no army enters it, no one counts it, it is no settlement until a
 country **founds a colony** there. Founding takes **10 ships of your own in the site's sea zone** (as many as a strait's crossing
-needs: §8), **200,000** money and **100,000 more for each colony you hold**, and **2,000 of your people** as its settlers (your
+needs: §8) — or, **by land**, a settlement of yours on a road to the site, the only way to an inland one (Tomsk from Chimgi-Tura, Yakutsk
+from Tomsk; the roads across the taiga are a year's march each); a coastal site by land only from a **colony** of yours (Okhotsk from
+Yakutsk), not from a town of the people next door — **200,000** money and **100,000 more for each colony you hold**, and **2,000 of your people** as its settlers (your
 country must have at least 10,000); **one colony every 5 years**; not a people
-without steel (§5, Arms). The site becomes a **town of yours at once**, core, of your faith, with its 2,000 people, and grows like any
-other. Victory's numbers (a long or short game's share of the map) count the map's towns, not its sites.
+without steel (§5, Arms). The site becomes a **town of yours at once**, core, of your faith, with its 2,000 people, **behind walls** — the fort
+every colony was (§6) — and grows **3% a year** until it has 10,000 people, the settlers who keep coming; then like any other. Victory's numbers (a long or short game's share of the map) count the map's towns, not its sites.
 
 **Conquest.** A captured settlement is held from the day it falls: the 20 years start again, its
 courthouse is lost, and any soldiers or mercenaries still being raised in it are cancelled (§8). It pays as its people
@@ -585,6 +588,10 @@ pays a sum a year, like a mine's yield and as free of tax, law and harvest. It g
 with the holder blockades it** (§7), to that country instead: the one with the most ships blockading it, if several do. A country the
 scenario says **sails for the Indies** gets **twice** the sum, from its own spice ports and from those it blockades: the price in
 Europe's markets. The port's own money is halved by the blockade as any port's is.
+
+**Furs.** A scenario may make settlements **fur towns** — Siberia's Mangazeya, Tomsk and Yakutsk, Kazan and Cherdyn, Quebec and New
+Amsterdam on the world map — in its SCENARIO.md (*Furs*): each pays its holder a sum a year, the sables and the yasak, the tribute in
+furs of the peoples about it, the beaver of the Hudson — like a mine's yield, free of tax, law and harvest. A fur town may be a colony site (above, §2): it pays from the day it is founded.
 
 ---
 
@@ -1395,6 +1402,11 @@ only where tax, law or faith push them. A rebel country forms with soldiers
 equal to **3% of your total population** (every settlement you own, core and non-core), armed
 with swords, spawning outside your capital. It holds cores on everything and attacks towns and
 cities, favouring undefended ones and your core territory. **There is no peace with peasants.**
+
+**By region**, where a scenario says so (World 1440): an uprising breaks out in **one of your towns**, drawn by the dice, and that town
+and **your towns within two roads of it** each raise **3% of their own people** — a band in each, falling on its own town — not 3% of
+your whole country at your capital. An empire's peasants are then no greater a danger than a small realm's, where its garrisons stand;
+a province stripped of its garrisons for a war is what falls.
 
 **Religious uprisings.** On a map with religions an uprising may be the faithful's rather than the overtaxed's: the
 year's roll comes up as a religious one in proportion to the part of the chance that faith made, if the country holds any

@@ -58,3 +58,48 @@ test("one colony every 5 years, and each costs 100,000 more than the last", asyn
     st.day += 5 * 365;
     assert.equal(colonyError(game, "AAA", 10), null);
 });
+
+test("an inland site is founded by land: from a settlement of one's own on a road to it, no ships; the computer goes for it", async () => {
+    const { landSiteWanted } = await import("../../src/ai/util.js");
+    const sc = tinyScenario();
+    // a site, 9, inland on a road from Two (AAA's), as Tomsk from Chimgi-Tura
+    sc.settlements.push({ id: 9, name: "Nine", country: null, type: "site", site: true, pop: 0, port: false, river: false, hre: false,
+        x: 900, y: 200, land: "land-9", seaZone: null, borders: [2], straits: [] });
+    sc.routes.push({ id: "route-2-9", from: 2, to: 9, type: "land", length: 0, crossesRiver: false, seaZone: null, points: [], pass: null, years: 1, legs: null });
+    const game = Game.create(sc), st = game.state;
+    for (const c of Object.values(st.countries)) c.treasury = 5000000;
+    assert.match(colonyError(game, "BBB", 9), /Nine is inland: a colony is founded there by land/);
+    assert.deepEqual(landSiteWanted(game, "AAA"), { id: 9 });
+    assert.equal(landSiteWanted(game, "BBB"), null);
+    order(game, { type: "foundColony", country: "AAA", settlement: 9 });
+    assert.equal(st.settlements[9].owner, "AAA");
+    assert.equal(landSiteWanted(game, "AAA"), null, "founded: no more to want");
+    // the road is a road like any other: Two's army may now march there
+    assert.equal(canEnter(game, "AAA", "9"), true);
+});
+
+test("a coastal site is founded by land only from a colony of one's own, not from a town next door", () => {
+    const game = withSite(), st = game.state;
+    // a road from Two (AAA's town) to the coastal site 9, and a second inland site, 10, on a road from 9 — as Yakutsk and Okhotsk
+    game.map.scenario.routes.push({ id: "route-2-9", from: 2, to: 9, type: "land" });
+    assert.match(colonyError(game, "AAA", 9), /10 ships of yours/, "a town next door is not enough for a coast");
+    game.map.sites.add(10);
+    game.map.nodes.set("10", { ...game.map.nodes.get("9"), id: 10, key: "10", port: false, zone: null, name: "Ten" });
+    game.map.scenario.routes.push({ id: "route-2-10", from: 2, to: 10, type: "land" }, { id: "route-9-10", from: 9, to: 10, type: "land" });
+    order(game, { type: "foundColony", country: "AAA", settlement: 10 });           // inland: from Two, by land
+    st.day += 5 * 365;
+    assert.equal(colonyError(game, "AAA", 9), null, "from its colony Ten, by land");
+});
+
+test("a colony is founded with walls and grows 3% a year until it has 10,000 people", async () => {
+    const { monthly } = await import("../../src/engine/economy.js");
+    const game = withSite(), st = game.state;
+    giveFleet(game, "AAA", { cogs: 10 }, null, "north");
+    order(game, { type: "foundColony", country: "AAA", settlement: 9 });
+    assert.equal(st.settlements[9].walls, true);
+    for (let m = 0; m < 12; m++) monthly(game, []);
+    assert.ok(Math.abs(st.settlements[9].pop - 2000 * (1 + 0.03 / 12) ** 12) < 1e-6);
+    st.settlements[9].pop = 10000;                                          // grown: as any town on the coast, 1.5%
+    monthly(game, []);
+    assert.ok(Math.abs(st.settlements[9].pop - 10000 * (1 + 0.015 / 12)) < 1e-6);
+});

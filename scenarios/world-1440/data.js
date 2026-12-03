@@ -72,6 +72,7 @@ function worldRing(ring) {
 }
 const ISLANDS = [
   [ "Okinawa", ` 26.08 127.65  26.25 127.62  26.45 127.75  26.70 127.88  26.88 128.27  26.72 128.32  26.42 127.98  26.18 127.85 ` ],
+  [ "the Banda Islands", ` -4.40 129.70  -4.40 130.10  -4.70 130.10  -4.70 129.70 ` ],
   [ "Halmahera and Ternate", ` 2.2 127.9  1.6 128.1  1.1 128.6  0.5 128.5  -0.1 128.3  -0.8 128.0  -0.3 127.6  0.4 127.45  0.75 127.25
     1.1 127.45  1.6 127.6 ` ],
   [ "Honshu", ` 41.5 140.9  40.5 141.5  39.3 141.9  38.3 141.5  37.05 140.9 35.7 140.85 34.9 139.9  34.6 138.85 34.6 138.2
@@ -111,7 +112,8 @@ const AMERICAS = `
     65.6 -168.1 68.9 -166.2 70.6 -160.0 71.4 -156.5 70.4 -150.0 70.1 -143.0 69.5 -138.0 69.4 -134.0 69.8 -129.0 69.4 -124.0
     68.0 -115.0 68.5 -105.0 68.0 -98.0  69.5 -95.0  67.0 -90.0  68.5 -84.0  66.5 -86.0  64.0 -87.0  61.0 -94.0  58.8 -94.2
     57.0 -92.5  55.0 -82.5  51.5 -80.5  54.5 -79.5  58.5 -78.0  62.3 -77.5  60.0 -69.5  60.4 -64.5  56.5 -61.5  53.5 -56.0
-    52.0 -55.7  50.3 -60.0  49.2 -66.5  48.8 -64.4  47.0 -65.0  46.0 -64.0  45.6 -61.5  44.6 -63.6  43.5 -65.7  45.2 -66.0
+    52.0 -55.7  50.3 -60.0  49.3 -66.6  48.7 -68.4  48.0 -69.6  47.3 -70.4  46.95 -71.05  46.8 -71.0  47.2 -70.2
+    47.8 -69.3  48.45 -68.3  49.0 -66.3  48.8 -64.4  47.0 -65.0  46.0 -64.0  45.6 -61.5  44.6 -63.6  43.5 -65.7  45.2 -66.0
     44.4 -68.0  43.6 -70.2  42.0 -70.0  41.3 -71.5  40.6 -73.9  39.0 -74.8  36.9 -76.0  35.2 -75.5  32.0 -80.9  30.3 -81.4
     27.0 -80.1  25.1 -81.1  26.5 -82.0  29.0 -83.0  30.1 -84.3  30.4 -87.2  29.1 -89.2  29.5 -91.5  29.7 -94.0  27.0 -97.3
     25.0 -97.5  22.3 -97.8  19.2 -96.1  18.2 -94.5  18.6 -91.8  21.3 -89.7  21.5 -87.0  18.5 -88.3  16.0 -88.6  15.8 -86.0
@@ -186,7 +188,9 @@ const WORLD_COUNTRIES = [
     // Southeast Asia
     ["DVT", "Đại Việt", "#d8a0a0"], ["CHA", "Champa"], ["KHM", "Khmer Empire"], ["AYU", "Ayutthaya", "#c8b0e0"], ["LNA", "Lan Na"],
     ["LXA", "Lan Xang"], ["AVA", "Ava"], ["MMO", "Möng Mao"], ["HAN", "Hanthawaddy"], ["ARK", "Arakan"], ["MLC", "Malacca"], ["SAM", "Samudera Pasai"],
-    ["MJP", "Majapahit", "#c0d8a0"], ["SUN", "Sunda"], ["BRN", "Brunei"], ["TER", "Ternate"], ["TON", "Tondo"], ["LUW", "Luwu"],
+    ["MJP", "Majapahit", "#c0d8a0"], ["SUN", "Sunda"], ["BRN", "Brunei"], ["TER", "Ternate"], ["BAN", "Banda"], ["TON", "Tondo"], ["LUW", "Luwu"],
+    // the Russian principalities Moscow had still to gather (added after the first map: their towns' ids after every other town's)
+    ["TVE", "Tver", "#c8b4d8"], ["RYA", "Ryazan"], ["PSK", "Pskov"],
     // South Asia
     ["LOD", "Lodis"], ["JSL", "Jaisalmer"], ["CHP", "Champaner"], ["COC", "Cochin"], ["DEL", "Delhi Sultanate", "#a8d0c0"], ["JAU", "Jaunpur"], ["BEN", "Bengal Sultanate", "#c8d890"], ["ORI", "Gajapati Orissa"],
     ["MLW", "Malwa"], ["GUJ", "Gujarat Sultanate"], ["KHA", "Khandesh"], ["BAH", "Bahmani Sultanate", "#d8b8a0"],
@@ -311,13 +315,23 @@ const WORLD_SETTLEMENTS = [
     ["Jaragua", "TAI", 18.5, -72.3, "port"], ["Maisí", "TAI", 20.35, -74.5, "port"], ["Onondaga", "IRO", 43.0, -76.2, ""],
     ["Werowocomoco", "ALG", 37.4, -76.8, ""], ["Coosa", "COS", 34.6, -84.9, ""], ["Natchez", "NAT", 31.56, -91.39, ""],
     ["Pecos", "PUE", 35.55, -105.68, ""], ["Mound Key", "CAL", 26.42, -81.86, "port"],
+    // the nutmeg islands' town, the only source in the world of nutmeg and mace (the Dutch took it in 1621)
+    ["Banda Neira", "BAN", -4.53, 129.9, "port"],
+    // the Russian lands of 1440 beyond Moscow's first three towns: Tver, Ryazan and Pskov, still their own; Nizhny Novgorod (Muscovy's
+    // since 1392) and Cherdyn, the seat of Great Perm, the fur country beyond the Kama, Moscow's client and its way over the Urals
+    ["Tver", "TVE", 56.86, 35.92, ""], ["Ryazan", "RYA", 54.63, 39.74, ""], ["Pskov", "PSK", 57.82, 28.33, ""],
+    ["Nizhny Novgorod", "MOS", 56.33, 44.0, ""], ["Cherdyn", "MOS", 60.40, 56.48, ""],
     // colony sites (TODO.md #64): empty places on unheld coasts, each a town a country may found (RULES.md §2, Colonies) — no one's at the
     // start, and so in no country; ids after every town of 1440
-    ["Gaspé", "—", 48.83, -64.48, "port site"], ["Port Royal", "—", 44.74, -65.52, "port site"], ["Plymouth", "—", 41.96, -70.67, "port site"],
-    ["New Amsterdam", "—", 40.71, -74.01, "port site"], ["St Augustine", "—", 29.89, -81.31, "port site"], ["Monterey", "—", 36.6, -121.89, "port site"],
-    ["York Factory", "—", 57.0, -92.3, "port site"], ["Bahia", "—", -12.97, -38.51, "port site"], ["Recife", "—", -8.05, -34.88, "port site"],
+    ["Quebec", "—", 46.81, -71.21, "port site"], ["Port Royal", "—", 44.74, -65.52, "port site"], ["Plymouth", "—", 41.96, -70.67, "port site"],
+    ["New Amsterdam", "—", 40.71, -74.01, "port site"], ["St Augustine", "—", 29.89, -81.31, "port site"], ["Bahia", "—", -12.97, -38.51, "port site"], ["Recife", "—", -8.05, -34.88, "port site"],
     ["São Vicente", "—", -23.96, -46.39, "port site"], ["Buenos Aires", "—", -34.6, -58.38, "port site"], ["Cape Town", "—", -33.92, 18.42, "port site"],
-    ["Fort Dauphin", "—", -25.03, 46.98, "port site"], ["Okhotsk", "—", 59.36, 143.24, "port site"], ["Swan River", "—", -31.95, 115.86, "port site"],
+    ["Fort Dauphin", "—", -25.03, 46.98, "port site"], ["Okhotsk", "—", 59.36, 143.24, "port site"], ["Luanda", "—", -8.84, 13.23, "port site"],
+    ["Mozambique Island", "—", -15.03, 40.73, "port site"],
+    // Siberia's inland sites (TODO.md #92): the Russians' river forts, founded by land from a town on a road to them — the roads across
+    // the taiga are drawn by hand in SCENARIO.md (Chimgi-Tura to Tomsk and Mangazeya, Kholmogory to Mangazeya — the Pomors' way — Tomsk
+    // and Mangazeya to Yakutsk, Yakutsk to Okhotsk)
+    ["Tomsk", "—", 56.49, 84.95, "site"], ["Mangazeya", "—", 66.6, 82.3, "site"], ["Yakutsk", "—", 62.03, 129.73, "site"],
 ];
 
 const EUROPE_KEPT = new Map(Object.entries(EUROPE_KEEP).flatMap(([code, names]) => names.map((n) => [n, code])));
@@ -342,7 +356,7 @@ for (const [code] of WORLD_COUNTRIES) if (!WORLD_SETTLEMENTS.some((x) => x[1] ==
 
 const ISLAND_OWNER = {
     "Honshu": "Kyoto", "Hokkaido": "Tosaminato", "Kyushu": "Hakata", "Shikoku": "Ōtakasaka", "Sumatra": "Palembang", "Java": "Trowulan",
-    "Borneo": "Brunei", "Sri Lanka": "Kotte", "Taiwan": "Quanzhou", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
+    "Borneo": "Brunei", "Sri Lanka": "Kotte", "Madagascar": "Kilwa", "Taiwan": "Quanzhou", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
     "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Maisí", "Jamaica": "Maisí", "Puerto Rico": "Jaragua", "Sakhalin": "Liaoyang",
 };
 const PIECE_OWNER = [], SEEDS = {}, FORMABLES = [];
@@ -470,7 +484,7 @@ const WORLD_RIVERS = [
     11.56 104.92 10.5 105.6  9.8 106.4 ` ],
   [ "Irrawaddy", ` 25.5 97.4  24.3 96.3  22.0 96.0  21.86 95.98 20.0 94.9  18.82 95.22 17.0 95.0  15.8 95.0 ` ],
   [ "Mississippi", ` 47.2 -95.2  44.9 -93.1  42.5 -90.7  38.6 -90.2  37.0 -89.2  35.1 -90.1  32.3 -90.9  31.56 -91.39 30.0 -90.5  29.1 -89.2 ` ],
-  [ "St Lawrence", ` 44.2 -76.5  45.5 -73.6  46.8 -71.2  48.5 -69.0  49.2 -66.5 ` ],
+  [ "St Lawrence", ` 44.2 -76.5  45.5 -73.6  46.8 -71.2 ` ],
   [ "Rio Grande", ` 37.5 -106.5  35.1 -106.6  32.3 -106.8  31.7 -106.4  29.5 -104.4  29.8 -101.4  27.5 -99.5  26.0 -97.2 ` ],
   [ "Amazon", ` -10.0 -75.0  -4.5 -73.5  -4.2 -69.9  -3.1 -60.0  -2.4 -54.7  -1.5 -52.0  -0.5 -50.0 ` ],
   [ "Orinoco", ` 3.0 -65.5  6.2 -67.5  7.9 -66.0  8.1 -63.5  8.6 -61.5  8.6 -60.5 ` ],

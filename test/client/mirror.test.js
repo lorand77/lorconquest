@@ -578,6 +578,11 @@ test("a town's riches and its Great Dying: what its panel says, and the coin the
     const mine = { ...later, day: 106 * 365 };
     assert.deepEqual(richesMarks(map, mine, nodes).map((r) => [r.kind, r.dim]), [["gold", true], ["silver", false]]);
     assert.match(dyingNote(map, { ...later, day: 112 * 365 }, 1), /began in 1521 and ended in 1551/);
+    // a fur town (RULES.md §6, Furs): a brown coin, dim while it is a site not yet founded
+    const furs = { fur: new Map([[4, 50000]]) }, at = new Map([["4", { x: 10, y: 20 }]]);
+    assert.deepEqual(richesMarks(furs, { day: 0, settlements: {} }, at), [{ id: 4, x: 10, y: 20, kind: "fur", dim: true }]);
+    assert.deepEqual(richesLines(furs, { day: 0, settlements: {} }, 4, name), ["Furs: 50,000 a year to whoever holds it, once founded."]);
+    assert.deepEqual(richesMarks(furs, { day: 0, settlements: { 4: { owner: "CAS" } } }, at)[0].dim, false);
 });
 
 test("the copies a wrapped map needs: only past an edge the view reaches, none with the wrapped view off", () => {

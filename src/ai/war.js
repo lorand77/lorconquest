@@ -295,7 +295,9 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             // its people in thousands, and 10 for being one more settlement towards victory (as a town's people: diplomacy.js, TOWN_WORTH)
             // and a treasure still with its first lords, for a newcomer (RULES.md §6): a 600,000 one worth 30 more
             const gold = game.map.treasure.get(s.id) && game.map.startOwner.get(s.id) === s.owner && !withoutImmunity(game, code) ? game.map.treasure.get(s.id) / 20000 : 0;
-            const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10 + gold) * (alliedOn(s) ? 1.5 : 1);
+            // and a fur town's yearly sum (RULES.md §6, Furs): 10,000 a year worth 5 more — Kazan's fair and Sibir's sables, Moscow's way east
+            const furs = (game.map.fur?.get(s.id) ?? 0) / 2000;
+            const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10 + gold + furs) * (alliedOn(s) ? 1.5 : 1);
             const danger = threat(days);
             if (ours < 1.1 * danger) continue;
             if (!sit.garrison.length) options.push({ key, score: value / (1 + days / 40), storm: false, open: !sit.relief.length, days });

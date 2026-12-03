@@ -83,6 +83,8 @@ export function buildMap(scenario) {
         // the countries the scenario says sail for the Indies, to whom it is worth twice as much
         spice: new Map(scenario.settlements.filter((s) => s.spice).map((s) => [s.id, { money: s.spice, kind: s.spiceKind ?? "spices" }])),
         indies: new Set(scenario.countries.filter((c) => c.indies).map((c) => c.code)),
+        // the fur towns (RULES.md §6, Furs): what each pays its holder a year, by id — Siberia's sables
+        fur: new Map(scenario.settlements.filter((s) => s.fur).map((s) => [s.id, s.fur])),
         // the share of its people's tax a country's treasury sees, by code (RULES.md §2, Tax): 1 but where the scenario says less
         revenue: new Map(scenario.countries.filter((c) => c.revenue).map((c) => [c.code, c.revenue])),
         // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id, with the shares of

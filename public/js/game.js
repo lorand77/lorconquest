@@ -911,9 +911,10 @@ function splitForm(a) {
 // an empty colony site (RULES.md §2, Colonies): what founding it takes, and the button — or why not yet
 function sitePanel(node) {
     const why = me ? colonyError(game, me, node.id) : "watching";
-    const zone = game.map.zones.get(node.zone)?.name ?? node.zone;
+    const zone = game.map.zones.get(node.zone)?.name ?? node.zone, byLand = (game.map.adj.get(node.key) ?? []).some((e) => game.map.sites.has(Number(e.to)));
     return [make("h2", {}, `${node.name}: an empty place`),
-        make("p", {}, `No one holds it. A country may found a colony here: ${formatNumber(COLONY_PRICE)} (100,000 more for each colony it holds), ${formatNumber(COLONY_SETTLERS)} of its people as settlers, and ${game.map.scenario.straitShips} ships of its own in ${zone}; one colony every 5 years. It becomes a town of the founder's at once, core, and grows like any other.`),
+        make("p", {}, `No one holds it. A country may found a colony here: ${formatNumber(COLONY_PRICE)} (100,000 more for each colony it holds), ${formatNumber(COLONY_SETTLERS)} of its people as settlers, and ${node.port ? `${game.map.scenario.straitShips} ships of its own in ${zone}${byLand ? ", or a colony of its own on a road here" : ""}` : "a settlement of its own on a road here: it is founded by land"}; one colony every 5 years. It becomes a town of the founder's at once, core, behind walls, and grows 3% a year until it has 10,000 people.`),
+        ...richesLines(game.map, state, node.id, (c) => country(c)?.name ?? c).map((line) => make("p", { class: "riches" }, line)),
         ...(me && !why ? [make("button", { class: "primary", onclick: async () => { const r = await send({ type: "foundColony", settlement: node.id }); if (r.ok) renderPanel(true); } }, `Found a colony at ${node.name}`)]
             : me ? [make("p", { class: "hint" }, `Not yet: ${why}.`)] : [])];
 }

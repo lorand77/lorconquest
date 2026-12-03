@@ -9,6 +9,7 @@ import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.j
 import { contested, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
+import { landFounder } from "../engine/colony.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
 import { CHARACTERS, NOISE } from "./characters.js";
 import { LATE_FROM } from "./levels.js";
@@ -435,4 +436,18 @@ export function siteWanted(game, code) {
     while (queue.length) { const z = queue.shift(); for (const n of [...(map.sea.next.get(z) ?? [])].sort()) if (!dist.has(n)) { dist.set(n, dist.get(z) + 1); queue.push(n); } }
     const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id))).sort((a, b) => dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
     return open.length ? { id: open[0] } : null;
+}
+
+// a colony site on a road from a settlement of its own — for a coastal site, a colony of its own (colony.js, landFounder): founded by land, no fleet — Siberia's river forts
+// from Chimgi-Tura on. Any country with steel may want one, not only those that sail for the Indies; the lowest id, { id } or null
+export function landSiteWanted(game, code) {
+    const st = game.state;
+    if (!game.map.sites.size) return null;
+    let best = null;
+    for (const r of game.map.scenario.routes) {
+        if (r.type !== "land") continue;
+        const id = game.map.sites.has(r.to) && landFounder(game, code, r.to, r.from) ? r.to : game.map.sites.has(r.from) && landFounder(game, code, r.from, r.to) ? r.from : null;
+        if (id !== null && !st.settlements[id] && (best === null || id < best)) best = id;
+    }
+    return best === null ? null : { id: best };
 }

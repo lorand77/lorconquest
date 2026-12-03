@@ -348,3 +348,20 @@ test("religious rebels rise as a state only once their country holds none of the
     rebelStates(game, []);
     assert.deepEqual([st.countries[reb].name, st.countries[reb].religion], ["Orthodox League of Two", "orthodox"]);
 });
+
+test("uprisings by region: a town and those within two roads, 3% of each one's people, a band in each", async () => {
+    const { uprising } = await import("../../src/engine/events.js");
+    const { tinyScenario } = await import("../helpers/tiny.js");
+    const { Game } = await import("../../src/engine/index.js");
+    const sc = tinyScenario();
+    sc.regionalUprisings = true;
+    const game = Game.create(sc), st = game.state, events = [];
+    for (const s of Object.values(st.settlements)) s.owner = "AAA";                    // AAA holds the whole tiny map: 1-2-4-6-7-8 and 3-5
+    uprising(game, "AAA", events);
+    const ups = events.filter((e) => e.type === "uprising");
+    assert.ok(ups.length >= 1);
+    for (const e of ups) assert.equal(e.men, Math.round(0.03 * (e.at === 1 || e.at === 4 ? 20000 : 10000)));
+    // not the whole map: at most the start and what lies within two roads of it
+    assert.ok(ups.length < 8);
+    assert.equal(new Set(ups.map((e) => e.rebels)).size, 1);
+});

@@ -24,7 +24,7 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
+- [ ] #65 Scenario events, first the fall of the Ming (a planned China-wide mega uprising — the world map's uprisings are regional, U5): the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
 - [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
@@ -50,8 +50,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #90 More formables on the world map: the great states a player could dream of rebuilding — the Roman Empire as it was at its height
   (Italy, Gaul, Iberia, the Balkans, Anatolia, the Levant, Egypt, the Maghreb), the Caliphate, the Mongol Empire, Alexander's empire —
   besides the ones of the age it has (SCENARIO.md, Special coring) — maps, S
-- [ ] #92 Colony sites, stage 3: Siberia's inland sites (Tomsk 1604, Mangazeya 1601, Yakutsk 1632) — reached by land from a settlement
-  of one's own next to them, with roads across the unheld taiga (the Russians' river ways), not only by sea — maps, rules, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 
