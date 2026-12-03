@@ -95,6 +95,7 @@ export function describeEvent(map, e) {
         case "joins": return `${e.country} joins the war against ${e.enemy}, on the ${e.side === "att" ? "attacking" : "defending"} side`;
         case "offer": return `${e.from} asks ${e.country}: ${e.what}${e.against ? ` against ${e.against}` : ""}`;
         case "post": return `${e.country} founds a trading post at ${place(String(e.settlement))}, ${e.holder}'s port${e.how === "peace" ? ", by the peace" : ""}${e.closed ? `, outbidding ${e.closed}` : ""}`;
+        case "colony": return `${e.country} founds a colony at ${place(String(e.settlement))}`;
         case "charter": return `${e.holder} charters ${place(String(e.settlement))} to ${e.country} for ${fmt(e.money)}: its trading post a colony`;
         case "postSeized": return `${e.country} takes ${e.from}'s trading post at ${place(String(e.settlement))} by the peace`;
         case "postEnded": return `${e.country}'s trading post at ${place(String(e.settlement))} ${e.why === "cancelled" ? `is closed by ${e.holder}` : e.why === "abandoned" ? "is given up" : e.why === "taken" ? "is gone: the port is its own now" : e.why === "outbid" ? "is closed: another has outbid it" : "is gone"}`;
@@ -141,6 +142,7 @@ export function eventCountries(e) {
         case "post": case "postEnded": return [e.country, e.holder].filter(Boolean);
         case "postSeized": return [e.country, e.from, e.holder].filter(Boolean);
         case "charter": return [e.country, e.holder];
+        case "colony": return [e.country];
         case "subject": case "freedom": return [e.country, e.overlord];
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];

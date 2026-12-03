@@ -8,7 +8,7 @@
 //   buySharpshooters { pass, lots }  buyShips { kind, port, lots }
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
-//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}
+//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -21,6 +21,7 @@ import { proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
+import { colonyError, foundColony } from "./colony.js";
 import { gunClosed, librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
@@ -104,6 +105,15 @@ export const countryCommands = {
         Object.assign(c, { religion: "protestant", reformed: st.day });
         c.treasury += money;
         return done([{ type: "reformation", day: st.day, country: c.code, settlements: n, money }]);
+    },
+
+    // a colony founded at an empty site (RULES.md §2, Colonies; colony.js)
+    foundColony(game, cmd) {
+        const why = colonyError(game, cmd.country, Number(cmd.settlement));
+        if (why) return refuse(why);
+        const events = [];
+        foundColony(game, cmd.country, Number(cmd.settlement), events);
+        return done(events);
     },
 
     // a commercial economy adopted (RULES.md §2; commerce.js): for good; a country under the Feudal levy goes over to a Standing army

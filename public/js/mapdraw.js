@@ -140,6 +140,8 @@ export function paintMap(map, state, nodes, zones, legs, day, colourOf, options)
     map.setCapitals(capitalMarks(state, options?.me ?? null));
     // the treasures and silver mines (options.engineMap: the engine's map, which knows them)
     if (options?.engineMap) map.setRiches?.(richesMarks(options.engineMap, state, nodes));
+    // the colony sites founded (colony.js): ordinary towns now
+    if (options?.engineMap) map.setFounded?.([...options.engineMap.sites].filter((id) => state.settlements[id]));
     // the trading posts, a flag in the owner's colour (mirror.js, tradePostMarks)
     map.setTradePosts?.(tradePostMarks(state, nodes, (a, b) => state.wars.includes([a, b].sort().join("|"))), colourOf);
 }
@@ -191,6 +193,7 @@ export const faithsKey = (state) => Object.values(state.settlements).map((s) => 
 // colours are the same or nearly, the stripes would not show: they are a darker shade of the overlord's then (a lighter one
 // on a dark colour), still the overlord's, now to be seen.
 export const landFill = (state, colourOf) => (code) => {
+    if (!code) return "";                                 // a colony site not yet founded: the map's own colour for it (tools/map.js)
     const c = state.countries[code];
     const members = c && !c.rebel ? unionMembers(state, code) : [code];
     if (members.length > 1 && !c.overlord) {

@@ -2,7 +2,7 @@
 // draws it, and turns clicks into commands. The page never changes the game itself: every order goes to the
 // server, whose engine decides; the copy of the engine here only previews (routes and their days). Between ticks
 // marching armies glide, from their march's start and end days.
-import { Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS } from "/engine/index.js";
+import { COLONY_PRICE, COLONY_SETTLERS, colonyError, Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS } from "/engine/index.js";
 import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, postLine, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
@@ -374,6 +374,7 @@ function onPick(hit) {
     if (hit.kind === "sea") { select(null); return; }
     if (mine) { planMove(mine, hit.key); return; }
     if (hit.kind === "place") select({ kind: "place", key: hit.key });
+    else if (!ownerOfLand(hit.key)) select({ kind: "place", key: hit.key });          // an empty colony site: its panel
     else select({ kind: "country", code: ownerOfLand(hit.key) });
 }
 
@@ -907,6 +908,16 @@ function splitForm(a) {
     return make("div", { class: "split" }, make("p", {}, "Split off a new army with:"), ...rows, make("button", { class: "primary", onclick: go }, "Split"));
 }
 
+// an empty colony site (RULES.md §2, Colonies): what founding it takes, and the button — or why not yet
+function sitePanel(node) {
+    const why = me ? colonyError(game, me, node.id) : "watching";
+    const zone = game.map.zones.get(node.zone)?.name ?? node.zone;
+    return [make("h2", {}, `${node.name}: an empty place`),
+        make("p", {}, `No one holds it. A country may found a colony here: ${formatNumber(COLONY_PRICE)} (100,000 more for each colony it holds), ${formatNumber(COLONY_SETTLERS)} of its people as settlers, and ${game.map.scenario.straitShips} ships of its own in ${zone}; one colony every 5 years. It becomes a town of the founder's at once, core, and grows like any other.`),
+        ...(me && !why ? [make("button", { class: "primary", onclick: async () => { const r = await send({ type: "foundColony", settlement: node.id }); if (r.ok) renderPanel(true); } }, `Found a colony at ${node.name}`)]
+            : me ? [make("p", { class: "hint" }, `Not yet: ${why}.`)] : [])];
+}
+
 function placePanel(key) {
     const node = game.map.nodes.get(key);
     const here = armiesAt(key);
@@ -915,6 +926,7 @@ function placePanel(key) {
         return [make("h2", {}, `Pass ${node.id}`), make("p", {}, `In the land of ${name(String(node.land))}: `, swatch(owner), ` ${country(owner).name}.`), ...(here.length ? [armyList(here)] : [])];
     }
     const s = state.settlements[node.id];
+    if (!s) return sitePanel(node);                      // a colony site not yet founded (colony.js)
     const capital = capitalsOf(state, s.owner).includes(s.id);      // one of its owner's capitals (a lost one is no capital)
     const out = [make("h2", {}, swatch(s.owner), ` ${name(key)}${capital ? " ★" : ""}`),
         make("p", {}, `${country(s.owner).name}${capital ? ": its capital" : ""}. ${formatNumber(s.pop)} people${landReligion(game, s.id) ? `, ${RELIGION_NAMES[landReligion(game, s.id)]}` : ""}.${s.cores.includes(s.owner) ? " Core." : ""}${s.walls ? " Walls." : ""}${scenario.settlements.find((x) => x.id === s.id)?.hre ? " In the Holy Roman Empire." : ""}`)];

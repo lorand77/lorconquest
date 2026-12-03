@@ -103,3 +103,19 @@ test("a finished scored game ranks its people by score", () => {
     const plain = { AAA: { settlements: 3, pop: 40000 }, EEE: { settlements: 2, pop: 20000 } };
     assert.deepEqual(rankHumans(seats, plain).map((r) => r.country), ["AAA", "EEE"]);
 });
+
+test("a country risen in the game starts from its standing the month it is first counted: only what it gains after counts twice", async () => {
+    const { makeCountry } = await import("../../src/engine/state.js");
+    const game = Game.create(scored()), st = game.state;
+    st.countries.REB = makeCountry({ code: "REB", name: "Peasant Republic", capital: 7, treasury: 0 });
+    give(game, 7, "REB");
+    scoreMonth(game);
+    const first = st.score.table.REB;
+    assert.ok(first.standing > 0);
+    assert.equal(st.score.start.REB, first.standing);
+    assert.ok(Math.abs(first.points - first.standing) < 1e-9);
+    give(game, 8, "REB");
+    scoreMonth(game);
+    const r = st.score.table.REB;
+    assert.ok(Math.abs(r.points - (r.standing + 2 * (r.standing - first.standing))) < 1e-9);
+});

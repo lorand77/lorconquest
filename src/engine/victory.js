@@ -52,13 +52,15 @@ export const GAME_LENGTHS = ["normal", "long", "short"];
 export const LONG_SHARE = 0.6, LONG_HOLD_DAYS = 730, SHORT_SHARE = 1 / 3, SHORT_FROM = 300;
 // a long game's number: 60% of the map, rounded up — or the scenario's own, where that is more (Italy 1440's two thirds), so that a
 // long game is never won with less than a normal one
-export const longTarget = (scenario) => Math.max(Math.ceil(LONG_SHARE * scenario.settlements.length), scenario.victory?.settlements ?? 0);
+// (the towns of the map, not its empty colony sites)
+const towns = (scenario) => scenario.settlements.length - scenario.settlements.filter((s) => s?.site).length;
+export const longTarget = (scenario) => Math.max(Math.ceil(LONG_SHARE * towns(scenario)), scenario.victory?.settlements ?? 0);
 // a short game's number: a third of the map, rounded up — or the scenario's own, where that is less, so that a short game is never
 // harder to win than a normal one
-export const shortTarget = (scenario) => Math.min(Math.ceil(SHORT_SHARE * scenario.settlements.length), scenario.victory?.settlements ?? Infinity);
+export const shortTarget = (scenario) => Math.min(Math.ceil(SHORT_SHARE * towns(scenario)), scenario.victory?.settlements ?? Infinity);
 // the lengths a scenario may be played to: a short game only on a map of 300 settlements or more (Europe 1440), where a normal one
 // takes a whole evening; on the smaller maps a normal game is short enough
-export const lengthsFor = (scenario) => GAME_LENGTHS.filter((l) => l !== "short" || scenario.settlements.length >= SHORT_FROM);
+export const lengthsFor = (scenario) => GAME_LENGTHS.filter((l) => l !== "short" || towns(scenario) >= SHORT_FROM);
 // what a game of `length` keeps in its state (state.victory): null for the scenario's own
 export const victoryFor = (scenario, length) => (length === "long" ? { settlements: longTarget(scenario), hold: LONG_HOLD_DAYS }
     : length === "short" ? { settlements: shortTarget(scenario), hold: 0 } : null);
@@ -143,7 +145,9 @@ function standings(game, avg) {
 
 // the month's score (day.js, on the first of the month; Game.create, as the game begins): the army and navy averages move a
 // 120th of the way to today's, then every country's standing and its points — standing + 2 × (standing − its standing at the
-// start); a country risen since the start began at 0
+// start); a country risen since the start (from rebels: RULES.md §11) starts from its standing the first month it is counted, so that
+// only what it gains after is counted twice — not the land it rose with (the Peasant Republic of Hangzhou, Ming's rebels, would
+// otherwise count all China as gained)
 export function scoreMonth(game) {
     const st = game.state;
     if (!st.score) return;
@@ -156,7 +160,11 @@ export function scoreMonth(game) {
     }
     // every country's economy, power and score asked once (memo.js): nothing changes while they are read
     const now = withMemo(() => standings(game, st.score)), table = {};
-    for (const [c, row] of Object.entries(now)) table[c] = { ...row, start: st.score.start[c] ?? 0, points: row.standing + SCORE_GAIN * (row.standing - (st.score.start[c] ?? 0)) };
+    for (const [c, row] of Object.entries(now)) {
+        if (st.score.start[c] === undefined && row.standing > 0) st.score.start[c] = row.standing;
+        const start = st.score.start[c] ?? 0;
+        table[c] = { ...row, start, points: row.standing + SCORE_GAIN * (row.standing - start) };
+    }
     st.score.table = table;
 }
 

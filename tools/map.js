@@ -36,7 +36,9 @@ for (const a of process.argv.slice(2)) {
 const [DOC, BASE, SVG, JSONF] = ["SCENARIO.md", "map-base.svg", "map.svg", "scenario.json"].map((f) => abs(DIR) + "/" + f);
 
 // ---------- look (sizes in map units = pixels at 100%) ----------
-const STYLE = `.sea{fill:#99d9ea}
+const STYLE = `.land.site{fill:#ece6d6}
+.settlement.site .marker{fill:none;stroke-dasharray:2 1.5}
+.sea{fill:#99d9ea}
 .landmass{fill:#fff}
 .land{fill:#fff}
 .coast{fill:none;stroke:#000;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -145,13 +147,17 @@ const S = new Map();                                  // id -> { name country ci
         if (!/^\d+$/.test(r.ID)) { err(`Settlements line ${l}: bad ID '${r.ID}'`); continue; }
         const id = Number(r.ID);
         if (S.has(id)) err(`Settlements line ${l}: duplicate ID ${id}`);
-        if (!CN.has(r.Country)) err(`settlement ${id}: unknown country '${r.Country}'`);
-        if (!/^(town|city)$/.test(r.Type)) err(`settlement ${id}: Type must be town or city`);
+        // a colony site (RULES.md §2, Colonies): type "site", no one's ("—") — an empty place a country may found as a town
+        const site = r.Type === "site";
+        if (site && r.Country !== "—") err(`settlement ${id}: a site is no one's: its Country is —`);
+        if (!site && !CN.has(r.Country)) err(`settlement ${id}: unknown country '${r.Country}'`);
+        if (!/^(town|city|site)$/.test(r.Type)) err(`settlement ${id}: Type must be town, city or site`);
+        if (site && r.Port !== "port") err(`settlement ${id}: a site is a port: it is founded from the sea`);
         if (!/^(port|)$/.test(r.Port)) err(`settlement ${id}: Port must be 'port' or empty`);
         // 'Italy': Imperial Italy — land of the Empire, whose holders are no German states for the crown (RULES.md §10, The Emperor)
         if (!/^(HRE|Italy|)$/.test(r.HRE)) err(`settlement ${id}: HRE must be 'HRE', 'Italy' or empty`);
         if (!whole(r.X, r.Y)) err(`settlement ${id}: X and Y must be whole numbers`);
-        S.set(id, { name: r.Name, country: r.Country, city: r.Type === "city", port: r.Port === "port", hre: r.HRE === "HRE" || r.HRE === "Italy", italy: r.HRE === "Italy",
+        S.set(id, { name: r.Name, country: site ? "—" : r.Country, city: r.Type === "city", ...(site ? { site: true } : {}), port: r.Port === "port", hre: r.HRE === "HRE" || r.HRE === "Italy", italy: r.HRE === "Italy",
             x: Number(r.X), y: Number(r.Y), nb: ids(r.Borders), st: ids(r.Straits) });
     }
 }
@@ -790,7 +796,7 @@ const LIDS = [...LANDS.keys()].sort(num);
 for (const id of LIDS) if (!S.has(id)) err(`map-base.svg: land-${id} has no settlement in SCENARIO.md`);
 check("map-base.svg");
 const LC = [];                                        // land id -> country
-for (const [id, s] of S) LC[id] = s.country;
+for (const [id, s] of S) LC[id] = s.site ? "site" : s.country;
 
 function inside(x, y, rings) {
     let inn = false;
@@ -1455,6 +1461,7 @@ const LABELS = [];                                    // [x0, y0, x1, y1, size, 
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const id = REG[y * W + x]; if (id && !isWaste(id)) add(land, LC[id], [x, y]); }
     for (const id of SIDS) {
         const s = S.get(id);
+        if (s.site) continue;
         for (let y = s.y - 40; y <= s.y + 40; y += 2) for (let x = s.x - 40; x <= s.x + 40; x += 2) add(near, s.country, [x, y]);
     }
     for (const c of CORDER) {
@@ -1589,7 +1596,7 @@ const CROWDED = [];                                   // names that found no fre
     for (const id of SIDS) {
         const s = S.get(id), { x, y } = s, ab = ABBR.get(id), w = markerW(ab), h = s.city ? CITY_H : TOWN_H, nm = NAMEPOS.get(id);
         const marker = `<rect class="marker" x="${n(x - w / 2)}" y="${n(y - h / 2)}" width="${w}" height="${h}" rx="${s.city ? 2 : h / 2}"/>`;
-        o.push(`  <g id="settlement-${id}" class="settlement ${s.city ? "city" : "town"} ${s.country}">${marker}<text class="abbr" x="${x}" y="${n(y + 3)}">${ab}</text>`
+        o.push(`  <g id="settlement-${id}" class="settlement ${s.site ? "town site" : s.city ? "city" : "town"}${s.site ? "" : " " + s.country}">${marker}<text class="abbr" x="${x}" y="${n(y + 3)}">${ab}</text>`
             + `<text class="name" x="${n(nm.x)}" y="${n(nm.y)}" text-anchor="${nm.anchor}">${s.name}</text></g>`);
     }
 }
@@ -1683,6 +1690,7 @@ function ranges(list) {
 const C = new Map();                                  // country -> { ids pop ports hre army ships hrestate }
 for (const id of SIDS) {
     const s = S.get(id);
+    if (s.site) { s.pop = 0; continue; }                // a site: no one's, and no people until it is founded
     if (!C.has(s.country)) C.set(s.country, { ids: [], pop: 0, ports: [], hre: 0 });
     const c = C.get(s.country);
     s.pop = s.city ? 20000 : 10000;
@@ -1718,7 +1726,7 @@ const PALETTE = ["#e8b4a0", "#a9c8e8", "#b7d9a8", "#f2d58c", "#d5b3dc", "#9fd6c9
 const NEAR = new Map(CORDER.map((c) => [c, new Set()]));
 for (const k of [...PAIR.keys(), ...LAND, ...STRAIT]) {
     const [a, b] = k.split("-").map((x) => S.get(Number(x)).country);
-    if (a !== b) { NEAR.get(a).add(b); NEAR.get(b).add(a); }
+    if (a !== b && NEAR.has(a) && NEAR.has(b)) { NEAR.get(a).add(b); NEAR.get(b).add(a); }
 }
 {
     const uses = new Map(PALETTE.map((p) => [p, 0]));
@@ -1938,7 +1946,7 @@ const json = {
     }),
     settlements: SIDS.map((id) => {
         const s = S.get(id);
-        return { id, name: s.name, abbr: ABBR.get(id), label: LANDLABEL.get(id), country: s.country, type: s.city ? "city" : "town", pop: s.pop, port: s.port, river: s.river, hre: s.hre, ...(s.italy ? { italy: true } : {}),
+        return { id, name: s.name, abbr: ABBR.get(id), label: LANDLABEL.get(id), country: s.site ? null : s.country, type: s.site ? "site" : s.city ? "city" : "town", pop: s.pop, ...(s.site ? { site: true } : {}), port: s.port, river: s.river, hre: s.hre, ...(s.italy ? { italy: true } : {}),
             x: s.x, y: s.y, land: `land-${id}`, seaZone: s.zone ? s.zone.id : null, borders: s.nb.map(Number).sort(num), straits: s.st.map(Number).sort(num),
             ...(FAITH.has(id) ? { faith: FAITH.get(id) } : {}), ...(WALLS.has(id) ? { walls: true } : {}), ...(UNIVERSITIES.has(id) ? { university: true } : {}), ...(TREASURE.get(id) ?? {}) };
     }),

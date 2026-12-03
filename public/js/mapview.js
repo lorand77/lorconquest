@@ -136,7 +136,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     const siegeLayer = layer("lc-sieges"), routeLayer = layer("lc-route"), postLayer = layer("lc-posts"), fleetLayer = layer("lc-fleets"), armyLayer = layer("lc-armies");
     const blockadeLayer = layer("lc-blockades"), battleLayer = layer("lc-battles");             // battle signs, over everything (mirror.js, addBattleSigns)
     const markers = new Map(), ships = new Map(), battles = new Map();      // army id -> <g>, fleet id -> <g>, battle sign id -> <g>
-    let capitalKey = null, capitalsShown = [], richesKey = null, tradePostsKey = null;                       // the settlement groups marked as capitals now
+    let capitalKey = null, capitalsShown = [], richesKey = null, tradePostsKey = null, foundedKey = null;                       // the settlement groups marked as capitals now
 
     // a subject's stripes: one pattern for each pair of colours and kind, made the first time it is needed. In map units, so
     // they zoom with the land: broad for a vassal, thin for a protectorate, at 45°; a union's, even bands of its members' colours
@@ -404,6 +404,14 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
                 g.append(el("circle", { r: 3.6 }), el("circle", { class: "lc-rich-inner", r: 1.6 }));
                 return g;
             }));
+        },
+
+        // the colony sites founded: their markers no longer dashed (tools/map.js draws a site's as an empty place); [ids]
+        setFounded(ids) {
+            const key = ids.join();
+            if (key === foundedKey) return;
+            foundedKey = key;
+            for (const id of ids) svg.querySelector(`#settlement-${id}`)?.classList.remove("site");
         },
 
         // the trading posts: [{ id, x, y, owner, open }] — a small flag in the owner's colour above the port, dim while closed; drawn again

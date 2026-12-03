@@ -131,6 +131,15 @@ with that part, **every** settlement of it becomes your core, held or not — ea
 in full. And a region may be **the Emperor's alone** (the Kaiserreich of Europe 1440): only the Emperor may proclaim it, with Imperial
 Authority at least as the scenario says, and proclaiming it makes the imperial crown **hereditary** (§10).
 
+**Colonies.** A scenario may have **colony sites** (World 1440: Gaspé, Port Royal, Plymouth, New Amsterdam, St Augustine, Monterey, York
+Factory, Bahia, Recife, São Vicente, Buenos Aires, Cape Town, Fort Dauphin, Okhotsk, Swan River): empty places on unheld coasts, drawn
+as an empty marker on their own small land. A site is **no one's**: no army enters it, no one counts it, it is no settlement until a
+country **founds a colony** there. Founding takes **10 ships of your own in the site's sea zone** (as many as a strait's crossing
+needs: §8), **200,000** money and **100,000 more for each colony you hold**, and **2,000 of your people** as its settlers (your
+country must have at least 10,000); **one colony every 5 years**; not a people
+without steel (§5, Arms). The site becomes a **town of yours at once**, core, of your faith, with its 2,000 people, and grows like any
+other. Victory's numbers (a long or short game's share of the map) count the map's towns, not its sites.
+
 **Conquest.** A captured settlement is held from the day it falls: the 20 years start again, its
 courthouse is lost, and any soldiers or mercenaries still being raised in it are cancelled (§8). It pays as its people
 grow compliant: nothing the day it falls, a quarter of what it would pay as your core after 10 years, half after 20 (of another faith, longer) — and all
@@ -1362,7 +1371,7 @@ times its **wealth per head** — that yield over its own people, against the wo
 **0.5 and 2**. A country with all of everything, as rich a head as the rest, would stand at 100. Its **score** is its standing now
 **plus twice what it has gained** since the game began: standing + 2 × (standing − standing at the start). A country that holds what
 it had keeps its standing; one that grows from 2 to 7 scores 17; one that shrinks scores less than it stands at. A country risen in
-the game (§11) began at 0. The score is worked out on the first of every month: everyone sees each country's score, and only its
+the game (§11) starts from its standing the first month it is counted: only what it gains after counts twice. The score is worked out on the first of every month: everyone sees each country's score, and only its
 own player what it is made of (its wealth and research tell of its money and techs). At the end year the highest score wins, then the
 most settlements, then the most people, then the lower code; a long or short game is scored the same way.
 

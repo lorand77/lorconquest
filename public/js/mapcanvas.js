@@ -39,18 +39,23 @@ export function exportSpan(fromText, toText, endDay, startYear = 1440, yearDays 
 // rebel band, one out of the game, a new state proclaimed or risen from rebels), who united with whom (when anyone has), the capitals held, and the five with the most settlements. stateOf turns it back into what the map's
 // drawing reads (mapdraw.js: landFill, countryLabels).
 export function frameOf(state, scores, day = state.day) {
+    // in the state's order, by id: the towns of the map, then the colonies founded at its sites (colony.js), whose ids are after every
+    // town's and are listed apart
     const owners = Object.values(state.settlements).map((s) => s.owner), changed = {}, capitals = capitalMarks(state).map((c) => c.id);
+    const colonies = Object.values(state.settlements).filter((s) => s.founded !== undefined).map((s) => s.id);
     for (const c of Object.values(state.countries)) {
         if (c.overlord || c.rebel || (c.out ?? null) !== null || c.formed || c.risen) changed[c.code] = { name: c.name, overlord: c.overlord ?? null, subjectKind: c.subjectKind ?? null, rebel: Boolean(c.rebel), out: c.out ?? null, formed: c.formed ?? null, ...(c.risen ? { risen: c.risen } : {}) };
     }
     const top = Object.entries(scores).filter(([code]) => state.countries[code] && !state.countries[code].rebel)
         .sort((a, b) => b[1].settlements - a[1].settlements || b[1].pop - a[1].pop || (a[0] < b[0] ? -1 : 1)).slice(0, 5)
         .map(([code, s]) => ({ code, name: state.countries[code].name, settlements: s.settlements }));
-    return { day, owners, changed, capitals, top, ...(state.memory?.unions?.length ? { unions: [...state.memory.unions] } : {}) };
+    return { day, owners, changed, capitals, top, ...(colonies.length ? { colonies } : {}), ...(state.memory?.unions?.length ? { unions: [...state.memory.unions] } : {}) };
 }
 export function stateOf(frame, scenario) {
     const settlements = {}, countries = {};
-    [...scenario.settlements].sort((a, b) => a.id - b.id).forEach((s, i) => { settlements[s.id] = { id: s.id, owner: frame.owners[i] }; });   // the state's order: by id
+    // the state's order: by id — the towns, then the colonies founded
+    const ids = [...scenario.settlements.filter((s) => !s.site).map((s) => s.id).sort((a, b) => a - b), ...(frame.colonies ?? [])];
+    ids.forEach((id, i) => { settlements[id] = { id, owner: frame.owners[i] }; });
     for (const c of scenario.countries) countries[c.code] = { code: c.code, name: c.name, overlord: null, subjectKind: null, rebel: false, out: null, formed: null };
     for (const [code, c] of Object.entries(frame.changed)) countries[code] = { code, ...c };
     return { day: frame.day, settlements, countries, memory: { unions: frame.unions ?? [] } };
@@ -116,7 +121,7 @@ export function createMapCanvas(svg, scenario) {
         for (const x of kinds) { ctx.fillStyle = x.fill; ctx.fill(x.p); }
         for (const l of lands) {
             const f = fillOf(owner(l.key));
-            ctx.fillStyle = typeof f === "string" ? f : stripeOf(ctx, f);
+            ctx.fillStyle = typeof f === "string" ? f || "#ece6d6" : stripeOf(ctx, f);
             ctx.fill(l.p);
         }
         ctx.lineJoin = ctx.lineCap = "round";
@@ -130,6 +135,7 @@ export function createMapCanvas(svg, scenario) {
         // settlements: a dot each, a larger one for a city — and for a capital, with a thick gold border, as the map's markers have
         const capitals = new Set(frame.capitals ?? []);
         for (const s of scenario.settlements) {
+            if (s.site && !(frame.colonies ?? []).includes(s.id)) continue;   // a colony site not yet founded: no town to mark
             const capital = capitals.has(s.id);
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.type === "city" || capital ? 4 : 2.8, 0, 2 * Math.PI);

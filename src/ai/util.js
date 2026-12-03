@@ -204,8 +204,8 @@ export const neighboursOfPlace = (game, key) => game.map.adj.get(key).map((e) =>
 export function nextToEnemy(game, code, key) {
     const st = game.state;
     return neighboursOfPlace(game, key).some((k) => {
-        const o = st.settlements[game.map.nodes.get(k).land].owner;
-        return o !== code && atWar(st, code, o);
+        const o = st.settlements[game.map.nodes.get(k).land]?.owner;                    // (none at a colony site not yet founded)
+        return Boolean(o) && o !== code && atWar(st, code, o);
     });
 }
 
@@ -213,8 +213,8 @@ export function nextToEnemy(game, code, key) {
 export function exposed(game, code, key) {
     const st = game.state;
     return neighboursOfPlace(game, key).some((k) => {
-        const o = st.settlements[game.map.nodes.get(k).land].owner;
-        return o !== code && !isRebel(st, o) && !(st.countries[o].overlord === code || st.countries[code].overlord === o);
+        const o = st.settlements[game.map.nodes.get(k).land]?.owner;
+        return Boolean(o) && o !== code && !isRebel(st, o) && !(st.countries[o].overlord === code || st.countries[code].overlord === o);
     });
 }
 
@@ -413,4 +413,26 @@ export function postWanted(game, code) {
         .sort((a, b) => b.pop - a.pop || a.id - b.id);
     for (const z of [way[2], way[1]]) { const s = free(z)[0]; if (s) return { id: s.id, holder: s.owner }; }
     return null;
+}
+
+// the colony site a country that sails for the Indies goes to found (RULES.md §2, Colonies; colony.js): once it may go after the
+// spice ports (spicePortsFor's dates and carracks), the empty site nearest its ports and posts by sea — { id } or null
+export function siteWanted(game, code) {
+    const st = game.state, map = game.map;
+    if (!map.sites.size || !sailsForIndies(game, code) || !game.map.indies.has(code)) return null;
+    const first = map.scenario.indiesFirst, year = 1440 + st.day / YEAR_DAYS;
+    if (!st.countries[code].techs.includes("carracks") || (first ? year < (spiceFirst(game, code) ?? first.rest) : !oceanOpen(game, code))) return null;
+    // one colony every 5 years (colony.js) — every 10 for a country rich in gold or silver, which conquers and mines rather than settles:
+    // Spain's mines and missions against England's and the Dutch farms and factories. Meanwhile it wants none, and its fleet goes home
+    const c = st.countries[code], rich = [...map.silver.keys()].some((id) => st.settlements[id]?.owner === code)
+        || [...map.treasure.keys()].some((id) => st.settlements[id]?.owner === code && map.startOwner.get(id) !== code);
+    if (c.colonyDay != null && st.day - c.colonyDay < (rich ? 10 : 5) * YEAR_DAYS) return null;
+    const zoneOf = (id) => map.nodes.get(String(id)).zone;
+    const home = new Set([...settlementsOf(st, code).filter((s) => map.nodes.get(String(s.id)).port).map((s) => zoneOf(s.id)), ...postsOf(st, code).map(zoneOf)]);
+    if (!home.size) return null;
+    // the sea zones by their distance from ours, then the nearest open site, the lowest id of equals
+    const dist = new Map([...home].map((z) => [z, 0])), queue = [...home];
+    while (queue.length) { const z = queue.shift(); for (const n of [...(map.sea.next.get(z) ?? [])].sort()) if (!dist.has(n)) { dist.set(n, dist.get(z) + 1); queue.push(n); } }
+    const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id))).sort((a, b) => dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
+    return open.length ? { id: open[0] } : null;
 }

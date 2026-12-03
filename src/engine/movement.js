@@ -44,7 +44,7 @@ export function mayPass(game, army, key) {
     if (canEnter(game, army.owner, key)) return true;
     if (army.retreating !== "home") return false;
     const node = game.map.nodes.get(key), land = node.kind === "pass" ? node.land : node.id;
-    return !atWar(game.state, army.owner, game.state.settlements[land].owner);
+    return !atWar(game.state, army.owner, game.state.settlements[land]?.owner);
 }
 
 // the fastest way for an army from where it is to `to`, through land it may pass, and by sea where its ships allow — never for
@@ -87,7 +87,7 @@ export function follow(game, army, path, events) {
 // with a strait it cannot cross after all (an enemy fleet there) is given up for one by land.
 export function retreat(game, army, events, exclude = null, home = false) {
     const st = game.state;
-    const isRefuge = (k) => k !== exclude && game.map.nodes.get(k).kind === "settlement" && isFriend(st, army.owner, st.settlements[game.map.nodes.get(k).id].owner);
+    const isRefuge = (k) => k !== exclude && game.map.nodes.get(k).kind === "settlement" && Boolean(st.settlements[game.map.nodes.get(k).id]) && isFriend(st, army.owner, st.settlements[game.map.nodes.get(k).id].owner);
     army.relief = false;
     army.storm = false;
     army.retreating = home || army.retreating === "home" ? "home" : true;

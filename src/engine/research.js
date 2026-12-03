@@ -37,7 +37,8 @@ const inGame = (st, c) => st.countries[c] && !isRebel(st, c) && st.countries[c].
 function borderingOf(game, code) {
     const st = game.state, out = new Set();
     for (const r of game.map.scenario.routes) {
-        const a = st.settlements[r.from].owner, b = st.settlements[r.to].owner;
+        const a = st.settlements[r.from]?.owner, b = st.settlements[r.to]?.owner;            // (a colony site not yet founded: no one's)
+        if (!a || !b) continue;
         if (a === code && b !== code) out.add(b);
         else if (b === code && a !== code) out.add(a);
     }

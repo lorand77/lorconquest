@@ -24,10 +24,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #64 Settlement sites for colonizers: empty places on the world maps' coasts (Havana, Goa, Batavia, the Cape, Manila…) that a
-  country may found as new settlements — the command, a price, settlers from a port — rules, maps, M. The critic: Brazil's sugar
-  coast, New England, New France and Russia's Siberia were new towns, not old ones taken — "found a settlement on unheld land next to
-  your own, at a high price". Trading posts (B) are done (RULES.md §10, Trading posts); left: A, new towns on empty coasts
 - [ ] #65 Scenario events, first the fall of the Ming: the Jurchens united as the Later Jin (1616), peasant risings in the north-west
   from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
 - [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S

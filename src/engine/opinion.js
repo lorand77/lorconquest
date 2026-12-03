@@ -38,7 +38,8 @@ function neighboursNow(game, code) {
     const st = game.state, out = new Set();
     for (const r of game.map.scenario.routes) {
         if (r.type !== "land") continue;
-        const a = st.settlements[r.from].owner, b = st.settlements[r.to].owner;
+        const a = st.settlements[r.from]?.owner, b = st.settlements[r.to]?.owner;            // (a colony site not yet founded: no one's)
+        if (!a || !b) continue;
         if (a === code && b !== code) out.add(b);
         else if (b === code && a !== code) out.add(a);
     }

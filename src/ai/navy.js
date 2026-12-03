@@ -29,7 +29,8 @@ import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
-import { postWanted, seaBanned, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
+import { postWanted, seaBanned, siteWanted, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
+import { colonyPrice } from "../engine/colony.js";
 import { postPrice } from "../engine/trade.js";
 
 // the next zone on the shortest way from `from` to `to` across the sea zones its ships may enter (never the open ocean while it is closed
@@ -77,7 +78,7 @@ function landingZones(game, code, foes) {
     // before), from which the army marches (war.js)
     const reachesFoe = (foe) => (s) => { const seen = new Set([String(s.id)]), queue = [String(s.id)];
         while (queue.length) for (const e of game.map.adj.get(queue.shift()) ?? []) {
-            const n = game.map.nodes.get(e.to), owner = n.kind === "settlement" ? game.state.settlements[n.id].owner : null;
+            const n = game.map.nodes.get(e.to), owner = n.kind === "settlement" ? game.state.settlements[n.id]?.owner ?? null : null;
             if (owner === foe) return true;
             if (!seen.has(e.to) && (owner === code || n.kind === "pass")) { seen.add(e.to); queue.push(e.to); }
         }
@@ -241,8 +242,10 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     }
 
     // a trading post: the ships it needs in the port's zone (trade.js, postShipsError), the strongest free fleet big enough sent there
-    const want = postWanted(game, code);
-    if (want && postPrice(game, want.holder, code, want.id) <= c.treasury) {
+    // — or, wanting none, the colony site it goes to found (util.js, siteWanted): the same fleet, the same way
+    const post = postWanted(game, code), site = !post || postPrice(game, post.holder, code, post.id) > c.treasury ? siteWanted(game, code) : null;
+    const want = post && postPrice(game, post.holder, code, post.id) <= c.treasury ? post : site && colonyPrice(st, code) <= c.treasury ? site : null;
+    if (want) {
         const zone = game.map.nodes.get(String(want.id)).zone, need = game.map.scenario.straitShips;
         const there = mine.filter((f) => f.zone === zone && !f.moving);
         if (there.reduce((n, f) => n + shipCount(f), 0) >= need) for (const f of there) keep.add(f.id);

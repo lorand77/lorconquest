@@ -114,7 +114,8 @@ const SID = new Map();
 const S = [undefined];                                                  // ids from 1, in data order
 const ORD = new Map(COUNTRIES.map((c, i) => [c[0], i]));
 for (const s of SETTLEMENTS) {
-    if (!ORD.has(s.country)) die(`settlement ${s.name}: unknown country ${s.country}\n`);
+    // (a colony site — data.js, site — is no one's: an empty place a country may found as a town, RULES.md §2, Colonies)
+    if (!s.site && !ORD.has(s.country)) die(`settlement ${s.name}: unknown country ${s.country}\n`);
     if (SID.get(s.name)) die(`duplicate settlement ${s.name}\n`);
     S.push(s);
     s.id = S.length - 1;
@@ -253,6 +254,14 @@ for (const [name, txt, kind = "", { within = false } = {}] of WASTE) {
         }
     }
     if (!painted) warn(`waste ${name} covers no land of the map${within ? " that is waste already" : ""}\n`);
+}
+// a colony site in the waste has a land of its own carved out of it: everything within SITE_RADIUS of it
+const SITE_RADIUS = 14;
+for (const s of S.slice(1).filter((x) => x.site)) {
+    for (let dy = -SITE_RADIUS; dy <= SITE_RADIUS; dy++) for (let dx = -SITE_RADIUS; dx <= SITE_RADIUS; dx++) {
+        const x = s.x + dx, y = s.y + dy;
+        if (dx * dx + dy * dy <= SITE_RADIUS * SITE_RADIUS && x >= 0 && y >= 0 && x < W && y < H) WASTEPX[y * W + x] = 0;
+    }
 }
 for (const s of S.slice(1)) {
     if (LAND[s.y * W + s.x]) continue;                                  // a coastal town drawn just off the coast moves onto it
@@ -394,7 +403,7 @@ function preview(file) {
     const set = (i, c) => px.set(c, 3 * i);
     for (let i = 0; i < W * H; i++) {
         const o = OWN[i];
-        set(i, isWasteId(o) ? [214, 208, 194] : o ? rgb.get(S[o].country) : [153, 217, 234]);
+        set(i, isWasteId(o) ? [214, 208, 194] : o ? rgb.get(S[o].country) ?? [214, 208, 194] : [153, 217, 234]);
     }
     for (let i = 0; i < W * H; i++) {
         const o = OWN[i];
@@ -844,7 +853,7 @@ if (COUNTRIES.some(c => c[3])) putTable("Countries", "| Code | Country | Capital
 else putTable("Countries", "| Code | Country | Capital | Settlements | Pop | Army | Ships | HRE |", "|---|---|---|---|---|---|---|---|",
     ...COUNTRIES.map(c => `| ${c[0]} | ${c[1]} | ${SID.get(c[2])} ${c[2]} |  |  |  |  |  |`));
 putTable("Settlements", "| ID | Name | Country | Type | Port | HRE | X | Y | Borders | Straits |", "|---|---|---|---|---|---|---|---|---|---|",
-    ...S.slice(1).map(s => `| ${s.id} | ${s.name} | ${s.country} | ${s.city ? "city" : "town"} | ${s.port ? "port" : ""} | `
+    ...S.slice(1).map(s => `| ${s.id} | ${s.name} | ${s.country} | ${s.site ? "site" : s.city ? "city" : "town"} | ${s.port ? "port" : ""} | `
         + `${s.hre ? "HRE" : ""} | ${s.x} | ${s.y} | ${[...NB.get(s.id) ?? []].sort(byNumber).join(", ")} | ${[...ST.get(s.id) ?? []].sort(byNumber).join(", ")} |`));
 putTable("Mountain passes", "| Pass | X | Y | Routes | In the land of | Owner at start |", "|---|---|---|---|---|---|",
     ...PASSOUT.map(p => `| ${p[0]} | ${p[1]} | ${p[2]} | ${p[3].join(", ")} |  |  |`));

@@ -70,7 +70,10 @@ export function initialState(map, seed, humans = []) {
             techs: [...((c.without ?? []).includes("swords") ? ["stone"] : []), ...START_TECHS.filter((t) => !(c.without ?? []).includes(t))] });
     }
     const faithOf = new Map(sc.countries.map((c) => [c.code, c.religion ?? null]));
+    // (a colony site is no settlement until a country founds it: RULES.md §2, Colonies; colony.js)
     for (const s of sc.settlements) {
+        state.nextId = Math.max(state.nextId, s.id + 1);         // (a site's id too: it is never another's)
+        if (s.site) continue;
         state.settlements[s.id] = {
             // faith: its people's (RULES.md §2, Religion) — the scenario's for them if it gives one, else their 1440 ruler's; changed only
             // by the Reformation of the land's own ruler
@@ -84,7 +87,7 @@ export function initialState(map, seed, humans = []) {
     // a sword-armed garrison of pop ÷ 25 in every settlement, numbered like its settlement — armed with stone where its people have
     // no steel (RULES.md §5, Arms)
     const stone = new Set(sc.countries.filter((c) => (c.without ?? []).includes("swords")).map((c) => c.code));
-    for (const s of [...sc.settlements].sort((a, b) => a.id - b.id)) {
+    for (const s of [...sc.settlements].filter((x) => !x.site).sort((a, b) => a.id - b.id)) {
         const men = emptyMen();
         men[stone.has(s.country) ? "stone" : "swords"] = s.pop / 25;
         state.armies[s.id] = makeArmy(s.id, s.country, String(s.id), men);
@@ -175,7 +178,8 @@ export const armsOf = (state, code) => { const c = state.countries[code]; return
 export const isRebel = (state, code) => Boolean(state.countries[code]?.rebel);
 
 // a place's owner: a settlement's, or for a pass the owner of the settlement whose land it lies in (RULES.md §8)
-export const ownerOf = (game, key) => game.state.settlements[game.map.nodes.get(key).land].owner;
+// (null for a colony site not yet founded: no one's, and no settlement in the state — colony.js)
+export const ownerOf = (game, key) => game.state.settlements[game.map.nodes.get(key).land]?.owner ?? null;
 
 // is the settlement core for the country? Peasant rebels hold cores on everything (RULES.md §11).
 // the capitals a country holds (RULES.md §2): its own and, in a union, each joined country's (`seats`) — each still held, once
@@ -195,6 +199,7 @@ export const reformPassed = (st, key) => (st.empire?.reforms ?? 0) > REFORM_ORDE
 
 // overlord's, its allies' (either kind), a country's that gives it military access, or an enemy's
 export function canEnter(game, country, key) {
+    if (!game.state.settlements[game.map.nodes.get(key)?.land]) return false;      // an empty colony site: no one may enter it
     const owner = ownerOf(game, key), st = game.state, post = (st.tradePosts?.[key] ?? []).find((p) => p.owner === country);
     return owner === country || atWar(st, country, owner) || friendly(st, country, owner) || grantsAccess(st, owner, country)
         // a trading post of its own there, open (trade.js): the port, and only the port, as if its own

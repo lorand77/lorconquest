@@ -77,6 +77,8 @@ export function buildMap(scenario) {
         treasure: new Map(scenario.settlements.filter((s) => s.treasure).map((s) => [s.id, s.treasure])),
         silver: new Map(scenario.settlements.filter((s) => s.silver).map((s) => [s.id, { money: s.silver, from: s.silverFrom ?? 0 }])),
         startOwner: new Map(scenario.settlements.map((s) => [s.id, s.country])),
+        // the colony sites: empty places a country may found as towns (colony.js), by id
+        sites: new Set(scenario.settlements.filter((s) => s.site).map((s) => s.id)),
         // the spice ports (RULES.md §6, Spices): what each pays a year to whoever holds it — or blockades it — by id: { money, kind }; and
         // the countries the scenario says sail for the Indies, to whom it is worth twice as much
         spice: new Map(scenario.settlements.filter((s) => s.spice).map((s) => [s.id, { money: s.spice, kind: s.spiceKind ?? "spices" }])),

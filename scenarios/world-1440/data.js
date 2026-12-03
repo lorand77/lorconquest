@@ -311,6 +311,13 @@ const WORLD_SETTLEMENTS = [
     ["Jaragua", "TAI", 18.5, -72.3, "port"], ["Maisí", "TAI", 20.35, -74.5, "port"], ["Onondaga", "IRO", 43.0, -76.2, ""],
     ["Werowocomoco", "ALG", 37.4, -76.8, ""], ["Coosa", "COS", 34.6, -84.9, ""], ["Natchez", "NAT", 31.56, -91.39, ""],
     ["Pecos", "PUE", 35.55, -105.68, ""], ["Mound Key", "CAL", 26.42, -81.86, "port"],
+    // colony sites (TODO.md #64): empty places on unheld coasts, each a town a country may found (RULES.md §2, Colonies) — no one's at the
+    // start, and so in no country; ids after every town of 1440
+    ["Gaspé", "—", 48.83, -64.48, "port site"], ["Port Royal", "—", 44.74, -65.52, "port site"], ["Plymouth", "—", 41.96, -70.67, "port site"],
+    ["New Amsterdam", "—", 40.71, -74.01, "port site"], ["St Augustine", "—", 29.89, -81.31, "port site"], ["Monterey", "—", 36.6, -121.89, "port site"],
+    ["York Factory", "—", 57.0, -92.3, "port site"], ["Bahia", "—", -12.97, -38.51, "port site"], ["Recife", "—", -8.05, -34.88, "port site"],
+    ["São Vicente", "—", -23.96, -46.39, "port site"], ["Buenos Aires", "—", -34.6, -58.38, "port site"], ["Cape Town", "—", -33.92, 18.42, "port site"],
+    ["Fort Dauphin", "—", -25.03, 46.98, "port site"], ["Okhotsk", "—", 59.36, 143.24, "port site"], ["Swan River", "—", -31.95, 115.86, "port site"],
 ];
 
 const EUROPE_KEPT = new Map(Object.entries(EUROPE_KEEP).flatMap(([code, names]) => names.map((n) => [n, code])));
@@ -328,7 +335,7 @@ const COUNTRIES = [
 const SETTLEMENTS = [
     ...EUROPE_SETTLEMENTS.filter((x) => EUROPE_KEPT.has(x.name)).map((x) => ({ ...x, country: EUROPE_KEPT.get(x.name), city: EUROPE_CITIES.has(x.name) ? 1 : 0,
         ...(NUDGE[x.name] ? { lat: NUDGE[x.name][0], lon: NUDGE[x.name][1] } : {}) })),
-    ...WORLD_SETTLEMENTS.map(([name, country, lat, lon, flags = ""]) => ({ name, country, lat, lon, city: /city/.test(flags) ? 1 : 0, port: /port/.test(flags) ? 1 : 0, hre: 0 })),
+    ...WORLD_SETTLEMENTS.map(([name, country, lat, lon, flags = ""]) => ({ name, country, lat, lon, city: /city/.test(flags) ? 1 : 0, port: /port/.test(flags) ? 1 : 0, hre: 0, ...(/site/.test(flags) ? { site: 1 } : {}) })),
 ];
 for (const name of EUROPE_KEPT.keys()) if (!SETTLEMENTS.some((x) => x.name === name)) throw new Error(`data.js: no settlement ${name} on the Europe map`);
 for (const [code] of WORLD_COUNTRIES) if (!WORLD_SETTLEMENTS.some((x) => x[1] === code)) throw new Error(`data.js: ${code} has no settlement`);

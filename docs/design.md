@@ -693,7 +693,9 @@ would break that.
   date in the state only once begun), `research` (rivals, the spread of ideas and where gunpowder was made, where a scenario has them —
   a gun not made at home closed until a contact has it, `gunClosed`, from the month's `known`: each country's `rivals` and
   `known` worked out on the first of the month before its research, kept on the country and private to it as its techs are — optional
-  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `trade` (trading posts, where a scenario has them: `tradePosts` in the state, keyed by the port's id, an optional key; the
+  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
+  `ownerOf` gives null for one, `canEnter` refuses it, and every reader of a map node's settlement in the state asks whether it is
+  there; a founded colony carries `founded`, its day; ids after every town's, so the map pictures' frames keep their order), `trade` (trading posts, where a scenario has them: `tradePosts` in the state, keyed by the port's id, an optional key; the
   price and the computer's answer, the money and spice share in `economy`, the port as one's own in `state.js`'s `canEnter` and for
   fleets in `sail`, a contact in `research`, a peace's `posts`; the computer of a country that sails for the Indies asks for one at
   the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its

@@ -36,7 +36,7 @@ between two neighbours took twice as long as on the Central Europe map; at this 
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-375 settlements (58 cities, 317 towns) · 177 countries · 4,330,000 people · 723 land routes, 20 straits, 23 mountain passes
+390 settlements (58 cities, 332 towns) · 177 countries · 4,330,000 people · 728 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -569,7 +569,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 317 | Malindi | MLN | town | port |  | 3538 | 1768 | 315, 316 |  |
 | 318 | Kilwa | KIL | town | port |  | 3521 | 1896 | 316, 319, 321, 324 |  |
 | 319 | Sofala | KIL | town | port |  | 3426 | 2148 | 318, 320, 321 |  |
-| 320 | Great Zimbabwe | ZIM | town |  |  | 3353 | 2150 | 319, 321, 323 |  |
+| 320 | Great Zimbabwe | ZIM | town |  |  | 3353 | 2150 | 319, 321, 323, 387 |  |
 | 321 | Zvongombe | MUT | town |  |  | 3363 | 2061 | 318, 319, 320, 323, 324 |  |
 | 322 | Mbanza Kongo | KON | town |  |  | 3037 | 1836 | 323, 338 |  |
 | 323 | Kabasa | NDO | town |  |  | 3067 | 1902 | 320, 321, 322, 324 |  |
@@ -615,16 +615,31 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 363 | Guapondelig | CNR | town |  |  | 1233 | 1761 | 359, 360, 362 |  |
 | 364 | Copiapó | DIA | town |  |  | 1456 | 2310 | 357, 365, 367 |  |
 | 365 | Arauco | MAP | town | port |  | 1458 | 2533 | 364 |  |
-| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367 |  |
-| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366 |  |
+| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367, 385 |  |
+| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366, 385 |  |
 | 368 | Jaragua | TAI | town | port |  | 1388 | 1281 |  | 369 |
 | 369 | Maisí | TAI | town | port |  | 1348 | 1241 |  | 368 |
-| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371 |  |
-| 371 | Werowocomoco | ALG | town |  |  | 1389 | 855 | 370, 372 |  |
+| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371, 379 |  |
+| 371 | Werowocomoco | ALG | town |  |  | 1389 | 855 | 370, 372, 379 |  |
 | 372 | Coosa | COS | town |  |  | 1224 | 918 | 371, 373, 375 |  |
 | 373 | Natchez | NAT | town |  |  | 1086 | 986 | 347, 372, 374 |  |
 | 374 | Pecos | PUE | town |  |  | 853 | 896 | 344, 347, 373 |  |
 | 375 | Mound Key | CAL | town | port |  | 1238 | 1101 | 372 |  |
+| 376 | Gaspé | — | site | port |  | 1680 | 605 |  |  |
+| 377 | Port Royal | — | site | port |  | 1638 | 691 |  |  |
+| 378 | Plymouth | — | site | port |  | 1529 | 753 |  |  |
+| 379 | New Amsterdam | — | site | port |  | 1461 | 780 | 370, 371 |  |
+| 380 | St Augustine | — | site | port |  | 1261 | 1025 |  |  |
+| 381 | Monterey | — | site | port |  | 573 | 873 |  |  |
+| 382 | York Factory | — | site | port |  | 1302 | 433 |  |  |
+| 383 | Bahia | — | site | port |  | 2021 | 1983 |  |  |
+| 384 | Recife | — | site | port |  | 2084 | 1876 |  |  |
+| 385 | São Vicente | — | site | port |  | 1892 | 2232 | 366, 367 |  |
+| 386 | Buenos Aires | — | site | port |  | 1708 | 2474 |  |  |
+| 387 | Cape Town | — | site | port |  | 3115 | 2456 | 320 |  |
+| 388 | Fort Dauphin | — | site | port |  | 3649 | 2254 |  |  |
+| 389 | Okhotsk | — | site | port |  | 5080 | 376 |  |  |
+| 390 | Swan River | — | site | port |  | 4910 | 2414 |  |  |
 
 ## Mountain passes
 
@@ -690,11 +705,11 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 15 of the 177 countries.
 
-**Ports (107):** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 20, 23, 24, 25, 28, 29, 30, 33, 39, 40, 41, 42, 45, 47, 48, 52, 53, 54, 55, 56, 57, 82, 84, 88, 91, 98, 102, 103, 105, 111, 114, 115, 118, 144, 152, 153, 154, 162, 163, 174, 175, 178, 191, 192, 196, 212, 216, 218, 220, 221, 222, 225, 226, 227, 232, 241, 243, 244, 246, 248, 249, 250, 251, 258, 264, 267, 276, 277, 283, 288, 294, 295, 296, 297, 298, 299, 304, 314, 315, 316, 317, 318, 319, 338, 340, 358, 359, 360, 361, 365, 366, 368, 369, 375 — on the coast; grow +0.5% more (RULES.md §2).
+**Ports (122):** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 20, 23, 24, 25, 28, 29, 30, 33, 39, 40, 41, 42, 45, 47, 48, 52, 53, 54, 55, 56, 57, 82, 84, 88, 91, 98, 102, 103, 105, 111, 114, 115, 118, 144, 152, 153, 154, 162, 163, 174, 175, 178, 191, 192, 196, 212, 216, 218, 220, 221, 222, 225, 226, 227, 232, 241, 243, 244, 246, 248, 249, 250, 251, 258, 264, 267, 276, 277, 283, 288, 294, 295, 296, 297, 298, 299, 304, 314, 315, 316, 317, 318, 319, 338, 340, 358, 359, 360, 361, 365, 366, 368, 369, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390 — on the coast; grow +0.5% more (RULES.md §2).
 
-**On a river (122):** 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 79, 86, 92, 98, 104, 105, 108, 117, 118, 131, 132, 133, 140, 141, 143, 145, 146, 147, 149, 151, 158, 165, 166, 171, 172, 176, 181, 182, 184, 185, 186, 188, 197, 198, 199, 200, 228, 234, 235, 236, 238, 239, 252, 253, 254, 271, 272, 273, 274, 275, 276, 277, 304, 305, 308, 309, 321, 322, 327, 328, 329, 330, 332, 333, 334, 352, 353, 373, 374 — within 24px of a river on the map; grow +0.5% more (RULES.md §2).
+**On a river (124):** 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 79, 86, 92, 98, 104, 105, 108, 117, 118, 131, 132, 133, 140, 141, 143, 145, 146, 147, 149, 151, 158, 165, 166, 171, 172, 176, 181, 182, 184, 185, 186, 188, 197, 198, 199, 200, 228, 234, 235, 236, 238, 239, 252, 253, 254, 271, 272, 273, 274, 275, 276, 277, 304, 305, 308, 309, 321, 322, 327, 328, 329, 330, 332, 333, 334, 352, 353, 373, 374, 376, 386 — within 24px of a river on the map; grow +0.5% more (RULES.md §2).
 
-**Routes crossing a river (219):** 7-8, 7-10, 7-96, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-96, 74-75, 74-93, 74-96, 75-86, 75-93, 75-98, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-96, 93-98, 94-95, 94-98, 94-131, 94-132, 98-132, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 132-133, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 372-373 — +1 month to march for each crossing (RULES.md §8).
+**Routes crossing a river (220):** 7-8, 7-10, 7-96, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-96, 74-75, 74-93, 74-96, 75-86, 75-93, 75-98, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-96, 93-98, 94-95, 94-98, 94-131, 94-132, 98-132, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 132-133, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 367-385, 372-373 — +1 month to march for each crossing (RULES.md §8).
 
 **Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–1.00.
 
@@ -867,24 +882,24 @@ point; the other columns are generated from the map.*
 | Atlantic | 2430 | 1134 | 41, 42 | — | North Atlantic, Gulf of Cádiz, South Atlantic, Mid-Atlantic Ocean |
 | South Atlantic | 2580 | 2257 | — | — | Atlantic, Gulf of Guinea, South Atlantic Ocean |
 | Eastern Indian Ocean | 4488 | 2032 | 298 | — | Southern Indian Ocean, Java Sea, Bay of Bengal, Indian Ocean |
-| Southern Indian Ocean | 4761 | 2415 | — | — | Eastern Indian Ocean, Pacific Ocean, Banda Sea |
+| Southern Indian Ocean | 4761 | 2415 | 390 | — | Eastern Indian Ocean, Pacific Ocean, Banda Sea |
 | Mozambique Channel | 3547 | 2099 | 319 | — | Indian Ocean |
 | Coast of Mexico | 845 | 1382 | — | — | North Pacific, Eastern Pacific, Gulf of California |
-| North Pacific | 435 | 841 | — | — | Coast of Mexico, South Pacific, North-West Pacific, Pacific Ocean, Eastern Bering Sea |
+| North Pacific | 435 | 841 | 381 | — | Coast of Mexico, South Pacific, North-West Pacific, Pacific Ocean, Eastern Bering Sea |
 | South Pacific | 325 | 2257 | — | — | North Pacific, Pacific Ocean, Eastern Pacific |
 | North-West Pacific | 5633 | 641 | — | — | North Pacific, Pacific Ocean, Bering Sea, Sea of Okhotsk |
 | Pacific Ocean | 5638 | 1359 | — | — | Southern Indian Ocean, North Pacific, South Pacific, North-West Pacific, Western Pacific, Sea of Japan, Banda Sea |
-| Gulf of Guinea | 2917 | 1808 | 338 | — | South Atlantic, Indian Ocean |
+| Gulf of Guinea | 2917 | 1808 | 338, 387 | — | South Atlantic, Indian Ocean |
 | North Atlantic Ocean | 2279 | 576 | — | — | North Atlantic, Mid-Atlantic Ocean, Western North Atlantic |
 | Mid-Atlantic Ocean | 2242 | 1134 | — | — | Atlantic, North Atlantic Ocean, South Atlantic Ocean, Sargasso Sea |
 | South Atlantic Ocean | 2329 | 2144 | — | — | South Atlantic, Mid-Atlantic Ocean, Sargasso Sea, Western South Atlantic |
-| Western North Atlantic | 2008 | 641 | — | — | North Atlantic Ocean, Sargasso Sea, Labrador Sea |
-| Sargasso Sea | 1651 | 1066 | — | — | Mid-Atlantic Ocean, South Atlantic Ocean, Western North Atlantic, Western South Atlantic, Caribbean Sea, Gulf of Mexico |
-| Western South Atlantic | 2016 | 2257 | 366 | — | South Atlantic Ocean, Sargasso Sea, Eastern Pacific |
+| Western North Atlantic | 2008 | 641 | 376, 377 | — | North Atlantic Ocean, Sargasso Sea, Labrador Sea |
+| Sargasso Sea | 1651 | 1066 | 378, 379, 380 | — | Mid-Atlantic Ocean, South Atlantic Ocean, Western North Atlantic, Western South Atlantic, Caribbean Sea, Gulf of Mexico |
+| Western South Atlantic | 2016 | 2257 | 366, 383, 384, 385, 386 | — | South Atlantic Ocean, Sargasso Sea, Eastern Pacific |
 | Caribbean Sea | 1327 | 1359 | 368, 369 | 368-369 | Sargasso Sea, Gulf of Mexico |
 | Gulf of Mexico | 1077 | 1134 | 340, 375 | — | Sargasso Sea, Caribbean Sea |
 | Labrador Sea | 1925 | 334 | — | — | Western North Atlantic, Hudson Bay, Arctic Ocean |
-| Hudson Bay | 1453 | 365 | — | — | Labrador Sea, Arctic Ocean |
+| Hudson Bay | 1453 | 365 | 382 | — | Labrador Sea, Arctic Ocean |
 | Arctic Ocean | 1176 | 59 | — | — | Labrador Sea, Hudson Bay, Eastern Bering Sea |
 | Barents Sea | 3386 | 112 | — | — | Norwegian Sea, White Sea, Siberian Sea |
 | Siberian Sea | 4609 | 59 | — | — | Barents Sea, Bering Sea |
@@ -893,7 +908,7 @@ point; the other columns are generated from the map.*
 | Western Pacific | 5293 | 1247 | 212, 218, 222 | 221-222 | Pacific Ocean, East China Sea, South China Sea, Celebes Sea, Banda Sea |
 | Eastern Pacific | 1078 | 2032 | 358, 359, 360, 361, 365 | — | Coast of Mexico, South Pacific, Western South Atlantic |
 | Gulf of California | 694 | 1089 | — | — | Coast of Mexico |
-| Sea of Okhotsk | 5227 | 468 | — | — | North-West Pacific, Sea of Japan |
+| Sea of Okhotsk | 5227 | 468 | 389 | — | North-West Pacific, Sea of Japan |
 | Sea of Japan | 5190 | 796 | 216 | 206-220 | Pacific Ocean, Sea of Okhotsk, East China Sea |
 | East China Sea | 5104 | 1044 | 144, 152, 174, 175, 220, 221 | — | Western Pacific, Sea of Japan, Yellow Sea, South China Sea |
 | Yellow Sea | 5021 | 897 | 162, 163, 196 | — | East China Sea |
@@ -902,7 +917,7 @@ point; the other columns are generated from the map.*
 | Java Sea | 4909 | 1808 | — | 245-250, 246-247 | Eastern Indian Ocean, South China Sea, Celebes Sea, Banda Sea |
 | Banda Sea | 5218 | 1808 | 250, 251 | 250-251 | Southern Indian Ocean, Pacific Ocean, Western Pacific, Java Sea |
 | Bay of Bengal | 4450 | 1359 | 241, 243, 244, 276, 277, 299 | 243-244, 292-299 | Eastern Indian Ocean, South China Sea |
-| Indian Ocean | 3958 | 1920 | 315, 316, 317, 318 | — | Eastern Indian Ocean, Mozambique Channel, Gulf of Guinea, Arabian Sea |
+| Indian Ocean | 3958 | 1920 | 315, 316, 317, 318, 388 | — | Eastern Indian Ocean, Mozambique Channel, Gulf of Guinea, Arabian Sea |
 | Arabian Sea | 3971 | 1359 | 111, 114, 258, 264, 267, 283, 288, 294, 295, 296, 297, 304, 314 | 111-314 | Indian Ocean, Persian Gulf, Red Sea |
 | Persian Gulf | 3723 | 1089 | 115, 118 | — | Arabian Sea |
 | Red Sea | 3497 | 1247 | — | — | Arabian Sea |
@@ -1293,6 +1308,11 @@ likelier to rise. Ming's light, fixed land tax stays light under it: the growth 
 Malacca or Macau — bought from the port's holder or won in a peace, up to 3 nations a port and 5 a country, a full port's post
 outbid, a loser's post handed over in a peace — always with 10 ships of one's own in the port's sea zone. It pays its owner 10,000 a year and a quarter of the port's spice money (half at most
 between them), is a port of its own for its fleets and its armies' voyages, and makes the two contacts.
+
+**Colony sites** ([the rules](#rules-2)): fifteen empty places on unheld coasts, each a town a country may found with ten ships in its
+sea zone, 200,000 and 2,000 settlers — Gaspé, Port Royal, Plymouth, New Amsterdam and St Augustine on North America's east coast,
+Monterey and York Factory west and north, Bahia, Recife and São Vicente on Brazil's, Buenos Aires on the Plate, Cape Town, Fort
+Dauphin on Madagascar, Okhotsk and Swan River. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
 
 ### Where commerce took hold
 

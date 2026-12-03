@@ -104,7 +104,7 @@ export function fleetBattle(game, { kind, zone, a, b, tie }) {
 }
 
 // the country's port in a zone a fleet makes for — the first by id — or undefined
-const homePort = (game, country, zone, except = null) => (game.map.zones.get(zone)?.ports ?? []).filter((p) => p !== except && game.state.settlements[p].owner === country).sort((x, y) => x - y)[0];
+const homePort = (game, country, zone, except = null) => (game.map.zones.get(zone)?.ports ?? []).filter((p) => p !== except && game.state.settlements[p]?.owner === country).sort((x, y) => x - y)[0];
 
 // the losing side runs for its nearest port in the zone, if it has one, and waits there
 function runForPort(game, fleets, zone, events) {
