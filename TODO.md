@@ -53,9 +53,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M
-- [ ] #94 Who does much worse than in history, on the world map: run a set of games and compare each country's land at 1500, 1550 and
-  1650 with what it held then (the Ottomans, Muscovy, the Safavids, the Mughals, Ming, Spain, Portugal; the Oirats and the nomads), list
-  those that fall far short and why (a weak start, too many wars at once, a character, a rule) — maps, AI, M
 - [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
   size: the Baltic's as the ocean's) — maps, rules, M
 

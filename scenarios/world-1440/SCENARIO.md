@@ -823,7 +823,8 @@ Every settlement in the region becomes core immediately — for a region with *N
 you take later is core the day it falls. If you later lose one and retake it, it is core again on capture.
 
 Europe Compact's regions, as far as this map keeps them (a region left with too few of its towns, or held whole by one country, is
-left out), and the great states the rest of the world made in the age.
+left out), the great states the rest of the world made in the age, and the empires of the past a player could dream of rebuilding —
+Mali, the Golden Horde and Angkor at their height, Alexander's, the Caliphate, Rome under Trajan and the Mongols'.
 
 | Formable | What it was | Settlements | Count | Needs | Becomes |
 |---|---|---|---|---|---|
@@ -853,6 +854,13 @@ left out), and the great states the rest of the world made in the age.
 | **Japan** | the islands under one ruler, as Hideyoshi made them (1590) | 210–221 | 12 | — | Tokugawa Shogunate, TKG, #d07a82 |
 | **Toungoo Empire** | Bayinnaung's empire (1565): Burma, the Shan hills, Lan Na, Lan Xang and Siam | 230, 233–241 | 10 | — | Toungoo Empire, TGU, #a8985a |
 | **Songhai Empire** | the Niger bend under the Askias (1500): Gao, Timbuktu, Djenné and the road to Aïr | 327, 328, 330, 336 | 4 | — | Songhai Empire, SGH, #c0b850 |
+| **Mali Empire** | Mansa Musa's Mali at its height (1330s): Niani, Djenné, Timbuktu, Gao and the Wolof of the coast | 327–330, 332 | 5 | — | Mali Empire, MLE, #d89630 |
+| **Golden Horde** | the Ulus of Jochi at its height under Özbeg (1340s): the Volga, Sibir, the Don and the Russian princes its tributaries | 93, 94, 98, 130–133, 377, 378, 380 | 10 | Sarai, Kazan and 7 in all | Golden Horde, GOL, #d8c63c |
+| **Empire of Angkor** | Kambuja under Jayavarman VII (c. 1200): the Mekong and the Menam, and Champa conquered | 226–231, 235 | 7 | Angkor and 5 in all | Empire of Angkor, AGK, #ba7866 |
+| **Empire of Alexander** | what Alexander held at his death (323 BC): Macedon and Thrace, Anatolia, the Levant, Egypt, Babylon, Persia, Bactria and the Indus | 80–83, 87–90, 92, 104–108, 116–118, 121–128, 270, 271, 304 | 28 | Salonica, Alexandria, Baghdad and 18 in all | Macedonian Empire, MAC, #5a66a8 |
+| **Caliphate** | the Umayyad caliphate at its height (750): from al-Andalus and the Maghreb across Egypt, Syria, Arabia and Persia to the Oxus and the Indus | 32–34, 38–43, 92, 99–129, 271, 304 | 43 | Mecca, Damascus, Baghdad and 30 in all | Caliphate, CLF, #307e4e |
+| **Roman Empire** | Rome at its height under Trajan (117): Britain, Gaul and Iberia, Italy, the Rhine and the Danube, Dacia, the Balkans, Anatolia, Syria, Egypt and Africa | 11, 12, 15–22, 24–27, 29–55, 59, 62–64, 66–69, 76–84, 87–92, 99–108 | 74 | Rome, Constantinople and 50 in all | Roman Empire, ROM, #8a2a3c |
+| **Mongol Empire** | the empire of Chinggis's heirs (1279): China and Korea, Mongolia, Tibet, Central Asia, Persia, the Caucasus, the Volga and the Rus | 74, 75, 89, 90, 92–98, 116–209, 377–381 | 110 | Karakorum, Beijing and 70 in all | Mongol Empire, MGE, #6c5a3c |
 
 ## Sea zones
 
@@ -1451,6 +1459,13 @@ settlement), `by` a year (everything else done before it begins).
 | Mandate of Heaven | 🐉 | `as OIR NYU JIA MOG KDL; hold 142 143` | As a people of the steppe or the forests, hold Beijing and Nanjing at once — as the Manchus did by 1645. |
 | Prester John | 🕯️ | `as ETH; eliminate ADA` | As Ethiopia, take Adal's last town: the realm the West dreamt of, triumphant. |
 | Albuquerque's Keys | 🌶️ | `as POR; hold 243 115 296` | As Portugal, hold Malacca, Hormuz and Calicut at once, the keys of the Indian Ocean. |
+| Mansa | 🌾 | `proclaim mali-empire` | Proclaim the Mali Empire, the realm whose king went to Mecca with so much gold he lowered its price in Cairo. |
+| Khan of the Golden Horde | ⛺ | `proclaim golden-horde` | Proclaim the Golden Horde, the Russian princes riding to Sarai for their patents again. |
+| King of Angkor | 🛕 | `proclaim empire-of-angkor` | Proclaim the Empire of Angkor, Jayavarman VII's, from the Mekong to the Menam. |
+| Megas Alexandros | 🌅 | `proclaim empire-of-alexander` | Proclaim the Empire of Alexander, from Pella to the Indus. |
+| Commander of the Faithful | 🕌 | `proclaim caliphate` | Proclaim the Caliphate, from al-Andalus to the Oxus, as the Umayyads ruled it. |
+| SPQR | 🏟️ | `proclaim roman-empire` | Proclaim the Roman Empire at its height, from Hadrian's Wall to the Nile. |
+| Ocean-Wide Khan | 🌏 | `proclaim mongol-empire` | Proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it. |
 
 ## Religions
 
@@ -1808,3 +1823,48 @@ they — and the Black Sheep, Shah Rukh's vassals in name — broke free within 
 (RULES.md §8, *The open ocean*); the Americas have no ships. What a European finds there is the treasure of the first taking of
 Tenochtitlan and Cusco and, later, the silver of Potosí and Zacatecas (*Treasure*), peoples who fight without steel, horses or guns
 until they learn them from the newcomers (*Arms*), and the epidemics the newcomers bring (*No immunity*).
+
+## In history
+
+*What the great powers held on this map in 1500, 1550 and 1650 — their own towns and their subjects', the colony sites they had
+founded — for `node tools/history.js` to measure the computer's games against (TODO.md #94). Not rules: nothing in the game reads it.
+A row may join several of 1440's countries that became one (Castile and Aragon as Spain); a state of the age with no country of
+1440 behind it (the Safavids, the Mughals, the Dutch Republic) is not here. "—" is nothing.*
+
+| Countries | 1500 | 1550 | 1650 | Why |
+|---|---|---|---|---|
+| OTT | 80–91, 98 | 76, 77, 79–92, 98, 103–112, 117, 118 | 76, 77, 79–92, 98, 102–109, 117, 118 | Rumelia, Anatolia and the Danube principalities; then Mohács, Egypt and Syria (1517), Baghdad (1534) and Yemen; Yemen lost again in 1635. |
+| MOS | 93–97, 131, 377–381 | 74, 93–97, 377–381 | 93–97, 130–133, 377–381, 393, 396–398 | Novgorod (1478), Tver (1485), Ryazan and Pskov its clients, Kazan its protectorate (1487–1521); Smolensk (1514–1618); Kazan (1552), Astrakhan (1556), Sibir and the forts. |
+| CAS, ARA | 32–40, 43, 54, 55, 368 | 27, 28, 32–40, 43, 44, 52–55, 339–349, 351–364, 368, 369 | 27, 32–40, 43, 44, 52–55, 249, 339–349, 351–364, 368, 369, 386, 390 | Granada (1492) and Hispaniola; Naples (1504), Milan (1535), the Netherlands, Mexico, Peru and New Granada; Manila (1571), St Augustine, Buenos Aires; the Dutch free (1581). |
+| POR | 41, 42 | 41, 42, 114, 115, 243, 251, 264, 267, 283, 319, 387–389, 395 | 41, 42, 264, 267, 283, 319, 387, 389, 394, 395 | The Estado da Índia — Goa, Malacca, Hormuz, Muscat, Diu, Ternate, Sofala, Mozambique — and Brazil; Malacca, Hormuz and Ternate lost, Recife Dutch (1630–54), Luanda gained. |
+| ENG | 11–13, 23 | 11–13, 23 | 11–14, 384 | The Pale and Calais (lost 1558); Scotland (1603, the Commonwealth 1651) and Plymouth. |
+| FRA, BRI, ANJ | 15–22, 24–26, 29, 30, 44 | 15–22, 24–26, 29–31 | 15–26, 29, 30, 382, 383, 392 | Burgundy (1477), Provence (1481), Brittany (1491) and Milan (1499–1512); Piedmont (1536–59); Calais (1558), New France, Fort Dauphin. |
+| MNG | 142–203 | 142–203 | 155–157, 180 | All China until the Qing took Beijing in 1644; the Southern Ming in Guangxi, Guizhou and Yunnan in 1650. |
+| JIA | 209 | 209 | 142–154, 158–179, 181–203, 209 | The Later Jin (1616), the Qing (1636), Beijing (1644) and the south but the last of the Southern Ming. |
+| JOS | 204–208 | 204–208 | 204–208 | Joseon whole, through the Japanese and Manchu invasions. |
+| JPN, OUC, SHM | 210–221 | 210–221 | 210–222 | The shogun's realm, its lords his in name through the Sengoku; the Tokugawa's, and Ryukyu Satsuma's from 1609. |
+| VIJ | 265, 266, 289–295 | 263, 265, 266, 289–295 | — | The Deccan's south, Raichur won in 1520; broken at Talikota (1565). |
+| BAH | 261–264, 285–288 | — | — | The Bahmani sultanate, split into five by 1518. |
+| LOD, DEL | 252–255, 269, 270, 272, 273 | — | — | The Lodis' Delhi, Jaunpur (1479) and Bihar (1495); Babur's at Panipat (1526). |
+| BEN | 268, 274–277 | 268, 274–277 | — | Bengal's sultans until the Mughals (1576). |
+| MAM | 104–109 | — | — | Egypt, Syria and the Hejaz, the Ottomans' in 1517. |
+| AQQ | 92, 116–118, 125, 126 | — | — | The White Sheep, their lands the Safavids' from 1501. |
+| TIM | 121, 124 | — | — | Husayn Bayqara's Herat, the last Timurid court (1506). |
+| UZB | 122, 123, 129 | 122, 123, 129 | 122, 123, 129 | Shaybani's Uzbeks in Samarkand and Bukhara (1500) — not Chimgi-Tura, left to the khans of Sibir. |
+| GHO | 132, 133 | — | — | The Great Horde, destroyed by the Crimean khan in 1502. |
+| OIR | 136, 137 | 136 | 136, 137 | The Oirats after Esen, and the Dzungars (1634). |
+| AUS, STY | 67, 69 | 61, 65, 67, 69, 78 | 61, 65, 67, 69, 78 | The Habsburgs' lands; Bohemia and royal Hungary (1526). |
+| HUN | 76–79 | — | — | Hungary until Mohács (1526). |
+| POL, LIT | 9, 10, 70–75 | 9, 10, 70–73, 75 | 9, 10, 70–75 | Royal and Ducal Prussia, Poland and Lithuania; Smolensk lost (1514) and won back (1618). |
+| SWE | 3, 4 | 3, 4 | 3, 4, 7, 8 | Sweden and Finland; Reval (1561) and Riga (1621). |
+| DEN, NOR | 1, 2, 5, 6, 56 | 1, 2, 5, 6, 56 | 1, 2, 5, 6, 56 | Denmark-Norway. |
+| VEN | 45–47 | 45–47 | 45–47 | Venice, the terraferma and Crete. |
+| MRC | 99, 100 | 99, 100 | 99, 100, 328 | Morocco; Timbuktu (1591). |
+| SON | 327, 328, 330 | 326–328, 330, 336 | — | Songhai, from Sunni Ali to Tondibi (1591). |
+| ETH | 310–312 | 310–312 | 310–312 | Ethiopia, which outlasted Adal's jihad. |
+| KON | 322 | 322 | 322 | Kongo. |
+| DVT | 223–226 | 223–226 | 223–227 | Đại Việt and Champa's north (1471), and Panduranga under the Nguyễn. |
+| AYU | 230–232 | 230–232 | 230–232 | Ayutthaya. |
+| MLC | 243 | — | — | Malacca, Portugal's in 1511. |
+| AZT | 339–341, 347 | — | — | The Triple Alliance and its tributaries, Cortés's in 1521. |
+| INC | 354–364 | — | — | Tawantinsuyu, Pizarro's from 1532. |

@@ -35161,6 +35161,403 @@
     "code": "SGH",
     "colour": "#c0b850"
    }
+  },
+  {
+   "id": "mali-empire",
+   "name": "Mali Empire",
+   "settlements": [
+    327,
+    328,
+    329,
+    330,
+    332
+   ],
+   "becomes": {
+    "name": "Mali Empire",
+    "code": "MLE",
+    "colour": "#d89630"
+   }
+  },
+  {
+   "id": "golden-horde",
+   "name": "Golden Horde",
+   "settlements": [
+    93,
+    94,
+    98,
+    130,
+    131,
+    132,
+    133,
+    377,
+    378,
+    380
+   ],
+   "needs": {
+    "settlements": [
+     131,
+     132
+    ],
+    "count": 7
+   },
+   "becomes": {
+    "name": "Golden Horde",
+    "code": "GOL",
+    "colour": "#d8c63c"
+   }
+  },
+  {
+   "id": "empire-of-angkor",
+   "name": "Empire of Angkor",
+   "settlements": [
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    235
+   ],
+   "needs": {
+    "settlements": [
+     229
+    ],
+    "count": 5
+   },
+   "becomes": {
+    "name": "Empire of Angkor",
+    "code": "AGK",
+    "colour": "#ba7866"
+   }
+  },
+  {
+   "id": "empire-of-alexander",
+   "name": "Empire of Alexander",
+   "settlements": [
+    80,
+    81,
+    82,
+    83,
+    87,
+    88,
+    89,
+    90,
+    92,
+    104,
+    105,
+    106,
+    107,
+    108,
+    116,
+    117,
+    118,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    270,
+    271,
+    304
+   ],
+   "needs": {
+    "settlements": [
+     82,
+     105,
+     117
+    ],
+    "count": 18
+   },
+   "becomes": {
+    "name": "Macedonian Empire",
+    "code": "MAC",
+    "colour": "#5a66a8"
+   }
+  },
+  {
+   "id": "caliphate",
+   "name": "Caliphate",
+   "settlements": [
+    32,
+    33,
+    34,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    92,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    271,
+    304
+   ],
+   "needs": {
+    "settlements": [
+     107,
+     109,
+     117
+    ],
+    "count": 30
+   },
+   "becomes": {
+    "name": "Caliphate",
+    "code": "CLF",
+    "colour": "#307e4e"
+   }
+  },
+  {
+   "id": "roman-empire",
+   "name": "Roman Empire",
+   "settlements": [
+    11,
+    12,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    59,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+   ],
+   "needs": {
+    "settlements": [
+     50,
+     84
+    ],
+    "count": 50
+   },
+   "becomes": {
+    "name": "Roman Empire",
+    "code": "ROM",
+    "colour": "#8a2a3c"
+   }
+  },
+  {
+   "id": "mongol-empire",
+   "name": "Mongol Empire",
+   "settlements": [
+    74,
+    75,
+    89,
+    90,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    377,
+    378,
+    379,
+    380,
+    381
+   ],
+   "needs": {
+    "settlements": [
+     137,
+     142
+    ],
+    "count": 70
+   },
+   "becomes": {
+    "name": "Mongol Empire",
+    "code": "MGE",
+    "colour": "#6c5a3c"
+   }
   }
  ],
  "rivalries": [
@@ -35581,6 +35978,69 @@
      115,
      296
     ]
+   }
+  },
+  {
+   "id": "mansa",
+   "name": "Mansa",
+   "icon": "🌾",
+   "desc": "Proclaim the Mali Empire, the realm whose king went to Mecca with so much gold he lowered its price in Cairo.",
+   "goal": {
+    "proclaim": "mali-empire"
+   }
+  },
+  {
+   "id": "khan-of-the-golden-horde",
+   "name": "Khan of the Golden Horde",
+   "icon": "⛺",
+   "desc": "Proclaim the Golden Horde, the Russian princes riding to Sarai for their patents again.",
+   "goal": {
+    "proclaim": "golden-horde"
+   }
+  },
+  {
+   "id": "king-of-angkor",
+   "name": "King of Angkor",
+   "icon": "🛕",
+   "desc": "Proclaim the Empire of Angkor, Jayavarman VII's, from the Mekong to the Menam.",
+   "goal": {
+    "proclaim": "empire-of-angkor"
+   }
+  },
+  {
+   "id": "megas-alexandros",
+   "name": "Megas Alexandros",
+   "icon": "🌅",
+   "desc": "Proclaim the Empire of Alexander, from Pella to the Indus.",
+   "goal": {
+    "proclaim": "empire-of-alexander"
+   }
+  },
+  {
+   "id": "commander-of-the-faithful",
+   "name": "Commander of the Faithful",
+   "icon": "🕌",
+   "desc": "Proclaim the Caliphate, from al-Andalus to the Oxus, as the Umayyads ruled it.",
+   "goal": {
+    "proclaim": "caliphate"
+   }
+  },
+  {
+   "id": "spqr",
+   "name": "SPQR",
+   "icon": "🏟️",
+   "desc": "Proclaim the Roman Empire at its height, from Hadrian's Wall to the Nile.",
+   "goal": {
+    "proclaim": "roman-empire"
+   }
+  },
+  {
+   "id": "ocean-wide-khan",
+   "name": "Ocean-Wide Khan",
+   "icon": "🌏",
+   "desc": "Proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it.",
+   "goal": {
+    "proclaim": "mongol-empire"
    }
   }
  ],

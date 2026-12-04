@@ -39,6 +39,9 @@ dependencies.
   the candidate, against its seed's control game). `--candidate HEAD --salt aa` is the A/A test, the noise. Fresh seeds from
   101; results in `experiments/strength/`. Each game is written down as it ends (`<label>.partial.jsonl`): run the same command
   again to finish a run cut short, `--report` to see what the games so far say.
+- `node tools/history.js [--scenario world-1440 --games 6 --jobs 3]` — who does much worse or better than in history: each great
+  power's towns in AI-only games on 1500, 1550 and 1650 beside the scenario's *In history* table (its SCENARIO.md). What it showed:
+  experiments/, 36.
 - `AI_SEEDS=6 AI_YEARS=60 AI_SCENARIO=historical-1440 node --test test/ai/ai.test.js` — the AI games of the suite, bigger.
 - `node tools/user.js password|deactivate|reactivate|delete <name>` — set a password, take an account out of the site (nothing
   deleted) and bring it back, or delete it for good; `node tools/backup.js [folder]` — a

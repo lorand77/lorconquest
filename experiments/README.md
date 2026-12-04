@@ -968,3 +968,41 @@ rival's vassalage beyond any war score — France holding six of England's seven
 147 → 147): a rival is seldom crushed that far. The winners shift about as much as any change to a game's course shifts them — the
 same leaders, as many different winners — but for Aragon in Italy (5 → 7), whose rival Naples is its neighbour, and France on the
 Compact map (section 34, 8 → 10, before Bourbon). Games end by reaching the target a little more often. **Kept.**
+
+## 36. World 1440 against history (2026-12-04, TODO.md #94)
+
+`node tools/history.js --games 6 --jobs 3` (seeds 1–6, about 20 minutes): each great power's towns, its own and its subjects', on
+1 January 1500 and 1550 and at the 1650 end, beside what it held then (SCENARIO.md, *In history*). The mean of the six games, then
+history, in brackets:
+
+| Far short | 1500 | 1550 | 1650 | | Far over | 1500 | 1550 | 1650 |
+|---|---|---|---|---|---|---|---|---|
+| Ottomans | 8.7 (13) | 12.8 (29) | 11.2 (27) | | England | 15.3 (4) | 26.2 (4) | 32.5 (5) |
+| France | 6.3 (14) | 7.8 (14) | 9.8 (17) | | Ming | 78 (62) | 77.5 (62) | 97 (4) |
+| Jianzhou → Qing | 0 (1) | 0 (1) | 0 (59) | | Mamluks | 12.8 (6) | 15.3 (0) | 22 (0) |
+| Lodi Delhi | 3 (8) | — | — | | Vijayanagara | 19.8 (9) | 22.5 (10) | 26.3 (0) |
+| Uzbeks | 0.8 (3) | 0.3 (3) | 0 (3) | | Bengal | 7.2 (5) | 10.3 (5) | 10.8 (0) |
+| Oirats | 0.5 (2) | 0.2 (1) | 0 (2) | | Great Horde | 4.7 (2) | 6.2 (0) | 7.5 (0) |
+| Habsburgs | 2 (2) | 1.7 (5) | 1.3 (5) | | Ethiopia | 8.7 (3) | 9 (3) | 8.7 (3) |
+| Denmark, Sweden | 3.7, 1.7 (5, 2) | 2, 1.2 (5, 2) | 1.2, 0.8 (5, 4) | | Hungary | 6.3 (4) | 5.7 (0) | 2.7 (0) |
+| Đại Việt, Ayutthaya | 1, 3.3 (4, 3) | 0.2, 2.3 (4, 3) | 0, 0 (5, 3) | | Poland-Lithuania | 10.2 (8) | 12.5 (7) | 12 (8) |
+| Inca, Aztecs | 2.8, 1.3 (11, 4) | — | — | | Inca after the conquest | — | 3 (0) | 3.7 (0) |
+| Portugal | 1.7 (2) | 5 (14) | 8.3 (10) | | Venice | 4.3 (3) | 5.2 (3) | 5.2 (3) |
+
+Muscovy, Castile-Aragon, Japan, Joseon (until Ming takes it), Morocco and Kongo are near history. The winners: England 3, Burgundy
+2, Ming 1; the biggest at the end Ming (78–100 towns in five games), England, Castile, and once each the Mamluks (54), Bengal (35),
+Calicut (32), a Peasant Republic of Guangzhou (49) and a Hindu League of Vijayanagara (30).
+
+Why, as far as the games and the rules tell:
+
+- **What history did by events the game does not have** — Ming's fall to the Manchus (the Qing at 0), the Great Horde broken by
+  Crimea (1502), Babur at Panipat (1526: Delhi short, Bengal, Vijayanagara and the Bahmanis long-lived), the Safavids out of the
+  White Sheep (1501), Selim's conquest of the Mamluks (1517), the Habsburg inheritances (Bohemia and Hungary, 1526), Talikota (1565).
+  Most of the "far over" is the states these ended living on. TODO.md #65's scenario events are the fix.
+- **England wins the Hundred Years' War.** It starts with Calais, Rouen and Bordeaux and takes France in half the games (France at
+  6.3 of 14 in 1500), then wins three of six on score. By 1440 France was winning: its artillery, the standing companies (1445).
+- **Ming as a computer expands** — into Đại Việt, Ayutthaya and Joseon, which history's Ming, after leaving Vietnam in 1427, never did.
+- **The Ottomans are eaten** in some games (0 towns in two by 1550): the Mamluks and Hungary grow instead.
+- **The Americas' empires do not grow before contact**: the Inca at 2.8 of their 11 towns in 1500 (Pachacuti's and Topa Inca's
+  conquests), and then outlast the conquistadors (Castile at 27 of 44 in 1550).
+- **The steppe**: the Uzbeks stay at Chimgi-Tura instead of moving on Samarkand (1500), and the Oirats die out early.
