@@ -125,9 +125,11 @@ function sideOf(game, declarer, target) {
     };
 }
 
-// is `code` bound not to attack `t`: a subject or overlord, a pact, a truce, an alliance, a guarantee of ours
-function bound(st, code, t) {
-    return isVassal(st, t) || overlordOf(st, code) === t || overlordOf(st, t) === code || hasAgreement(st, "guarantee", code, t)
+// is `code` bound not to attack `t`: a subject or overlord, a pact, a truce, an alliance, a guarantee of ours — or a tributary the
+// scenario gives it (SCENARIO.md, Tributaries: Ming's, whom it never turned on after leaving Vietnam in 1427)
+function bound(game, code, t) {
+    const st = game.state;
+    return (game.map.scenario.tributaries?.[code] ?? []).includes(t) || isVassal(st, t) || overlordOf(st, code) === t || overlordOf(st, t) === code || hasAgreement(st, "guarantee", code, t)
         || agreementsBetween(st, code, t).some((x) => ["pact", "truce", "defensive", "military"].includes(x.kind));
 }
 
@@ -190,7 +192,7 @@ export function bestTarget(game, code, fl) {
     const near = neighboursOf(game, code), far = overseasOf(game, code).filter((t) => !near.includes(t)), farSide = farSideOf(game, code);
     const spice = spiceHoldersOf(game, code), spiceOnly = [...spice.keys()].filter((t) => !near.includes(t) && !far.includes(t)).sort();
     for (const t of [...near, ...far, ...spiceOnly]) {
-        if (!st.countries[t] || bound(st, code, t)) continue;
+        if (!st.countries[t] || bound(game, code, t)) continue;
         const { ours, theirs } = sideOf(game, code, t), s = spur(game, code, t, fl);
         if (ours < (fl.defending ? 3 : (t === leader ? 1.1 - 0.3 * fl.aggression : 1.5 - 0.4 * fl.aggression) * s.odds) * Math.max(theirs, 1)) continue;
         // (a neighbour on the far side's land — an empire next to our ports there — brings its riches too)
@@ -215,7 +217,7 @@ export function protectorateWar(game, code, fl, limit = 1) {
     const st = game.state, power = (c) => militaryPowerOf(st, c), foes = realFoes(st, code);
     if (st.countries[code].treasury <= 0) return null;
     const leader = leaderFor(game, code, fl);
-    const candidates = (ally) => realFoes(st, ally).filter((e) => st.countries[e].out === null && !foes.includes(e) && !bound(st, code, e)).sort();
+    const candidates = (ally) => realFoes(st, ally).filter((e) => st.countries[e].out === null && !foes.includes(e) && !bound(game, code, e)).sort();
     const against = (ally) => realFoes(st, ally).reduce((n, e) => n + power(e), 0);
     const mine = subjectsOf(st, code).filter((p) => st.countries[p].subjectKind === "protectorate" && st.countries[p].out === null).sort();
     for (const p of mine) {
@@ -294,7 +296,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         const odds = fl.defending ? 2.5 : (plan.target === leaderFor(game, code, fl) ? 1.0 - 0.3 * fl.aggression : 1.3 - 0.4 * fl.aggression) * spur(game, code, plan.target, fl).odds;
         // and nothing binds us to it now: it may have signed a pact or an alliance with us while we mustered (the engine answers
         // for the computer), and declaring through it would end every alliance we have
-        const valid = calm && target && target.out === null && !enemiesOf(st, code).includes(plan.target) && !bound(st, code, plan.target) && ours >= odds * Math.max(theirs, 1);
+        const valid = calm && target && target.out === null && !enemiesOf(st, code).includes(plan.target) && !bound(game, code, plan.target) && ours >= odds * Math.max(theirs, 1);
         if (!valid) plans.delete(code);
         // a front-runner declares at once: no 40 days of preparing
         else if (day - plan.since >= (fl.racing ? 0 : 40)) { plans.delete(code); cmd("declareWar", { target: plan.target }); }

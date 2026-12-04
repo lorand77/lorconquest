@@ -79,6 +79,19 @@ test("a country's character is its scenario's, varied a little by the seed; one 
     for (const sc of [docsScenario, historical]) assert.ok(sc.countries.every((c) => CHARACTERS[c.character]), "every country has a character");
 });
 
+test("a scenario's tributaries are never a country's target (SCENARIO.md, Tributaries: Ming's)", () => {
+    const strong = { aggression: 0.9, friendliness: 1, builder: 0.5 };
+    const setup = (tributaries) => {
+        const game = tinyGame(1, (sc) => { if (tributaries) sc.tributaries = tributaries; });
+        setArmy(game, 4, { pikes: 20000 });                                 // BBB is far the strongest
+        setArmy(game, 6, { swords: 1600 });
+        return game;
+    };
+    assert.equal(bestTarget(setup(null), "BBB", strong).target, "AAA");
+    assert.equal(bestTarget(setup({ BBB: ["AAA"] }), "BBB", strong).target, "CCC", "AAA its tributary: the next");
+    assert.equal(bestTarget(setup({ BBB: ["AAA", "CCC"] }), "BBB", strong), null, "both: no war at all");
+});
+
 test("a rival is the target of choice, and is never proposed anything", () => {
     const strong = { aggression: 0.9, friendliness: 1, builder: 0.5 };
     // BBB borders AAA and CCC, a town of each next to its land, both as strong (1,600 men): alike to it, the tie goes to AAA

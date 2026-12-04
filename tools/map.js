@@ -314,7 +314,20 @@ const FORMABLES = [];
                 needs = { settlements: named.filter((id) => id !== undefined).sort(num), count };
             }
         }
-        FORMABLES.push({ id: slug(name), name, settlements: [...ids].sort(num), ...(needs ? { needs } : {}), ...(emperor ? { emperor } : {}), ...(becomes ? { becomes } : {}) });
+        // who takes its new name ("Heirs", if the table has the column): countries by code, faiths by name — "OIR, NYU, GHO" or "Sunni, Shia";
+        // anyone else who proclaims it gains the cores and keeps its own name (RULES.md §2, Special coring). Nothing or "—": everyone
+        let heirs;
+        if (r.Heirs && r.Heirs !== "—") {
+            const words = r.Heirs.split(",").map((t) => t.trim()).filter(Boolean), codes = [], faiths = [];
+            for (const w of words) {
+                if (CN.has(w)) codes.push(w);
+                else if (RELIGIONS.includes(w.toLowerCase())) faiths.push(w.toLowerCase());
+                else err(`Special coring line ${r._line}: Heirs '${w}' is neither a country nor a faith (${RELIGIONS.join(", ")})`);
+            }
+            if (!becomes) err(`Special coring line ${r._line}: Heirs, but ${name} becomes no new state`);
+            heirs = { ...(codes.length ? { codes: codes.sort() } : {}), ...(faiths.length ? { faiths: faiths.sort() } : {}) };
+        }
+        FORMABLES.push({ id: slug(name), name, settlements: [...ids].sort(num), ...(needs ? { needs } : {}), ...(emperor ? { emperor } : {}), ...(becomes ? { becomes } : {}), ...(heirs ? { heirs } : {}) });
     }
     if (new Set(FORMABLES.map((f) => f.id)).size !== FORMABLES.length) err("Special coring: two regions have the same name");
 }
@@ -363,7 +376,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set();
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {};
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -450,12 +463,31 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!Number.isInteger(from)) { err(`Colony sites line ${r._line}: Not before must be a year, not '${r["Not before"]}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), siteFrom: from });
     }
+    // "### Cores" (Settlement, Cores, Held since, Why): a settlement whose cores at the start are not only its owner's — a conquest not
+    // yet made core (Rouen, England's since 1419, France's core alone), or one core for two (RULES.md §2, Conquest); and since when its
+    // owner has held it, for its compliance
+    for (const r of sub("Cores")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), cores = codesIn(r.Cores ?? ""), since = Number(r["Held since"]);
+        if (!S.has(id) || S.get(id).site) { err(`Cores line ${r._line}: '${r.Settlement}' is no town`); continue; }
+        if (!cores.length) { err(`Cores line ${r._line}: no country among its cores`); continue; }
+        if (!Number.isInteger(since) || since > 1440) { err(`Cores line ${r._line}: Held since must be a year before the start, not '${r["Held since"]}'`); continue; }
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), cores, heldFrom: since });
+    }
     // "### Furs" (Settlement, Money, Why): a town — or a colony site, once founded — whose furs pay its holder a sum a year (RULES.md §6, Furs)
     for (const r of sub("Furs")) {
         const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, ""));
         if (!S.has(id)) { err(`Furs line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
         if (!(money > 0)) { err(`Furs line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), fur: money });
+    }
+    // "### Tributaries" (Country, Tributaries, Why): the countries a country's computer never declares war on, nor joins a war against
+    // (src/ai/diplomacy.js, bound) — Ming's tribute system, which after Vietnam (1427) it never turned on
+    for (const r of sub("Tributaries")) {
+        const code = codesIn(r.Country ?? "")[0], under = codesIn(r.Tributaries ?? "").filter((c) => c !== code);
+        if (!code) { err(`Tributaries line ${r._line}: no country`); continue; }
+        if (!under.length) { err(`Tributaries line ${r._line}: no tributary`); continue; }
+        if (TRIBUTARIES[code]) err(`Tributaries: ${code} is listed twice`);
+        TRIBUTARIES[code] = [...new Set(under)].sort();
     }
     // "### First to the Indies" (Country, From, Why), with "Every other country that sails for the Indies: from YEAR": when the computer
     // of each goes after the spice ports (src/ai/util.js, spicePortsFor)
@@ -1986,7 +2018,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

@@ -326,6 +326,9 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   **A sea ban** (SCENARIO.md, *Sea bans*: the Ming's haijin until 1567): the computer buys no ships for the country before the year, and
   sails what it has (`util.js`, `seaBanned`) — the computer's choice only, not a rule: a person playing it, or the computer looking after
   a person's country while they are away, may build.
+  **Tributaries** (SCENARIO.md, *Tributaries*: Ming's Joseon, Đại Việt, Ayutthaya…): the computer never declares war on a country's
+  tributaries nor joins a war against them (`diplomacy.js`, `bound`, beside pacts and alliances); attacked by one, it fights back — the
+  computer's choice only, as the sea ban is.
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).
 - **The rest of what a player can do** (the same modules): a region it can proclaim it proclaims; in peace and free of loans it

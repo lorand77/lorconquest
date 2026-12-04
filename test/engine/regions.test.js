@@ -36,3 +36,17 @@ test("proclaimed: every settlement of it core, held or not; one taken later is c
     assert.ok(st.settlements[5].cores.includes("AAA"));
     assert.match(refused(game, proclaim), /already core/);
 });
+
+test("where the scenario names heirs, only an heir takes the new name; anyone else the cores alone", () => {
+    const heirs = (h) => tinyGame(1, (sc) => { sc.formables.push({ ...REGION, heirs: h }); });
+    for (const [h, renamed] of [[{ codes: ["AAA"] }, true], [{ faiths: ["catholic"] }, true], [{ codes: ["BBB"], faiths: ["sunni"] }, false]]) {
+        const game = heirs(h), st = game.state;
+        st.countries.AAA.religion = "catholic";
+        st.settlements[4].owner = "AAA";
+        const e = order(game, { type: "proclaim", country: "AAA", region: "rome" })[0];
+        assert.equal(st.countries.AAA.name, renamed ? "Roman Empire" : "AAA", JSON.stringify(h));
+        assert.equal(st.countries.AAA.formed ?? null, renamed ? "rome" : null);
+        assert.equal(e.becomes, renamed ? "Roman Empire" : undefined);
+        assert.ok([1, 2, 3, 4, 5, 6].every((id) => st.settlements[id].cores.includes("AAA")), "the cores either way");
+    }
+});

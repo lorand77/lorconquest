@@ -31,3 +31,12 @@ export function proclaimCheck(game, code, region) {
     else if (!fresh.length) error = `${region.name} is already core`;
     return { held, needed, named, capital, fresh, error };
 }
+
+// does proclaiming `region` give `code` its new name: a region with no `heirs` gives it to anyone; one with heirs only to a country
+// they name or one of a faith they name (World 1440: the Mongol Empire for the steppe's peoples, the Caliphate for Muslims) — anyone
+// else gains the cores and keeps its own name
+export function isHeir(state, region, code) {
+    if (!region.heirs) return true;
+    const c = state.countries[code];
+    return (region.heirs.codes ?? []).includes(code) || (region.heirs.faiths ?? []).includes(c?.religion);
+}

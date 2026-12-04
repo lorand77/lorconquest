@@ -4096,7 +4096,11 @@
     23,
     29
    ],
-   "straits": []
+   "straits": [],
+   "cores": [
+    "FRA"
+   ],
+   "heldFrom": 1419
   },
   {
    "id": 25,
@@ -4126,7 +4130,12 @@
     19,
     38
    ],
-   "straits": []
+   "straits": [],
+   "cores": [
+    "ENG",
+    "FRA"
+   ],
+   "heldFrom": 1154
   },
   {
    "id": 26,
@@ -35176,6 +35185,15 @@
     "name": "Mali Empire",
     "code": "MLE",
     "colour": "#d89630"
+   },
+   "heirs": {
+    "codes": [
+     "JOL",
+     "MAL",
+     "MSI",
+     "SON",
+     "TUA"
+    ]
    }
   },
   {
@@ -35204,6 +35222,13 @@
     "name": "Golden Horde",
     "code": "GOL",
     "colour": "#d8c63c"
+   },
+   "heirs": {
+    "codes": [
+     "GHO",
+     "KAZ",
+     "UZB"
+    ]
    }
   },
   {
@@ -35228,6 +35253,12 @@
     "name": "Empire of Angkor",
     "code": "AGK",
     "colour": "#ba7866"
+   },
+   "heirs": {
+    "codes": [
+     "AYU",
+     "KHM"
+    ]
    }
   },
   {
@@ -35275,6 +35306,11 @@
     "name": "Macedonian Empire",
     "code": "MAC",
     "colour": "#5a66a8"
+   },
+   "heirs": {
+    "faiths": [
+     "orthodox"
+    ]
    }
   },
   {
@@ -35337,6 +35373,12 @@
     "name": "Caliphate",
     "code": "CLF",
     "colour": "#307e4e"
+   },
+   "heirs": {
+    "faiths": [
+     "shia",
+     "sunni"
+    ]
    }
   },
   {
@@ -35429,6 +35471,17 @@
     "name": "Roman Empire",
     "code": "ROM",
     "colour": "#8a2a3c"
+   },
+   "heirs": {
+    "codes": [
+     "OTT"
+    ],
+    "faiths": [
+     "catholic",
+     "hussite",
+     "orthodox",
+     "protestant"
+    ]
    }
   },
   {
@@ -35557,6 +35610,17 @@
     "name": "Mongol Empire",
     "code": "MGE",
     "colour": "#6c5a3c"
+   },
+   "heirs": {
+    "codes": [
+     "GHO",
+     "JIA",
+     "KDL",
+     "MOG",
+     "NYU",
+     "OIR",
+     "UZB"
+    ]
    }
   }
  ],
@@ -36126,6 +36190,24 @@
  "regionalUprisings": true,
  "seaBans": {
   "MNG": 1567
+ },
+ "tributaries": {
+  "MNG": [
+   "AYU",
+   "BRN",
+   "CHA",
+   "DVT",
+   "JOS",
+   "JPN",
+   "KDL",
+   "KHM",
+   "LNA",
+   "LXA",
+   "MLC",
+   "RYU",
+   "SAM",
+   "TIB"
+  ]
  },
  "indiesFirst": {
   "countries": {

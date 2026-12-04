@@ -9,6 +9,10 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
+- [ ] #95 No Holy Roman Empire for those outside it: a country that is not in the Empire and cannot join it (not a German state, no
+  land of the Empire, no elector's seat — every country on the world map but a few) sees none of it — no Empire panel or section, no
+  notices of elections, votes, reforms, bans or the Common Penny, no Empire on its map — only what touches it (a war the Emperor
+  calls on it) — screen, S
 - [ ] #91 Check how subjects count in the score (victory.js, standings): land and people count a vassal's whole and a protectorate's
   land half for the overlord (as victory does), but wealth, research, army and navy only a country's own — so a realm of vassals may
   score less than one of provinces; decide, test, and say so in RULES.md (The score) — rules, S

@@ -824,43 +824,45 @@ you take later is core the day it falls. If you later lose one and retake it, it
 
 Europe Compact's regions, as far as this map keeps them (a region left with too few of its towns, or held whole by one country, is
 left out), the great states the rest of the world made in the age, and the empires of the past a player could dream of rebuilding —
-Mali, the Golden Horde and Angkor at their height, Alexander's, the Caliphate, Rome under Trajan and the Mongols'.
+Mali, the Golden Horde and Angkor at their height, Alexander's, the Caliphate, Rome under Trajan and the Mongols'. Those take
+their name only for their **Heirs** — the steppe's peoples for the Mongol Empire, Muslims for the Caliphate, Christians or the
+Ottomans (Kayser-i Rum) for Rome; anyone else who proclaims one gains its cores and keeps its own name.
 
-| Formable | What it was | Settlements | Count | Needs | Becomes |
-|---|---|---|---|---|---|
-| **Kalmar Union** | the three northern crowns under one king | 1–6, 56 | 7 | — | Kalmar Union, KAL, #4f7fc0 |
-| **Spain** | the crowns of Castile and Aragon and Granada (1512) | 32–40, 43, 54, 55 | 12 | — | Spain, SPA, #f0b030 |
-| **Great Britain** | England and Scotland under one crown (1603) | 11, 12, 14 | 3 | — | Great Britain, GBR, #b03040 |
-| **Kingdom of France** | the realm whole again: the apanages and the great fiefs under the king | 15–22, 29, 30 | 10 | — | — |
-| **Italian League** | the five powers of the Peace of Lodi (1454) | 44–46, 49–53 | 8 | — | — |
-| **Danubian Monarchy** | the three crowns Ferdinand of Habsburg gathered in 1526 | 61, 65, 67, 69, 76–79 | 8 | — | Habsburg Monarchy, HAB, #c8b820 |
-| **Hanseatic League** | its leading towns, under Lübeck | 7–9, 57, 59 | 5 | — | Hanseatic League, HSL, #a07850 |
-| **Crown of Poland** | Poland and Royal Prussia (1466) | 9, 70–72 | 4 | — | — |
-| **Polish-Lithuanian Commonwealth** | Poland and Lithuania joined at Lublin (1569) | 7–10, 70–75 | 10 | — | Poland-Lithuania, PLC, #e05aa0 |
-| **Tsardom of Russia** | the Russian lands gathered by Moscow (1547), and the Tatar khanates and Sibir it claimed as the heir of the Horde | 93–97, 130, 131, 133, 377–381 | 13 | Moscow, Novgorod and 8 in all | Russia, RUS, #6fb07a |
-| **Rum** | Anatolia whole under the house of Osman (1515) | 87–90 | 4 | — | — |
-| **Restored Empire** | the Empire of the Romans as the Palaiologoi dreamt it: Thrace, Macedonia and Greece | 80, 82–84 | 4 | — | Eastern Roman Empire, ERE, #7a5c9e |
-| **The Maghreb** | North Africa from the Atlantic to Tripoli, as the Almohads held it | 99–103 | 5 | — | Maghreb, MGH, #c89050 |
-| **Electoral Rhine** | the four electors on the Rhine: Cologne, Mainz, Trier and the Palatine | 59, 62–64 | 4 | — | — |
-| **Germany** | the German lands of the Empire as one realm | 56–60, 62–64, 66 | 9 | — | Germany, GER, #6e7f99 |
-| **Kaiserreich** | the Empire made one realm under a hereditary Kaiser — what Maximilian's reforms reached for and never won | 27, 28, 31, 57–69 | 16 | Cologne, Mainz and 8 in all; the Emperor, authority 75 | Kaiserreich, KSR, #8a6d1f |
-| **Iberian Union** | Spain and Portugal under one king (1580) | 32–43, 54, 55 | 14 | — | Iberian Union, IBR, #b9862a |
-| **Kingdom of Italy** | the peninsula and its islands as one realm, the dream of the age's Italians | 31, 44–46, 48–55 | 12 | — | Italy, ITA, #4e9a7a |
-| **Swedish Empire** | the Baltic dominion of the Vasas (1561–1648): Finland, Livonia and Estonia, Pomerania | 3, 4, 7, 8 | 4 | — | Swedish Empire, SVE, #2f5f9f |
-| **Tawantinsuyu** | the four quarters of the Inca, from Quito to the Maule (1530) | 354–364 | 11 | — | — |
-| **Anahuac** | the Valley of Mexico and the lands around it — Tlaxcala and the Purépecha too, who never bowed | 339–343, 345–347 | 8 | — | Mexico, MEX, #77a09a |
-| **Hindustan** | the Mughal empire at Akbar's death (1605): the Indus, the Ganges and Rajputana | 127, 252–260, 269–275, 277, 280–282, 284, 300–304, 307 | 28 | — | Mughal Empire, MUG, #649e5e |
-| **Iran** | the Safavid shahs' realm (1510), from Tabriz to Herat | 116, 117, 120, 121, 124–126 | 7 | — | Safavid Persia, SAF, #2f877f |
-| **Japan** | the islands under one ruler, as Hideyoshi made them (1590) | 210–221 | 12 | — | Tokugawa Shogunate, TKG, #d07a82 |
-| **Toungoo Empire** | Bayinnaung's empire (1565): Burma, the Shan hills, Lan Na, Lan Xang and Siam | 230, 233–241 | 10 | — | Toungoo Empire, TGU, #a8985a |
-| **Songhai Empire** | the Niger bend under the Askias (1500): Gao, Timbuktu, Djenné and the road to Aïr | 327, 328, 330, 336 | 4 | — | Songhai Empire, SGH, #c0b850 |
-| **Mali Empire** | Mansa Musa's Mali at its height (1330s): Niani, Djenné, Timbuktu, Gao and the Wolof of the coast | 327–330, 332 | 5 | — | Mali Empire, MLE, #d89630 |
-| **Golden Horde** | the Ulus of Jochi at its height under Özbeg (1340s): the Volga, Sibir, the Don and the Russian princes its tributaries | 93, 94, 98, 130–133, 377, 378, 380 | 10 | Sarai, Kazan and 7 in all | Golden Horde, GOL, #d8c63c |
-| **Empire of Angkor** | Kambuja under Jayavarman VII (c. 1200): the Mekong and the Menam, and Champa conquered | 226–231, 235 | 7 | Angkor and 5 in all | Empire of Angkor, AGK, #ba7866 |
-| **Empire of Alexander** | what Alexander held at his death (323 BC): Macedon and Thrace, Anatolia, the Levant, Egypt, Babylon, Persia, Bactria and the Indus | 80–83, 87–90, 92, 104–108, 116–118, 121–128, 270, 271, 304 | 28 | Salonica, Alexandria, Baghdad and 18 in all | Macedonian Empire, MAC, #5a66a8 |
-| **Caliphate** | the Umayyad caliphate at its height (750): from al-Andalus and the Maghreb across Egypt, Syria, Arabia and Persia to the Oxus and the Indus | 32–34, 38–43, 92, 99–129, 271, 304 | 43 | Mecca, Damascus, Baghdad and 30 in all | Caliphate, CLF, #307e4e |
-| **Roman Empire** | Rome at its height under Trajan (117): Britain, Gaul and Iberia, Italy, the Rhine and the Danube, Dacia, the Balkans, Anatolia, Syria, Egypt and Africa | 11, 12, 15–22, 24–27, 29–55, 59, 62–64, 66–69, 76–84, 87–92, 99–108 | 74 | Rome, Constantinople and 50 in all | Roman Empire, ROM, #8a2a3c |
-| **Mongol Empire** | the empire of Chinggis's heirs (1279): China and Korea, Mongolia, Tibet, Central Asia, Persia, the Caucasus, the Volga and the Rus | 74, 75, 89, 90, 92–98, 116–209, 377–381 | 110 | Karakorum, Beijing and 70 in all | Mongol Empire, MGE, #6c5a3c |
+| Formable | What it was | Settlements | Count | Needs | Becomes | Heirs |
+|---|---|---|---|---|---|---|
+| **Kalmar Union** | the three northern crowns under one king | 1–6, 56 | 7 | — | Kalmar Union, KAL, #4f7fc0 | — |
+| **Spain** | the crowns of Castile and Aragon and Granada (1512) | 32–40, 43, 54, 55 | 12 | — | Spain, SPA, #f0b030 | — |
+| **Great Britain** | England and Scotland under one crown (1603) | 11, 12, 14 | 3 | — | Great Britain, GBR, #b03040 | — |
+| **Kingdom of France** | the realm whole again: the apanages and the great fiefs under the king | 15–22, 29, 30 | 10 | — | — | — |
+| **Italian League** | the five powers of the Peace of Lodi (1454) | 44–46, 49–53 | 8 | — | — | — |
+| **Danubian Monarchy** | the three crowns Ferdinand of Habsburg gathered in 1526 | 61, 65, 67, 69, 76–79 | 8 | — | Habsburg Monarchy, HAB, #c8b820 | — |
+| **Hanseatic League** | its leading towns, under Lübeck | 7–9, 57, 59 | 5 | — | Hanseatic League, HSL, #a07850 | — |
+| **Crown of Poland** | Poland and Royal Prussia (1466) | 9, 70–72 | 4 | — | — | — |
+| **Polish-Lithuanian Commonwealth** | Poland and Lithuania joined at Lublin (1569) | 7–10, 70–75 | 10 | — | Poland-Lithuania, PLC, #e05aa0 | — |
+| **Tsardom of Russia** | the Russian lands gathered by Moscow (1547), and the Tatar khanates and Sibir it claimed as the heir of the Horde | 93–97, 130, 131, 133, 377–381 | 13 | Moscow, Novgorod and 8 in all | Russia, RUS, #6fb07a | — |
+| **Rum** | Anatolia whole under the house of Osman (1515) | 87–90 | 4 | — | — | — |
+| **Restored Empire** | the Empire of the Romans as the Palaiologoi dreamt it: Thrace, Macedonia and Greece | 80, 82–84 | 4 | — | Eastern Roman Empire, ERE, #7a5c9e | — |
+| **The Maghreb** | North Africa from the Atlantic to Tripoli, as the Almohads held it | 99–103 | 5 | — | Maghreb, MGH, #c89050 | — |
+| **Electoral Rhine** | the four electors on the Rhine: Cologne, Mainz, Trier and the Palatine | 59, 62–64 | 4 | — | — | — |
+| **Germany** | the German lands of the Empire as one realm | 56–60, 62–64, 66 | 9 | — | Germany, GER, #6e7f99 | — |
+| **Kaiserreich** | the Empire made one realm under a hereditary Kaiser — what Maximilian's reforms reached for and never won | 27, 28, 31, 57–69 | 16 | Cologne, Mainz and 8 in all; the Emperor, authority 75 | Kaiserreich, KSR, #8a6d1f | — |
+| **Iberian Union** | Spain and Portugal under one king (1580) | 32–43, 54, 55 | 14 | — | Iberian Union, IBR, #b9862a | — |
+| **Kingdom of Italy** | the peninsula and its islands as one realm, the dream of the age's Italians | 31, 44–46, 48–55 | 12 | — | Italy, ITA, #4e9a7a | — |
+| **Swedish Empire** | the Baltic dominion of the Vasas (1561–1648): Finland, Livonia and Estonia, Pomerania | 3, 4, 7, 8 | 4 | — | Swedish Empire, SVE, #2f5f9f | — |
+| **Tawantinsuyu** | the four quarters of the Inca, from Quito to the Maule (1530) | 354–364 | 11 | — | — | — |
+| **Anahuac** | the Valley of Mexico and the lands around it — Tlaxcala and the Purépecha too, who never bowed | 339–343, 345–347 | 8 | — | Mexico, MEX, #77a09a | — |
+| **Hindustan** | the Mughal empire at Akbar's death (1605): the Indus, the Ganges and Rajputana | 127, 252–260, 269–275, 277, 280–282, 284, 300–304, 307 | 28 | — | Mughal Empire, MUG, #649e5e | — |
+| **Iran** | the Safavid shahs' realm (1510), from Tabriz to Herat | 116, 117, 120, 121, 124–126 | 7 | — | Safavid Persia, SAF, #2f877f | — |
+| **Japan** | the islands under one ruler, as Hideyoshi made them (1590) | 210–221 | 12 | — | Tokugawa Shogunate, TKG, #d07a82 | — |
+| **Toungoo Empire** | Bayinnaung's empire (1565): Burma, the Shan hills, Lan Na, Lan Xang and Siam | 230, 233–241 | 10 | — | Toungoo Empire, TGU, #a8985a | — |
+| **Songhai Empire** | the Niger bend under the Askias (1500): Gao, Timbuktu, Djenné and the road to Aïr | 327, 328, 330, 336 | 4 | — | Songhai Empire, SGH, #c0b850 | — |
+| **Mali Empire** | Mansa Musa's Mali at its height (1330s): Niani, Djenné, Timbuktu, Gao and the Wolof of the coast | 327–330, 332 | 5 | — | Mali Empire, MLE, #d89630 | MAL, SON, TUA, JOL, MSI |
+| **Golden Horde** | the Ulus of Jochi at its height under Özbeg (1340s): the Volga, Sibir, the Don and the Russian princes its tributaries | 93, 94, 98, 130–133, 377, 378, 380 | 10 | Sarai, Kazan and 7 in all | Golden Horde, GOL, #d8c63c | GHO, KAZ, UZB |
+| **Empire of Angkor** | Kambuja under Jayavarman VII (c. 1200): the Mekong and the Menam, and Champa conquered | 226–231, 235 | 7 | Angkor and 5 in all | Empire of Angkor, AGK, #ba7866 | KHM, AYU |
+| **Empire of Alexander** | what Alexander held at his death (323 BC): Macedon and Thrace, Anatolia, the Levant, Egypt, Babylon, Persia, Bactria and the Indus | 80–83, 87–90, 92, 104–108, 116–118, 121–128, 270, 271, 304 | 28 | Salonica, Alexandria, Baghdad and 18 in all | Macedonian Empire, MAC, #5a66a8 | Orthodox |
+| **Caliphate** | the Umayyad caliphate at its height (750): from al-Andalus and the Maghreb across Egypt, Syria, Arabia and Persia to the Oxus and the Indus | 32–34, 38–43, 92, 99–129, 271, 304 | 43 | Mecca, Damascus, Baghdad and 30 in all | Caliphate, CLF, #307e4e | Sunni, Shia |
+| **Roman Empire** | Rome at its height under Trajan (117): Britain, Gaul and Iberia, Italy, the Rhine and the Danube, Dacia, the Balkans, Anatolia, Syria, Egypt and Africa | 11, 12, 15–22, 24–27, 29–55, 59, 62–64, 66–69, 76–84, 87–92, 99–108 | 74 | Rome, Constantinople and 50 in all | Roman Empire, ROM, #8a2a3c | OTT, Catholic, Orthodox, Protestant, Hussite |
+| **Mongol Empire** | the empire of Chinggis's heirs (1279): China and Korea, Mongolia, Tibet, Central Asia, Persia, the Caucasus, the Volga and the Rus | 74, 75, 89, 90, 92–98, 116–209, 377–381 | 110 | Karakorum, Beijing and 70 in all | Mongol Empire, MGE, #6c5a3c | OIR, NYU, MOG, GHO, UZB, KDL, JIA |
 
 ## Sea zones
 
@@ -1173,6 +1175,16 @@ is free to build: the ban is the court's choice, theirs to make otherwise.
 |---|---|---|
 | MNG Ming | 1567 | The haijin: after Zheng He's last voyage (1433) private sea trade was forbidden, and by 1500 building a ship of more than two masts was a crime; the treasure fleet rotted in port. Lifted in 1567, when Yuegang opened to the trade. |
 
+### Tributaries
+
+The tribute system: the countries whose envoys came to Beijing with gifts and went home with richer ones, kings by the emperor's
+patent. After it left Vietnam in 1427, Ming never turned on them — it fought the Mongols, the Jurchens, the Japanese in Korea and
+rebels, not its tributaries. Its computer never declares war on these, nor joins a war against them; if one attacks it, it fights back.
+
+| Country | Tributaries | Why |
+|---|---|---|
+| MNG Ming | JOS, RYU, JPN, DVT, CHA, KHM, AYU, LNA, LXA, MLC, SAM, BRN, KDL, TIB | Joseon the most loyal, Ryukyu the most frequent; the Ashikaga for the tally trade (to 1549); Đại Việt after 1427; the kings of the south and the Indies whom Zheng He had visited; Hami's guard on the Silk Road; the lamas of Tibet. |
+
 ### Revenue
 
 A country whose treasury saw only part of what its people paid (RULES.md §2, *Tax*): its tax brings in this share. Workshops and the
@@ -1234,6 +1246,16 @@ civil war Pizarro walked into), the Mississippian towns with de Soto from 1539 a
 | the Andes | MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 15% | 3% | Mexico (5), the south (5) | New Granada and Tawantinsuyu: the smallpox of the 1520s, ahead of Pizarro. |
 | the south | MAP, TUP, GUA | 10% | 3% | the Andes (5) | Chile, Brazil and the Paraná, farther from the first contacts and more scattered. |
 | North America | IRO, ALG, COS, NAT, PUE | 10% | 3% | Mexico (7), the Caribbean (7) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19. |
+
+### Cores
+
+Where a town's cores at the start are not simply its holder's (RULES.md §2, *Conquest*): a conquest not yet made its own, held
+since the year given — compliant by now, but paying as a conquest does, and its old lords' to take back as core.
+
+| Settlement | Cores | Held since | Why |
+|---|---|---|---|
+| 24 Rouen | FRA France | 1419 | Henry V took it after a six months' siege; Normandy never took to English rule, and Charles VII had it back in 1449. |
+| 25 Bordeaux | ENG England, FRA France | 1154 | Gascony, England's for three centuries through Eleanor of Aquitaine, its wine London's — it rose for the English in 1452 — and the French kings' claim. |
 
 ### Walls
 

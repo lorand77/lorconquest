@@ -27,6 +27,6 @@ export { START_YEAR, YEAR_DAYS, MONTH_NAMES, dateOf, dayOf, formatDate, longDate
 export { describeEvent, eventCountries, placeName } from "./text.js";
 export { buildMap, isVoyage, legKey, portsInReach } from "./map.js";
 export { boundTo, CANDIDATE_GERMAN, CAPITULATION_DAY, DEATH_CHANCE, INTERREGNUM_DAYS, PROMISE_MAX, PROMISE_MONEY, candidatesOf, electorScore, electorsOf, promiseError, voteBetween, voteOf, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, hasReform, reformError, reformsPassed } from "./empire.js";
-export { proclaimCheck } from "./regions.js";
+export { isHeir, proclaimCheck } from "./regions.js";
 export { withMemo } from "./memo.js";
 export { REFORMATION_DAY, RELIGIONS, RELIGION_NAMES, reformationError, coringDays, faithGap, faithOpinion, faithRegard, faithUnrest, landReligion, religionOf } from "./religion.js";

@@ -17,7 +17,7 @@ import { BUILDINGS, BUILDING_PRICE, CANNON_PRICE, DEFAULT_BAN_DAYS, LAWS, LOAN_C
     TRAIN_OTHER_DAYS, WEAPON_PRICE } from "./costs.js";
 import { armyCapOf, armySoldiersOf, desert, economyOf, hireRoom, peopleCeiling, peopleRoom, mercenariesOf, mercenaryCapOf, ownedBy, techCost, trainingRoom, unlockTech } from "./economy.js";
 import { capitalsOf, newFleet, isCore, ownerOf } from "./state.js";
-import { proclaimCheck } from "./regions.js";
+import { isHeir, proclaimCheck } from "./regions.js";
 import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
@@ -473,7 +473,7 @@ export const countryCommands = {
 
     // special coring (SCENARIO.md): a capital lies in the region — in a union any of its capitals — and the country holds all of it
     // (or, for a region with Needs, what they name); every settlement in it becomes core at once, with no courthouse and no wait. A region that makes a new state renames the country, and
-    // gives it the new state's code and colour on the map (RULES.md §2)
+    // gives it the new state's code and colour on the map (RULES.md §2) — where the scenario names heirs, only an heir
     proclaim(game, cmd) {
         const st = game.state, c = mine(game, cmd);
         const region = (game.map.scenario.formables ?? []).find((f) => f.id === cmd.region);
@@ -483,9 +483,11 @@ export const countryCommands = {
         if (error) return refuse(error);
         for (const id of fresh) st.settlements[id].cores.push(c.code);
         const was = c.name;
-        if (region.becomes) Object.assign(c, { name: region.becomes.name, formed: region.id });
+        // (the new name only for its heirs, where the scenario names them: regions.js, isHeir)
+        const renamed = region.becomes && isHeir(st, region, c.code);
+        if (renamed) Object.assign(c, { name: region.becomes.name, formed: region.id });
         // the Emperor's region (the Kaiserreich) makes the crown hereditary (empire.js)
         if (region.emperor) st.empire.hereditary = true;
-        return done([{ type: "proclaimed", day: st.day, country: c.code, region: region.id, settlements: fresh.length, ...(region.becomes ? { was, becomes: region.becomes.name } : {}), ...(region.emperor ? { hereditary: true } : {}) }]);
+        return done([{ type: "proclaimed", day: st.day, country: c.code, region: region.id, settlements: fresh.length, ...(renamed ? { was, becomes: region.becomes.name } : {}), ...(region.emperor ? { hereditary: true } : {}) }]);
     },
 };

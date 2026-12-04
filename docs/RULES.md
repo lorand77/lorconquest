@@ -125,7 +125,9 @@ rest; a purchase they have no room for is refused. Growth (§2) goes on past it.
 years** (longer for people of another faith: Religion, below). Only then may you buy it a **Courthouse**, and it becomes core at once. Special coring (see
 [Special coring](../scenarios/mitteleuropa/SCENARIO.md#special-coring)) waives both. Some regions make a **new state** when
 proclaimed (*Becomes* in the scenario): the country takes its name, and its own code and colour on the map, for the rest of the
-game — the same country, with all it had. Proclaiming another such region later renames it again; one without changes nothing. A region may **need only part of
+game — the same country, with all it had. Proclaiming another such region later renames it again; one without changes nothing.
+Where the scenario names a region's **heirs** (*Heirs*: countries, or faiths), only an heir takes the new name — anyone else who
+proclaims it gains the cores and keeps its own (World 1440: Ming may proclaim the Mongol Empire, but stays Ming). A region may **need only part of
 itself** (*Needs* in the scenario: the Roman Empire of Europe 1440 needs Rome, Constantinople and 100 of its 299 settlements): proclaimed
 with that part, **every** settlement of it becomes your core, held or not — each you take later is core the day it falls, and pays
 in full. And a region may be **the Emperor's alone** (the Kaiserreich of Europe 1440): only the Emperor may proclaim it, with Imperial
@@ -157,7 +159,9 @@ courthouse is lost, and any soldiers or mercenaries still being raised in it are
 grow compliant: nothing the day it falls, a quarter of what it would pay as your core after 10 years, half after 20 (of another faith, longer) — and all
 of it once a Courthouse makes it core. Your own core retaken pays in full at once. It
 keeps its walls, library, workshop and market. It **stays core for every country that had it core**,
-so retaking it makes it core again at once.
+so retaking it makes it core again at once. Every settlement starts core for its holder alone — unless the scenario says
+otherwise (*Cores*: World 1440's Rouen, England's since 1419 but France's core), when it starts as a conquest held since the year
+given.
 
 **Religion.** Each country has a faith — Catholic, Orthodox, Hussite or Sunni, and from 1517 Protestant; on a world map also Shia, Hindu,
 Buddhist, Confucian or Traditional (the old faiths of Africa and the Americas) — given by its scenario
