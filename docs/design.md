@@ -700,7 +700,9 @@ would break that.
   site, Siberia's, has roads and no port), `trade` (trading posts, where a scenario has them: `tradePosts` in the state, keyed by the port's id, an optional key; the
   price and the computer's answer, the money and spice share in `economy`, the port as one's own in `state.js`'s `canEnter` and for
   fleets in `sail`, a contact in `research`, a peace's `posts`; the computer of a country that sails for the Indies asks for one at
-  the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
+  the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `nomads` (the peoples of the herds, where a scenario names them: `nomad` on the country until it settles down, public; three
+  quarters of the tax, half again the levy until arquebuses reach half its neighbours by land — `nomadGuns`, the day it lost that, set on the
+  first of the month, so that the army cap is read from the state alone — and walls twice as strong against them; the computer settles down as soon as it may), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
   yield on the tax in `economy`, its unrest in `events`' yearly roll, no Feudal levy in `setLaw`), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a

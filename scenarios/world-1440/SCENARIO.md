@@ -1120,6 +1120,31 @@ St Lawrence and the Hudson.
 | 383 Port Royal | 10,000 | Acadia's first post (1605), for the Mi'kmaq's furs. |
 | 370 Onondaga | 10,000 | The Haudenosaunee's council fire, and the beaver that drove their wars. |
 
+### Colony sites
+
+When each colony site (*Colony sites*, below; RULES.md §2, *Colonies*) may be founded: **30 years before** it was in history — room for
+a player ahead of their time, but no fort on the Lena while Moscow still pays the Horde. Before then a site is empty for everyone.
+
+| Site | Not before | Founded | Why |
+|---|---|---|---|
+| 382 Quebec | 1578 | 1608 | Champlain's habitation. |
+| 383 Port Royal | 1575 | 1605 | De Mons and Champlain, Acadia's first. |
+| 384 Plymouth | 1590 | 1620 | The Mayflower's pilgrims. |
+| 385 New Amsterdam | 1594 | 1624 | The West India Company's first settlers. |
+| 386 St Augustine | 1535 | 1565 | Menéndez de Avilés, against the French of Fort Caroline. |
+| 387 Bahia | 1519 | 1549 | Tomé de Sousa, Brazil's first capital. |
+| 388 Recife | 1507 | 1537 | The port of Olinda, Pernambuco's sugar. |
+| 389 São Vicente | 1502 | 1532 | Martim Afonso de Sousa, Brazil's first town. |
+| 390 Buenos Aires | 1506 | 1536 | Pedro de Mendoza; founded again in 1580. |
+| 391 Cape Town | 1622 | 1652 | Van Riebeeck's refreshment station for the VOC — two years after the game's end, but open from 1622. |
+| 392 Fort Dauphin | 1613 | 1643 | The French East India Company on Madagascar. |
+| 393 Okhotsk | 1617 | 1647 | Moskvitin's men from Yakutsk reached the Pacific in 1639. |
+| 394 Luanda | 1546 | 1576 | Paulo Dias de Novais, Angola's first. |
+| 395 Mozambique Island | 1477 | 1507 | The Portuguese fort on the way to India. |
+| 396 Tomsk | 1574 | 1604 | The fort on the Tom, at the Tatar prince Toyan's asking. |
+| 397 Mangazeya | 1571 | 1601 | The fur town on the Taz. |
+| 398 Yakutsk | 1602 | 1632 | Beketov's stockade on the Lena. |
+
 ### First to the Indies
 
 When the computer of a country that sails for the Indies goes after the spice ports: Portugal first, from 1490, with a navy as strong as
@@ -1148,6 +1173,21 @@ capital's own money are paid in full.
 | Country | Share | Why |
 |---|---|---|
 | MNG Ming | 0.6 | The land tax was light and fixed by the founder, and collected in kind; much of it was spent where it was raised and never reached Beijing — the Ming state was poor for its size (Ray Huang). |
+
+### Nomads
+
+The peoples of the herds (RULES.md §2, *Nomads*): three quarters of the tax, half again as many men under any law until arquebuses
+reach half their neighbours, and poor at taking walls — strong in the field and stalled before Moscow's Kremlin and Kazan's walls. Each
+settles down once it holds 5 settlements, as the Uzbeks did in Bukhara.
+
+| Countries | Why |
+|---|---|
+| GHO Great Horde | Küchük Muhammad's horde, the Golden Horde's heirs between the Volga and the Don, raiding Muscovy and Lithuania. |
+| UZB Uzbek Khanate | Abu'l-Khayr's Uzbeks on the Tura and the Tobol, before Shaybani took them south to Samarkand. |
+| MOG Moghulistan | The Chagatai khans' tribes of the Tian Shan and the Ili. |
+| OIR Oirats | Esen's four Oirat tribes, who took the Ming emperor at Tumu in 1449. |
+| NYU Northern Yuan | The eastern Mongols of the Kherlen, Chinggis's line. |
+| TUA Timbuktu | The Tuareg of the Sahel, who held Timbuktu from 1433 until Sunni Ali took it in 1468. |
 
 ### Arms
 
@@ -1354,7 +1394,8 @@ sea zone (or, inland, from a town on a road to it), 200,000 and 2,000 settlers, 
 America's east coast, Bahia, Recife and São Vicente on Brazil's, Buenos Aires on the Plate, Luanda below Kongo, Cape Town,
 Mozambique Island off Africa's east coast, Fort Dauphin on Madagascar, and Okhotsk — and inland, founded by land from a town on a
 road to them rather than with ships, Siberia's river forts, its fur towns (*Furs*): Tomsk (1604) from Chimgi-Tura, the old seat of
-Sibir, Mangazeya (1601) from Chimgi-Tura or from Kholmogory by the Pomors' way, Yakutsk (1632) from Tomsk or Mangazeya, and Okhotsk (1647) by land from Yakutsk too (a coast is founded by land only from a colony) — each founded before 1650. Whoever takes
+Sibir, Mangazeya (1601) from Chimgi-Tura or from Kholmogory by the Pomors' way, Yakutsk (1632) from Tomsk or Mangazeya, and Okhotsk (1647) by land from Yakutsk too (a coast is founded by land only from a colony) — each open 30 years before its
+founding in history (*Colony sites*, above). Whoever takes
 Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
 
 **Uprisings rise by region** ([the rules](#rules-11)): peasants rise in a town and the towns within two roads of it, each raising 3% of

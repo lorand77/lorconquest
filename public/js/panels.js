@@ -5,7 +5,8 @@
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
     TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
-    COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "/engine/index.js";
+    COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded,
+    NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -139,6 +140,16 @@ export function countryTab(ctx) {
                 make("button", { class: "danger", onclick: async () => {
                     if (confirm(`Adopt the Reformation? Your country turns Protestant, and so do your core settlements of your faith. The church lands bring ${money(church)} at once. Your faith then counts −25 in Catholic countries' opinion of you and +15 in Protestants', and for 5 years peasants are likelier to rise (+5% a year). There is no going back.`)) { await ctx.send({ type: "adoptReformation" }); ctx.redraw(); }
                 } }, "Adopt the Reformation…")) : ""));
+    }
+
+    // a nomad people (RULES.md §2, Nomads; nomads.js): what it means, and settling down once it may
+    if (c.nomad) {
+        const why = settleError(game, me), edge = c.nomadGuns == null;
+        out.push(section(ctx, "Nomads", make("p", {}, `A people of the herds: your land pays ${Math.round(NOMAD_TAX * 100)}% of the tax, ${edge ? `you raise ${NOMAD_LEVY} times the men under any law — until arquebuses are known by half your neighbours by land` : `the guns reached your neighbours ${longDate(c.nomadGuns)}: your horsemen no longer raise more men than anyone`}, and walls hold ${NOMAD_WALLS} times as well against you, in a storm and a siege.`),
+            why ? make("p", { class: "hint" }, `Settling down: ${why}.`) : row(ctx, make("span", { class: "hint" }, "Full tax, the levies and sieges of everyone else — for good."),
+                make("button", { class: "danger", onclick: async () => {
+                    if (confirm(`Settle down? Your land pays its full tax, and your levies and sieges are everyone else's. There is no going back.`)) { await ctx.send({ type: "settleDown" }); ctx.redraw(); }
+                } }, "Settle down…"))));
     }
 
     // a commercial economy (RULES.md §2; commerce.js), where the map has one: adopted, and what it adds; or what it needs; or the button

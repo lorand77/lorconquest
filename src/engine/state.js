@@ -18,12 +18,14 @@ export function emptyReserve() {
 }
 
 // a country as the state keeps it: one of the scenario's as the game begins, or one risen from its rebels (events.js, riseAsState)
-export function makeCountry({ code, name, capital, religion = null, navy = 1, treasury, techs = START_TECHS, arms = null }) {
+export function makeCountry({ code, name, capital, religion = null, navy = 1, treasury, techs = START_TECHS, arms = null, nomad = false }) {
     return {
         code, name, capital,
         // the share of its men's power it fights at until it has learnt steel (RULES.md §5, Arms): only for a country a scenario
         // starts without the arms of the rest — no such key for anyone else
         ...(arms ? { arms } : {}),
+        // a nomad people (RULES.md §2, Nomads; nomads.js), until it settles down — no such key for anyone else
+        ...(nomad ? { nomad: true } : {}),
         // in a union, the capital of each country that joined it, kept as one of its own (RULES.md §10, Union): [{ of: the
         // country that joined, at: the settlement, or null while it has none }] — the first capital is `capital`
         seats: [],
@@ -65,7 +67,7 @@ export function initialState(map, seed, humans = []) {
     };
     for (const c of sc.countries) {
         state.countries[c.code] = makeCountry({ code: c.code, name: c.name, capital: c.capital, religion: c.religion ?? null, navy: c.navy ?? 1,
-            treasury: sc.scaleX * c.pop * 2, arms: c.arms ?? null,
+            treasury: sc.scaleX * c.pop * 2, arms: c.arms ?? null, nomad: Boolean(c.nomad),
             // a people without steel — without swords (RULES.md §5, Arms): stone, and of the rest what the scenario does not take away
             techs: [...((c.without ?? []).includes("swords") ? ["stone"] : []), ...START_TECHS.filter((t) => !(c.without ?? []).includes(t))] });
     }

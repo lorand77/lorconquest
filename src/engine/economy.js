@@ -19,6 +19,7 @@ import { librariesByShare, rivalBonus, spreadShare } from "./research.js";
 import { commerceBonus } from "./commerce.js";
 import { postMoney, spiceShares } from "./trade.js";
 import { COLONY_GROWN, COLONY_GROWTH } from "./colony.js";
+import { NOMAD_TAX, isNomad, nomadLevy } from "./nomads.js";
 
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
@@ -33,7 +34,8 @@ export const popOf = (state, code) => sum(ownedBy(state, code), (s) => s.pop);
 export const manpowerOf = (state, code) => sum(ownedBy(state, code), (s) => (isCore(state, s, code) ? s.pop : s.pop / 2));
 export const lawOf = (state, code) => LAWS[state.countries[code].law ?? "feudal"];
 // each capital a country holds brings its money and soldiers (RULES.md §2, §9) — a union's every member's; peasant rebels have none
-export const armyCapOf = (state, code) => lawOf(state, code).army * manpowerOf(state, code) + capitalsOf(state, code).length * CAPITAL_SOLDIERS;
+// (a nomad people half again as many: nomads.js)
+export const armyCapOf = (state, code) => lawOf(state, code).army * nomadLevy(state, code) * manpowerOf(state, code) + capitalsOf(state, code).length * CAPITAL_SOLDIERS;
 // what a settlement may still train at once (RULES.md §8): a tenth of its people — a capital a fifth — less the men in training there
 // now: a large army is raised in several places, or over a long time, though most of all at the capital
 export const TRAINING_SHARE = 0.1, CAPITAL_TRAINING_SHARE = 0.2;
@@ -141,8 +143,8 @@ function economyBaseNow(game, code) {
     const owned = ownedBy(st, code), pop = sum(owned, (s) => s.pop);
     const soldiers = soldiersOf(st, code), mercenaries = mercenariesOf(st, code), rebels = rebelsOf(st, code);
     const civilians = Math.max(0, pop - soldiers - rebels);
-    // a commercial economy's yield on the tax (commerce.js)
-    const blocked = blockaded(game), revenue = (game.map.revenue.get(code) ?? 1) * (1 + commerceBonus(st, st.countries[code]));
+    // a commercial economy's yield on the tax (commerce.js); a nomad people's half (nomads.js)
+    const blocked = blockaded(game), revenue = (game.map.revenue.get(code) ?? 1) * (1 + commerceBonus(st, st.countries[code])) * (isNomad(st, code) ? NOMAD_TAX : 1);
     let settlementMoney = 0;
     for (const s of owned) {
         const civ = pop ? civilians * s.pop / pop : 0;

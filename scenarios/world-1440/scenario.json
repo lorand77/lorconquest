@@ -816,7 +816,8 @@
    "ships": 0,
    "hre": "none",
    "character": "opportunist",
-   "religion": "sunni"
+   "religion": "sunni",
+   "nomad": true
   },
   {
    "code": "MRC",
@@ -1072,7 +1073,8 @@
    "ships": 0,
    "hre": "none",
    "character": "conqueror",
-   "religion": "sunni"
+   "religion": "sunni",
+   "nomad": true
   },
   {
    "code": "KAZ",
@@ -1103,7 +1105,8 @@
    "ships": 0,
    "hre": "none",
    "character": "opportunist",
-   "religion": "sunni"
+   "religion": "sunni",
+   "nomad": true
   },
   {
    "code": "OIR",
@@ -1119,7 +1122,8 @@
    "ships": 0,
    "hre": "none",
    "character": "conqueror",
-   "religion": "traditional"
+   "religion": "traditional",
+   "nomad": true
   },
   {
    "code": "NYU",
@@ -1134,7 +1138,8 @@
    "ships": 0,
    "hre": "none",
    "character": "opportunist",
-   "religion": "traditional"
+   "religion": "traditional",
+   "nomad": true
   },
   {
    "code": "KDL",
@@ -2414,7 +2419,8 @@
    "arms": 1,
    "without": [
     "cannons"
-   ]
+   ],
+   "nomad": true
   },
   {
    "code": "MAL",
@@ -15611,6 +15617,7 @@
    "seaZone": "western-north-atlantic",
    "borders": [],
    "straits": [],
+   "siteFrom": 1578,
    "fur": 30000
   },
   {
@@ -15642,6 +15649,7 @@
    "seaZone": "western-north-atlantic",
    "borders": [],
    "straits": [],
+   "siteFrom": 1575,
    "fur": 10000
   },
   {
@@ -15669,7 +15677,8 @@
    "land": "land-384",
    "seaZone": "sargasso-sea",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1590
   },
   {
    "id": 385,
@@ -15700,6 +15709,7 @@
     371
    ],
    "straits": [],
+   "siteFrom": 1594,
    "fur": 20000
   },
   {
@@ -15727,7 +15737,8 @@
    "land": "land-386",
    "seaZone": "sargasso-sea",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1535
   },
   {
    "id": 387,
@@ -15754,7 +15765,8 @@
    "land": "land-387",
    "seaZone": "western-south-atlantic",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1519
   },
   {
    "id": 388,
@@ -15781,7 +15793,8 @@
    "land": "land-388",
    "seaZone": "western-south-atlantic",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1507
   },
   {
    "id": 389,
@@ -15814,7 +15827,8 @@
     366,
     367
    ],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1502
   },
   {
    "id": 390,
@@ -15841,7 +15855,8 @@
    "land": "land-390",
    "seaZone": "western-south-atlantic",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1506
   },
   {
    "id": 391,
@@ -15873,7 +15888,8 @@
    "borders": [
     320
    ],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1622
   },
   {
    "id": 392,
@@ -15900,7 +15916,8 @@
    "land": "land-392",
    "seaZone": "indian-ocean",
    "borders": [],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1613
   },
   {
    "id": 393,
@@ -15930,6 +15947,7 @@
     398
    ],
    "straits": [],
+   "siteFrom": 1617,
    "fur": 10000
   },
   {
@@ -15960,7 +15978,8 @@
     322,
     323
    ],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1546
   },
   {
    "id": 395,
@@ -15993,7 +16012,8 @@
     318,
     319
    ],
-   "straits": []
+   "straits": [],
+   "siteFrom": 1477
   },
   {
    "id": 396,
@@ -16024,6 +16044,7 @@
     398
    ],
    "straits": [],
+   "siteFrom": 1574,
    "fur": 30000
   },
   {
@@ -16056,6 +16077,7 @@
     398
    ],
    "straits": [],
+   "siteFrom": 1571,
    "fur": 50000
   },
   {
@@ -16088,6 +16110,7 @@
     397
    ],
    "straits": [],
+   "siteFrom": 1602,
    "fur": 50000
   }
  ],

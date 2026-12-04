@@ -434,7 +434,7 @@ export function siteWanted(game, code) {
     // the sea zones by their distance from ours, then the nearest open site, the lowest id of equals
     const dist = new Map([...home].map((z) => [z, 0])), queue = [...home];
     while (queue.length) { const z = queue.shift(); for (const n of [...(map.sea.next.get(z) ?? [])].sort()) if (!dist.has(n)) { dist.set(n, dist.get(z) + 1); queue.push(n); } }
-    const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id))).sort((a, b) => dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
+    const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id)) && !(st.day < dayOf(map.siteFrom?.get(id) ?? 0))).sort((a, b) => dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
     return open.length ? { id: open[0] } : null;
 }
 
@@ -447,7 +447,7 @@ export function landSiteWanted(game, code) {
     for (const r of game.map.scenario.routes) {
         if (r.type !== "land") continue;
         const id = game.map.sites.has(r.to) && landFounder(game, code, r.to, r.from) ? r.to : game.map.sites.has(r.from) && landFounder(game, code, r.from, r.to) ? r.from : null;
-        if (id !== null && !st.settlements[id] && (best === null || id < best)) best = id;
+        if (id !== null && !st.settlements[id] && !(st.day < dayOf(game.map.siteFrom?.get(id) ?? 0)) && (best === null || id < best)) best = id;
     }
     return best === null ? null : { id: best };
 }

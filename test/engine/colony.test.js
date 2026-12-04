@@ -103,3 +103,15 @@ test("a colony is founded with walls and grows 3% a year until it has 10,000 peo
     monthly(game, []);
     assert.ok(Math.abs(st.settlements[9].pop - 10000 * (1 + 0.015 / 12)) < 1e-6);
 });
+
+test("a site the scenario dates may not be founded before its year, by anyone; the computer waits for it", async () => {
+    const { landSiteWanted } = await import("../../src/ai/util.js");
+    const game = withSite(), st = game.state;
+    game.map.siteFrom.set(9, 1450);
+    game.map.scenario.routes.push({ id: "route-2-9", from: 2, to: 9, type: "land" });
+    giveFleet(game, "AAA", { cogs: 10 }, null, "north");
+    assert.match(colonyError(game, "AAA", 9), /Nine may be founded from 1450/);
+    st.day = 10 * 365;
+    assert.equal(colonyError(game, "AAA", 9), null);
+    assert.equal(landSiteWanted(game, "AAA"), null, "a coast by land only from a colony: none here");
+});

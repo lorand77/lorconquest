@@ -17,6 +17,7 @@ import { fireSharpshooters, postsLost, stormPost } from "./passes.js";
 import { d6 } from "./random.js";
 import { armiesAt, armyList, atWar, canEnter, isAlive, isFriend, isGermanState, isRebel, ownerOf, removeArmy } from "./state.js";
 import { menOf } from "./army.js";
+import { NOMAD_WALLS, isNomad } from "./nomads.js";
 
 export function situation(game, key) {
     const st = game.state, node = game.map.nodes.get(key), here = armiesAt(st, key);
@@ -41,11 +42,13 @@ export function besiegedIn(game, army) {
     return s?.siege && hostile.length && garrison.includes(army) ? s : null;
 }
 
-// siege length (RULES.md §6): pop ÷ 20000 years, ×2 with walls, less 20% per full 100 × x cannons, at least 40%
-export function siegeDays(game, s, cannons) {
+// siege length (RULES.md §6): pop ÷ 20000 years, ×2 with walls, less 20% per full 100 × x cannons, at least 40% — and twice that
+// again for a nomad people (`by`) against walls (nomads.js)
+export function siegeDays(game, s, cannons, by = null) {
     // a star fort: 2.5 times as long, and cannons shorten it half as much as they do behind walls
     const wear = s.starFort ? 0.1 : 0.2, walls = s.starFort ? 2.5 : s.walls ? 2 : 1;
-    const years = s.pop / 20000 * walls * Math.max(0.4, 1 - wear * Math.floor(cannons / (100 * game.map.x)));
+    const nomad = by && walls > 1 && isNomad(game.state, by) ? NOMAD_WALLS : 1;
+    const years = s.pop / 20000 * walls * nomad * Math.max(0.4, 1 - wear * Math.floor(cannons / (100 * game.map.x)));
     return Math.max(1, Math.round(years * YEAR_DAYS));
 }
 
@@ -127,7 +130,7 @@ export function settle(game, key, events) {
         }
         if (!s.siege) {
             const by = hostile[0].owner;
-            const days = siegeDays(game, s, hostile.filter((a) => a.owner === by).reduce((n, a) => n + a.cannons, 0));
+            const days = siegeDays(game, s, hostile.filter((a) => a.owner === by).reduce((n, a) => n + a.cannons, 0), by);
             s.siege = { by, start: st.day, end: st.day + days };
             events.push({ type: "siegeStart", day: st.day, settlement: s.id, by, days });
         }
@@ -141,7 +144,8 @@ export function settle(game, key, events) {
 export function storm(game, country, key, events) {
     const st = game.state, { s, garrison, hostile } = situation(game, key);
     const attackers = hostile.filter((a) => isFriend(st, a.owner, country));
-    const defence = wallDefence(s, attackers.reduce((n, a) => n + a.cannons, 0), game.map.x);
+    // (a nomad people storming walls: their defence counts twice — nomads.js)
+    const defence = wallDefence(s, attackers.reduce((n, a) => n + a.cannons, 0), game.map.x) * (isNomad(st, country) && (s.walls || s.starFort) ? NOMAD_WALLS : 1);
     const ev = fight(game, { kind: "storm", place: key, a: attackers, b: garrison, defenceB: defence, plainCavalry: true, tie: "b" });
     events.push(ev);
     if (ev.winner === "a") {

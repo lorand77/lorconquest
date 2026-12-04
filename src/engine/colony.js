@@ -1,13 +1,15 @@
 // Colonies (RULES.md §2, Colonies): a scenario's colony sites (World 1440: Plymouth, New Amsterdam, Bahia, the Cape…) are empty places
-// on unheld coasts, and Siberia's river forts inland — on the map, but no settlement and no one's until a country founds one there. Founding
-// takes ships of one's own in the site's sea zone, as many as a strait's crossing needs — or, by land, a settlement of one's own on a road
-// to it (Tomsk from Chimgi-Tura), for a coastal site a colony of one's own (Okhotsk from the sea or from Yakutsk) — money — 100,000 more for each colony one holds — and settlers from one's
-// own people, and no other colony of one's founded in the last 5 years (the country keeps the day: `colonyDay`); the site becomes a town of the
-// founder's at once, core, its people of the founder's faith, behind walls, growing 3% a year until it has 10,000 people. Until then no
-// army enters it and no one holds it.
+// on unheld coasts, and Siberia's river forts inland — on the map, but no settlement and no one's until a country founds one there.
+// Founding takes ships of one's own in the site's sea zone, as many as a strait's crossing needs — or, by land, a settlement of one's
+// own on a road to it (Tomsk from Chimgi-Tura), for a coastal site a colony of one's own (Okhotsk from the sea or from Yakutsk) —
+// money, 100,000 more for each colony one holds, and settlers from one's own people; no other colony of one's founded in the last 5
+// years (the country keeps the day: `colonyDay`), and not before the site's year where the scenario gives one (`map.siteFrom`). The
+// site becomes a town of the founder's at once, core, its people of the founder's faith, behind walls, growing 3% a year until it has
+// 10,000 people. Until then no army enters it and no one holds it.
 import { killPeople } from "./state.js";
 import { shipsIn } from "./naval.js";
 import { lacksSteel } from "./arms.js";
+import { dayOf } from "./calendar.js";
 
 export const COLONY_PRICE = 200000, COLONY_SETTLERS = 2000, COLONY_MORE = 100000, COLONY_YEARS = 5;
 // a young colony grows 3% a year until it has 10,000 people (economy.js, monthly): the settlers who keep coming
@@ -36,6 +38,8 @@ export function colonyError(game, code, id) {
     if (!game.map.sites.has(Number(id))) return `${id} is no colony site`;
     if (st.settlements[id]) return `${node?.name ?? id} is founded already, ${st.settlements[id].owner}'s`;
     if (!c || c.rebel || c.out != null) return "only a country in the game founds a colony";
+    const from = game.map.siteFrom?.get(Number(id));
+    if (from && st.day < dayOf(from)) return `${node.name} may be founded from ${from}`;
     if (lacksSteel(st, code)) return "a people without steel founds no colony";
     if (!reachesByLand(game, code, id)) {
         if (!node.port) return `${node.name} is inland: a colony is founded there by land, from a settlement of yours on a road to it`;

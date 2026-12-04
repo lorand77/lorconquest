@@ -79,6 +79,8 @@ export function buildMap(scenario) {
         startOwner: new Map(scenario.settlements.map((s) => [s.id, s.country])),
         // the colony sites: empty places a country may found as towns (colony.js), by id
         sites: new Set(scenario.settlements.filter((s) => s.site).map((s) => s.id)),
+        // and the year from which each may be founded, where the scenario says (World 1440: 30 years before its founding in history)
+        siteFrom: new Map(scenario.settlements.filter((s) => s.site && s.siteFrom).map((s) => [s.id, s.siteFrom])),
         // the spice ports (RULES.md §6, Spices): what each pays a year to whoever holds it — or blockades it — by id: { money, kind }; and
         // the countries the scenario says sail for the Indies, to whom it is worth twice as much
         spice: new Map(scenario.settlements.filter((s) => s.spice).map((s) => [s.id, { money: s.spice, kind: s.spiceKind ?? "spices" }])),

@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, lawAllowed, marketsNeeded, techFrom, gunClosed,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, lawAllowed, marketsNeeded, techFrom, gunClosed,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -120,6 +120,10 @@ export function economyOrders(game, code, fl, ctx) {
             if (dice(hash(`${st.seed}:${code}:${st.day}:reformation`))() < yearly * 15 / YEAR_DAYS) cmd("adoptReformation");
         }
     }
+
+    // a nomad people settles down as soon as it may (RULES.md §2, Nomads; nomads.js): a horde that has taken 5 towns rules them as their
+    // lords did — the Uzbeks in Bukhara, the Mughals in Delhi; never for a person's country it looks after while they are away
+    if (!st.humans.includes(code) && c.nomad && !settleError(game, code)) cmd("settleDown");
 
     // a commercial economy (RULES.md §2; commerce.js), where the map has one: at peace and out of debt, at once in a country its scenario
     // says it took hold in, elsewhere from 1575 at 1% a year — a chance at each think, on dice of its own; never for a person's country

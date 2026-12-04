@@ -8,7 +8,7 @@
 //   buySharpshooters { pass, lots }  buyShips { kind, port, lots }
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
-//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }
+//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }  settleDown {}
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -22,6 +22,7 @@ import { lackedArms, learnableArms } from "./arms.js";
 import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
 import { colonyError, foundColony } from "./colony.js";
+import { settleDown, settleError } from "./nomads.js";
 import { gunClosed, librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
@@ -113,6 +114,15 @@ export const countryCommands = {
         if (why) return refuse(why);
         const events = [];
         foundColony(game, cmd.country, Number(cmd.settlement), events);
+        return done(events);
+    },
+
+    // a nomad people settles down (RULES.md §2, Nomads; nomads.js): for good
+    settleDown(game, cmd) {
+        const c = mine(game, cmd), why = settleError(game, c.code);
+        if (why) return refuse(why);
+        const events = [];
+        settleDown(game, c.code, events);
         return done(events);
     },
 

@@ -302,7 +302,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             if (ours < 1.1 * danger) continue;
             if (!sit.garrison.length) options.push({ key, score: value / (1 + days / 40), storm: false, open: !sit.relief.length, days });
             else if (ours >= ratio * def + danger) options.push({ key, score: value / (1 + days / 40), storm: true });
-            else if (ours >= ratio * raw + danger && siegeDays(game, s, guns) <= 500) options.push({ key, score: 0.6 * value / (1 + days / 40), storm: false });
+            else if (ours >= ratio * raw + danger && siegeDays(game, s, guns, code) <= 500) options.push({ key, score: 0.6 * value / (1 + days / 40), storm: false });
         }
         for (const a of enemyArmies) {
             if (!a.at || !inTheOpen(st, a) || a.at === at) continue;

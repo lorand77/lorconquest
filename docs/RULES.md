@@ -131,6 +131,14 @@ with that part, **every** settlement of it becomes your core, held or not — ea
 in full. And a region may be **the Emperor's alone** (the Kaiserreich of Europe 1440): only the Emperor may proclaim it, with Imperial
 Authority at least as the scenario says, and proclaiming it makes the imperial crown **hereditary** (§10).
 
+**Nomads.** A scenario may name **nomad** peoples (World 1440: the Great Horde, the Uzbeks, Moghulistan, the Oirats, the Northern
+Yuan, the Tuareg) in its SCENARIO.md (*Nomads*): peoples of the herds, not the fields. Their land pays **three quarters of the tax**
+(workshops and the capital's own money in full); they raise **1.5 times the men** under any law (§9) — until **arquebuses** are known
+by **half their neighbours by land** (checked on the first of each month), when their horsemen lose that edge for good: the far steppe
+keeps it long after the Volga — and they are poor at taking walls: **storming** a walled
+town, its defence counts **twice**, and a **siege** of one lasts **twice as long** (§6). A nomad people holding **5 settlements** may
+**settle down**, for good: full tax, and the levies and sieges of everyone else.
+
 **Colonies.** A scenario may have **colony sites** (World 1440: Quebec, Port Royal, Plymouth, New Amsterdam, St Augustine, Bahia,
 Recife, São Vicente, Buenos Aires, Luanda, Cape Town, Mozambique Island, Fort Dauphin, Okhotsk on the coasts; Tomsk, Mangazeya and Yakutsk
 inland, in Siberia): empty places on unheld land, drawn
@@ -139,7 +147,8 @@ country **founds a colony** there. Founding takes **10 ships of your own in the 
 needs: §8) — or, **by land**, a settlement of yours on a road to the site, the only way to an inland one (Tomsk from Chimgi-Tura, Yakutsk
 from Tomsk; the roads across the taiga are a year's march each); a coastal site by land only from a **colony** of yours (Okhotsk from
 Yakutsk), not from a town of the people next door — **200,000** money and **100,000 more for each colony you hold**, and **2,000 of your people** as its settlers (your
-country must have at least 10,000); **one colony every 5 years**; not a people
+country must have at least 10,000); **one colony every 5 years**; not before the year the scenario gives the site (World 1440: 30 years before its
+founding in history); not a people
 without steel (§5, Arms). The site becomes a **town of yours at once**, core, of your faith, with its 2,000 people, **behind walls** — the fort
 every colony was (§6) — and grows **3% a year** until it has 10,000 people, the settlers who keep coming; then like any other. Victory's numbers (a long or short game's share of the map) count the map's towns, not its sites.
 

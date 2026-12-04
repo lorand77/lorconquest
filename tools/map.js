@@ -363,7 +363,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set();
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -443,6 +443,13 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!(money > 0)) { err(`Spices line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), spice: money, spiceKind: kind || "spices" });
     }
+    // "### Colony sites" (Site, Not before, Founded, Why): the year from which each colony site may be founded (RULES.md §2, Colonies)
+    for (const r of sub("Colony sites")) {
+        const id = Number(/^\d+/.exec(r.Site ?? "")?.[0]), from = Number(r["Not before"]);
+        if (!S.has(id) || !S.get(id).site) { err(`Colony sites line ${r._line}: '${r.Site}' is no colony site`); continue; }
+        if (!Number.isInteger(from)) { err(`Colony sites line ${r._line}: Not before must be a year, not '${r["Not before"]}'`); continue; }
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), siteFrom: from });
+    }
     // "### Furs" (Settlement, Money, Why): a town — or a colony site, once founded — whose furs pay its holder a sum a year (RULES.md §6, Furs)
     for (const r of sub("Furs")) {
         const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, ""));
@@ -512,6 +519,12 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
     if (new Set(DYING.map((g) => g.name)).size !== DYING.length) err("No immunity: two regions have the same name");
     const dyingAll = DYING.flatMap((g) => g.peoples);
     if (new Set(dyingAll).size !== dyingAll.length) err("No immunity: a country is listed twice");
+    // "### Nomads" (Countries, Why): the peoples of the herds (RULES.md §2, Nomads; nomads.js)
+    for (const r of sub("Nomads")) {
+        const codes = codesIn(r.Countries ?? "");
+        if (!codes.length) err(`Nomads line ${r._line}: no country`);
+        for (const code of codes) { if (NOMADS.has(code)) err(`Nomads: ${code} is listed twice`); NOMADS.add(code); }
+    }
     for (const r of sub("Revenue")) {
         const code = codesIn(r.Country ?? "")[0], share = Number(r.Share);
         if (!code) { err(`Revenue line ${r._line}: no country`); continue; }
@@ -1952,7 +1965,7 @@ const json = {
         return { code, name: CN.get(code), capital: CAP.get(code), colour: COLOUR.get(code), settlements: c.ids, pop: c.pop, army: c.army, ships: c.ships, ...(c.navy ? { navy: c.navy } : {}), hre: c.hrestate,
             ...(CHARACTER.has(code) ? { character: CHARACTER.get(code) } : {}), ...(RELIGION.has(code) ? { religion: RELIGION.get(code) } : {}), ...(LEANS.has(code) ? { leans: true } : {}), ...(BULWARKS.has(code) ? { bulwark: true } : {}), ...(REVENUE.has(code) ? { revenue: REVENUE.get(code) } : {}),
             ...(ARMS.has(code) ? { arms: ARMS.get(code).arms, without: ARMS.get(code).without } : {}),
-            ...(INDIES.has(code) ? { indies: true } : {}) };
+            ...(INDIES.has(code) ? { indies: true } : {}), ...(NOMADS.has(code) ? { nomad: true } : {}) };
     }),
     settlements: SIDS.map((id) => {
         const s = S.get(id);
