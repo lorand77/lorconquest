@@ -271,3 +271,15 @@ test("a fleet split off, or merged into another, keeps the 3 months since its la
     order(game, cmd("mergeFleet", { fleet: ev.into, into: fresh.id }));
     assert.equal(st.cooldowns[key(fresh.id, foe.id)], until);
 });
+
+test("where the scenario sizes its sea zones, a hop takes the days of the zone entered — a fleet's and an army's at sea alike", async () => {
+    const { hopInto, voyageDays } = await import("../../src/engine/map.js");
+    const game = tinyGame(1, (sc) => { sc.seaZones.find((z) => z.id === "north").months = 0.5; sc.seaZones.find((z) => z.id === "south").months = 3; });
+    assert.deepEqual([hopInto(game.map, "north"), hopInto(game.map, "south")], [Math.round(0.5 * 365 / 12), Math.round(3 * 365 / 12)]);
+    assert.equal(voyageDays(game.map, ["north", "south"]), Math.round(0.5 * 365 / 12) + Math.round(3 * 365 / 12));
+    const f = giveFleet(game, "AAA", { cogs: 10 }, null, "north");
+    order(game, { type: "sail", country: "AAA", fleet: f.id, zone: "south" });
+    assert.equal(game.state.fleets[f.id].moving.end - game.state.day, Math.round(3 * 365 / 12), "into the south: its three months");
+    const plain = tinyGame();
+    assert.equal(hopInto(plain.map, "south"), Math.round(2 * 365 / 12), "unsized: the scenario's months a zone");
+});

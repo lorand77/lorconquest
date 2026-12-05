@@ -9,7 +9,7 @@ import { mayFight } from "../engine/battle.js";
 import { withoutImmunity } from "../engine/arms.js";
 import { CREW_PER_CANNON, MERCENARY_DAYS, MERCENARY_PRICE, hireRoom, mercenaryCapOf, armyList, besiegedIn, economyOf, isFriend, isRebel, mercenariesOf, routeFor, situation, siegeDays, voyage, wallDefence, lackedArms } from "../engine/index.js";
 import { WEAPONS, emptyMen } from "../engine/army.js";
-import { legKey } from "../engine/map.js";
+import { legKey, voyageDays } from "../engine/map.js";
 import { armyPower, enemiesOf, mayWant, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
 
 // a garrison's defence in a storm against `guns` cannons (RULES.md §5): ×1.2, or behind walls ×1.8 less 0.3 a hundred × x
@@ -34,7 +34,7 @@ const placeOf = (a) => a.at ?? a.march?.to ?? null;
 const destinationOf = (a) => (a.path.length ? a.path[a.path.length - 1] : a.march?.to ?? a.at);
 const arrivalOf = (game, a) => {
     // a voyage in the path: a fleet's hop for each zone of the way by sea (RULES.md §8)
-    const legDays = (from, to) => game.map.legDays.get(legKey(from, to)) ?? (voyage(game, a.owner, from, to, false)?.length ?? 1) * game.map.sea.hopDays;
+    const legDays = (from, to) => { const leg = game.map.legDays.get(legKey(from, to)); if (leg !== undefined) return leg; const z = voyage(game, a.owner, from, to, false); return z ? voyageDays(game.map, z) : game.map.sea.hopDays; };
     let d = a.march.end, at = a.march.to;
     for (const k of a.path) { d += legDays(at, k); at = k; }
     return d;

@@ -61,6 +61,9 @@ export function buildMap(scenario) {
     const zones = new Map(scenario.seaZones.map((z) => [z.id, z]));
     // the sea's own graph: each zone's ports (by key) and the zones next to it, both in order
     const sea = { hopDays: Math.round((scenario.fleetHopMonths ?? 2) * MONTH), ports: new Map(), next: new Map(), reach: new Map(), steps: new Map(), board: new Map() };
+    // each zone's hop, in days: its own months where the scenario sizes them (tools/map.js: Sea zones take time by their size), else the
+    // scenario's months a zone
+    sea.hop = new Map(scenario.seaZones.map((z) => [z.id, Math.round((z.months ?? scenario.fleetHopMonths ?? 2) * MONTH)]));
     for (const z of scenario.seaZones) {
         sea.ports.set(z.id, (z.ports ?? []).map(String).filter((k) => nodes.has(k)).sort(byKey));
         sea.next.set(z.id, [...(z.next ?? [])].sort(byKey));
@@ -115,6 +118,11 @@ export function portsInReach(map, key) {
 export const seaDepth = (map, z, depth) => (map.zones.get(z)?.ocean ? 0 : depth + 1);
 export const maySail = (map, z, depth) => depth < SEA_ZONES_MAX || Boolean(map.zones.get(z)?.ocean);
 
+// the days a fleet or an army at sea takes to enter zone `z` (RULES.md §8): the zone's own, by its size, where the scenario says so
+export const hopInto = (map, z) => map.sea.hop?.get(z) ?? map.sea.hopDays;
+// the days of a voyage through these zones, each entered in turn
+export const voyageDays = (map, zones) => zones.reduce((n, z) => n + hopInto(map, z), 0);
+
 // is two places one after the other a voyage by sea lane: both ports, and no leg between them
 export const isVoyage = (map, a, b) => !map.legDays.has(legKey(a, b)) && Boolean(map.nodes.get(a)?.port && map.nodes.get(b)?.port);
 export const waypoint = (k) => k.charCodeAt(0) === 126;   // "~"
@@ -125,7 +133,7 @@ function seaEdges(map, key) {
     if (map.sea.steps.has(key)) return map.sea.steps.get(key);
     const [, zone, d] = key.split("~"), depth = Number(d), out = [];
     for (const p of map.sea.ports.get(zone) ?? []) out.push({ to: p, days: 0, sea: { land: zone } });
-    for (const z of map.sea.next.get(zone) ?? []) if (maySail(map, z, depth)) out.push({ to: `~${z}~${seaDepth(map, z, depth)}`, days: map.sea.hopDays, sea: { sail: z } });
+    for (const z of map.sea.next.get(zone) ?? []) if (maySail(map, z, depth)) out.push({ to: `~${z}~${seaDepth(map, z, depth)}`, days: hopInto(map, z), sea: { sail: z } });
     map.sea.steps.set(key, out);
     return out;
 }
@@ -135,7 +143,7 @@ export function stepsOf(map, key, sea = false) {
     if (waypoint(key)) return seaEdges(map, key);
     const legs = map.adj.get(key), n = sea && map.nodes.get(key);
     if (!n?.port || !n.zone) return legs;
-    if (!map.sea.board.has(key)) map.sea.board.set(key, [...legs, { to: `~${n.zone}~1`, days: map.sea.hopDays, sea: { board: n.zone } }]);
+    if (!map.sea.board.has(key)) map.sea.board.set(key, [...legs, { to: `~${n.zone}~1`, days: hopInto(map, n.zone), sea: { board: n.zone } }]);
     return map.sea.board.get(key);
 }
 

@@ -46,8 +46,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M
-- [ ] #67 The world map's speed: the length of a day of play, and the days armies and fleets take (2 months a sea zone whatever its
-  size: the Baltic's as the ocean's) — maps, rules, M
+- [ ] #67 The world map's day: a game of 210 years at one day every 0.1 s is two hours at speed 1, as on every map — whether the world's
+  should run faster, or its armies march at another pace (its sea zones already take time by their size: RULES.md §8) — maps, rules, S
 
 ## Ideas
 

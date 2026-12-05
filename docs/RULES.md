@@ -716,6 +716,10 @@ counting until they arrive.
 | Leg to or from a mountain pass | +2 months |
 | Fleet, to a neighbouring sea zone | 2 months |
 
+A scenario may say its **sea zones take time by their size** (World 1440, whose zones run from the Ligurian Sea to the Indian Ocean): a
+fleet's hop into a zone, and an army's at sea, takes the scenario's months a zone times the zone's breadth against the middling zone's
+— the square root of its area against the median's — between half and three times that, to a quarter of a month.
+
 **Marching time is proportional to distance.** Every route has a length — the length of its line on
 the map — and an army covers it at the army speed set by the scenario. A route twice as long takes
 twice as long. River crossings and mountain passes add their delays on top. A scenario of wide distances may cap any one march

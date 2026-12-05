@@ -9,7 +9,7 @@ import { shareOut } from "./army.js";
 import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
 import { MONTH, dayOf } from "./calendar.js";
 import { CREW_PER_SHIP, SHIPS, SHIP_POWER } from "./costs.js";
-import { maySail, seaDepth } from "./map.js";
+import { hopInto, maySail, seaDepth } from "./map.js";
 import { battleRoll } from "./random.js";
 import { atWar, fleetList, fleetsOf, killPeople } from "./state.js";
 
@@ -28,7 +28,8 @@ export const crewAtSea = (state, country) => sum(fleetsOf(state, country).filter
 export const shipsIn = (state, country, zone, oceanGoing = false) =>
     sum(fleetsOf(state, country).filter((f) => f.zone === zone && !f.moving), (f) => shipCount(f) - (oceanGoing ? f.ships.cogs : 0));
 
-export const sailDays = (game) => Math.round(game.map.scenario.fleetHopMonths * MONTH);
+// a fleet's hop into zone `z`: the zone's own days, where the scenario sizes its zones (map.js, hopInto)
+export const sailDays = (game, z) => hopInto(game.map, z);
 
 // the ports under blockade: settlements an enemy fleet blockades at sea in their zone
 export function blockaded(game) {

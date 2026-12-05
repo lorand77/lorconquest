@@ -37349,7 +37349,8 @@
      307
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 2
   },
   {
    "id": "white-sea",
@@ -37397,7 +37398,8 @@
      273.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   },
   {
    "id": "north-sea",
@@ -37551,7 +37553,8 @@
       484.5
      ]
     ]
-   }
+   },
+   "months": 0.75
   },
   {
    "id": "skagerrak",
@@ -37635,7 +37638,8 @@
       416.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "kattegat",
@@ -37787,7 +37791,8 @@
       445.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "belt-sea",
@@ -37886,7 +37891,8 @@
       454.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "baltic-sea",
@@ -38032,7 +38038,8 @@
       429.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "northern-baltic",
@@ -38161,7 +38168,8 @@
       404.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "gulf-of-riga",
@@ -38218,7 +38226,8 @@
       403.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "gulf-of-bothnia",
@@ -38266,7 +38275,8 @@
      334.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   },
   {
    "id": "gulf-of-finland",
@@ -38335,7 +38345,8 @@
       372.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "english-channel",
@@ -38434,7 +38445,8 @@
       563.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "irish-sea",
@@ -38505,7 +38517,8 @@
       493.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "north-atlantic",
@@ -38606,7 +38619,8 @@
      638
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.5
   },
   {
    "id": "bay-of-biscay",
@@ -38690,7 +38704,8 @@
       682.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "gulf-of-c-diz",
@@ -38784,7 +38799,8 @@
       904.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "alboran-sea",
@@ -38855,7 +38871,8 @@
      896.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   },
   {
    "id": "western-mediterranean",
@@ -39003,7 +39020,8 @@
       811.5
      ]
     ]
-   }
+   },
+   "months": 0.75
   },
   {
    "id": "ligurian-sea",
@@ -39085,7 +39103,8 @@
       730.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "tyrrhenian-sea",
@@ -39262,7 +39281,8 @@
       821.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "strait-of-sicily",
@@ -39342,7 +39362,8 @@
       915.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "ionian-sea",
@@ -39450,7 +39471,8 @@
      914
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.75
   },
   {
    "id": "adriatic-sea",
@@ -39538,7 +39560,8 @@
       756.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "aegean-sea",
@@ -39678,7 +39701,8 @@
       879.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "levantine-sea",
@@ -39777,7 +39801,8 @@
       942.5
      ]
     ]
-   }
+   },
+   "months": 0.75
   },
   {
    "id": "sea-of-marmara",
@@ -39882,7 +39907,8 @@
      783.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   },
   {
    "id": "western-black-sea",
@@ -39990,7 +40016,8 @@
       730.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "eastern-black-sea",
@@ -40055,7 +40082,8 @@
       722.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "sea-of-azov",
@@ -40107,7 +40135,8 @@
       658.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "atlantic",
@@ -40218,7 +40247,8 @@
       774.5
      ]
     ]
-   }
+   },
+   "months": 1.5
   },
   {
    "id": "south-atlantic",
@@ -40288,7 +40318,8 @@
      2319
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 3
   },
   {
    "id": "eastern-indian-ocean",
@@ -40394,7 +40425,8 @@
       1579.5
      ]
     ]
-   }
+   },
+   "months": 3
   },
   {
    "id": "southern-indian-ocean",
@@ -40484,7 +40516,8 @@
      2477
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 3
   },
   {
    "id": "mozambique-channel",
@@ -40572,7 +40605,8 @@
       2068.5
      ]
     ]
-   }
+   },
+   "months": 1
   },
   {
    "id": "coast-of-mexico",
@@ -40650,7 +40684,8 @@
      1444
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.25
   },
   {
    "id": "north-pacific",
@@ -40743,7 +40778,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 3
   },
   {
    "id": "south-pacific",
@@ -40810,7 +40846,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 3
   },
   {
    "id": "north-west-pacific",
@@ -40877,7 +40914,8 @@
      703
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.25
   },
   {
    "id": "pacific-ocean",
@@ -41018,7 +41056,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 3
   },
   {
    "id": "gulf-of-guinea",
@@ -41148,7 +41187,8 @@
       1936.5
      ]
     ]
-   }
+   },
+   "months": 2.5
   },
   {
    "id": "north-atlantic-ocean",
@@ -41205,7 +41245,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 1.75
   },
   {
    "id": "mid-atlantic-ocean",
@@ -41273,7 +41314,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 2.5
   },
   {
    "id": "south-atlantic-ocean",
@@ -41355,7 +41397,8 @@
     ]
    ],
    "harbours": {},
-   "ocean": true
+   "ocean": true,
+   "months": 2.75
   },
   {
    "id": "western-north-atlantic",
@@ -41461,7 +41504,8 @@
       706.5
      ]
     ]
-   }
+   },
+   "months": 1.75
   },
   {
    "id": "sargasso-sea",
@@ -41639,7 +41683,8 @@
       998.5
      ]
     ]
-   }
+   },
+   "months": 3
   },
   {
    "id": "western-south-atlantic",
@@ -41826,7 +41871,8 @@
       2493.5
      ]
     ]
-   }
+   },
+   "months": 3
   },
   {
    "id": "caribbean-sea",
@@ -41927,7 +41973,8 @@
       1292.5
      ]
     ]
-   }
+   },
+   "months": 1.5
   },
   {
    "id": "gulf-of-mexico",
@@ -42026,7 +42073,8 @@
       1139.5
      ]
     ]
-   }
+   },
+   "months": 1.25
   },
   {
    "id": "labrador-sea",
@@ -42108,7 +42156,8 @@
      396
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1
   },
   {
    "id": "hudson-bay",
@@ -42171,7 +42220,8 @@
      427
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.25
   },
   {
    "id": "arctic-ocean",
@@ -42257,7 +42307,8 @@
      121
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 3
   },
   {
    "id": "barents-sea",
@@ -42339,7 +42390,8 @@
      174
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.5
   },
   {
    "id": "siberian-sea",
@@ -42406,7 +42458,8 @@
      109.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 2.5
   },
   {
    "id": "bering-sea",
@@ -42469,7 +42522,8 @@
      468
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1.25
   },
   {
    "id": "eastern-bering-sea",
@@ -42532,7 +42586,8 @@
      427
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 1
   },
   {
    "id": "western-pacific",
@@ -42693,7 +42748,8 @@
       1134.5
      ]
     ]
-   }
+   },
+   "months": 2.25
   },
   {
    "id": "eastern-pacific",
@@ -42880,7 +42936,8 @@
       2535.5
      ]
     ]
-   }
+   },
+   "months": 3
   },
   {
    "id": "gulf-of-california",
@@ -42928,7 +42985,8 @@
      1151
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   },
   {
    "id": "sea-of-okhotsk",
@@ -43012,7 +43070,8 @@
       427.5
      ]
     ]
-   }
+   },
+   "months": 1.25
   },
   {
    "id": "sea-of-japan",
@@ -43121,7 +43180,8 @@
       818.5
      ]
     ]
-   }
+   },
+   "months": 1
   },
   {
    "id": "east-china-sea",
@@ -43318,7 +43378,8 @@
       1025.5
      ]
     ]
-   }
+   },
+   "months": 0.75
   },
   {
    "id": "yellow-sea",
@@ -43421,7 +43482,8 @@
       830.5
      ]
     ]
-   }
+   },
+   "months": 0.75
   },
   {
    "id": "south-china-sea",
@@ -43767,7 +43829,8 @@
       1407.5
      ]
     ]
-   }
+   },
+   "months": 1.75
   },
   {
    "id": "celebes-sea",
@@ -43849,7 +43912,8 @@
      1670.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.75
   },
   {
    "id": "java-sea",
@@ -43953,7 +44017,8 @@
      1844.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.75
   },
   {
    "id": "banda-sea",
@@ -44111,7 +44176,8 @@
       1834.5
      ]
     ]
-   }
+   },
+   "months": 1.5
   },
   {
    "id": "bay-of-bengal",
@@ -44293,7 +44359,8 @@
       1445.5
      ]
     ]
-   }
+   },
+   "months": 1.5
   },
   {
    "id": "indian-ocean",
@@ -44487,7 +44554,8 @@
       2290.5
      ]
     ]
-   }
+   },
+   "months": 3
   },
   {
    "id": "arabian-sea",
@@ -44820,7 +44888,8 @@
       1404.5
      ]
     ]
-   }
+   },
+   "months": 1.75
   },
   {
    "id": "persian-gulf",
@@ -44912,7 +44981,8 @@
       1060.5
      ]
     ]
-   }
+   },
+   "months": 0.5
   },
   {
    "id": "red-sea",
@@ -44964,7 +45034,8 @@
      1309.5
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.75
   },
   {
    "id": "caspian-sea",
@@ -44995,7 +45066,8 @@
      814
     ]
    ],
-   "harbours": {}
+   "harbours": {},
+   "months": 0.5
   }
  ],
  "seaGrid": {

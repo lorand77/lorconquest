@@ -4,7 +4,7 @@
 // march too, from port to port, its zones in `march.sea`: a fleet's hop a zone, at sea all the way.
 
 import { menOf, peopleLost } from "./army.js";
-import { findNearest, findRoute, isVoyage, legKey } from "./map.js";
+import { findNearest, findRoute, isVoyage, legKey, voyageDays } from "./map.js";
 import { contested, crossSea, crossStrait, mayEnter, straitClear, voyage } from "./naval.js";
 import { atWar, canEnter, isFriend, isRebel, killPeople, removeArmy } from "./state.js";
 
@@ -24,7 +24,7 @@ export function startLeg(game, army, from, to, start, zones = null) {
     army.at = null;
     if (isVoyage(game.map, from, to)) {
         const sea = zones ?? voyage(game, army.owner, from, to) ?? voyage(game, army.owner, from, to, false);
-        army.march = { from, to, start, end: start + sea.length * game.map.sea.hopDays, sea };
+        army.march = { from, to, start, end: start + voyageDays(game.map, sea), sea };
         return;
     }
     army.march = { from, to, start, end: start + game.map.legDays.get(legKey(from, to)) };

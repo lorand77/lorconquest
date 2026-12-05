@@ -2074,7 +2074,7 @@ for (const z of ZONES) for (const o of zoneNext(z)) {
 // which sea zone each square of SEA_CELL pixels is — its middle pixel's — for the game page to tell which zone a click on the sea
 // is in (public/js/mirror.js, seaZoneAt): the zones' index in seaZones plus one, 0 for land or unnamed water, row by row, as
 // runs, one string to keep scenario.json short: "zone,how many,zone,how many,…"
-const SEA_CELL = 4, SEA_GRID = { cell: SEA_CELL, cols: Math.ceil(W / SEA_CELL), rows: Math.ceil(H / SEA_CELL), runs: [] };
+const SEA_CELL = 4, SEA_GRID = { cell: SEA_CELL, cols: Math.ceil(W / SEA_CELL), rows: Math.ceil(H / SEA_CELL), runs: [] }, ZONE_CELLS = new Map();
 {
     const index = new Map(ZONES.map((z, i) => [z, i + 1]));
     let last = -1, count = 0;
@@ -2085,7 +2085,20 @@ const SEA_CELL = 4, SEA_GRID = { cell: SEA_CELL, cols: Math.ceil(W / SEA_CELL), 
         else { if (count) SEA_GRID.runs.push(last, count); last = zone; count = 1; }
     }
     if (count) SEA_GRID.runs.push(last, count);
+    // (each zone's squares, for its size below)
+    for (let i = 0; i < SEA_GRID.runs.length; i += 2) if (SEA_GRID.runs[i] > 0) ZONE_CELLS.set(ZONES[SEA_GRID.runs[i] - 1].name, (ZONE_CELLS.get(ZONES[SEA_GRID.runs[i] - 1].name) ?? 0) + SEA_GRID.runs[i + 1]);
     SEA_GRID.runs = SEA_GRID.runs.join(",");
+}
+// "Sea zones take time by their size" (RULES.md §8; TODO.md #67): a fleet's or an army's hop into a zone takes the scenario's months a zone
+// times the zone's breadth against the middling zone's — the square root of its area against the median's — between half and three times
+// that, to a quarter of a month: the Ligurian Sea crossed in weeks, the Indian Ocean in a season. Without the line, every zone the same
+const SIZED = /[Ss]ea zones take time by their size/.test(doc.join(" ")), ZONE_MONTHS = new Map();
+if (SIZED) {
+    const cells = ZONES.map((z) => ZONE_CELLS.get(z.name) ?? 0).filter((n) => n > 0).sort((a, b) => a - b), median = cells[Math.floor(cells.length / 2)] || 1;
+    for (const z of ZONES) {
+        const k = Math.sqrt((ZONE_CELLS.get(z.name) ?? median) / median);
+        ZONE_MONTHS.set(z.name, Math.round(4 * DELAY.fleet * Math.min(3, Math.max(0.5, k))) / 4);
+    }
 }
 
 const json = {
@@ -2121,7 +2134,7 @@ const json = {
     ...(EDGE.length ? { wrap: true } : {}),
     victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
-        fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
+        fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}), ...(ZONE_MONTHS.has(z.name) ? { months: ZONE_MONTHS.get(z.name) } : {}) })),
     seaGrid: SEA_GRID,
 };
 fs.writeFileSync(JSONF, JSON.stringify(json, null, 1) + "\n");
@@ -2267,6 +2280,10 @@ const sailing = (() => {                              // the two sea zones furth
                 if (d.get(nb.name) > far) { far = d.get(nb.name); pair = [z.name, nb.name]; }
             }
         }
+    }
+    if (SIZED) {                                       // by their size: the quickest and slowest zones to enter, and the median
+        const m = [...ZONE_MONTHS.values()].sort((x, y) => x - y), name = (v) => [...ZONE_MONTHS].find(([, w]) => w === v)[0];
+        return `**Sailing:** by the zones' size (RULES.md §8) — ${m[0]} months to enter the smallest (${name(m[0])}), ${m[m.length - 1]} the largest (${name(m[m.length - 1])}), ${m[Math.floor(m.length / 2)]} the middling; the furthest apart, ${pair[0]} and ${pair[1]}, are ${far} hops.`;
     }
     return `**Sailing:** ${DELAY.fleet} months to a neighbouring sea zone (RULES.md §8); the furthest apart, ${pair[0]} and ${pair[1]}, are ${far} hops (${far * DELAY.fleet} months).`;
 })();
