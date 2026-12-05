@@ -107,6 +107,7 @@ async function start() {
     $("zoom-out").addEventListener("click", () => map.zoom(1.4));
     $("snapshot").addEventListener("click", snapshot);
     $("notice-settings").addEventListener("click", noticeMenu);
+    $("progress").addEventListener("click", progressMenu);
     // the Rules page (rules.js), open at this game's scenario, in a tab of its own so the game goes on
     $("rules").addEventListener("click", () => window.open(`/rules.html#scenario-${encodeURIComponent(joined.scenario)}`, "_blank", "noopener"));
     drawHelp();
@@ -123,6 +124,7 @@ async function start() {
     // the speed, alone: a button for each in the status block, one going round them on a phone's bar
     $("speeds").replaceChildren(...SPEEDS.map((s) => make("button", { "data-speed": String(s), title: `${speedName(s)} speed`, onclick: () => setSpeed(s) }, speedName(s))));
     $("speeds").hidden = $("pb-speed").hidden = multi || !me;
+    $("progress").hidden = multi || !me;                // (achievements so far: a game of one's own only)
     $("pb-speed").addEventListener("click", () => setSpeed(speedAfter(speed, "cycle")));
     if (multi || !me) startPeople(joined);
     for (const b of document.querySelectorAll("#tabs button")) b.addEventListener("click", () => { setSheet(sheetAfter(sheet, "tab")); setTab(b.dataset.tab); });
@@ -991,6 +993,25 @@ function drawNotices() {
     if (notices.length) noticeTimer = setTimeout(drawNotices, Math.min(...notices.map((n) => n.until)) - now + 20);
 }
 // the game's ⚙: the same checklist as the Customize page, by the zoom buttons
+// the achievements the player has earned so far in this game (TODO.md #79): the server plays the game over to its last save — a long
+// game takes a while — and answers what it found, without what needs the end (a win, surviving, keeping)
+async function progressMenu() {
+    const menu = $("progress-menu");
+    if (!menu.hidden) { menu.hidden = true; return; }
+    const close = make("div", { class: "row" }, make("button", { class: "primary", onclick: () => { menu.hidden = true; } }, "Close"));
+    menu.replaceChildren(make("h3", {}, "Achievements so far"), make("p", { class: "hint" }, "Playing the game over to see what you have earned… a long game takes a minute."), close);
+    menu.hidden = false;
+    const r = await ask("achievements:progress", {});
+    if (menu.hidden) return;
+    menu.replaceChildren(make("h3", {}, "Achievements so far"),
+        !r?.ok ? make("p", { class: "bad" }, r?.error ?? "The check failed.")
+            : r.feats.length ? make("ul", {}, ...r.feats.map((f) => make("li", {}, `${f.icon} `, make("b", {}, f.name), ` — ${f.desc}`)))
+            : make("p", {}, "None yet."),
+        r?.ok && r.awarded?.length ? make("p", { class: "good" }, `New for you, and yours now: ${r.awarded.length}.`) : "",
+        r?.ok ? make("p", { class: "hint" }, `As of ${longDate(r.day)}. Each is yours as soon as it is found; those that need the end — a win, surviving, holding to the last — are given when the game ends.`) : "",
+        close);
+}
+
 function noticeMenu() {
     const menu = $("notice-menu");
     if (!menu.hidden) { menu.hidden = true; return; }

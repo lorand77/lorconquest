@@ -9,6 +9,9 @@
 // where `feats` are the regular achievements earned in the game (catalogue.js; those that need the win among them) and the
 // scenario's own, and `why` is how the game was won ("reached" or "end"). A game that cannot be played over exactly — its log
 // refused, or its final state not the stored one — answers ok: false, and is awarded only what the results say.
+//
+// A game still going may be played over the same way up to its last saved day (`progress`: TODO.md #79, the button that checks what a
+// person has earned so far): no fingerprint to compare, and none of what needs the end — a win, surviving, keeping, a faith at the end.
 import { Game, START_YEAR, TECHS, YEAR_DAYS, fingerprint } from "../engine/index.js";
 import { BY_KEY as A, scenarioAchievements } from "./catalogue.js";
 
@@ -153,6 +156,7 @@ export function analyzeGame(job) {
         for (const g of goals) {
             const goal = g.goal, met = s.met.get(g.key) ?? new Map();
             if (goal.as && !goal.as.includes(seat)) continue;                   // the country the person began as
+            if (job.progress && (goal.win || goal.survive || goal.keep || goal.faith || goal.none)) continue;   // (the end is not yet)
             if ((goal.win && !won) || (goal.survive && !alive) || (goal.keep && !(stayed && holds(code, goal.keep)))) continue;
             // faith at the end: the person's country's, and a faith gone — that had been there
             if (goal.faith && !(stayed && st.countries[code].religion === goal.faith)) continue;

@@ -23,6 +23,7 @@
 //   speed   { speed }             -> { ok, error }           single-player games only: ½, 1, 2 or 4 days a tick's time (SPEEDS)
 //   chat    { text }              -> { ok, error }
 //   quit                          -> { ok, error }           give the country to the computer for good (multiplayer)
+//   achievements:progress {}      -> { ok, day, feats, awarded } | { ok: false, error }   what the player has earned so far, awarded (single-player)
 //
 // Leaving a game — a closed page, a lost connection — is what makes a player "away" (rooms.js).
 const reply = (ack, value) => { if (typeof ack === "function") ack(value); };
@@ -37,7 +38,7 @@ const COMMAND_MAX = 8000;
 // how often sockets whose session has ended are closed (attachSockets)
 const SWEEP_MS = 30 * 1000;
 
-export function attachSockets({ io, rooms, sessions, log, tickMs }) {
+export function attachSockets({ io, rooms, sessions, log, tickMs, achievements = null }) {
     // every half minute, sockets whose session has ended are closed: an account deactivated or deleted by hand (tools/user.js,
     // another process, which cannot reach them) is logged out of the pages it has open, and leaves its games and the lobby
     const sweep = setInterval(() => {
@@ -155,6 +156,15 @@ export function attachSockets({ io, rooms, sessions, log, tickMs }) {
             if (JSON.stringify(msg.cmd).length > COMMAND_MAX) return reply(ack, { ok: false, error: "that command is too long" });
             const r = await rooms.command(room, seat, msg.cmd);
             reply(ack, { ok: r.ok, error: r.error, events: r.events, ...(r.waiting ? { waiting: r.waiting } : {}) });
+        });
+
+        // what the player has earned so far in this game (TODO.md #79; achievements/service.js, progress): played over to its last save
+        on("achievements:progress", async (msg, ack) => {
+            if (!room || !seat) return reply(ack, { ok: false, error: "join a game first" });
+            if (!achievements) return reply(ack, { ok: false, error: "no achievements here" });
+            // (a game of one's own only: with other people, what each has earned waits for the end)
+            if (room.multi) return reply(ack, { ok: false, error: "only in a game of your own: with other people, achievements wait for the end" });
+            reply(ack, await achievements.progress(room.id, seat.country ?? seat.plays, user.id));
         });
 
         on("pause", (msg, ack) => {

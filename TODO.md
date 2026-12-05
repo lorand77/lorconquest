@@ -35,8 +35,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
 - [ ] #78 Nicer pop-ups for the great dates: 1492 (the ocean opens), 1500 (a commercial economy may be adopted) and 31 October 1517 (the
   Reformation) — a card with a picture and a few lines of what it means for the player, not a plain notice — screen, S
-- [ ] #79 Achievements during a game: a button that checks which the player has earned so far, rather than only at the end
-  (achievements/analyze.js on the game up to today) — screen, achievements, M
 - [ ] #80 Better-looking land of no one's on the world map: the desert, jungle, mountain, steppe and taiga drawn with a texture of
   their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
 - [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it

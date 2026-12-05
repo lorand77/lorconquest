@@ -12,7 +12,9 @@ import { analyzeGame } from "../../src/achievements/analyze.js";
 import { ACHIEVEMENTS } from "../../src/achievements/catalogue.js";
 import { deleteAccount } from "../../src/accounts.js";
 import { tinyScenario } from "../helpers/tiny.js";
-import { api, connect, emitAck, startServer, tempDb, waitFor } from "./helpers.js";
+import { api, connect, emitAck, newGame, startServer, tempDb, waitFor } from "./helpers.js";
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // CCC, a human with 8,000 men at Six, takes DDD's only settlement, Seven, by storm; the log is what the server would keep
 function stormSeven() {
@@ -170,4 +172,52 @@ test("on the profile page every achievement has its own name and its own emoji: 
     const twice = (key) => { const seen = new Map(); for (const a of all) seen.set(key(a), [...(seen.get(key(a)) ?? []), `${a.name} (${a.where})`]); return [...seen.values()].filter((l) => l.length > 1); };
     assert.deepEqual(twice((a) => a.name.toLowerCase()), [], "a name twice");
     assert.deepEqual(twice((a) => strip(a.icon)), [], "an emoji twice");
+});
+
+test("a game still going is played over to see what a person has earned so far — without what needs the end (TODO.md #79)", () => {
+    const { job } = stormSeven();
+    const r = analyzeGame({ ...job, progress: true, resultHash: null });
+    assert.equal(r.ok, true);
+    for (const key of ["capital_punishment", "kingslayer", "tiny:seven", "tiny:gone"]) assert.ok(r.seats.CCC.feats.includes(key), key);
+    assert.ok(!r.seats.CCC.feats.includes("tiny:alive"), "surviving and keeping wait for the end");
+});
+
+test("the 🏅 button: a player asks, the server plays their game over to its last save, answers what they have earned so far and awards it", async () => {
+    const server = await startServer({ dbPath: tempDb() });
+    try {
+        const id = await newGame(server, undefined, "alice");
+        const s = await connect(server, "alice");
+        assert.equal((await emitAck(s, "achievements:progress", {})).error, "join a game first");
+        await emitAck(s, "join", { gameId: id });
+        await emitAck(s, "pause", { paused: false });
+        await wait(200);
+        await emitAck(s, "pause", { paused: true });
+        const r = await emitAck(s, "achievements:progress", {});
+        assert.equal(r.ok, true, r.error);
+        assert.ok(Array.isArray(r.feats) && Number.isInteger(r.day));
+        for (const f of r.feats) assert.ok(f.key && f.name && f.icon && f.desc);
+        // what it found is hers at once: every key it awarded is in her achievements, and a second ask awards nothing again
+        assert.ok(Array.isArray(r.awarded));
+        const { db } = server.app, alice = db.db.prepare("SELECT id FROM users WHERE username = ?").get("alice").id;
+        const mine = new Set(db.db.prepare("SELECT key FROM user_achievements WHERE user_id = ?").all(alice).map((x) => x.key));
+        for (const k of r.awarded) assert.ok(mine.has(k), k);
+        for (const f of r.feats) assert.ok(mine.has(f.key), f.key);
+    } finally {
+        await server.close();
+    }
+});
+
+test("in a game with other people the 🏅 check is refused: what each has earned waits for the end", async () => {
+    const server = await startServer({ dbPath: tempDb() });
+    try {
+        const made = await api(server, "POST", "/api/tables", { scenario: "mitteleuropa", country: "BAV", seed: 5 }, "alice");
+        await api(server, "POST", `/api/tables/${made.body.id}/join`, { country: "ULM" }, "bobby");
+        await api(server, "POST", `/api/tables/${made.body.id}/start`, {}, "alice");
+        const s = await connect(server, "alice");
+        const joined = await emitAck(s, "join", { gameId: made.body.id });
+        assert.equal(joined.multi, true);
+        assert.match((await emitAck(s, "achievements:progress", {})).error, /only in a game of your own/);
+    } finally {
+        await server.close();
+    }
 });

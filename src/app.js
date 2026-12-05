@@ -125,7 +125,7 @@ export function createApp({
         res.status(status).json({ error: status === 500 ? "Server error." : "Bad request." });
     });
 
-    attachSockets({ io, rooms, sessions, log, tickMs });
+    attachSockets({ io, rooms, sessions, log, tickMs, achievements });
     rooms.resumeAll();
     achievements.start();                                  // the finished games not yet awarded by this version of the awarding
 

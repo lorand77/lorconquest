@@ -87,6 +87,50 @@ export function createAchievements({ db, scenarios, io, log }) {
         };
     }
 
+    // what a person has earned so far in a game still going (TODO.md #79; a game of one's own only — socket.js refuses a multiplayer one): the game played over up to its last saved day in a worker of
+    // its own, without what needs the end — and awarded to them at once, with the toast, as the end awards the rest (the counts of
+    // finished games wait for the end); the answer kept for that day, and one replay at a time for each seat. Resolves to
+    // { ok, day, feats: [{ key, name, icon, desc }], awarded: [key] } or { ok: false, error }
+    const progressCache = new Map(), progressRunning = new Map();
+    function progress(gameId, country, userId = null) {
+        const g = db.q.game.get(gameId);
+        if (!g) return Promise.resolve({ ok: false, error: "no such game" });
+        if (g.rules_version !== RULES_VERSION) return Promise.resolve({ ok: false, error: "this game is of older rules: it cannot be played over" });
+        const scenario = scenarios.get(g.scenario);
+        if (!scenario) return Promise.resolve({ ok: false, error: "its scenario is gone" });
+        const key = `${gameId}:${country}:${g.day}`;
+        if (progressCache.has(key)) return Promise.resolve(progressCache.get(key));
+        if (progressRunning.has(`${gameId}:${country}`)) return progressRunning.get(`${gameId}:${country}`);
+        const job = {
+            gameId, progress: true, scenarioId: g.scenario, scenario: scenario.data, seed: g.seed, endDay: g.day, resultHash: null, length: g.game_length ?? "normal",
+            humans: db.q.seats.all(gameId).map((s) => s.country), seats: [{ country, quitDay: null }],
+            log: db.q.allCommands.all(gameId).filter((c) => c.day <= g.day).map((c) => ({ day: c.day, cmd: JSON.parse(c.cmd) })),
+        };
+        const run = new Promise((resolve) => {
+            const w = new Worker(WORKER), done = (out) => { w.terminate(); progressRunning.delete(`${gameId}:${country}`); resolve(out); };
+            w.on("message", (res) => {
+                if (!res.ok) return done({ ok: false, error: "the game could not be played over" });
+                const feats = (res.seats[country]?.feats ?? []).map((k) => all.get(k)).filter(Boolean).map((a) => ({ key: a.key, name: a.name, icon: a.icon, desc: describe(a) }));
+                // awarded now, to the person asking: anything new goes to their sockets as the end's toast does
+                const earned = new Map();
+                if (userId !== null) db.tx(() => { for (const f of feats) give(earned, userId, f.key, 1, { gameId, at: g.updated_at }); });
+                const fresh = earned.get(userId) ?? [];
+                if (fresh.length) {
+                    log.info("achievements.earned", { user: userId, game: gameId, keys: fresh.map((a) => a.key).join(","), during: true });
+                    io?.to(`user:${userId}`).emit("achievements:earned", fresh);
+                }
+                const out = { ok: true, day: g.day, feats, awarded: fresh.map((a) => a.key) };
+                if (progressCache.size > 50) progressCache.clear();       // (a few days' answers kept, no more)
+                progressCache.set(key, out);
+                done(out);
+            });
+            w.on("error", (err) => { log.error("achievements.progress", { game: gameId, err }); done({ ok: false, error: "the check failed" }); });
+            w.postMessage(job);
+        });
+        progressRunning.set(`${gameId}:${country}`, run);
+        return run;
+    }
+
     function thread() {
         if (worker) return worker;
         const w = new Worker(WORKER);
@@ -217,5 +261,5 @@ export function createAchievements({ db, scenarios, io, log }) {
         return { groups, earned: [...got.keys()].filter((k) => all.has(k)).length, total: all.size };
     }
 
-    return { gameEnded, start, idle, stop, listFor };
+    return { gameEnded, start, idle, stop, listFor, progress };
 }

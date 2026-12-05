@@ -583,6 +583,12 @@ catalogue grows. A 210-year game takes about half a minute to play over. What is
 `/api/achievements/user/:name`, built on the server): the regular groups, then a group per scenario, each card greyed until
 earned, gold-edged at its top tier, with its date and the replay that earned it. An account's achievements go with it.
 
+**So far in a game still going** (TODO.md #79), in a game of one's own only (with other people it waits for the end): the game page's 🏅 asks the server (`achievements:progress` on the socket), which plays the
+game over to its last saved day in a worker of its own (`service.js`, `progress`; `analyze.js` with `progress`, no fingerprint) and
+answers what the player has earned so far — none of what needs the end (a win, surviving, keeping, a faith at the end) — keeping the
+answer for that day and running one replay at a time for each seat. What it finds is **awarded at once** to the player asking, with the
+same toast as the end's (`give`); the counts of finished games (games played, wins, captures, battles) wait for the end.
+
 ### Operations
 
 How it is run is in [setup.md](setup.md); the program's parts for it are:
