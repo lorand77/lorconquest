@@ -708,7 +708,8 @@ would break that.
   fleets in `sail`, a contact in `research`, a peace's `posts`; the computer of a country that sails for the Indies asks for one at
   the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `history` (the scenario's events, where it has them: rising, strengthen, war, state, split, inherit, cede, notice; an event's country a code or
   the holder of a town, `countryOf`; `history` in the state, an optional key — what each event has done, `{ id: { fired,
-  delay, bought } }`; a state an event makes is keyed by the scenario's code, carries `risen` for its map code and colour, and an
+  delay, bought } }`; a state an event makes is keyed by the scenario's code, carries `risen` for its map code and colour, and may carry `indies` (read with
+  the scenario's list by `state.js`, `isIndies`), `commerce` and `navy` as any country does, and an
   inheritance is `diplomacy.js`'s `absorb`; tested and fired on 1 January after the year's rolls, in the scenario's order, no dice; `historyFor` gives the
   Country tab its *History*; a rising's band carries `band` and the state name it rises as, `named`, which `riseAsState` takes), `nomads` (the peoples of the herds, where a scenario names them: `nomad` on the country until it settles down, public; three
   quarters of the tax, half again the levy until arquebuses reach half its neighbours by land — `nomadGuns`, the day it lost that, set on the

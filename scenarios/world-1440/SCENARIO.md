@@ -1208,18 +1208,20 @@ holder of a town, whoever that is then (the Safavids rise against whoever holds 
 each of the next ten years, an event befalls its country if the country is still in the game and any clause of **If** is true of
 it: **fewer towns** than it began with, in **debt**, a named country **holding** any of its towns of 1440, **weaker than** a named
 country — so a country doing well escapes it ("—": it always happens). A rising raises a share of each named town's people, less the
-country's own soldiers standing there, as one band, which takes the name given when it rises as a state. Five years before, the
+country's own soldiers standing there, as one band, which takes the name given when it rises as a state. A new state may come with a
+commercial economy, the Indies to sail for, a fleet and a sea power's allowance of ships (the Dutch Republic). A test's clause may
+also be a faith: the Dutch rose against any Catholic master of Amsterdam. Five years before, the
 country is told; a country a rising threatens may buy relief and put it off ten years — unless **Relief** says no: Ming's peasants
 cannot be bought.
 
 | Event | Year | Country | Happens | If | Relief | Why |
 |---|---|---|---|---|---|---|
 | The haijin lifted | 1567 | MNG Ming | notice | — | no | Yuegang opened to private trade overseas; Ming's computer may build ships again (*Sea bans*). |
-| The Later Jin | 1616 | JIA Jianzhou Jurchens | strengthen: 8000 men, 150000 money, cores 164, 196, renamed Later Jin | — | no | Nurhaci united the Jurchen tribes, made the Eight Banners and proclaimed the Later Jin at Hetu Ala. |
+| The Later Jin | 1616 | JIA Jianzhou Jurchens | strengthen: 30000 men, 300000 money, cores 164, 196, renamed Later Jin | — | no | Nurhaci united the Jurchen tribes, made the Eight Banners and proclaimed the Later Jin at Hetu Ala. |
 | The Seven Grievances | 1618 | JIA Jianzhou Jurchens | war on MNG | — | no | Nurhaci's declaration of war on the Ming: Fushun fell that year, Sarhu was won in 1619, Liaoyang taken in 1621. |
-| Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
-| The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
-| The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
+| Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
+| The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
+| The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
 | The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | yes | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
 | The Great Horde broken | 1502 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a); 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466. |
@@ -1237,7 +1239,7 @@ cannot be bought.
 | The Burgundian succession | 1482 | BUR Burgundy | inherited by AUS | weaker than FRA or fewer towns | no | Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son. |
 | Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
-| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 25% as Dutch Republic (NED, #f08a30), Protestant | debt or fewer towns | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
+| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 25% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
 
 ### Revenue

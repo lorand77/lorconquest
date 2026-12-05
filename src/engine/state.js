@@ -223,6 +223,9 @@ export function isGermanState(game, code) {
     return false;
 }
 
+// does `code` sail for the Indies (RULES.md §6, Spices): the scenario says so, or an event made it so (history.js: the Dutch Republic)
+export const isIndies = (game, code) => game.map.indies.has(code) || Boolean(game.state.countries[code]?.indies);
+
 // is `b` a friend of `a`: the same country, an ally, a subject or an overlord
 export const isFriend = (state, a, b) => friendly(state, a, b);
 

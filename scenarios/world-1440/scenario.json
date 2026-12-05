@@ -36251,8 +36251,8 @@
    "year": 1616,
    "country": "JIA",
    "kind": "strengthen",
-   "men": 8000,
-   "money": 150000,
+   "men": 30000,
+   "money": 300000,
    "cores": [
     164,
     196
@@ -36284,7 +36284,7 @@
     169,
     166
    ],
-   "share": 0.25,
+   "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
    "test": [
@@ -36315,7 +36315,7 @@
     148,
     158
    ],
-   "share": 0.25,
+   "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
    "test": [
@@ -36345,7 +36345,7 @@
     160,
     193
    ],
-   "share": 0.25,
+   "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
    "test": [
@@ -36700,12 +36700,20 @@
    "code": "NED",
    "colour": "#f08a30",
    "faith": "protestant",
+   "commerce": true,
+   "indies": true,
+   "ships": 30,
+   "navy": 2,
    "test": [
     {
      "kind": "debt"
     },
     {
      "kind": "fewer"
+    },
+    {
+     "kind": "faith",
+     "faith": "catholic"
     }
    ],
    "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581."

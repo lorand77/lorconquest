@@ -798,7 +798,7 @@ export function richesLines(map, state, id, name, takerOf) {
         : `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it from ${r.silver.from} (in ${r.silver.from - yearOfDay(state.day)} years).`);
     if (r?.fur) out.push(`Furs: ${formatNumber(r.fur)} a year to whoever holds it${state.settlements[id] ? "" : ", once founded"}.`);
     if (r?.spice) {
-        const sp = r.spice, double = map.indies?.has(sp.taker);
+        const sp = r.spice, double = map.indies?.has(sp.taker) || Boolean(state.countries?.[sp.taker]?.indies);
         out.push(`Spice port (${sp.kind}): ${formatNumber(sp.money)} a year to whoever holds it — or to an enemy blockading it — twice that to a country that sails for the Indies.`);
         out.push(sp.blockaded ? `Blockaded by ${name(sp.taker)}, who takes ${formatNumber(sp.money * (double ? 2 : 1))} a year of it.`
             : `${name(sp.taker)} takes ${formatNumber(sp.money * (double ? 2 : 1))} a year of it.`);

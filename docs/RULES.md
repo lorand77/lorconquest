@@ -1491,11 +1491,14 @@ with the rest. Each region's comes once in a game, and takes no dice.
 **History.** A scenario may have **events** (its SCENARIO.md, *Events*: World 1440's Later Jin, the risings in Shaanxi, the fall of
 Beijing): what history did on a date, **if your country has come to look like it then**. From its year, on 1 January of each of the
 next **10 years**, an event befalls its country if the country is still in the game and any clause of its test is true of it: **fewer
-towns** than it began with, in **debt**, a named country **holding** any of its towns of the start, **weaker than** a named country.
+towns** than it began with, in **debt**, a named country **holding** any of its towns of the start, **weaker** or **stronger than** a
+named country, or **of a named faith** (the Dutch rose against a Catholic master).
 Do well and it passes you by; an event with no test always comes. It may be:
 - a **rising**: in each named town you hold, a share of its people **less your own soldiers standing there** rises, all of them one
   band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
 - a **new state** rising in the named towns you hold — a share of each town's people its army — at war with you (the Safavids at Tabriz);
+  it may come with a commercial economy (§2), the Indies to sail for (§6), a fleet in its port and a sea power's allowance of ships
+  (the Dutch Republic);
 - a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
   Aragon to Castile in 1479);

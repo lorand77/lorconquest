@@ -57,6 +57,7 @@ test("first to the Indies: the one its scenario names from its year, the rest fr
     const game = spiced();
     game.map.scenario.indiesFirst = { countries: { AAA: 1490 }, rest: 1510 };
     game.map.scenario.countries.find((c) => c.code === "CCC").indies = true;
+    game.map.indies.add("CCC");                                                   // (the map reads the scenario once, as a game is made)
     for (const c of ["AAA", "CCC"]) game.state.countries[c].techs.push("carracks");
     game.state.day = dayOf(1490);
     assert.equal(spicePortsFor(game, "AAA").length, 1);                           // before the ocean opens: round Africa

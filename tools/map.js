@@ -535,10 +535,19 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
             } else if ((m = /^war on ([A-Z]{2,4})$/.exec(what))) {
                 Object.assign(ev, { kind: "war", target: m[1] });
                 if (!known(m[1])) err(`${at}: no country ${m[1]}`);
-            } else if ((m = /^state in ([\d,\s–-]+): (\d+)% as (.+?\))(?:, (\w+))?$/.exec(what))) {
+            } else if ((m = /^state in ([\d,\s–-]+): (\d+)% as (.+?\))((?:, [^,]+)*)$/.exec(what))) {
+                // after the name: a faith, and what else it has — "commerce", "indies", "30 ships", "navy ×2"
                 const s = stateOf(m[3], at);
                 Object.assign(ev, { kind: "state", towns: idList(m[1]), share: Number(m[2]) / 100, ...(s ? { as: s.name, code: s.code, colour: s.colour } : {}) });
-                if (m[4]) { if (RELIGIONS.includes(m[4].toLowerCase())) ev.faith = m[4].toLowerCase(); else err(`${at}: no faith '${m[4]}'`); }
+                for (const extra of m[4].split(",").map((x) => x.trim()).filter(Boolean)) {
+                    let p;
+                    if (RELIGIONS.includes(extra.toLowerCase())) ev.faith = extra.toLowerCase();
+                    else if (extra === "commerce") ev.commerce = true;
+                    else if (extra === "indies") ev.indies = true;
+                    else if ((p = /^(\d+) ships$/.exec(extra))) ev.ships = Number(p[1]);
+                    else if ((p = /^navy ×(\d+(?:\.\d+)?)$/.exec(extra))) ev.navy = Number(p[1]);
+                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "N ships", "navy ×N"`);
+                }
                 for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
             } else if ((m = /^split: (.+)$/.exec(what))) {
                 ev.kind = "split";
@@ -562,7 +571,8 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
                 else if ((p = /^([A-Z]{2,4}) holds ([A-Z]{2,4})'s towns$/.exec(clause.trim()))) test.push({ kind: "holds", by: p[1], of: p[2] });
                 else if ((p = /^weaker than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "weaker", than: p[1] });
                 else if ((p = /^stronger than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "stronger", than: p[1] });
-                else err(`${at}: If '${clause}' is none of "fewer towns", "debt", "CODE holds its towns", "CODE holds CODE's towns", "weaker than CODE", "stronger than CODE"`);
+                else if (RELIGIONS.includes(clause.trim().toLowerCase())) test.push({ kind: "faith", faith: clause.trim().toLowerCase() });
+                else err(`${at}: If '${clause}' is none of "fewer towns", "debt", "CODE holds its towns", "CODE holds CODE's towns", "weaker than CODE", "stronger than CODE", a faith`);
             }
             if (test.length) ev.test = test;
             if (/^no$/i.test((r.Relief ?? "").trim())) ev.noRelief = true;

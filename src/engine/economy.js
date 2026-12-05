@@ -11,7 +11,7 @@ import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDI
     HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
 import { blockaded, crewAtSea, spiceTaker } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
-import { armiesOf, armyList, atWar, capitalsOf, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
+import { armiesOf, armyList, atWar, capitalsOf, isIndies, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
 import { coringDays } from "./religion.js";
 import { dateOf, dayOf } from "./calendar.js";
 import { memo, memoTable } from "./memo.js";
@@ -172,7 +172,7 @@ function economyBaseNow(game, code) {
     // — less the shares the open trading posts there take, which are their owners' (trade.js: a quarter each, half at most together);
     // and each open post of its own pays it a sum
     let spiceMoney = 0;
-    const mult = game.map.indies.has(code) ? SPICE_EUROPE : 1;
+    const mult = isIndies(game, code) ? SPICE_EUROPE : 1;
     for (const [id, sp] of game.map.spice) {
         const taker = spiceTaker(game, id), { owners, share } = spiceShares(st, id), others = owners.filter((o) => o !== taker);
         if (taker === code) spiceMoney += sp.money * (1 - share * others.length) * mult;

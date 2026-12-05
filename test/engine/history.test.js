@@ -123,3 +123,20 @@ test("a cession: the named towns the country holds pass to another, core for it,
     assert.deepEqual([st.settlements[5].owner, st.settlements[5].cores.includes("AAA"), st.settlements[7].owner], ["AAA", true, "DDD"], "Seven was never BBB's");
     assert.ok(!st.wars.includes("AAA|BBB"));
 });
+
+test("a new state may come with a commercial economy, the Indies, a fleet and a sea power's allowance; a test may name a faith", async () => {
+    const { isIndies } = await import("../../src/engine/index.js");
+    const dutch = { id: "dutch", name: "Dutch Revolt", year: 1441, holderOf: 4, kind: "state", towns: [4], share: 0.25, as: "Dutch Republic", code: "NED", colour: "#f08a30",
+        faith: "protestant", commerce: true, indies: true, ships: 30, navy: 2, test: [{ kind: "faith", faith: "catholic" }] };
+    const game = tinyGame(1, (sc) => { sc.events = [dutch]; sc.commerce = { leans: [] }; }), st = game.state;
+    st.countries.BBB.religion = "orthodox";
+    runTo(game, Y(1441) + 1);
+    assert.equal(st.countries.NED, undefined, "an Orthodox holder of Four: no revolt");
+    const again = tinyGame(1, (sc) => { sc.events = [dutch]; sc.commerce = { leans: [] }; }), s2 = again.state;
+    s2.countries.BBB.religion = "catholic";
+    runTo(again, Y(1441) + 1);
+    const ned = s2.countries.NED;
+    assert.deepEqual([ned.religion, ned.commerce, ned.law, ned.navy, isIndies(again, "NED")], ["protestant", Y(1441), "standing", 2, true]);
+    const fleet = Object.values(s2.fleets).find((f) => f.owner === "NED");
+    assert.deepEqual([fleet.port, fleet.ships.cogs], [4, 30]);
+});

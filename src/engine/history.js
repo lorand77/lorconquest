@@ -2,13 +2,14 @@
 // it — the Later Jin rising in Liaodong, drought and risings in Shaanxi, the fall of Beijing. Each event has a year and a country, a
 // kind, and a test: from its year, on 1 January of each of the next 10 years, it happens if the country is still in the game and
 // any clause of the test is true of it (fewer towns than it began with; in debt; a named country holding any of its towns of the
-// start; weaker than a named country) — a country doing well escapes it. The kinds:
+// start; weaker or stronger than a named country; of a named faith) — a country doing well escapes it. The kinds:
 //   rising     its people rise in the named towns it holds — a share of each town's people, less the country's own soldiers there —
 //              as one band of rebels (RULES.md §11), which becomes the named state when it rises as one
 //   strengthen the country gains an army at its capital, money, cores on the named towns, and perhaps a new name
 //   war        the country declares war on another — or on whoever holds a named town — as declaring does
 //   state      a new country rises in the named towns the country holds — a share of each town's people its army — at war with it
-//              (the Safavids at Tabriz, Babur at Kabul)
+//              (the Safavids at Tabriz, Babur at Kabul); perhaps with a commercial economy, the Indies to sail for, a fleet and a sea
+//              power's allowance of ships (the Dutch Republic)
 //   split      groups of the country's towns become new countries of their own, at peace with it (the Bahmani sultanate in five)
 //   inherit    the country passes whole to another, as a union does — never a person's country (Hungary after Mohács)
 //   cede       the named towns it holds pass to another country, core for it, without a war (Dijon to France in 1482)
@@ -25,7 +26,9 @@ import { economyOf, ownedBy } from "./economy.js";
 import { settle } from "./fighting.js";
 import { joinArmy } from "./forces.js";
 import { militaryPowerOf } from "./opinion.js";
-import { armiesAt, atWar, makeCountry, warKey } from "./state.js";
+import { RELIGION_NAMES } from "./religion.js";
+import { armiesAt, atWar, makeCountry, newFleet, warKey } from "./state.js";
+import { commerceAllowed } from "./commerce.js";
 
 const isHuman = (st, c) => st.humans.includes(c);
 
@@ -60,6 +63,7 @@ export function testOf(game, ev) {
         if (t.kind === "fewer") { const now = ownedBy(st, code).length, then = startTowns(game, code).length; return { text: `fewer towns than in 1440 (${now} of ${then})`, met: now < then }; }
         if (t.kind === "debt") return { text: "in debt", met: (st.countries[code]?.treasury ?? 0) < 0 };
         if (t.kind === "holds") return { text: `${name(t.by)} holding any of ${t.of ? `${name(t.of)}'s` : "its"} towns of 1440`, met: holdsOf(game, t.by, t.of ?? code) };
+        if (t.kind === "faith") return { text: `${RELIGION_NAMES[t.faith] ?? t.faith}`, met: st.countries[code]?.religion === t.faith };
         if (t.kind === "stronger") return { text: `stronger than ${name(t.than)}`, met: inGame(st, t.than) && militaryPowerOf(st, code) > militaryPowerOf(st, t.than) };
         if (t.kind === "weaker") return { text: `weaker than ${name(t.than)}`, met: inGame(st, t.than) && militaryPowerOf(st, code) < militaryPowerOf(st, t.than) };
         return { text: "?", met: false };
@@ -138,6 +142,16 @@ function fire(game, ev, events) {
             const men = emptyMen();
             men[meleeOf(made)] = n;
             joinArmy(st, ev.code, String(id), { men });
+        }
+        // what the scenario gives it besides (the Dutch Republic): a commercial economy at once, the Indies to sail for, a fleet in its
+        // first port of the best ships its knowledge builds, and a sea power's allowance of ships (×navy, as the Fleets table gives)
+        if (ev.commerce && commerceAllowed(game)) Object.assign(made, { commerce: st.day, law: "standing", lawDay: st.day });
+        if (ev.indies) made.indies = true;
+        if (ev.navy) made.navy = ev.navy;
+        const port = towns.find((id) => game.map.nodes.get(String(id))?.port);
+        if (ev.ships && port !== undefined) {
+            const kind = ["galleons", "carracks", "cogs"].find((k) => k === "cogs" || made.techs.includes(k));
+            newFleet(st, ev.code, { [kind]: ev.ships }, port, game.map.nodes.get(String(port)).zone);
         }
         openWar(game, ev.code, code, ev.code);
         for (const id of towns) settle(game, String(id), events);
