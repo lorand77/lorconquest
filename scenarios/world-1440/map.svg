@@ -2223,17 +2223,26 @@
   <path id="route-364-365" class="route" d="M1456 2310 L1469.5 2473.5 L1458 2533"/>
   <path id="route-364-367" class="route" d="M1456 2310 L1686 2264"/>
   <path id="route-366-367" class="route" d="M1949 2207 L1686 2264"/>
+  <path id="route-366-387" class="route" d="M1949 2207 L2021 1983"/>
   <path id="route-366-389" class="route" d="M1949 2207 L1892 2232"/>
   <path id="route-367-389" class="route" d="M1686 2264 L1866.5 2219.5 L1882.5 2222.5 L1892 2232"/>
+  <path id="route-367-390" class="route" d="M1686 2264 L1708 2474"/>
   <path id="route-368-369" class="route strait" d="M1388 1281 L1348 1241"/>
   <path id="route-370-371" class="route" d="M1439 729 L1386.5 776.5 L1382.5 784.5 L1389 855"/>
+  <path id="route-370-382" class="route" d="M1439 729 L1554 645"/>
+  <path id="route-370-384" class="route" d="M1439 729 L1529 753"/>
   <path id="route-370-385" class="route" d="M1439 729 L1461 780"/>
   <path id="route-371-372" class="route" d="M1389 855 L1224 918"/>
   <path id="route-371-385" class="route" d="M1389 855 L1434.5 786.5 L1443.5 778.5 L1461 780"/>
   <path id="route-372-373" class="route" d="M1224 918 L1086 986"/>
   <path id="route-372-375" class="route" d="M1224 918 L1238 1101"/>
+  <path id="route-372-386" class="route" d="M1224 918 L1261 1025"/>
   <path id="route-373-374" class="route" d="M1086 986 L1086.5 871.5 L1077.5 866.5 L973.5 866.5 L853 896"/>
+  <path id="route-375-386" class="route" d="M1238 1101 L1261 1025"/>
   <path id="route-378-380" class="route" d="M3448 476 L3485.5 475.5 L3512 441"/>
+  <path id="route-382-383" class="route" d="M1554 645 L1638 691"/>
+  <path id="route-384-385" class="route" d="M1529 753 L1461 780"/>
+  <path id="route-387-388" class="route" d="M2021 1983 L2084 1876"/>
   <path id="route-393-398" class="route" d="M5080 376 L4828 323"/>
   <path id="route-396-398" class="route" d="M4178 437 L4828 323"/>
   <path id="route-397-398" class="route" d="M4046 233 L4828 323"/>
@@ -3467,14 +3476,14 @@
   <text id="label-CNR" class="label" x="1270" y="1797.4">CNR</text>
   <text id="label-DIA" class="label" x="1540" y="2339.4">DIA</text>
   <text id="label-MAP" class="label small" x="1478" y="2559.6">MAP</text>
-  <text id="label-TUP" class="label" x="1956" y="2173.4">TUP</text>
-  <text id="label-GUA" class="label" x="1748" y="2387.4">GUA</text>
+  <text id="label-TUP" class="label" x="1920" y="2135.4">TUP</text>
+  <text id="label-GUA" class="label" x="1756" y="2387.4">GUA</text>
   <text id="label-TAI" class="label" x="1422" y="1275.4">TAI</text>
   <text id="label-IRO" class="label" x="1218" y="635.4">IRO</text>
   <text id="label-ALG" class="label" x="1358" y="795.4">ALG</text>
   <text id="label-COS" class="label" x="1110" y="745.4">COS</text>
   <text id="label-NAT" class="label" x="1056" y="843.4">NAT</text>
   <text id="label-PUE" class="label" x="748" y="981.4">PUE</text>
-  <text id="label-CAL" class="label small" x="1252" y="1069.6">CAL</text>
+  <text id="label-CAL" class="label" x="1198" y="1144.4">CAL</text>
 </g>
 </svg>

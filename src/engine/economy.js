@@ -167,6 +167,10 @@ function economyBaseNow(game, code) {
     // the furs' (RULES.md §6, Furs): a fur town's sum, its holder's, as a mine's — no tax, law or harvest in it
     let furMoney = 0;
     for (const s of owned) furMoney += game.map.fur?.get(s.id) ?? 0;
+    // the plantations' (RULES.md §6, Plantations): a crop town's sum from its year — to a holder that sails for the Indies or has a
+    // commercial economy, who works it for Europe's markets; no tax, law or harvest in it either
+    let cropMoney = 0;
+    if (isIndies(game, code) || st.countries[code]?.commerce != null) for (const s of owned) { const p = game.map.crops?.get(s.id); if (p && st.day >= dayOf(p.from)) cropMoney += p.money; }
     // the spice ports' money (RULES.md §6, Spices): its own unless an enemy blockades them, and those of others it blockades — twice as
     // much to a country that sails for the Indies; no tax, law or harvest in it either
     // — less the shares the open trading posts there take, which are their owners' (trade.js: a quarter each, half at most together);
@@ -179,7 +183,7 @@ function economyBaseNow(game, code) {
         else if (others.includes(code)) spiceMoney += sp.money * share * mult;
     }
     spiceMoney += postMoney(st, code);
-    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + furMoney + spiceMoney;
+    settlementMoney = settlementMoney * (1 - law.penalty) * (c.harvest ? 1.1 : 1) + capitalMoney + silverMoney + furMoney + cropMoney + spiceMoney;
     const upkeep = soldiers * SOLDIER_UPKEEP, mercenaryUpkeep = mercenaries * MERCENARY_UPKEEP, interest = c.loans * LOAN_RATE;
     const moneyPerYear = settlementMoney - upkeep - mercenaryUpkeep - interest;
     const investable = Math.max(0, moneyPerYear);
@@ -189,7 +193,7 @@ function economyBaseNow(game, code) {
     const rPerYear = (2 * (c.slider / 100) * investable + game.map.x * 10000) * learning({ libraries, universities, rivalry, libraryShare });
     return {
         pop, soldiers, armySoldiers, crewAtSea: crewAtSea(st, code), mercenaries, rebels, civilians,
-        settlementMoney, capitalMoney, silverMoney, furMoney, spiceMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
+        settlementMoney, capitalMoney, silverMoney, furMoney, cropMoney, spiceMoney, upkeep, mercenaryUpkeep, interest, moneyPerYear, investable, rPerYear, libraries, universities, rivalry, ...(libraryShare !== undefined ? { libraryShare } : {}),
         // how many men may still be raised: room under the army cap, and civilians to raise them from (RULES.md §8)
         armyCap, mercenaryCap: mercenaryCapOf(game, code), raiseRoom: Math.max(0, Math.min(armyCap - armySoldiers, civilians)), navyCap: navyCapOf(st, code), loanLimit: 2 * settlementMoney,
     };

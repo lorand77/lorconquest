@@ -38,7 +38,7 @@ an ocean's, by the square root of each zone's area (RULES.md §8; TODO.md #67).
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-398 settlements (58 cities, 340 towns) · 183 countries · 4,390,000 people · 751 land routes, 20 straits, 23 mountain passes
+398 settlements (58 cities, 340 towns) · 183 countries · 4,390,000 people · 760 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -623,31 +623,31 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 363 | Guapondelig | CNR | town |  |  | 1233 | 1761 | 359, 360, 362 |  |
 | 364 | Copiapó | DIA | town |  |  | 1456 | 2310 | 357, 365, 367 |  |
 | 365 | Arauco | MAP | town | port |  | 1458 | 2533 | 364 |  |
-| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367, 389 |  |
-| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366, 389 |  |
+| 366 | Guanabara | TUP | town | port |  | 1949 | 2207 | 353, 367, 387, 389 |  |
+| 367 | Lambaré | GUA | town |  |  | 1686 | 2264 | 357, 364, 366, 389, 390 |  |
 | 368 | Jaragua | TAI | town | port |  | 1388 | 1281 |  | 369 |
 | 369 | Maisí | TAI | town | port |  | 1348 | 1241 |  | 368 |
-| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371, 385 |  |
+| 370 | Onondaga | IRO | town |  |  | 1439 | 729 | 371, 382, 384, 385 |  |
 | 371 | Werowocomoco | ALG | town |  |  | 1389 | 855 | 370, 372, 385 |  |
-| 372 | Coosa | COS | town |  |  | 1224 | 918 | 371, 373, 375 |  |
+| 372 | Coosa | COS | town |  |  | 1224 | 918 | 371, 373, 375, 386 |  |
 | 373 | Natchez | NAT | town |  |  | 1086 | 986 | 347, 372, 374 |  |
 | 374 | Pecos | PUE | town |  |  | 853 | 896 | 344, 347, 373 |  |
-| 375 | Mound Key | CAL | town | port |  | 1238 | 1101 | 372 |  |
+| 375 | Mound Key | CAL | town | port |  | 1238 | 1101 | 372, 386 |  |
 | 376 | Banda Neira | BAN | town | port |  | 5275 | 1798 |  |  |
 | 377 | Tver | TVE | town |  |  | 3379 | 429 | 74, 93, 95, 96 |  |
 | 378 | Ryazan | RYA | town |  |  | 3448 | 476 | 74, 75, 93, 94, 98, 132, 380 |  |
 | 379 | Pskov | PSK | town |  |  | 3254 | 409 | 7, 8, 73, 74, 96 |  |
 | 380 | Nizhny Novgorod | MOS | town |  |  | 3512 | 441 | 94, 95, 97, 131, 132, 378 |  |
 | 381 | Cherdyn | PRM | town |  |  | 3694 | 356 | 97, 130, 131 |  |
-| 382 | Quebec | — | site | port |  | 1554 | 645 |  |  |
-| 383 | Port Royal | — | site | port |  | 1638 | 691 |  |  |
-| 384 | Plymouth | — | site | port |  | 1529 | 753 |  |  |
-| 385 | New Amsterdam | — | site | port |  | 1461 | 780 | 370, 371 |  |
-| 386 | St Augustine | — | site | port |  | 1261 | 1025 |  |  |
-| 387 | Bahia | — | site | port |  | 2021 | 1983 |  |  |
-| 388 | Recife | — | site | port |  | 2084 | 1876 |  |  |
+| 382 | Quebec | — | site | port |  | 1554 | 645 | 370, 383 |  |
+| 383 | Port Royal | — | site | port |  | 1638 | 691 | 382 |  |
+| 384 | Plymouth | — | site | port |  | 1529 | 753 | 370, 385 |  |
+| 385 | New Amsterdam | — | site | port |  | 1461 | 780 | 370, 371, 384 |  |
+| 386 | St Augustine | — | site | port |  | 1261 | 1025 | 372, 375 |  |
+| 387 | Bahia | — | site | port |  | 2021 | 1983 | 366, 388 |  |
+| 388 | Recife | — | site | port |  | 2084 | 1876 | 387 |  |
 | 389 | São Vicente | — | site | port |  | 1892 | 2232 | 366, 367 |  |
-| 390 | Buenos Aires | — | site | port |  | 1708 | 2474 |  |  |
+| 390 | Buenos Aires | — | site | port |  | 1708 | 2474 | 367 |  |
 | 391 | Cape Town | — | site | port |  | 3115 | 2456 | 320 |  |
 | 392 | Fort Dauphin | — | site | port |  | 3649 | 2254 |  |  |
 | 393 | Okhotsk | — | site | port |  | 5080 | 376 | 398 |  |
@@ -725,9 +725,9 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **On a river (126):** 7, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 38, 41, 42, 43, 44, 45, 46, 48, 51, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 79, 86, 92, 98, 104, 105, 108, 117, 118, 131, 132, 133, 140, 141, 143, 145, 146, 147, 149, 151, 158, 165, 166, 171, 172, 176, 181, 182, 184, 185, 186, 188, 197, 198, 199, 200, 228, 234, 235, 236, 238, 239, 252, 253, 254, 271, 272, 273, 274, 275, 276, 277, 304, 305, 308, 309, 321, 322, 327, 328, 329, 330, 332, 333, 334, 352, 353, 373, 374, 377, 380, 382, 390 — within 24px of a river on the map; grow +0.5% more (RULES.md §2).
 
-**Routes crossing a river (225):** 7-8, 7-10, 7-379, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-379, 74-75, 74-93, 74-96, 74-377, 74-378, 74-379, 75-86, 75-98, 75-378, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-377, 94-95, 95-380, 97-380, 98-132, 98-378, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 131-380, 132-133, 132-378, 132-380, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 367-389, 372-373 — +1 month to march for each crossing (RULES.md §8).
+**Routes crossing a river (228):** 7-8, 7-10, 7-379, 9-10, 10-70, 10-73, 15-16, 15-24, 16-17, 16-18, 17-19, 17-21, 17-26, 18-19, 18-25, 18-29, 19-20, 19-25, 19-39, 20-30, 21-30, 21-31, 22-62, 23-24, 26-62, 27-28, 27-59, 27-62, 28-56, 28-59, 30-31, 31-44, 31-48, 32-33, 32-34, 32-35, 32-36, 32-38, 32-40, 32-43, 33-43, 35-42, 36-38, 37-42, 38-40, 41-42, 44-48, 45-51, 46-51, 56-59, 57-58, 57-59, 57-63, 58-60, 58-71, 59-62, 60-66, 60-71, 61-65, 61-70, 61-71, 62-63, 62-64, 63-64, 64-66, 64-68, 65-66, 65-69, 66-68, 67-69, 67-70, 67-76, 70-72, 70-76, 72-77, 72-86, 73-379, 74-75, 74-93, 74-96, 74-377, 74-378, 74-379, 75-86, 75-98, 75-378, 76-77, 76-79, 78-79, 79-81, 79-83, 80-85, 81-85, 92-108, 92-117, 93-95, 93-377, 94-95, 95-380, 97-380, 98-132, 98-378, 104-106, 104-309, 107-117, 108-117, 116-117, 117-118, 117-125, 118-125, 118-126, 119-132, 123-133, 124-133, 127-271, 127-303, 128-257, 128-271, 130-133, 131-132, 131-133, 131-380, 132-133, 132-378, 132-380, 134-303, 139-303, 140-305, 140-308, 143-145, 143-173, 143-184, 146-171, 146-202, 147-200, 148-165, 148-181, 148-305, 149-188, 151-176, 156-197, 156-237, 157-158, 157-197, 159-182, 159-199, 160-182, 165-166, 165-169, 165-199, 165-305, 166-182, 166-199, 170-189, 171-200, 171-201, 172-173, 173-176, 176-188, 181-197, 181-237, 181-238, 181-305, 184-186, 185-186, 185-202, 189-198, 199-200, 225-229, 226-228, 226-229, 227-228, 229-235, 230-235, 231-235, 233-234, 233-236, 234-235, 234-237, 236-237, 236-239, 237-238, 239-242, 252-254, 252-273, 253-272, 253-274, 253-306, 253-308, 254-272, 257-304, 268-308, 272-307, 274-275, 274-277, 275-277, 282-304, 305-308, 309-324, 309-335, 310-324, 315-324, 318-319, 318-321, 321-323, 321-324, 322-338, 323-324, 326-333, 326-334, 327-331, 327-334, 328-330, 329-332, 330-332, 333-338, 344-374, 347-373, 347-374, 351-352, 352-362, 353-366, 366-367, 367-389, 367-390, 370-382, 372-373, 382-383 — +1 month to march for each crossing (RULES.md §8).
 
-**Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.30); through a pass 0.42–1.00.
+**Marching** at 232 map units a year, +1 month per river crossing, +2 per leg to or from a pass: a route takes 0.07–1.00 years (median 0.31); through a pass 0.42–1.00.
 
 | Pop | Countries |
 |---|---|
@@ -1115,6 +1115,8 @@ ocean — and its way, the cartaz and the patrols that held the sea rather than 
 | 267 Cochin | pepper | 50,000 | Malabar's second pepper port, Portugal's first ally and fort in India (1503). |
 | 298 Kotte | cinnamon | 50,000 | Ceylon's cinnamon, the finest there was. |
 | 244 Samudera | pepper | 50,000 | Sumatra's pepper, shipped through Pasai and later Aceh. |
+| 258 Broach | cotton cloth | 40,000 | Gujarat's calicoes and chintzes, the cloth that bought the spices of the Indies and dressed half of Asia. |
+| 277 Satgaon | cotton cloth | 30,000 | Bengal's muslins, the finest cloth in the world, from the Hooghly's port. |
 
 ### Furs
 
@@ -1163,6 +1165,21 @@ a player ahead of their time, but no fort on the Lena while Moscow still pays th
 | 396 Tomsk | 1574 | 1604 | The fort on the Tom, at the Tatar prince Toyan's asking. |
 | 397 Mangazeya | 1571 | 1601 | The fur town on the Taz. |
 | 398 Yakutsk | 1602 | 1632 | Beketov's stockade on the Lena. |
+
+### Plantations
+
+The cash crops that paid for the Atlantic empires (RULES.md §6, *Plantations*): each town pays its holder a sum a year from the year
+given — if the holder runs plantations for Europe's markets, sailing for the Indies or with a commercial economy. A Taíno chief at
+Jaragua grows no sugar for Lisbon; a Castilian governor does.
+
+| Settlement | Crop | Money | From | Why |
+|---|---|---|---|---|
+| 368 Jaragua | sugar | 40,000 | 1516 | Hispaniola's sugar mills, the first in the Americas, worked from 1516 as the gold ran out. |
+| 369 Maisí | sugar | 20,000 | 1590 | Cuba's mills, small until the end of the century. |
+| 389 São Vicente | sugar | 20,000 | 1533 | Martim Afonso de Sousa's colony, Brazil's first sugar mill (1533). |
+| 388 Recife | sugar | 60,000 | 1540 | Pernambuco, the greatest sugar country in the world by 1600 — and the Dutch West India Company's prize of 1630. |
+| 387 Bahia | sugar | 50,000 | 1550 | The Recôncavo's mills about Salvador, Brazil's capital. |
+| 371 Werowocomoco | tobacco | 30,000 | 1612 | John Rolfe's sweet-scented leaf, the crop that saved Jamestown and made Virginia. |
 
 ### First to the Indies
 
@@ -1490,7 +1507,9 @@ Mozambique Island off Africa's east coast, Fort Dauphin on Madagascar, and Okhot
 road to them rather than with ships, Siberia's river forts, its fur towns (*Furs*): Tomsk (1604) from Chimgi-Tura, the old seat of
 Sibir, Mangazeya (1601) from Chimgi-Tura or from Kholmogory by the Pomors' way, Yakutsk (1632) from Tomsk or Mangazeya, and Okhotsk (1647) by land from Yakutsk too (a coast is founded by land only from a colony) — each open 30 years before its
 founding in history (*Colony sites*, above). Whoever takes
-Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
+Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. The sites on a coast are joined by road to each other and to the peoples about
+them — Quebec to Onondaga and Port Royal, Plymouth to New Amsterdam, St Augustine to Coosa and the Calusa, Bahia to Recife and
+Guanabara, Buenos Aires up the Paraná to the Guaraní — so a colony is no island, and one colony may found the next along its coast. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
 
 **Uprisings rise by region** ([the rules](#rules-11)): peasants rise in a town and the towns within two roads of it, each raising 3% of
 its own people, not 3% of the whole country at its capital — an empire's peasants are no greater a danger than a small realm's where

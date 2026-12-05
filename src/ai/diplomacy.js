@@ -170,7 +170,7 @@ const OVERSEAS = 1.5;
 function riches(game, t) {
     const map = game.map;
     return ownSettlements(game.state, t).reduce((n, s) => n + (map.treasure.get(s.id) && map.startOwner.get(s.id) === t ? map.treasure.get(s.id) / 5 : 0)
-        + ((map.silver.get(s.id)?.money ?? 0) + (map.fur?.get(s.id) ?? 0)) / 2, 0);
+        + ((map.silver.get(s.id)?.money ?? 0) + (map.fur?.get(s.id) ?? 0) + (map.crops?.get(s.id)?.money ?? 0)) / 2, 0);
 }
 // the holders of the spice ports a country that sails for the Indies goes after (util.js, spicePortsFor), with what their ports would
 // bring it a year, counted as people as a mine is (half its money) — a war fought at sea: worth it only where its navy is half again the

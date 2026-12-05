@@ -297,7 +297,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             // and a treasure still with its first lords, for a newcomer (RULES.md §6): a 600,000 one worth 30 more
             const gold = game.map.treasure.get(s.id) && game.map.startOwner.get(s.id) === s.owner && !withoutImmunity(game, code) ? game.map.treasure.get(s.id) / 20000 : 0;
             // and a fur town's yearly sum (RULES.md §6, Furs): 10,000 a year worth 5 more — Kazan's fair and Sibir's sables, Moscow's way east
-            const furs = (game.map.fur?.get(s.id) ?? 0) / 2000;
+            const furs = ((game.map.fur?.get(s.id) ?? 0) + (game.map.crops?.get(s.id)?.money ?? 0)) / 2000;   // (and a plantation's, alike)
             const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10 + gold + furs) * (alliedOn(s) ? 1.5 : 1);
             const danger = threat(days);
             if (ours < 1.1 * danger) continue;

@@ -249,3 +249,15 @@ test("a treasure is the newcomers' prize: none for one of the land's own peoples
     capture(game, st.settlements[6], "AAA", [], "storm");
     assert.equal(st.countries.AAA.treasury, aaa + 50000);
 });
+
+test("a plantation pays its holder from its year — only one that sails for the Indies or has a commercial economy", () => {
+    const game = tinyGame(1, (sc) => { Object.assign(sc.settlements[6], { crop: "sugar", cropMoney: 40000, cropFrom: 1441 }); }), st = game.state;   // Seven (DDD's)
+    assert.equal(economyOf(game, "DDD").cropMoney, 0, "1440: not yet");
+    st.day = 365;
+    assert.equal(economyOf(game, "DDD").cropMoney, 0, "DDD runs no plantations for Europe");
+    st.countries.DDD.commerce = 0;
+    assert.equal(economyOf(game, "DDD").cropMoney, 40000);
+    st.countries.DDD.commerce = null;
+    game.map.indies.add("DDD");
+    assert.equal(economyOf(game, "DDD").cropMoney, 40000, "or one that sails for the Indies");
+});

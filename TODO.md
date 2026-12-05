@@ -33,8 +33,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
-- [ ] #77 Sugar and cotton: plantations in the Caribbean, Brazil and India — a yearly income from land that grows them, the cash crops
-  that paid for the Atlantic empires — rules, maps, M
 - [ ] #78 Nicer pop-ups for the great dates: 1492 (the ocean opens), 1500 (a commercial economy may be adopted) and 31 October 1517 (the
   Reformation) — a card with a picture and a few lines of what it means for the player, not a plain notice — screen, S
 - [ ] #79 Achievements during a game: a button that checks which the player has earned so far, rather than only at the end
@@ -46,6 +44,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M
+- [ ] #99 Borders that run oddly: a land reaching across water to an island it should not hold, or into land of another's — find them on
+  the world map (and the others) and redraw them in map-base.svg — maps, S
 - [ ] #67 The world map's day: a game of 210 years at one day every 0.1 s is two hours at speed 1, as on every map — whether the world's
   should run faster, or its armies march at another pace (its sea zones already take time by their size: RULES.md §8) — maps, rules, S
 

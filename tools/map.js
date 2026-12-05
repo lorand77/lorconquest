@@ -473,6 +473,14 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!Number.isInteger(since) || since > 1440) { err(`Cores line ${r._line}: Held since must be a year before the start, not '${r["Held since"]}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), cores, heldFrom: since });
     }
+    // "### Plantations" (Settlement, Crop, Money, From, Why): a town whose sugar or tobacco pays its holder a sum a year from the year given —
+    // only a holder that sails for the Indies or has a commercial economy, who runs plantations for Europe's markets (RULES.md §6, Plantations)
+    for (const r of sub("Plantations")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, "")), from = Number(r.From), crop = (r.Crop ?? "").trim().toLowerCase();
+        if (!S.has(id)) { err(`Plantations line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
+        if (!(money > 0) || !Number.isInteger(from) || !crop) { err(`Plantations line ${r._line}: a crop, a yearly sum and the year it begins`); continue; }
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), crop, cropMoney: money, cropFrom: from });
+    }
     // "### Furs" (Settlement, Money, Why): a town — or a colony site, once founded — whose furs pay its holder a sum a year (RULES.md §6, Furs)
     for (const r of sub("Furs")) {
         const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), money = Number((r.Money ?? "").replace(/,/g, ""));

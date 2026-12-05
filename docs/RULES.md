@@ -597,11 +597,16 @@ scenario lists without immunity (§11, The Great Dying): it is the newcomers' pr
 tax, whoever that is. The yield is the mine's own: no law's penalty (§9), harvest or blockade changes it, and a subject's tribute is
 counted on it as on the rest of its money.
 
-**Spices.** A scenario may make ports **spice ports** — Malacca, Calicut, Ternate on the world map — in its SCENARIO.md (*Spices*): each
+**Spices.** A scenario may make ports **spice ports** — Malacca, Calicut, Ternate on the world map, and the cotton-cloth ports of Gujarat and Bengal — in its SCENARIO.md (*Spices*): each
 pays a sum a year, like a mine's yield and as free of tax, law and harvest. It goes to the port's holder — but while a country **at war
 with the holder blockades it** (§7), to that country instead: the one with the most ships blockading it, if several do. A country the
 scenario says **sails for the Indies** gets **twice** the sum, from its own spice ports and from those it blockades: the price in
 Europe's markets. The port's own money is halved by the blockade as any port's is.
+
+**Plantations.** A scenario may make settlements **plantations** — World 1440's sugar in Hispaniola and Brazil, Virginia's tobacco — in
+its SCENARIO.md (*Plantations*): each pays its holder a sum a year from the year given, like a mine's yield, but only to a holder that
+**sails for the Indies** (§8) or has a **commercial economy** (§2) — one that works it for Europe's markets; anyone else earns nothing
+from it. Its cloth makes a port of India a spice port too (*Spices*, above: Gujarat's and Bengal's cotton cloth).
 
 **Furs.** A scenario may make settlements **fur towns** — Siberia's Mangazeya, Tomsk and Yakutsk, Kazan and Cherdyn, Quebec and New
 Amsterdam on the world map — in its SCENARIO.md (*Furs*): each pays its holder a sum a year, the sables and the yasak, the tribute in

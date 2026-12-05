@@ -11606,7 +11606,9 @@
     286
    ],
    "straits": [],
-   "faith": "hindu"
+   "faith": "hindu",
+   "spice": 40000,
+   "spiceKind": "cotton cloth"
   },
   {
    "id": 259,
@@ -12219,7 +12221,9 @@
     278
    ],
    "straits": [],
-   "faith": "hindu"
+   "faith": "hindu",
+   "spice": 30000,
+   "spiceKind": "cotton cloth"
   },
   {
    "id": 278,
@@ -15108,8 +15112,8 @@
    "label": {
     "area": 9112,
     "big": [
-     1956,
-     2168
+     1920,
+     2132
     ],
     "small": [
      1922,
@@ -15130,6 +15134,7 @@
    "borders": [
     353,
     367,
+    387,
     389
    ],
    "straits": []
@@ -15141,12 +15146,12 @@
    "label": {
     "area": 55696,
     "big": [
-     1704,
-     2336
+     1728,
+     2334
     ],
     "small": [
-     1690,
-     2292
+     1662,
+     2294
     ],
     "near": null
    },
@@ -15164,7 +15169,8 @@
     357,
     364,
     366,
-    389
+    389,
+    390
    ],
    "straits": []
   },
@@ -15197,7 +15203,10 @@
    "borders": [],
    "straits": [
     369
-   ]
+   ],
+   "crop": "sugar",
+   "cropMoney": 40000,
+   "cropFrom": 1516
   },
   {
    "id": 369,
@@ -15225,7 +15234,10 @@
    "borders": [],
    "straits": [
     368
-   ]
+   ],
+   "crop": "sugar",
+   "cropMoney": 20000,
+   "cropFrom": 1590
   },
   {
    "id": 370,
@@ -15255,6 +15267,8 @@
    "seaZone": null,
    "borders": [
     371,
+    382,
+    384,
     385
    ],
    "straits": [],
@@ -15291,7 +15305,10 @@
     372,
     385
    ],
-   "straits": []
+   "straits": [],
+   "crop": "tobacco",
+   "cropMoney": 30000,
+   "cropFrom": 1612
   },
   {
    "id": 372,
@@ -15322,7 +15339,8 @@
    "borders": [
     371,
     373,
-    375
+    375,
+    386
    ],
    "straits": []
   },
@@ -15399,11 +15417,11 @@
    "label": {
     "area": 2210,
     "big": null,
-    "small": [
-     1253,
-     1079
-    ],
-    "near": null
+    "small": null,
+    "near": [
+     1206,
+     1101
+    ]
    },
    "country": "CAL",
    "type": "town",
@@ -15416,7 +15434,8 @@
    "land": "land-375",
    "seaZone": "gulf-of-mexico",
    "borders": [
-    372
+    372,
+    386
    ],
    "straits": []
   },
@@ -15646,7 +15665,10 @@
    "y": 645,
    "land": "land-382",
    "seaZone": "western-north-atlantic",
-   "borders": [],
+   "borders": [
+    370,
+    383
+   ],
    "straits": [],
    "siteFrom": 1578,
    "fur": 30000
@@ -15678,7 +15700,9 @@
    "y": 691,
    "land": "land-383",
    "seaZone": "western-north-atlantic",
-   "borders": [],
+   "borders": [
+    382
+   ],
    "straits": [],
    "siteFrom": 1575,
    "fur": 10000
@@ -15707,7 +15731,10 @@
    "y": 753,
    "land": "land-384",
    "seaZone": "sargasso-sea",
-   "borders": [],
+   "borders": [
+    370,
+    385
+   ],
    "straits": [],
    "siteFrom": 1590
   },
@@ -15737,7 +15764,8 @@
    "seaZone": "sargasso-sea",
    "borders": [
     370,
-    371
+    371,
+    384
    ],
    "straits": [],
    "siteFrom": 1594,
@@ -15767,7 +15795,10 @@
    "y": 1025,
    "land": "land-386",
    "seaZone": "sargasso-sea",
-   "borders": [],
+   "borders": [
+    372,
+    375
+   ],
    "straits": [],
    "siteFrom": 1535
   },
@@ -15780,7 +15811,7 @@
     "big": null,
     "small": null,
     "near": [
-     2011,
+     2005,
      1959
     ]
    },
@@ -15795,9 +15826,15 @@
    "y": 1983,
    "land": "land-387",
    "seaZone": "western-south-atlantic",
-   "borders": [],
+   "borders": [
+    366,
+    388
+   ],
    "straits": [],
-   "siteFrom": 1519
+   "siteFrom": 1519,
+   "crop": "sugar",
+   "cropMoney": 50000,
+   "cropFrom": 1550
   },
   {
    "id": 388,
@@ -15823,9 +15860,14 @@
    "y": 1876,
    "land": "land-388",
    "seaZone": "western-south-atlantic",
-   "borders": [],
+   "borders": [
+    387
+   ],
    "straits": [],
-   "siteFrom": 1507
+   "siteFrom": 1507,
+   "crop": "sugar",
+   "cropMoney": 60000,
+   "cropFrom": 1540
   },
   {
    "id": 389,
@@ -15859,7 +15901,10 @@
     367
    ],
    "straits": [],
-   "siteFrom": 1502
+   "siteFrom": 1502,
+   "crop": "sugar",
+   "cropMoney": 20000,
+   "cropFrom": 1533
   },
   {
    "id": 390,
@@ -15885,7 +15930,9 @@
    "y": 2474,
    "land": "land-390",
    "seaZone": "western-south-atlantic",
-   "borders": [],
+   "borders": [
+    367
+   ],
    "straits": [],
    "siteFrom": 1506
   },
@@ -34129,6 +34176,28 @@
    ]
   },
   {
+   "id": "route-366-387",
+   "from": 366,
+   "to": 387,
+   "type": "land",
+   "length": 235.29,
+   "years": 1,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     1949,
+     2207
+    ],
+    [
+     2021,
+     1983
+    ]
+   ]
+  },
+  {
    "id": "route-366-389",
    "from": 366,
    "to": 389,
@@ -34181,6 +34250,28 @@
    ]
   },
   {
+   "id": "route-367-390",
+   "from": 367,
+   "to": 390,
+   "type": "land",
+   "length": 211.15,
+   "years": 1,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": true,
+   "points": [
+    [
+     1686,
+     2264
+    ],
+    [
+     1708,
+     2474
+    ]
+   ]
+  },
+  {
    "id": "route-368-369",
    "from": 368,
    "to": 369,
@@ -34229,6 +34320,50 @@
     [
      1389,
      855
+    ]
+   ]
+  },
+  {
+   "id": "route-370-382",
+   "from": 370,
+   "to": 382,
+   "type": "land",
+   "length": 142.41,
+   "years": 0.7,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": true,
+   "points": [
+    [
+     1439,
+     729
+    ],
+    [
+     1554,
+     645
+    ]
+   ]
+  },
+  {
+   "id": "route-370-384",
+   "from": 370,
+   "to": 384,
+   "type": "land",
+   "length": 93.15,
+   "years": 0.4,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     1439,
+     729
+    ],
+    [
+     1529,
+     753
     ]
    ]
   },
@@ -34351,6 +34486,28 @@
    ]
   },
   {
+   "id": "route-372-386",
+   "from": 372,
+   "to": 386,
+   "type": "land",
+   "length": 113.22,
+   "years": 0.49,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     1224,
+     918
+    ],
+    [
+     1261,
+     1025
+    ]
+   ]
+  },
+  {
    "id": "route-373-374",
    "from": 373,
    "to": 374,
@@ -34385,6 +34542,28 @@
    ]
   },
   {
+   "id": "route-375-386",
+   "from": 375,
+   "to": 386,
+   "type": "land",
+   "length": 79.4,
+   "years": 0.34,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     1238,
+     1101
+    ],
+    [
+     1261,
+     1025
+    ]
+   ]
+  },
+  {
    "id": "route-378-380",
    "from": 378,
    "to": 380,
@@ -34407,6 +34586,72 @@
     [
      3512,
      441
+    ]
+   ]
+  },
+  {
+   "id": "route-382-383",
+   "from": 382,
+   "to": 383,
+   "type": "land",
+   "length": 95.77,
+   "years": 0.5,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": true,
+   "points": [
+    [
+     1554,
+     645
+    ],
+    [
+     1638,
+     691
+    ]
+   ]
+  },
+  {
+   "id": "route-384-385",
+   "from": 384,
+   "to": 385,
+   "type": "land",
+   "length": 73.16,
+   "years": 0.32,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     1529,
+     753
+    ],
+    [
+     1461,
+     780
+    ]
+   ]
+  },
+  {
+   "id": "route-387-388",
+   "from": 387,
+   "to": 388,
+   "type": "land",
+   "length": 124.17,
+   "years": 0.54,
+   "legs": null,
+   "pass": null,
+   "seaZone": null,
+   "crossesRiver": false,
+   "points": [
+    [
+     2021,
+     1983
+    ],
+    [
+     2084,
+     1876
     ]
    ]
   },

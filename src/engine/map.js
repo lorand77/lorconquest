@@ -90,6 +90,8 @@ export function buildMap(scenario) {
         indies: new Set(scenario.countries.filter((c) => c.indies).map((c) => c.code)),
         // the fur towns (RULES.md §6, Furs): what each pays its holder a year, by id — Siberia's sables
         fur: new Map(scenario.settlements.filter((s) => s.fur).map((s) => [s.id, s.fur])),
+        // the plantations (RULES.md §6, Plantations): what each pays a year from its year, by id: { crop, money, from }
+        crops: new Map(scenario.settlements.filter((s) => s.crop).map((s) => [s.id, { crop: s.crop, money: s.cropMoney, from: s.cropFrom }])),
         // the share of its people's tax a country's treasury sees, by code (RULES.md §2, Tax): 1 but where the scenario says less
         revenue: new Map(scenario.countries.filter((c) => c.revenue).map((c) => [c.code, c.revenue])),
         // the peoples without immunity (RULES.md §11, The Great Dying), and the towns they held at the start, by id, with the shares of

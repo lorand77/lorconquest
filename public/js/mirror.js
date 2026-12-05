@@ -769,22 +769,26 @@ const pct = (share) => `${Math.round(share * 100)}%`;
 // mine, open from its year, and its spice trade (RULES.md §6, Spices) — `takerOf(id)` says who takes it now, its holder or an enemy
 // blockading it (the engine's spiceTaker): { treasure: { money, lords, waiting } | null, silver: { money, from, open } | null,
 // spice: { money, kind, taker, blockaded } | null, fur: money | null } (RULES.md §6, Furs), or null for none
+const worker = (map, state, owner) => Boolean(owner) && (Boolean(map.indies?.has(owner)) || Boolean(state.countries?.[owner]?.indies) || state.countries?.[owner]?.commerce != null);
 export function richesOf(map, state, id, takerOf = () => state.settlements[id]?.owner) {
-    const t = map.treasure?.get(id), m = map.silver?.get(id), sp = map.spice?.get(id), fur = map.fur?.get(id);
-    if (!t && !m && !sp && !fur) return null;
+    const t = map.treasure?.get(id), m = map.silver?.get(id), sp = map.spice?.get(id), fur = map.fur?.get(id), crop = map.crops?.get(id);
+    if (!t && !m && !sp && !fur && !crop) return null;
     const lords = map.startOwner?.get(id), taker = sp ? takerOf(id) : null;
     return { treasure: t ? { money: t, lords, waiting: state.settlements[id]?.owner === lords } : null,
         silver: m ? { money: m.money, from: m.from, open: yearOfDay(state.day) >= m.from } : null,
-        spice: sp ? { money: sp.money, kind: sp.kind, taker, blockaded: taker !== state.settlements[id]?.owner } : null, fur: fur ?? null };
+        spice: sp ? { money: sp.money, kind: sp.kind, taker, blockaded: taker !== state.settlements[id]?.owner } : null, fur: fur ?? null,
+        // a plantation (RULES.md §6, Plantations): open from its year, worked by a holder that sails for the Indies or has a commercial economy
+        crop: crop ? { ...crop, open: yearOfDay(state.day) >= crop.from, worked: worker(map, state, state.settlements[id]?.owner) } : null };
 }
-// the map's marks for them: [{ id, x, y, kind: "gold" | "silver" | "spice" | "fur", dim }] — a spice port's, else gold while a treasure waits,
+// the map's marks for them: [{ id, x, y, kind: "gold" | "silver" | "spice" | "fur" | "crop", dim }] — a spice port's, else gold while a treasure waits,
 // else silver for a mine (dim before it opens), else fur for a fur town (dim while a site not yet founded), else a dim gold for a treasure gone
 export function richesMarks(map, state, nodes) {
-    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? []), ...(map.spice?.keys() ?? []), ...(map.fur?.keys() ?? [])])].sort((a, b) => a - b);
+    const ids = [...new Set([...(map.treasure?.keys() ?? []), ...(map.silver?.keys() ?? []), ...(map.spice?.keys() ?? []), ...(map.fur?.keys() ?? []), ...(map.crops?.keys() ?? [])])].sort((a, b) => a - b);
     return ids.map((id) => {
         const r = richesOf(map, state, id), n = nodes.get(String(id));
         if (r.spice) return { id, x: n.x, y: n.y, kind: "spice", dim: false };
         if (r.fur && !r.silver && !r.treasure?.waiting) return { id, x: n.x, y: n.y, kind: "fur", dim: !state.settlements[id] };
+        if (r.crop && !r.silver && !r.treasure?.waiting) return { id, x: n.x, y: n.y, kind: "crop", dim: !r.crop.open || !r.crop.worked };
         const kind = r.treasure?.waiting || !r.silver ? "gold" : "silver";
         return { id, x: n.x, y: n.y, kind, dim: kind === "gold" ? !r.treasure.waiting : !r.silver.open };
     });
@@ -796,6 +800,7 @@ export function richesLines(map, state, id, name, takerOf) {
         : `Treasure ${formatNumber(r.treasure.money)}: taken — ${name(r.treasure.lords)} no longer hold it.`);
     if (r?.silver) out.push(r.silver.open ? `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it.`
         : `Silver mine: ${formatNumber(r.silver.money)} a year to whoever holds it from ${r.silver.from} (in ${r.silver.from - yearOfDay(state.day)} years).`);
+    if (r?.crop) out.push(`Plantation (${r.crop.crop}): ${formatNumber(r.crop.money)} a year from ${r.crop.from} to a holder that sails for the Indies or has a commercial economy${!r.crop.open ? ` (in ${r.crop.from - yearOfDay(state.day)} years)` : !r.crop.worked ? " — not worked by its holder now" : ""}.`);
     if (r?.fur) out.push(`Furs: ${formatNumber(r.fur)} a year to whoever holds it${state.settlements[id] ? "" : ", once founded"}.`);
     if (r?.spice) {
         const sp = r.spice, double = map.indies?.has(sp.taker) || Boolean(state.countries?.[sp.taker]?.indies);
