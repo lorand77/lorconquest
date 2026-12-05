@@ -13,9 +13,11 @@ test("a row's countries and its towns in each year, ranges spelt out", () => {
     assert.deepEqual(historyOf("# no table"), []);
 });
 
-test("World 1440's table names real countries and real settlements, no town twice in a year", () => {
+test("World 1440's table names real countries (or ones its events make) and real settlements, no town twice in a year", () => {
     const rows = historyOf(fs.readFileSync(new URL("../../scenarios/world-1440/SCENARIO.md", import.meta.url), "utf8"));
-    const codes = new Set(scenario.countries.map((c) => c.code)), ids = new Set(scenario.settlements.map((s) => s.id));
+    // (the countries the scenario's events make count too: the Dutch Republic)
+    const made = (scenario.events ?? []).flatMap((e) => [e.code, ...(e.groups ?? []).map((g) => g.code)]).filter(Boolean);
+    const codes = new Set([...scenario.countries.map((c) => c.code), ...made]), ids = new Set(scenario.settlements.map((s) => s.id));
     assert.ok(rows.length >= 30);
     for (const r of rows) for (const c of r.codes) assert.ok(codes.has(c), c);
     for (const y of [1500, 1550, 1650]) {

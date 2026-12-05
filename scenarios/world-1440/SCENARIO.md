@@ -79,7 +79,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | GEN | Genoa | 48 Genoa | #c8c8e8 | 48 | 20K | 800 | 40 | — |
 | FLO | Florence | 49 Florence | #f6cf9e | 49 | 20K | 800 | — | — |
 | PAP | Papal States | 50 Rome | #f4eba0 | 50, 51 | 30K | 1,200 | — | — |
-| NAP | Naples | 52 Naples | #cdb4e6 | 52, 53 | 30K | 1,200 | 10 | — |
+| NAP | Naples | 52 Naples | #cdb4e6 | 52, 53 | 30K | 1,200 | 5 | — |
 | LUB | Lübeck | 57 Lübeck |  | 57 | 20K | 800 | 20 | ✓ |
 | BRA | Brandenburg | 58 Brandenburg | #cfc4b0 | 58 | 10K | 400 | — | ✓ |
 | COL | Cologne | 59 Cologne |  | 59 | 20K | 800 | — | ✓ |
@@ -744,7 +744,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **Sailing:** 1 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (17 months).
 
-**Naval powers:** 58 countries, 750 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
+**Naval powers:** 58 countries, 745 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
 
 | Country | Ports held | Home zones | Ships | Can cross straits? |
 |---|---|---|---|---|
@@ -768,7 +768,6 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | SWE Sweden | 3, 4 | Northern Baltic | 10 | no — no strait in its zones |
 | TEU Teutonic Order | 9, 10 | Baltic Sea | 10 | no — no strait in its zones |
 | FRA France | 20 | Western Mediterranean | 10 | no — no strait in its zones |
-| NAP Naples | 52, 53 | Tyrrhenian Sea, Adriatic Sea | 10 | **exactly**: 52-54 |
 | BYZ Byzantium | 84 | Western Black Sea | 10 | no — no strait in its zones |
 | TUN Tunis | 102, 103 | Tyrrhenian Sea, Strait of Sicily | 10 | **exactly**: 52-54 |
 | YEM Rasulid Yemen | 111 | Arabian Sea | 10 | **exactly**: 111-314 |
@@ -789,6 +788,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | SCO Scotland | 14 | North Sea | 5 | no — too few ships for 11-23 |
 | BRI Brittany | 29 | Bay of Biscay | 5 | no — no strait in its zones |
 | ANJ Anjou | 30 | Western Mediterranean | 5 | no — no strait in its zones |
+| NAP Naples | 52, 53 | Tyrrhenian Sea, Adriatic Sea | 5 | no — too few ships for 52-54 |
 | TRE Trebizond | 91 | Eastern Black Sea | 5 | no — no strait in its zones |
 | RYU Ryukyu | 222 | Western Pacific | 5 | no — too few ships for 221-222 |
 | SHM Shimazu | 221 | East China Sea | 5 | no — no strait in its zones |
@@ -1014,6 +1014,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Defensive alliance | POL Poland – LIT Lithuania | The Jagiellon brothers: Władysław in Kraków, Casimir in Vilnius. |
 | Defensive alliances | DEN Denmark – SWE Sweden – NOR Norway (each pair) | One king, Christopher of Bavaria — the Kalmar Union. |
 | Military alliance | STY Inner Austria – AUS Austria | Frederick III rules both Habsburg lands: his own, and Austria as guardian. |
+| Military alliance | MIL Milan – ARA Aragon | Captured by the Genoese at Ponza (1435), Alfonso V was freed by Filippo Maria Visconti, who made him his ally against Genoa and the Angevins. |
 | Military alliance | ANJ Anjou – NAP Naples | René is duke of Anjou, count of Provence — and king of Naples. |
 | Military alliance | VEN Venice – FLO Florence | The league against the Visconti. |
 | Defensive alliance | FRA France – SCO Scotland | The Auld Alliance (1295). |
@@ -1071,7 +1072,7 @@ Every coastal country not listed has the rule's.
 | POR Portugal | 20 | Caravels on the African coast. |
 | FRA France | 10 | Barely a navy in 1440: its coasts in English, Breton and Burgundian hands, Montpellier its one port here. |
 | TEU Teutonic Order | 10 | Danzig and the Prussian ports. |
-| NAP Naples | 10 | René's galleys. |
+| NAP Naples | 5 | René's few galleys: he leaned on Genoa's fleet, and never crossed to Sicily. |
 | SWE Sweden | 10 | Few ships of its own under the Union. |
 | TUN Tunis | 10 | The Hafsid corsairs. |
 | LIV Livonian Order | 5 | The ports of Riga and Reval. |
@@ -1211,8 +1212,8 @@ country — so a country doing well escapes it ("—": it always happens). A ris
 country's own soldiers standing there, as one band, which takes the name given when it rises as a state. A new state may come with a
 commercial economy, the Indies to sail for, a fleet and a sea power's allowance of ships (the Dutch Republic). A test's clause may
 also be a faith: the Dutch rose against any Catholic master of Amsterdam. Five years before, the
-country is told; a country a rising threatens may buy relief and put it off ten years — unless **Relief** says no: Ming's peasants
-cannot be bought.
+country is told; a country a rising threatens may buy relief and put it off ten years, twice at most, for two years of the towns' tax but
+never less than half a year of all its own — unless **Relief** says no: Ming's peasants cannot be bought.
 
 | Event | Year | Country | Happens | If | Relief | Why |
 |---|---|---|---|---|---|---|
@@ -1221,7 +1222,10 @@ cannot be bought.
 | The Seven Grievances | 1618 | JIA Jianzhou Jurchens | war on MNG | — | no | Nurhaci's declaration of war on the Ming: Fushun fell that year, Sarhu was won in 1619, Liaoyang taken in 1621. |
 | Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
 | The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
+| Liaodong falls | 1621 | MNG Ming | cede 164 to JIA | at war with JIA | no | Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there. |
 | The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
+| The Qing through Shanhaiguan | 1644 | JIA Jianzhou Jurchens | strengthen: 40000 men, cores 142, 146, 147, 159–161, 163, 171, 183, 193–196, 199, renamed Qing | MNG lost 142 | no | Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there. |
+| The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
 | The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | yes | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
 | The Great Horde broken | 1502 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a); 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466. |
@@ -1948,3 +1952,4 @@ A row may join several of 1440's countries that became one (Castile and Aragon a
 | MLC | 243 | — | — | Malacca, Portugal's in 1511. |
 | AZT | 339–341, 347 | — | — | The Triple Alliance and its tributaries, Cortés's in 1521. |
 | INC | 354–364 | — | — | Tawantinsuyu, Pizarro's from 1532. |
+| NED | — | — | 28, 243, 376, 385, 388 | The Dutch Republic (1581), made by an event (*Events*, the Dutch Revolt): Amsterdam, Malacca (1641), Banda (1621), New Amsterdam (1624) and Recife (1630–54). |

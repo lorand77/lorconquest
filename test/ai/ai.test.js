@@ -565,6 +565,16 @@ test("navy: idle fleets in one place merge; a fleet blockades the enemy port of 
     game.command({ type: "declareWar", country: "AAA", target: "CCC" });
     const big = giveFleet(game, "AAA", { cogs: 30 }, null, "south");
     assert.deepEqual(navyOrders(game, "AAA", { budget: 0 }).filter((o) => o.type === "splitFleet").map((o) => [o.fleet, o.ships]), [[big.id, { cogs: 10 }]]);
+    // but not where the enemy has more about the strait than the squadron: CCC's 20 in the north — the whole 30 go instead; against
+    // CCC's 40, nothing goes, and the fleet stays together
+    for (const [theirs, expect] of [[20, [["sail", undefined]]], [40, []]]) {
+        game = tinyGame();
+        game.command({ type: "declareWar", country: "AAA", target: "CCC" });
+        const whole = giveFleet(game, "AAA", { cogs: 30 }, null, "south");
+        giveFleet(game, "CCC", { cogs: theirs }, null, "north");
+        const orders = navyOrders(game, "AAA", { budget: 0 }).filter((o) => o.fleet === whole.id && ["splitFleet", "sail"].includes(o.type));
+        assert.deepEqual(orders.map((o) => [o.type, o.ships]), expect, `against ${theirs}`);
+    }
     // BBB has 30 cogs in the north, where AAA\x27s port One is and AAA has none: AAA builds there, and wants warships
     game = tinyGame();
     game.command({ type: "declareWar", country: "AAA", target: "BBB" });

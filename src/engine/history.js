@@ -2,7 +2,8 @@
 // it — the Later Jin rising in Liaodong, drought and risings in Shaanxi, the fall of Beijing. Each event has a year and a country, a
 // kind, and a test: from its year, on 1 January of each of the next 10 years, it happens if the country is still in the game and
 // any clause of the test is true of it (fewer towns than it began with; in debt; a named country holding any of its towns of the
-// start; weaker or stronger than a named country; of a named faith) — a country doing well escapes it. The kinds:
+// start; weaker or stronger than a named country; of a named faith; at war with a named country; a named country not holding a
+// named town) — a country doing well escapes it. The kinds:
 //   rising     its people rise in the named towns it holds — a share of each town's people, less the country's own soldiers there —
 //              as one band of rebels (RULES.md §11), which becomes the named state when it rises as one
 //   strengthen the country gains an army at its capital, money, cores on the named towns, and perhaps a new name
@@ -16,8 +17,8 @@
 //   notice     nothing happens but the news
 // An event's country may be "the holder of" a town: whoever holds it when the event is tested.
 // Five years before its year a notice foretells it to the country. A country a rising, a new state or a split threatens may buy relief (the "relief" command):
-// two years of the tax of the towns it names, more each time, put the event off 10 years — unless the scenario says it cannot be
-// bought off (Ming's peasants). What has been fired, put off or bought is kept in the state (`history`, an optional key).
+// two years of the tax of the towns it names (never less than half a year of all its tax), more each time, put the event off 10 years —
+// twice at most — unless the scenario says it cannot be bought off (Ming's peasants). What has been fired, put off or bought is kept in the state (`history`, an optional key).
 import { meleeOf } from "./arms.js";
 import { emptyMen, menOf } from "./army.js";
 import { YEAR_DAYS } from "./calendar.js";
@@ -32,7 +33,7 @@ import { commerceAllowed } from "./commerce.js";
 
 const isHuman = (st, c) => st.humans.includes(c);
 
-export const HISTORY_WINDOW = 10, HISTORY_FORETELL = 5, HISTORY_AHEAD = 20, RELIEF_YEARS = 10, RELIEF_PRICE = 2;
+export const HISTORY_WINDOW = 10, HISTORY_FORETELL = 5, HISTORY_AHEAD = 20, RELIEF_YEARS = 10, RELIEF_PRICE = 2, RELIEF_FLOOR = 0.5, RELIEF_MAX = 2;
 
 export const eventsOf = (game) => game.map.scenario.events ?? [];
 const record = (st, id) => (st.history ??= {})[id] ??= {};
@@ -63,6 +64,8 @@ export function testOf(game, ev) {
         if (t.kind === "fewer") { const now = ownedBy(st, code).length, then = startTowns(game, code).length; return { text: `fewer towns than in 1440 (${now} of ${then})`, met: now < then }; }
         if (t.kind === "debt") return { text: "in debt", met: (st.countries[code]?.treasury ?? 0) < 0 };
         if (t.kind === "holds") return { text: `${name(t.by)} holding any of ${t.of ? `${name(t.of)}'s` : "its"} towns of 1440`, met: holdsOf(game, t.by, t.of ?? code) };
+        if (t.kind === "war") return { text: `at war with ${name(t.with)}`, met: atWar(st, code, t.with) };
+        if (t.kind === "lost") return { text: `${name(t.who)} not holding ${game.map.nodes.get(String(t.town))?.name ?? t.town}`, met: st.settlements[t.town]?.owner !== t.who };
         if (t.kind === "faith") return { text: `${RELIGION_NAMES[t.faith] ?? t.faith}`, met: st.countries[code]?.religion === t.faith };
         if (t.kind === "stronger") return { text: `stronger than ${name(t.than)}`, met: inGame(st, t.than) && militaryPowerOf(st, code) > militaryPowerOf(st, t.than) };
         if (t.kind === "weaker") return { text: `weaker than ${name(t.than)}`, met: inGame(st, t.than) && militaryPowerOf(st, code) < militaryPowerOf(st, t.than) };
@@ -172,6 +175,7 @@ function fire(game, ev, events) {
             s.courthouse = false;
             if (!s.cores.includes(ev.to)) s.cores.push(ev.to);
             events.push({ type: "capture", day: st.day, settlement: id, from: code, to: ev.to, how: "peace" });
+            settle(game, String(id), events);                        // (ceded to an enemy: the soldiers still in it fight or go)
         }
     } else if (ev.kind === "inherit") {
         const n = absorb(game, ev.by, code, events);
@@ -201,13 +205,15 @@ function newState(game, { code, name, colour, religion, towns, parent }) {
 
 // ---------- relief (RULES.md §11, History) ----------
 // what putting the event off costs `code`: two years of the tax of the event's towns it holds — of all its land for an event that
-// names none — and as much again for each relief bought before
+// names none — but never less than half a year of all its tax, so an empire pays as an empire for its restless province; and as much
+// again for each relief bought before
 export function reliefPrice(game, code, ev) {
     const st = game.state, own = ownedBy(st, code), pop = own.reduce((n, s) => n + s.pop, 0);
     const list = ev.kind === "split" ? ev.groups.flatMap((g) => g.towns) : ev.towns;
     const named = list?.length ? own.filter((s) => list.includes(s.id)) : own;
     const share = pop > 0 ? named.reduce((n, s) => n + s.pop, 0) / pop : 0;
-    return Math.round(RELIEF_PRICE * economyOf(game, code).settlementMoney * share * (1 + (st.history?.[ev.id]?.bought ?? 0)));
+    const money = economyOf(game, code).settlementMoney;
+    return Math.round(Math.max(RELIEF_PRICE * money * share, RELIEF_FLOOR * money) * (1 + (st.history?.[ev.id]?.bought ?? 0)));
 }
 export function reliefError(game, code, id) {
     const st = game.state, ev = eventsOf(game).find((e) => e.id === id);
@@ -216,6 +222,7 @@ export function reliefError(game, code, id) {
     if (!THREATS.has(ev.kind)) return `${ev.name} is no danger to buy off`;
     if (ev.noRelief) return `${ev.name} cannot be bought off`;
     if (!pending(st, ev)) return `${ev.name} is past`;
+    if ((st.history?.[ev.id]?.bought ?? 0) >= RELIEF_MAX) return `${ev.name} has been put off ${RELIEF_MAX} times: it can be put off no more`;
     if (dueYear(st, ev) - yearNow(st) > HISTORY_AHEAD) return `${ev.name} is too far off to put off yet`;
     const price = reliefPrice(game, code, ev);
     if (st.countries[code].treasury < price) return `relief costs ${price.toLocaleString("en-GB")}`;

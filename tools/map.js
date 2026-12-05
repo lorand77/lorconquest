@@ -572,7 +572,9 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
                 else if ((p = /^weaker than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "weaker", than: p[1] });
                 else if ((p = /^stronger than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "stronger", than: p[1] });
                 else if (RELIGIONS.includes(clause.trim().toLowerCase())) test.push({ kind: "faith", faith: clause.trim().toLowerCase() });
-                else err(`${at}: If '${clause}' is none of "fewer towns", "debt", "CODE holds its towns", "CODE holds CODE's towns", "weaker than CODE", "stronger than CODE", a faith`);
+                else if ((p = /^at war with ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "war", with: p[1] });
+                else if ((p = /^([A-Z]{2,4}) lost (\d+)$/.exec(clause.trim()))) { test.push({ kind: "lost", who: p[1], town: Number(p[2]) }); if (!S.has(Number(p[2]))) err(`${at}: no town ${p[2]}`); }
+                else err(`${at}: If '${clause}' is none of "fewer towns", "debt", "CODE holds its towns", "CODE holds CODE's towns", "weaker than CODE", "stronger than CODE", a faith, "at war with CODE", "CODE lost N"`);
             }
             if (test.length) ev.test = test;
             if (/^no$/i.test((r.Relief ?? "").trim())) ev.noRelief = true;

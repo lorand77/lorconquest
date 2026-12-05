@@ -1492,7 +1492,8 @@ with the rest. Each region's comes once in a game, and takes no dice.
 Beijing): what history did on a date, **if your country has come to look like it then**. From its year, on 1 January of each of the
 next **10 years**, an event befalls its country if the country is still in the game and any clause of its test is true of it: **fewer
 towns** than it began with, in **debt**, a named country **holding** any of its towns of the start, **weaker** or **stronger than** a
-named country, or **of a named faith** (the Dutch rose against a Catholic master).
+named country, **of a named faith** (the Dutch rose against a Catholic master), **at war with** a named country, or a named country
+**not holding** a named town (the Qing came through Shanhaiguan once Ming had lost Beijing).
 Do well and it passes you by; an event with no test always comes. It may be:
 - a **rising**: in each named town you hold, a share of its people **less your own soldiers standing there** rises, all of them one
   band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
@@ -1510,7 +1511,8 @@ An event may befall **whoever holds a town** then, not a named country (the Safa
 
 **Five years before** its year an event is foretold to you, and the Country tab's *History* lists what the next 20 years hold, with its
 test and where you stand. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
-years of the tax of the towns it names (of all your land if it names none), as much again each further time; unless the scenario says it
+years of the tax of the towns it names (of all your land if it names none) — but never less than **half a year of all your tax** — as much
+again the second time, and **no more than twice**; unless the scenario says it
 **cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A state an event makes is a computer country like any,
 its code and colour on the map the scenario's.
 

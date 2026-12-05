@@ -1,7 +1,9 @@
 // The computer player's navy (docs/design.md, "The computer players"). In a war with a real country:
 //   straits    10 ships of a country in the sea zone of a strait let its armies cross it (RULES.md §8): for every strait
 //              between its land and the enemy's it gets that many there — the smallest fleet of its own that will do, split
-//              off a bigger one if need be, sailing a zone at a time; else cogs bought in a port it holds there;
+//              off a bigger one if need be, sailing a zone at a time; else cogs bought in a port it holds there. But never a
+//              squadron weaker than the enemy's ships in that zone and the zones next to it: then the whole fleet goes, if it is a
+//              match, or it stays together;
 //              And where an army of its own waits to cross, its way starting across a strait or sea lane short of ships — between two
 //              of its own settlements too, one cut off by land — that zone is wanted as well (ctx.crossings, from the war's moves:
 //              index.js; TODO.md #57);
@@ -25,7 +27,7 @@
 //              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
 //              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
 // Fleets of its own idle at the same place are merged. Fleets in port cannot be fought (RULES.md §7): there is nothing to hunt.
-import { CREW_PER_SHIP as CREW, SHIPS, SHIP_PRICE } from "../engine/costs.js";
+import { CREW_PER_SHIP as CREW, SHIPS, SHIP_POWER, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
 import { fleetsHome } from "./forces.js";
@@ -140,6 +142,10 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     mine = mine.filter((f) => !merged.has(f.id));
     if (!foes.length) return [...out, ...fleetsHome(game, code, keep)];
 
+    // what may fall on a fleet sent to zone z: the enemy's ships in it and in the zones next to it, one hop away — a squadron is not sent
+    // where it would be beaten alone (Aragon's tens off Messina and Sardinia, Genoa's forty upon each in turn)
+    const danger = (z) => powerIn(st, foes, z) + (game.map.sea.next.get(z) ?? []).reduce((n, y) => n + powerIn(st, foes, y), 0);
+    const shipsPower = (ships) => SHIPS.reduce((n, k) => n + (ships[k] ?? 0) * SHIP_POWER[k], 0);
     for (const z of wanted) {
         const have = shipsIn(st, code, z);
         for (const f of mine) if (f.zone === z && !f.moving) keep.add(f.id);               // held there
@@ -148,15 +154,19 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         if (have + coming >= need) { for (const f of mine) if (f.moving) keep.add(f.id); continue; }
         const lack = need - have;
         const able = mine.filter((f) => !f.moving && f.zone !== z && !keep.has(f.id) && shipCount(f) >= lack && hop(zones, f.zone, z, mayF(f)));
-        const fit = able.filter((f) => shipCount(f) < 2 * lack).sort((a, b) => shipCount(a) - shipCount(b) || a.id - b.id)[0];
+        // (a match for what may fall on it there, with ours already in the zone — or not sent at all)
+        const ours = powerIn(st, [code], z), threat = danger(z), holds = (p) => p + ours >= threat;
+        const fit = able.filter((f) => shipCount(f) < 2 * lack && holds(fleetPower(f))).sort((a, b) => shipCount(a) - shipCount(b) || a.id - b.id)[0];
         const big = able.sort((a, b) => shipCount(b) - shipCount(a) || a.id - b.id)[0];
         if (fit && (!fit.port || putOut(fit))) { cmd("sail", { fleet: fit.id, zone: hop(zones, fit.zone, z, mayF(fit)) }); keep.add(fit.id); continue; }
         if (big && !big.order) {
-            // split off what the strait needs, from the weakest ships first: it sails on the next think
+            // split off what the strait needs, from the weakest ships first: it sails on the next think — where that is a match for
+            // the enemy about it; where only the whole fleet is, the whole fleet goes; where not even that, it stays together
             const ships = {};
             let left = lack;
             for (const k of SHIPS) { const n = Math.min(left, big.ships[k]); if (n > 0) { ships[k] = n; left -= n; } }
-            cmd("splitFleet", { fleet: big.id, ships });
+            if (holds(shipsPower(ships))) { cmd("splitFleet", { fleet: big.id, ships }); keep.add(big.id); continue; }
+            if (holds(fleetPower(big)) && (!big.port || putOut(big))) { cmd("sail", { fleet: big.id, zone: hop(zones, big.zone, z, mayF(big)) }); keep.add(big.id); continue; }
             keep.add(big.id);
             continue;
         }

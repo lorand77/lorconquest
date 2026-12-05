@@ -9,6 +9,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
+- [ ] #97 History events that do not take yet (experiments/, 38 and after): **the Qing** — their 40,000 men appear at Jianzhou, far from
+  Beijing: put them at Shanhaiguan; cede Liaodong to the Later Jin even after a peace between them; raise a share of Beijing's region
+  for the Qing. **The Dutch** — the Republic rises in Amsterdam alone, about 2,500 men, and is crushed every time: Brussels too or a
+  bigger share, walls on Amsterdam (its water defences), an English alliance (the Treaty of Nonsuch, 1585). **The Ottomans** — short
+  again since the navy keeps squadrons from straits it is outmatched about: a probe of whether that leaves the Bosporus unheld. To do
+  once most of the rules are in — maps, rules, AI, M
 - [ ] #96 How much a game sends each player every second: measure the socket traffic (bytes a second, by kind of change) on the world
   map at speed 1 and the fastest, with many armies and wars, before and after #65's events — and cut what is not needed — server, S
 - [ ] #91 Check how subjects count in the score (victory.js, standings): land and people count a vassal's whole and a protectorate's

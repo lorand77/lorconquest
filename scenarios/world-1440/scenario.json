@@ -401,7 +401,7 @@
    ],
    "pop": 30000,
    "army": 1200,
-   "ships": 10,
+   "ships": 5,
    "hre": "none",
    "character": "opportunist",
    "religion": "catholic",
@@ -36334,6 +36334,25 @@
    "why": "Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644)."
   },
   {
+   "id": "liaodong-falls",
+   "name": "Liaodong falls",
+   "year": 1621,
+   "country": "MNG",
+   "kind": "cede",
+   "towns": [
+    164
+   ],
+   "to": "JIA",
+   "test": [
+    {
+     "kind": "war",
+     "with": "JIA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there."
+  },
+  {
    "id": "the-fall-of-beijing",
    "name": "The fall of Beijing",
    "year": 1644,
@@ -36362,6 +36381,57 @@
    ],
    "noRelief": true,
    "why": "Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan."
+  },
+  {
+   "id": "the-qing-through-shanhaiguan",
+   "name": "The Qing through Shanhaiguan",
+   "year": 1644,
+   "country": "JIA",
+   "kind": "strengthen",
+   "men": 40000,
+   "cores": [
+    142,
+    146,
+    147,
+    159,
+    160,
+    161,
+    163,
+    171,
+    183,
+    193,
+    194,
+    195,
+    196,
+    199
+   ],
+   "rename": "Qing",
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there."
+  },
+  {
+   "id": "the-qing-against-shun",
+   "name": "The Qing against Shun",
+   "year": 1644,
+   "country": "JIA",
+   "kind": "war",
+   "targetHolderOf": 142,
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645."
   },
   {
    "id": "the-bahmani-split",
@@ -36928,6 +36998,11 @@
     "kind": "military",
     "a": "STY",
     "b": "AUS"
+   },
+   {
+    "kind": "military",
+    "a": "MIL",
+    "b": "ARA"
    },
    {
     "kind": "military",

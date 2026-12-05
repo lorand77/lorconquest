@@ -3,7 +3,7 @@
 // garrison, as one band that takes the name given; relief puts a rising off ten years, dearer each time, unless it cannot be bought.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { historyFor, reliefPrice, testOf } from "../../src/engine/index.js";
+import { economyOf, historyFor, reliefPrice, testOf } from "../../src/engine/index.js";
 import { order, refused, runTo, setArmy, tinyGame } from "../helpers/tiny.js";
 
 const Y = (year) => (year - 1440) * 365;
@@ -79,6 +79,11 @@ test("relief: two years of the named towns' tax, dearer each time, puts a rising
     order(game, { type: "relief", country: "AAA", event: "risings" });
     assert.equal(historyFor(game, "AAA").find((h) => h.id === "risings").year, 1456);
     assert.ok(Math.abs(reliefPrice(game, "AAA", RISING) - 2 * first) <= 1, "twice the price the second time");
+    order(game, { type: "relief", country: "AAA", event: "risings" });
+    assert.match(refused(game, { type: "relief", country: "AAA", event: "risings" }), /put off 2 times: it can be put off no more/);
+    // one small town named: still never less than half a year of all the country's tax
+    const one = { ...RISING, towns: [3] }, money = economyOf(game, "AAA").settlementMoney;
+    assert.ok(reliefPrice(game, "AAA", { ...one, id: "fresh" }) >= Math.round(0.5 * money) - 1);
     assert.match(refused(game, { type: "relief", country: "AAA", event: "ming" }), /cannot be bought off/);
     assert.match(refused(game, { type: "relief", country: "AAA", event: "jin" }), /no danger/);
     assert.match(refused(game, { type: "relief", country: "BBB", event: "risings" }), /not yours/);
@@ -139,4 +144,16 @@ test("a new state may come with a commercial economy, the Indies, a fleet and a 
     assert.deepEqual([ned.religion, ned.commerce, ned.law, ned.navy, isIndies(again, "NED")], ["protestant", Y(1441), "standing", 2, true]);
     const fleet = Object.values(s2.fleets).find((f) => f.owner === "NED");
     assert.deepEqual([fleet.port, fleet.ships.cogs], [4, 30]);
+});
+
+test("a test may ask whether the country is at war with another, or whether one has lost a town", () => {
+    const game = tinyGame(), st = game.state;
+    const ev = { id: "x", name: "X", year: 1441, country: "AAA", kind: "notice", test: [{ kind: "war", with: "BBB" }] };
+    assert.equal(testOf(game, ev).met, false);
+    order(game, { type: "declareWar", country: "AAA", target: "BBB" });
+    assert.equal(testOf(game, ev).met, true);
+    const lost = { ...ev, test: [{ kind: "lost", who: "BBB", town: 4 }] };
+    assert.equal(testOf(game, lost).met, false);
+    st.settlements[4].owner = "AAA";
+    assert.equal(testOf(game, lost).met, true);
 });
