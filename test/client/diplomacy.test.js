@@ -9,7 +9,7 @@ register("./loader.mjs", import.meta.url);
 globalThis.confirm = () => true;
 const { Game, buildMap, describeEvent } = await import("../../src/engine/index.js");
 const { viewFor } = await import("../../src/game/view.js");
-const { diplomacyTab } = await import("../../public/js/diplomacy.js");
+const { diplomacyTab, empireConcerns } = await import("../../public/js/diplomacy.js");
 
 class El {
     constructor(tag, props, children) {
@@ -339,4 +339,15 @@ test("a warmonger's tab offers a coalition against it to every country that may 
     // no warmonger, no coalition
     const { ctx: calm } = setup(() => {}, "ULM");
     assert.doesNotMatch(textOf(diplomacyTab(calm)), /Coalition against/);
+});
+
+test("the Holy Roman Empire is shown only to a country it concerns: inside it, next to it, or bound up in it", async () => {
+    const { default: world } = await import("../../scenarios/world-1440/scenario.json", { with: { type: "json" } });
+    const game = Game.create(world, { seed: 1, humans: [] });
+    const concerns = (c) => empireConcerns(game, c);
+    assert.deepEqual(["BOH", "FRA", "MNG", "JOS", "INC"].map(concerns), [true, true, false, false, false], "Bohemia inside, France next to it; not Ming, Joseon or the Inca");
+    const ming = { ...setup().ctx, state: JSON.parse(JSON.stringify(viewFor(game.state, "MNG"))), me: "MNG" };
+    ming.game = new Game(buildMap(world), ming.state);
+    assert.doesNotMatch(textOf(diplomacyTab(ming)), /Holy Roman Empire/);
+    assert.match(textOf(diplomacyTab(setup().ctx)), /Holy Roman Empire/, "Bavaria, in Mitteleuropa, sees it");
 });

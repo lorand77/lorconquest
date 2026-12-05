@@ -112,6 +112,9 @@ test("the view stays on the map: shaped like its box, no larger than the map, ne
     assert.deepEqual(v, { x: W - 300, y: H - 200, w: 300, h: 200 });
     // zoomed in too far: a twelfth of the map's width at most
     assert.equal(fitView({ x: 100, y: 100, w: 1 }, W, H, 1.5).w, W / 12);
+    // a big map (the world's: 5,708 wide) comes closer, to 150 of its units — the super zoom for its crowded places
+    assert.equal(fitView({ x: 100, y: 100, w: 1 }, 5708, 2900, 1.5).w, 150);
+    assert.equal(fitView({ x: 100, y: 100, w: 1 }, 2855, 1500, 1.5).w, 150);
 });
 
 test("arming men costs the lots of 1000 the reserve lacks; one click picks the best weapon the treasury pays for", () => {

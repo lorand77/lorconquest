@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, lawAllowed, marketsNeeded, techFrom, gunClosed,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, lawAllowed, marketsNeeded, techFrom, gunClosed,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -119,6 +119,14 @@ export function economyOrders(game, code, fl, ctx) {
             const yearly = (0.10 * (c.religion === "hussite" ? 2 : 1) + 0.10 * protestant) * window * (fl.character === "zealot" ? 0.5 : 1);
             if (dice(hash(`${st.seed}:${code}:${st.day}:reformation`))() < yearly * 15 / YEAR_DAYS) cmd("adoptReformation");
         }
+    }
+
+    // relief for a rising history threatens it with (RULES.md §11, History; history.js): within 5 years, while its test is met, where the
+    // price is no more than a third of the treasury — never for a person's country it looks after while they are away
+    if (!st.humans.includes(code)) {
+        const year = 1440 + Math.floor(st.day / YEAR_DAYS);
+        const h = historyFor(game, code).find((x) => x.relief && !x.relief.error && x.test.met && x.year - year <= 5 && x.relief.price <= c.treasury / 3);
+        if (h) cmd("relief", { event: h.id });
     }
 
     // a nomad people settles down as soon as it may (RULES.md §2, Nomads; nomads.js): a horde that has taken 5 towns rules them as their

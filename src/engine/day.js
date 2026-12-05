@@ -15,6 +15,7 @@ import { checkVictory, scoreMonth } from "./victory.js";
 import { researchMonth } from "./research.js";
 import { postsMonth } from "./trade.js";
 import { nomadsMonth } from "./nomads.js";
+import { historyYear } from "./history.js";
 import { eliminations } from "./elimination.js";
 
 export function advanceDay(game) {
@@ -45,7 +46,7 @@ export function advanceDay(game) {
     rebelOrders(game, events);
     if (isMonthStart(st.day)) {
         attrition(game, events);
-        if (st.day % YEAR_DAYS === 0) yearly(game, events);
+        if (st.day % YEAR_DAYS === 0) { yearly(game, events); historyYear(game, events); }
         researchMonth(game);
         postsMonth(game, events);
         nomadsMonth(game, events);

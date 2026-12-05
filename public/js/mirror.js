@@ -325,8 +325,11 @@ export function tabForSelection(sel, me, { place = null, owner = null, rebel = f
 // the part of the map in view, kept on the map (design.md, "The map on screen"): shaped like the box it is shown in (its width
 // over its height, `aspect`), no wider than the map nor taller, and never past an edge — so nothing beyond the map shows.
 // Zoomed in at most to a twelfth of the map's width. `view` is { x, y, w } (the height follows); returns { x, y, w, h }.
+// the closest a view comes: a twelfth of the map's width — on a big map (the world's, Europe's) closer, down to 150 of its units, for
+// the crowded places: the Low Countries, the Rhine, India's coasts (TODO.md #73: the super zoom)
+export const CLOSEST = 150;
 export function fitView(view, W, H, aspect, wrap = false) {
-    const most = Math.min(W, H * aspect), least = Math.min(W / 12, most);
+    const most = Math.min(W, H * aspect), least = Math.min(W / 12, Math.max(W / 40, CLOSEST), most);
     const w = Math.min(most, Math.max(least, view.w)), h = w / aspect;
     // a map that wraps round (a world map: tools/map.js, "Across the map's edge") goes on past its sides: the view's left edge is
     // kept within one map's width, the copies on either side (mapview.js) showing what lies past it

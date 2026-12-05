@@ -13,7 +13,7 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { dice, enemiesOf, farLand, hash, landSiteWanted, leaderFor, navyPowerOf, oceanPorts, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { content, dice, enemiesOf, farLand, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { colonyError, colonyPrice } from "../engine/colony.js";
 import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
@@ -54,10 +54,11 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
         const own = new Set(ownSettlements(st, code).map((s) => String(s.id)));
         const nextToUs = (s) => game.map.adj.get(String(s.id)).some((e) => own.has(e.to));
         // the price of a town is its people (opinion.js, peaceCost): the smallest first buy the most settlements for the price
-        const wanted = ownSettlements(st, foe).sort((a, b) => b.cores.includes(code) - a.cores.includes(code) || nextToUs(b) - nextToUs(a) || a.pop - b.pop || a.id - b.id);
+        // (a country of no wars of choice asks for its own cores alone: util.js, content)
+        const wanted = ownSettlements(st, foe).filter((s) => mayWant(game, code, s)).sort((a, b) => b.cores.includes(code) - a.cores.includes(code) || nextToUs(b) - nextToUs(a) || a.pop - b.pop || a.id - b.id);
         const terms = { take: [], give: [], money: 0, makeSubject: null, becomeSubject: null, release: [] };
         for (const s of wanted) {
-            if (terms.take.length >= Math.min(fl.racing ? 9 : 6, wanted.length - 1)) break;   // a peace leaves it one settlement; a front-runner asks more
+            if (terms.take.length >= Math.min(fl.racing ? 9 : 6, ownSettlements(st, foe).length - 1)) break;   // a peace leaves it one settlement; a front-runner asks more
             const tried = { ...terms, take: [...terms.take, s.id] };
             if (ok(tried)) terms.take = tried.take;
         }
@@ -193,6 +194,8 @@ export function bestTarget(game, code, fl) {
     const spice = spiceHoldersOf(game, code), spiceOnly = [...spice.keys()].filter((t) => !near.includes(t) && !far.includes(t)).sort();
     for (const t of [...near, ...far, ...spiceOnly]) {
         if (!st.countries[t] || bound(game, code, t)) continue;
+        // (a country of no wars of choice goes only for one holding its own cores: util.js, content)
+        if (content(game, code) && !ownSettlements(st, t).some((x) => x.cores.includes(code))) continue;
         const { ours, theirs } = sideOf(game, code, t), s = spur(game, code, t, fl);
         if (ours < (fl.defending ? 3 : (t === leader ? 1.1 - 0.3 * fl.aggression : 1.5 - 0.4 * fl.aggression) * s.odds) * Math.max(theirs, 1)) continue;
         // (a neighbour on the far side's land — an empire next to our ports there — brings its riches too)
@@ -223,7 +226,7 @@ export function protectorateWar(game, code, fl, limit = 1) {
     for (const p of mine) {
         for (const e of candidates(p)) {
             const defending = st.warInfo[warKey(p, e)]?.attacker === e;
-            if (foes.length >= limit + (defending ? 1 : 0)) continue;
+            if (foes.length >= limit + (defending ? 1 : 0) || (!defending && content(game, code))) continue;
             if (!bordering(game, code, e) && !bordering(game, code, p)) continue;
             const odds = (defending ? 1.0 : 1.5) - 0.3 * fl.aggression - (e === leader ? 0.2 : 0);
             if (power(code) + power(p) >= odds * Math.max(1, against(p))) return { ally: p, enemy: e };
@@ -311,7 +314,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // agreement of any kind, nor the one it betrayed last: a protectorate turned on, taken back and turned on again is not treachery
     // but a habit (TODO.md #26 — four times Norway by Muscovy in sixty years)
     const lastBreach = st.memory.broke[code], patient = lastBreach === undefined || day - lastBreach >= 20 * YEAR_DAYS;
-    if (calm && patient && !foes.length && !plans.has(code) && !out.some((o) => o.type === "declareWar")) {
+    if (calm && patient && !foes.length && !plans.has(code) && !content(game, code) && !out.some((o) => o.type === "declareWar")) {
         const prey = subjectsOf(st, code).filter((p) => p !== st.memory.betrayed?.[code] && !isVassal(st, p) && st.countries[p].religion && c.religion && st.countries[p].religion !== c.religion
             && bordering(game, code, p) && militaryPowerOf(st, code) >= 3 * militaryPowerOf(st, p)).sort()[0];
         if (prey && r() < 0.003 + 0.004 * fl.aggression) cmd("declareWar", { target: prey });
@@ -370,7 +373,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     if (ungrant) cmd("cancelAccess", { with: ungrant.b });
 
     // a warlike country breaks a pact with a rival it would crush, and plans the war (breaking costs it opinion, RULES.md §10)
-    if (!plans.has(code) && calm && fl.aggression > 0.8 && r() < 0.1) {
+    if (!plans.has(code) && calm && fl.aggression > 0.8 && !content(game, code) && r() < 0.1) {
         for (const rv of [...rivals].sort()) {
             const bonds = agreementsBetween(st, code, rv).map((x) => x.kind);
             if (!st.countries[rv] || st.countries[rv].out !== null || bonds.length !== 1 || bonds[0] !== "pact" || !bordering(game, code, rv)) continue;

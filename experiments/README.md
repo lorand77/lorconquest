@@ -1006,3 +1006,63 @@ Why, as far as the games and the rules tell:
 - **The Americas' empires do not grow before contact**: the Inca at 2.8 of their 11 towns in 1500 (Pachacuti's and Topa Inca's
   conquests), and then outlast the conquistadors (Castile at 27 of 44 in 1550).
 - **The steppe**: the Uzbeks stay at Chimgi-Tura instead of moving on Samarkand (1500), and the Oirats die out early.
+
+## 37. World 1440 against history, after the first fixes (2026-12-05)
+
+`node tools/history.js --games 6 --jobs 3` twice more: after Ming's tributaries, Rouen and Bordeaux as French cores and a bigger
+Inca (run 2), and after the Ottoman–Mamluk pact (30 years), Aleppo a town and Bursa a city, Great Perm a Muscovite protectorate, the
+France–Burgundy pact (Arras, 20 years) and Ming's *No wars of choice* (run 3). The mean, then history in brackets:
+
+| | Run 1 (36) | Run 2 | Run 3 | |
+|---|---|---|---|---|
+| France 1500 / 1550 / 1650 | 6.3 / 7.8 / 9.8 | 5.2 / 5.5 / 6.0 | 24.8 / 38 / 55 | (14 / 14 / 17) |
+| England | 15.3 / 26.2 / 32.5 | 11.3 / 17 / 29.5 | 10.5 / 16.5 / 17.5 | (4 / 4 / 5) |
+| Castile-Aragon | 17.2 / 27 / 39.5 | 21.8 / 36.3 / 62.8 | 7.7 / 9.7 / 12.5 | (13 / 44 / 46) |
+| Ming | 78 / 77.5 / 97 | 74.2 / 78 / 103 | 63.7 / 63.8 / 81.2 | (62 / 62 / 4) |
+| Đại Việt | 1 / 0.2 / 0 | 6.2 / 7.5 / 5 | 10.8 / 12.2 / 12 | (4 / 4 / 5) |
+| Muscovy | 8.8 / 11.3 / 12.8 | 20.5 / 24.7 / 30.2 | 12 / 14.8 / 16.7 | (11 / 11 / 18) |
+| Ottomans | 8.7 / 12.8 / 11.2 | 11.7 / 12.7 / 8.5 | 7.5 / 9 / 14 | (13 / 29 / 27) |
+| Oirats | 0.5 / 0.2 / 0 | 0 / 0 / 0 | 3.2 / 3.3 / 0 | (2 / 1 / 2) |
+| Bahmanis | 4.8 / 7.3 / 8.5 | 11.3 / 16 / 24.3 | 25.3 / 34.5 / 37.5 | (8 / 0 / 0) |
+
+Winners in run 3: France 3, Burgundy 2, England 1. What it says:
+
+- **The pact saves France — and then France runs away.** The probe of its first ten years (seeds 1–3) had shown France declaring war on
+  Burgundy, its rival, within six months while at war with England: Burgundy, the Swiss and Trier took the south and east, England
+  the north, and France fell to 1–3 towns by 1442. With Arras it beats England and grows to 55–120 towns by 1650 in four games of six.
+  Castile-Aragon falls far short (12.5 of 46) as France eats into Iberia.
+- **Ming's *No wars of choice* works until 1644**: it holds China (63–64 of 62) instead of swallowing its neighbours. Đại Việt, freed
+  of it, overshoots. Ming's fall is still to come (TODO.md #65).
+- **The Oirats survive to 1550 now**, once Ming no longer takes the steppe; gone by 1650.
+- **The Ottomans are still short.** The probe of three games where they fell by 1500 had shown three fronts at once: Hungary storming
+  Skopje and Sofia in the first year of the war they start with, the Mamluks taking Ankara, Bursa and Smyrna, and their own war on
+  Karaman (a warlike computer breaks a pact with a rival it would crush). The Mamluk pact has not been enough.
+- The Countries table's Pop and Army are written by `tools/map.js` from the towns (10,000 a town, 20,000 a city, the army a 25th):
+  editing them does nothing. Runs 1–2's "bigger Inca" and "weaker Transoxiana" were no change at all; a country's size is its towns.
+
+## 38. World 1440 against history, with the scenario's events (2026-12-05)
+
+After a pact or truce keeping a guarantor out of a war (rules 97), Silesia a Bohemian protectorate, Bohemia a defender, the
+France–Burgundy pact cut to 10 years, and every event of SCENARIO.md, *Events* (RULES.md §11, History): Ming's fall and the Later
+Jin, the Bahmani split, the Safavids, the Great Horde broken, Babur and Panipat, Selim, Mohács and the Bohemian crown, Talikota, the
+Catholic Monarchs, Provence, the Burgundian succession, Brittany, Charles V's abdication, the Dutch Revolt and Lublin. Six games
+(`node tools/history.js --games 6`); the mean, history in brackets:
+
+| | 1500 | 1550 | 1650 |
+|---|---|---|---|
+| Castile-Aragon | 19.8 (13) | 29 (44) | 42.3 (46) |
+| Habsburgs | 3.3 (2) | 4.3 (5) | 3.3 (5) |
+| Ottomans | 17.7 (13) | 18 (29) | 17.5 (27) |
+| Muscovy | 8.5 (11) | 15.8 (11) | 19.3 (18) |
+| France | 13.2 (14) | 25.7 (14) | 51.5 (17) |
+| England | 10.2 (4) | 11.8 (4) | 13.8 (5) |
+| Ming | 62.2 (62) | 61.8 (62) | 78.7 (4) |
+| Portugal | 0.8 (2) | 3.2 (14) | 4.3 (10) |
+| Vijayanagara | 23 (9) | 30.7 (10) | 33.3 (0) |
+
+- **The unions put Spain and the Habsburgs near history** — the Catholic Monarchs fired in all six games, the Burgundian succession
+  in four; Castile won one. The Ottomans hold near their 1500 size since a pact keeps the Mamluks out (run 3 of 37: 7.5 in 1500).
+- **Ming does not fall**: the Later Jin rose and declared war in four games, the Shaanxi risings came in two and Beijing's in one,
+  but Ming keeps 49–75 towns and the Jurchens never grow past one. The risings and the Later Jin are too small against Ming's army.
+- Still far off: France's growth after 1550, England, Portugal's empire, Vijayanagara (Talikota fired once: the sultans rarely
+  survive to 1565), Scandinavia, and the Uzbeks.

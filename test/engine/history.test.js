@@ -1,0 +1,125 @@
+// The scenario's events (RULES.md §11, History; history.js), on the tiny map: an event befalls its country from its year, for ten
+// years, only while its test is met; five years before, it is foretold; a rising raises a share of each named town's people less the
+// garrison, as one band that takes the name given; relief puts a rising off ten years, dearer each time, unless it cannot be bought.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { historyFor, reliefPrice, testOf } from "../../src/engine/index.js";
+import { order, refused, runTo, setArmy, tinyGame } from "../helpers/tiny.js";
+
+const Y = (year) => (year - 1440) * 365;
+const RISING = { id: "risings", name: "Risings", year: 1446, country: "AAA", kind: "rising", towns: [2, 3], share: 0.25, as: "Shun", band: "Li's rebels", test: [{ kind: "debt" }, { kind: "holds", by: "BBB" }] };
+const withEvents = (events) => tinyGame(1, (sc) => { sc.events = events; });
+const ofType = (events, type) => events.filter((e) => e.type === type);
+// the country's soldiers standing in a town
+const garrison = (st, code, id) => Object.values(st.armies).filter((a) => a.owner === code && a.at === String(id)).reduce((n, a) => n + Object.values(a.men).reduce((m, x) => m + x, 0), 0);
+
+test("a rising is foretold five years before, and befalls the country only while its test is met — in its ten years", () => {
+    const game = withEvents([RISING]), st = game.state;
+    assert.deepEqual(testOf(game, RISING).clauses.map((c) => c.met), [false, false]);
+    let events = runTo(game, Y(1441) + 1);
+    assert.deepEqual(ofType(events, "foretold").map((e) => [e.country, e.name, e.year]), [["AAA", "Risings", 1446]]);
+    events = runTo(game, Y(1447) + 1);
+    assert.equal(ofType(events, "history").length, 0, "doing well: nothing");
+    st.settlements[2].owner = "BBB";                                        // BBB takes one of AAA's towns of the start
+    assert.equal(testOf(game, RISING).met, true);
+    st.settlements[2].owner = "AAA";
+    st.countries.AAA.treasury = -1e7;                                       // deep in debt
+    runTo(game, Y(1448) - 1);
+    const pop = { 2: st.settlements[2].pop, 3: st.settlements[3].pop };      // (the towns grow after, the same day)
+    const kept = { 2: garrison(st, "AAA", 2), 3: garrison(st, "AAA", 3) };
+    events = runTo(game, Y(1448) + 1);
+    assert.deepEqual(ofType(events, "history").map((e) => e.event), ["risings"]);
+    const ups = ofType(events, "uprising");
+    for (const e of ups) assert.ok(Math.abs(e.men - (0.25 * pop[e.at] - kept[e.at])) <= 1, "a quarter of each town's people, less its garrison");
+    assert.deepEqual(ups.map((e) => e.at), [2, 3]);
+    const rebel = st.countries[ups[0].rebels];
+    assert.deepEqual([rebel.name, rebel.band, rebel.named, rebel.of], ["Li's rebels", "Li's rebels", "Shun", "AAA"]);
+    assert.equal(ofType(runTo(game, Y(1460)), "history").length, 0, "once only");
+});
+
+test("a garrison makes a rising smaller; a later event's band joins the one still up", () => {
+    const later = { ...RISING, id: "more", name: "More", year: 1447, towns: [3], test: [] };
+    const game = withEvents([{ ...RISING, test: [] }, later]), st = game.state;
+    setArmy(game, 3, { swords: 1000 });                                     // AAA's army 3 stands in Three
+    const army = st.armies[3];
+    assert.equal(army.at, "3");
+    runTo(game, Y(1446) - 1);
+    const pop = { 2: st.settlements[2].pop, 3: st.settlements[3].pop }, kept = { 2: garrison(st, "AAA", 2), 3: garrison(st, "AAA", 3) };
+    assert.ok(kept[3] >= 1000);
+    let events = runTo(game, Y(1446) + 1);
+    const [two, three] = ofType(events, "uprising");
+    assert.ok(Math.abs(two.men - (0.25 * pop[2] - kept[2])) <= 1);
+    assert.ok(Math.abs(three.men - (0.25 * pop[3] - kept[3])) <= 1, "less the soldiers standing there");
+    assert.ok(three.men < two.men, "the garrisoned town raises fewer");
+    const band = ofType(events, "uprising")[0].rebels;
+    events = runTo(game, Y(1447) + 1);
+    const more = ofType(events, "uprising");
+    assert.ok(more.every((e) => e.rebels === band), "the same band");
+});
+
+test("strengthen: an army at the capital, money, cores and a new name; war: declared, as declaring does", () => {
+    const game = withEvents([
+        { id: "jin", name: "Jin", year: 1441, country: "CCC", kind: "strengthen", men: 3000, money: 50000, cores: [5], rename: "Later Jin" },
+        { id: "grievances", name: "Grievances", year: 1442, country: "CCC", kind: "war", target: "BBB" }]), st = game.state;
+    const before = st.countries.CCC.treasury;
+    runTo(game, Y(1441) + 1);
+    assert.equal(st.countries.CCC.name, "Later Jin");
+    assert.ok(st.settlements[5].cores.includes("CCC"));
+    assert.ok(Math.abs(st.countries.CCC.treasury - before - 50000) < 60000, "the money, less a month's spending");
+    assert.ok(Object.values(st.armies).some((a) => a.owner === "CCC" && a.at === "6" && a.men.swords >= 3000));
+    const events = runTo(game, Y(1442) + 1);
+    assert.deepEqual(ofType(events, "war").map((e) => [e.country, e.target]), [["CCC", "BBB"]]);
+});
+
+test("relief: two years of the named towns' tax, dearer each time, puts a rising off ten years — never one that cannot be bought", () => {
+    const game = withEvents([{ ...RISING, test: [] }, { ...RISING, id: "ming", name: "Ming's", noRelief: true }, { id: "jin", name: "Jin", year: 1450, country: "AAA", kind: "notice" }]), st = game.state;
+    st.countries.AAA.treasury = 1e7;
+    const first = reliefPrice(game, "AAA", RISING);
+    assert.ok(first > 0);
+    order(game, { type: "relief", country: "AAA", event: "risings" });
+    assert.equal(historyFor(game, "AAA").find((h) => h.id === "risings").year, 1456);
+    assert.ok(Math.abs(reliefPrice(game, "AAA", RISING) - 2 * first) <= 1, "twice the price the second time");
+    assert.match(refused(game, { type: "relief", country: "AAA", event: "ming" }), /cannot be bought off/);
+    assert.match(refused(game, { type: "relief", country: "AAA", event: "jin" }), /no danger/);
+    assert.match(refused(game, { type: "relief", country: "BBB", event: "risings" }), /not yours/);
+    assert.equal(ofType(runTo(game, Y(1447) + 1), "history").filter((e) => e.event === "risings").length, 0, "put off");
+    assert.deepEqual(historyFor(game, "AAA").map((h) => [h.id, h.relief === null]), [["risings", false], ["ming", true], ["jin", true]]);
+});
+
+test("a new state rises against the holder of a town, at war with it; a split makes countries at peace; the holder may change", () => {
+    const game = withEvents([
+        { id: "safavids", name: "Safavids", year: 1441, holderOf: 5, kind: "state", towns: [5], share: 0.25, as: "Safavid Persia", code: "SAF", colour: "#2f877f", faith: "shia" },
+        { id: "split", name: "Split", year: 1441, country: "AAA", kind: "split", groups: [{ towns: [3], name: "Threeland", code: "THR", colour: "#aa8844" }] }]), st = game.state;
+    st.settlements[5].owner = "CCC";                                         // the holder of Five is now CCC
+    const events = runTo(game, Y(1441) + 1);
+    assert.deepEqual(ofType(events, "history").map((e) => [e.event, e.country]), [["safavids", "CCC"], ["split", "AAA"]]);
+    const saf = st.countries.SAF;
+    assert.deepEqual([saf.name, saf.religion, saf.risen.code, st.settlements[5].owner, st.settlements[5].cores.includes("SAF")], ["Safavid Persia", "shia", "SAF", "SAF", true]);
+    assert.ok(st.wars.includes("CCC|SAF"));
+    assert.ok(Object.values(st.armies).some((a) => a.owner === "SAF"));
+    assert.deepEqual([st.countries.THR.name, st.settlements[3].owner], ["Threeland", "THR"]);
+    assert.ok(!st.wars.some((w) => w.includes("THR")), "a split is no war");
+});
+
+test("an inheritance passes a country whole to another — never a person's; war on the holder of a town; stronger than", () => {
+    const events = (humans) => {
+        const game = tinyGame(1, (sc) => { sc.events = [
+            { id: "mohacs", name: "Mohács", year: 1441, country: "EEE", kind: "inherit", by: "DDD" },
+            { id: "panipat", name: "Panipat", year: 1441, country: "BBB", kind: "war", targetHolderOf: 6, test: [{ kind: "stronger", than: "CCC" }] }]; }, humans);
+        return { game, events: runTo(game, Y(1441) + 1) };
+    };
+    const { game } = events([]);
+    assert.equal(game.state.countries.EEE.out, Y(1441));
+    assert.equal(game.state.settlements[8].owner, "DDD");
+    assert.ok(game.state.wars.includes("BBB|CCC"), "BBB, stronger than CCC, on the holder of Six");
+    const kept = events(["EEE"]).game;
+    assert.equal(kept.state.countries.EEE.out, null, "a person's country is never inherited");
+});
+
+test("a cession: the named towns the country holds pass to another, core for it, without a war", () => {
+    const game = withEvents([{ id: "dijon", name: "Dijon", year: 1441, country: "BBB", kind: "cede", towns: [5, 7], to: "AAA" }]), st = game.state;
+    const events = runTo(game, Y(1441) + 1);
+    assert.deepEqual(ofType(events, "history").map((e) => e.event), ["dijon"]);
+    assert.deepEqual([st.settlements[5].owner, st.settlements[5].cores.includes("AAA"), st.settlements[7].owner], ["AAA", true, "DDD"], "Seven was never BBB's");
+    assert.ok(!st.wars.includes("AAA|BBB"));
+});

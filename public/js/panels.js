@@ -6,7 +6,7 @@
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
     TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded,
-    NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError } from "/engine/index.js";
+    NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError, historyFor } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -150,6 +150,25 @@ export function countryTab(ctx) {
                 make("button", { class: "danger", onclick: async () => {
                     if (confirm(`Settle down? Your land pays its full tax, and your levies and sieges are everyone else's. There is no going back.`)) { await ctx.send({ type: "settleDown" }); ctx.redraw(); }
                 } }, "Settle down…"))));
+    }
+
+    // what history holds for it in the next 20 years (RULES.md §11, History; history.js): each event, its test and where it stands now,
+    // and relief to buy where a rising may be put off
+    const ahead = historyFor(game, me);
+    if (ahead.length) {
+        const says = { rising: "your people rise", state: "a new state rises in your land", split: "your land breaks apart", inherit: "your crown passes to another",
+            strengthen: "history offers you", war: "history sends you to war", notice: "news" };
+        out.push(section(ctx, "History", make("p", { class: "hint" }, "What history did around now — if your country has come to look like it then. Do well and it passes you by."),
+            ...ahead.map((h) => make("div", { class: "history-event" },
+                make("p", {}, make("b", {}, `${h.year}: ${h.name}`), ` — ${says[h.kind]}`),
+                h.why ? make("p", { class: "hint" }, h.why) : "",
+                h.test.clauses.length ? make("p", { class: h.test.met ? "bad" : "" }, `It befalls you if: ${h.test.clauses.map((x) => `${x.text} ${x.met ? "✗ (yes, now)" : "✓ (no)"}`).join("; or ")}. ${h.test.met ? "You are at risk." : "You are safe for now."}`) : make("p", {}, "It comes whatever you do."),
+                !["rising", "state", "split"].includes(h.kind) ? "" : !h.relief ? make("p", { class: "hint" }, "It cannot be bought off.")
+                    : h.relief.error ? make("p", { class: "hint" }, `Relief: ${h.relief.error}.`)
+                    : row(ctx, make("span", { class: "hint" }, `Relief — remitted taxes, grain, gifts to the lords — puts it off 10 years.`),
+                        make("button", { onclick: async () => {
+                            if (confirm(`Buy relief for ${money(h.relief.price)}? ${h.name} is put off 10 years; the next relief costs more.`)) { await ctx.send({ type: "relief", event: h.id }); ctx.redraw(); }
+                        } }, `Buy relief (${money(h.relief.price)})`))))));
     }
 
     // a commercial economy (RULES.md §2; commerce.js), where the map has one: adopted, and what it adds; or what it needs; or the button

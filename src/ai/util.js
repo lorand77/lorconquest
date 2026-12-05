@@ -438,6 +438,13 @@ export function siteWanted(game, code) {
     return open.length ? { id: open[0] } : null;
 }
 
+// does the country make no wars of choice (SCENARIO.md, No wars of choice: Ming after Tumu): it declares no war but on one holding
+// a town that is its core, joins no attack, besieges and storms only its own cores, and asks in a peace for them and money, not land.
+// The computer's choice only: a person playing it is free
+export const content = (game, code) => (game.map.scenario.content ?? []).includes(code);
+// …and may it want this town: its own core, or any town for everyone else
+export const mayWant = (game, code, s) => !content(game, code) || s.cores.includes(code);
+
 // a colony site on a road from a settlement of its own — for a coastal site, a colony of its own (colony.js, landFounder): founded by land, no fleet — Siberia's river forts
 // from Chimgi-Tura on. Any country with steel may want one, not only those that sail for the Indies; the lowest id, { id } or null
 export function landSiteWanted(game, code) {

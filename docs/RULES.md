@@ -886,7 +886,8 @@ settlement another country has just taken from a common enemy. A retreat whose w
 all (an enemy fleet there) goes by land, or the army is lost.
 
 When you declare war:
-- your target's **defensive allies** and **guarantors** join against you automatically;
+- your target's **defensive allies** and **guarantors** join against you automatically — but not a guarantor that has a
+  non-aggression pact or a truce with you: a promise not to attack outweighs a promise to defend;
 - your **military allies** are called to join you, and so are your target's. Each may refuse at a
   cost: the alliance with the caller ends. A human player who has not answered within
   **6 months** joins.
@@ -1185,7 +1186,7 @@ attacking side, the people each had when the war began (or when it joined it), a
 A country that joins a war fights the **principal** on the other side — the one who declared, or the one
 declared on — and nobody else; those it joins do not draw in their own allies. So a peace is between two
 countries, and **their allies make their own peace**. A vassal's wars end with its overlord's.
-- *Who joins:* the target's defensive allies, guarantors and vassals join it at once; the declarer's vassals join the
+- *Who joins:* the target's defensive allies, guarantors (not one with a pact or truce with the declarer) and vassals join it at once; the declarer's vassals join the
   declarer; each side's military allies are **called**. A computer ally always joins; a human has 6 months and joins
   if it does not answer; refusing ends the alliance. A defensive ally of the attacker is not called: it was not
   attacked. A protectorate is never obliged.
@@ -1486,4 +1487,27 @@ years given after a neighbouring region's began: the disease ran ahead of the co
 every town the region's peoples held at the start loses its people's share each 1 January, whoever holds it then — the first share
 twice, then the other — and **every army of those peoples**, wherever it stands, loses the same share of its men: the soldiers died
 with the rest. Each region's comes once in a game, and takes no dice.
+
+**History.** A scenario may have **events** (its SCENARIO.md, *Events*: World 1440's Later Jin, the risings in Shaanxi, the fall of
+Beijing): what history did on a date, **if your country has come to look like it then**. From its year, on 1 January of each of the
+next **10 years**, an event befalls its country if the country is still in the game and any clause of its test is true of it: **fewer
+towns** than it began with, in **debt**, a named country **holding** any of its towns of the start, **weaker than** a named country.
+Do well and it passes you by; an event with no test always comes. It may be:
+- a **rising**: in each named town you hold, a share of its people **less your own soldiers standing there** rises, all of them one
+  band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
+- a **new state** rising in the named towns you hold — a share of each town's people its army — at war with you (the Safavids at Tabriz);
+- a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
+- an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
+  Aragon to Castile in 1479);
+- a **cession**: named towns you hold pass to another country, core for it, without a war (Dijon to France in 1482);
+- a **strengthening**: an army at your capital, money, cores on named towns, perhaps a new name;
+- a **war** you declare, as declaring does; or only the news.
+
+An event may befall **whoever holds a town** then, not a named country (the Safavids rise against the holder of Tabriz).
+
+**Five years before** its year an event is foretold to you, and the Country tab's *History* lists what the next 20 years hold, with its
+test and where you stand. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
+years of the tax of the towns it names (of all your land if it names none), as much again each further time; unless the scenario says it
+**cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A state an event makes is a computer country like any,
+its code and colour on the map the scenario's.
 

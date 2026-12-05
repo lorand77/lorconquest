@@ -329,6 +329,9 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   **Tributaries** (SCENARIO.md, *Tributaries*: Ming's Joseon, Đại Việt, Ayutthaya…): the computer never declares war on a country's
   tributaries nor joins a war against them (`diplomacy.js`, `bound`, beside pacts and alliances); attacked by one, it fights back — the
   computer's choice only, as the sea ban is.
+  **No wars of choice** (SCENARIO.md: Ming after Tumu): the computer declares no war but on a country holding one of its core towns
+  (`diplomacy.js`, `bestTarget`), joins no protectorate's attack, besieges and storms only its own cores (`war.js`), and asks in a peace
+  for those and money (`peaceTerms`) — `util.js`, `content` and `mayWant`.
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).
 - **The rest of what a player can do** (the same modules): a region it can proclaim it proclaims; in peace and free of loans it
@@ -703,7 +706,11 @@ would break that.
   site, Siberia's, has roads and no port), `trade` (trading posts, where a scenario has them: `tradePosts` in the state, keyed by the port's id, an optional key; the
   price and the computer's answer, the money and spice share in `economy`, the port as one's own in `state.js`'s `canEnter` and for
   fleets in `sail`, a contact in `research`, a peace's `posts`; the computer of a country that sails for the Indies asks for one at
-  the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `nomads` (the peoples of the herds, where a scenario names them: `nomad` on the country until it settles down, public; three
+  the spice port it goes after or at a stepping stone on the way, `util.js`, `postWanted`, and takes them in a peace it wins), `history` (the scenario's events, where it has them: rising, strengthen, war, state, split, inherit, cede, notice; an event's country a code or
+  the holder of a town, `countryOf`; `history` in the state, an optional key — what each event has done, `{ id: { fired,
+  delay, bought } }`; a state an event makes is keyed by the scenario's code, carries `risen` for its map code and colour, and an
+  inheritance is `diplomacy.js`'s `absorb`; tested and fired on 1 January after the year's rolls, in the scenario's order, no dice; `historyFor` gives the
+  Country tab its *History*; a rising's band carries `band` and the state name it rises as, `named`, which `riseAsState` takes), `nomads` (the peoples of the herds, where a scenario names them: `nomad` on the country until it settles down, public; three
   quarters of the tax, half again the levy until arquebuses reach half its neighbours by land — `nomadGuns`, the day it lost that, set on the
   first of the month, so that the army cap is read from the state alone — and walls twice as strong against them; the computer settles down as soon as it may), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
   yield on the tax in `economy`, its unrest in `events`' yearly roll, no Feudal levy in `setLaw`), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by

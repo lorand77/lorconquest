@@ -155,9 +155,11 @@ export function warJoiners(game, declarer, target) {
     };
     for (const c of subjectsOf(st, declarer).filter((x) => isVassal(st, x))) add(auto, c, [c, "att"], "att");
     for (const c of subjectsOf(st, target).filter((x) => isVassal(st, x))) add(auto, c, [c, "def"], "def");
-    // a defensive ally joins — one of a coalition only against the warmonger it was made against (RULES.md §10, Coalitions)
+    // a defensive ally joins — one of a coalition only against the warmonger it was made against (RULES.md §10, Coalitions) — and a
+    // guarantor, but not one bound to the declarer by a pact or a truce: a promise not to attack outweighs a promise to defend
     const defends = (x) => agreementsBetween(st, target, x).some((g) => g.kind === "defensive" && (!g.against || g.against === declarer));
-    for (const c of [...new Set([...alliesOf(st, target).filter(defends), ...guarantorsOf(st, target)])].sort()) add(auto, c, [c, "def"], "def");
+    const free = (g) => !agreementsBetween(st, g, declarer).some((x) => x.kind === "pact" || x.kind === "truce");
+    for (const c of [...new Set([...alliesOf(st, target).filter(defends), ...guarantorsOf(st, target).filter(free)])].sort()) add(auto, c, [c, "def"], "def");
     for (const side of ["att", "def"]) {
         for (const c of alliesOf(st, principal[side]).filter((x) => hasAgreement(st, "military", principal[side], x))) add(calls, c, [c, principal[side], side], side);
     }
@@ -572,8 +574,8 @@ export function integrate(game, overlord, subject, events) {
 // one country made part of another, by integration or a union: its settlements (core for the other at once), armies, fleets,
 // sharpshooters, soldiers being raised, weapons, treasury, bank, loans and research pool, and its own subjects. It is then out
 // of the game — absorbed, not eliminated: nothing of it vanishes. Its agreements and the questions to it or from it end. The
-// number of its settlements.
-function absorb(game, overlord, subject, events) {
+// number of its settlements. (Also a scenario event's inheritance: history.js — Hungary to the Habsburgs after Mohács.)
+export function absorb(game, overlord, subject, events) {
     const st = game.state, o = st.countries[overlord], c = st.countries[subject];
     let n = 0;
     for (const s of Object.values(st.settlements)) {

@@ -36,7 +36,7 @@ between two neighbours took twice as long as on the Central Europe map; at this 
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-398 settlements (58 cities, 340 towns) · 181 countries · 4,390,000 people · 751 land routes, 20 straits, 23 mountain passes
+398 settlements (58 cities, 340 towns) · 183 countries · 4,390,000 people · 751 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -87,7 +87,8 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | TRI | Trier | 62 Trier |  | 62 | 10K | 400 | — | ✓ |
 | MAI | Mainz | 63 Mainz |  | 63 | 10K | 400 | — | ✓ |
 | PAL | Palatinate | 64 Heidelberg |  | 64 | 10K | 400 | — | ✓ |
-| BOH | Bohemia | 65 Prague | #e8b0a0 | 61, 65 | 30K | 1,200 | — | ✓ |
+| BOH | Bohemia | 65 Prague | #e8b0a0 | 65 | 20K | 800 | — | ✓ |
+| SIL | Silesia | 61 Breslau |  | 61 | 10K | 400 | — | ✓ |
 | BMU | Bavaria | 66 Munich |  | 66 | 10K | 400 | — | ✓ |
 | AUS | Austria | 67 Vienna | #f0e0b8 | 67 | 20K | 800 | — | ✓ |
 | SWI | Swiss Confederacy | 68 Bern |  | 68 | 10K | 400 | — | ✓ |
@@ -95,20 +96,20 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | POL | Poland | 70 Kraków | #f2b0c0 | 70, 71, 72 | 40K | 1,600 | — | — |
 | LIT | Lithuania | 73 Vilnius | #b8a4dc | 73, 74, 75 | 30K | 1,200 | — | — |
 | HUN | Hungary | 76 Buda | #e2b88a | 76, 77, 78, 79 | 50K | 2,000 | — | — |
-| OTT | Ottoman Empire | 80 Edirne | #8cc68c | 80, 81, 82, 83, 87, 88, 89 | 80K | 3,200 | 20 | — |
+| OTT | Ottoman Empire | 80 Edirne | #8cc68c | 80, 81, 82, 83, 87, 88, 89 | 90K | 3,600 | 20 | — |
 | BYZ | Byzantium | 84 Constantinople | #b89ad8 | 84 | 20K | 800 | 10 | — |
 | WAL | Wallachia | 85 Târgoviște | #a8d0e8 | 85 | 10K | 400 | — | — |
 | MOL | Moldavia | 86 Suceava | #c8e8d0 | 86 | 10K | 400 | — | — |
 | KAR | Karaman | 90 Konya | #e8c49a | 90 | 10K | 400 | — | — |
 | TRE | Trebizond | 91 Trebizond |  | 91 | 10K | 400 | 5 | — |
 | AQQ | Aq Qoyunlu | 92 Diyarbakır | #dcb0b0 | 92 | 10K | 400 | — | — |
-| MOS | Muscovy | 93 Moscow | #b0dca0 | 93, 94, 95, 380, 381 | 60K | 2,400 | — | — |
+| MOS | Muscovy | 93 Moscow | #b0dca0 | 93, 94, 95, 380 | 50K | 2,000 | — | — |
 | NOV | Novgorod | 96 Novgorod | #dcc090 | 96, 97 | 30K | 1,200 | — | — |
 | GHO | Great Horde | 132 Sarai | #e8de9c | 98, 132, 133 | 30K | 1,200 | — | — |
 | MRC | Morocco | 99 Fez | #e0a888 | 99, 100 | 30K | 1,200 | — | — |
 | TLE | Tlemcen | 101 Tlemcen | #d8cc9c | 101 | 10K | 400 | — | — |
 | TUN | Tunis | 102 Tunis | #b8d8b0 | 102, 103 | 30K | 1,200 | 10 | — |
-| MAM | Mamluk Sultanate | 104 Cairo | #e8d090 | 104, 105, 106, 107, 108 | 80K | 3,200 | 20 | — |
+| MAM | Mamluk Sultanate | 104 Cairo | #e8d090 | 104, 105, 106, 107, 108 | 70K | 2,800 | 20 | — |
 | HEJ | Sharifate of Mecca | 109 Mecca |  | 109 | 10K | 400 | — | — |
 | YEM | Rasulid Yemen | 110 Ta'izz |  | 110, 111 | 20K | 800 | 10 | — |
 | ZAY | Zaydi Imamate | 112 Sana'a |  | 112 | 10K | 400 | — | — |
@@ -154,6 +155,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | TVE | Tver | 377 Tver | #c8b4d8 | 377 | 10K | 400 | — | — |
 | RYA | Ryazan | 378 Ryazan |  | 378 | 10K | 400 | — | — |
 | PSK | Pskov | 379 Pskov |  | 379 | 10K | 400 | — | — |
+| PRM | Great Perm | 381 Cherdyn |  | 381 | 10K | 400 | — | — |
 | TON | Tondo | 249 Tondo |  | 249 | 10K | 400 | 5 | — |
 | LUW | Luwu | 250 Malangke |  | 250 | 10K | 400 | 5 | — |
 | LOD | Lodis | 270 Lahore |  | 255, 270 | 30K | 1,200 | — | — |
@@ -314,7 +316,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 58 | Brandenburg | BRA | town |  | HRE | 2999 | 522 | 57, 60, 71 |  |
 | 59 | Cologne | COL | city |  | HRE | 2907 | 555 | 27, 28, 56, 57, 62, 63 |  |
 | 60 | Wittenberg | SAX | town |  | HRE | 3003 | 537 | 58, 63, 64, 65, 66, 71 |  |
-| 61 | Breslau | BOH | town |  | HRE | 3076 | 552 | 65, 67, 70, 71 |  |
+| 61 | Breslau | SIL | town |  | HRE | 3076 | 552 | 65, 67, 70, 71 |  |
 | 62 | Trier | TRI | town |  | HRE | 2901 | 581 | 22, 26, 27, 59, 63, 64, 68 |  |
 | 63 | Mainz | MAI | town |  | HRE | 2926 | 574 | 57, 59, 60, 62, 64 |  |
 | 64 | Heidelberg | PAL | town |  | HRE | 2937 | 590 | 60, 62, 63, 66, 68 |  |
@@ -340,7 +342,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 84 | Constantinople | BYZ | city | port |  | 3287 | 769 | 80 | 87 |
 | 85 | Târgoviște | WAL | town |  |  | 3227 | 687 | 77, 79, 80, 81, 86 |  |
 | 86 | Suceava | MOL | town |  |  | 3237 | 627 | 72, 75, 77, 85 |  |
-| 87 | Bursa | OTT | town |  |  | 3297 | 792 | 88, 89, 90 | 84 |
+| 87 | Bursa | OTT | city |  |  | 3297 | 792 | 88, 89, 90 | 84 |
 | 88 | Smyrna | OTT | town | port |  | 3268 | 831 | 87, 90 | 47 |
 | 89 | Ankara | OTT | town |  |  | 3365 | 798 | 87, 90, 91, 108 |  |
 | 90 | Konya | KAR | town |  |  | 3362 | 844 | 87, 88, 89, 108 |  |
@@ -361,7 +363,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 105 | Alexandria | MAM | town | port |  | 3328 | 998 | 104 |  |
 | 106 | Jerusalem | MAM | town |  |  | 3421 | 981 | 104, 107, 109 |  |
 | 107 | Damascus | MAM | city |  |  | 3438 | 942 | 106, 108, 117 |  |
-| 108 | Aleppo | MAM | city |  |  | 3449 | 882 | 89, 90, 91, 92, 107, 117 |  |
+| 108 | Aleppo | MAM | town |  |  | 3449 | 882 | 89, 90, 91, 92, 107, 117 |  |
 | 109 | Mecca | HEJ | town |  |  | 3521 | 1215 | 106, 112 |  |
 | 110 | Ta'izz | YEM | town |  |  | 3609 | 1391 | 111, 112 |  |
 | 111 | Aden | YEM | town | port |  | 3628 | 1401 | 110, 112 | 314 |
@@ -634,7 +636,7 @@ Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the 
 | 378 | Ryazan | RYA | town |  |  | 3448 | 476 | 74, 75, 93, 94, 98, 132, 380 |  |
 | 379 | Pskov | PSK | town |  |  | 3254 | 409 | 7, 8, 73, 74, 96 |  |
 | 380 | Nizhny Novgorod | MOS | town |  |  | 3512 | 441 | 94, 95, 97, 131, 132, 378 |  |
-| 381 | Cherdyn | MOS | town |  |  | 3694 | 356 | 97, 130, 131 |  |
+| 381 | Cherdyn | PRM | town |  |  | 3694 | 356 | 97, 130, 131 |  |
 | 382 | Quebec | — | site | port |  | 1554 | 645 |  |  |
 | 383 | Port Royal | — | site | port |  | 1638 | 691 |  |  |
 | 384 | Plymouth | — | site | port |  | 1529 | 753 |  |  |
@@ -713,9 +715,9 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 ## Overview
 
 <!-- generated:overview -->
-**Cities (20K):** 11, 15, 27, 32, 33, 39, 41, 43, 44, 45, 48, 49, 50, 52, 57, 59, 65, 67, 70, 76, 80, 84, 93, 96, 99, 102, 104, 107, 108, 116, 117, 121, 122, 125, 126, 142, 143, 144, 145, 146, 147, 148, 149, 154, 204, 210, 223, 230, 245, 269, 270, 272, 274, 282, 285, 289, 339, 354 — all other settlements are towns (10K).
+**Cities (20K):** 11, 15, 27, 32, 33, 39, 41, 43, 44, 45, 48, 49, 50, 52, 57, 59, 65, 67, 70, 76, 80, 84, 87, 93, 96, 99, 102, 104, 107, 116, 117, 121, 122, 125, 126, 142, 143, 144, 145, 146, 147, 148, 149, 154, 204, 210, 223, 230, 245, 269, 270, 272, 274, 282, 285, 289, 339, 354 — all other settlements are towns (10K).
 
-**HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 15 of the 181 countries.
+**HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 16 of the 183 countries.
 
 **Ports (122):** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 20, 23, 24, 25, 28, 29, 30, 33, 39, 40, 41, 42, 45, 47, 48, 52, 53, 54, 55, 56, 57, 82, 84, 88, 91, 98, 102, 103, 105, 111, 114, 115, 118, 144, 152, 153, 154, 162, 163, 174, 175, 178, 191, 192, 196, 212, 216, 218, 220, 221, 222, 225, 226, 227, 232, 241, 243, 244, 246, 248, 249, 250, 251, 258, 264, 267, 276, 277, 283, 288, 294, 295, 296, 297, 298, 299, 304, 314, 315, 316, 317, 318, 319, 338, 340, 358, 359, 360, 361, 365, 366, 368, 369, 375, 376, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395 — on the coast; grow +0.5% more (RULES.md §2).
 
@@ -730,15 +732,15 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | 710K | 1: MNG Ming |
 | 110K | 1: VIJ Vijayanagara |
 | 100K | 1: JPN Ashikaga Japan |
-| 90K | 1: FRA France |
-| 80K | 4: CAS Castile · OTT Ottoman Empire · MAM Mamluk Sultanate · BAH Bahmani Sultanate |
-| 70K | 1: ENG England |
-| 60K | 5: ARA Aragon · MOS Muscovy · JOS Joseon · JAU Jaunpur · BEN Bengal Sultanate |
-| 50K | 3: HUN Hungary · QAR Qara Qoyunlu · TIM Timurid Empire |
+| 90K | 2: FRA France · OTT Ottoman Empire |
+| 80K | 2: CAS Castile · BAH Bahmani Sultanate |
+| 70K | 2: ENG England · MAM Mamluk Sultanate |
+| 60K | 4: ARA Aragon · JOS Joseon · JAU Jaunpur · BEN Bengal Sultanate |
+| 50K | 4: HUN Hungary · MOS Muscovy · QAR Qara Qoyunlu · TIM Timurid Empire |
 | 40K | 8: BUR Burgundy · VEN Venice · POL Poland · TRX Transoxiana · FRS Fars · DVT Đại Việt · AYU Ayutthaya · GUJ Gujarat Sultanate |
-| 30K | 18: DEN Denmark · POR Portugal · PAP Papal States · NAP Naples · BOH Bohemia · LIT Lithuania · NOV Novgorod · GHO Great Horde · MRC Morocco · TUN Tunis · MJP Majapahit · LOD Lodis · DEL Delhi Sultanate · MLW Malwa · MEW Mewar · ETH Ethiopia · INC Inca · CHM Chimor |
-| 20K | 30: NOR Norway · SWE Sweden · LIV Livonian Order · TEU Teutonic Order · GRA Granada · MIL Milan · GEN Genoa · FLO Florence · LUB Lübeck · COL Cologne · AUS Austria · BYZ Byzantium · YEM Rasulid Yemen · HOR Hormuz · MOG Moghulistan · OIR Oirats · TIB Tibet · OUC Ōuchi · CHA Champa · KHM Khmer Empire · LXA Lan Xang · AVA Ava · MMO Möng Mao · HAN Hanthawaddy · ORI Gajapati Orissa · ADA Adal · KIL Kilwa · MAL Mali · AZT Triple Alliance · TAI Taíno |
-| 10K | 108: SCO Scotland · BRI Brittany · ANJ Anjou · SAV Savoy · BRA Brandenburg · SAX Saxony · TRI Trier · MAI Mainz · PAL Palatinate · BMU Bavaria · SWI Swiss Confederacy · STY Inner Austria · WAL Wallachia · MOL Moldavia · KAR Karaman · TRE Trebizond · AQQ Aq Qoyunlu · TLE Tlemcen · HEJ Sharifate of Mecca · ZAY Zaydi Imamate · OMN Imamate of Oman · GEO Georgia · SHI Shirvan · UZB Uzbek Khanate · KAZ Khanate of Kazan · NYU Northern Yuan · KDL Kara Del · JIA Jianzhou Jurchens · RYU Ryukyu · SHM Shimazu · LNA Lan Na · ARK Arakan · MLC Malacca · SAM Samudera Pasai · SUN Sunda · BRN Brunei · TER Ternate · BAN Banda · TVE Tver · RYA Ryazan · PSK Pskov · TON Tondo · LUW Luwu · JSL Jaisalmer · CHP Champaner · COC Cochin · KHA Khandesh · CLT Calicut · VND Venad · KOT Kotte · JAF Jaffna · GWA Gwalior · KSH Kashmir · SND Sindh · AHO Ahom · NEP Nepal · GON Gondwana · KMT Kamata · ALW Alodia · AJU Ajuran · MOM Mombasa · MLN Malindi · MUT Mutapa · ZIM Zimbabwe · NDO Ndongo · KON Kongo · KIT Kitara · KNB Kanem-Bornu · HAU Kano · SON Songhai · TUA Timbuktu · MSI Mossi · JOL Jolof · EDO Benin · OYO Oyo · DAR Darfur · AIR Aïr · BON Bono · LOA Loango · TCH Tochtepec · TOT Totonacs · TLX Tlaxcala · PUR Purépecha · ZCT Zacatecos · MIX Tututepec · ZAP Zaachila · HUA Huastec · MAY Mayapan · QUI K'iche' · ITZ Itza · PIP Cuzcatlan · ZAQ Hunza · MUI Bacatá · COA Colla · CRC Charka · CHI Chincha · QTO Quito · CNR Cañari · DIA Diaguita · MAP Mapuche · TUP Tupinambá · GUA Guaraní · IRO Haudenosaunee · ALG Chesapeake Algonquians · COS Coosa · NAT Natchez · PUE Pueblo · CAL Calusa |
+| 30K | 17: DEN Denmark · POR Portugal · PAP Papal States · NAP Naples · LIT Lithuania · NOV Novgorod · GHO Great Horde · MRC Morocco · TUN Tunis · MJP Majapahit · LOD Lodis · DEL Delhi Sultanate · MLW Malwa · MEW Mewar · ETH Ethiopia · INC Inca · CHM Chimor |
+| 20K | 31: NOR Norway · SWE Sweden · LIV Livonian Order · TEU Teutonic Order · GRA Granada · MIL Milan · GEN Genoa · FLO Florence · LUB Lübeck · COL Cologne · BOH Bohemia · AUS Austria · BYZ Byzantium · YEM Rasulid Yemen · HOR Hormuz · MOG Moghulistan · OIR Oirats · TIB Tibet · OUC Ōuchi · CHA Champa · KHM Khmer Empire · LXA Lan Xang · AVA Ava · MMO Möng Mao · HAN Hanthawaddy · ORI Gajapati Orissa · ADA Adal · KIL Kilwa · MAL Mali · AZT Triple Alliance · TAI Taíno |
+| 10K | 110: SCO Scotland · BRI Brittany · ANJ Anjou · SAV Savoy · BRA Brandenburg · SAX Saxony · TRI Trier · MAI Mainz · PAL Palatinate · SIL Silesia · BMU Bavaria · SWI Swiss Confederacy · STY Inner Austria · WAL Wallachia · MOL Moldavia · KAR Karaman · TRE Trebizond · AQQ Aq Qoyunlu · TLE Tlemcen · HEJ Sharifate of Mecca · ZAY Zaydi Imamate · OMN Imamate of Oman · GEO Georgia · SHI Shirvan · UZB Uzbek Khanate · KAZ Khanate of Kazan · NYU Northern Yuan · KDL Kara Del · JIA Jianzhou Jurchens · RYU Ryukyu · SHM Shimazu · LNA Lan Na · ARK Arakan · MLC Malacca · SAM Samudera Pasai · SUN Sunda · BRN Brunei · TER Ternate · BAN Banda · TVE Tver · RYA Ryazan · PSK Pskov · PRM Great Perm · TON Tondo · LUW Luwu · JSL Jaisalmer · CHP Champaner · COC Cochin · KHA Khandesh · CLT Calicut · VND Venad · KOT Kotte · JAF Jaffna · GWA Gwalior · KSH Kashmir · SND Sindh · AHO Ahom · NEP Nepal · GON Gondwana · KMT Kamata · ALW Alodia · AJU Ajuran · MOM Mombasa · MLN Malindi · MUT Mutapa · ZIM Zimbabwe · NDO Ndongo · KON Kongo · KIT Kitara · KNB Kanem-Bornu · HAU Kano · SON Songhai · TUA Timbuktu · MSI Mossi · JOL Jolof · EDO Benin · OYO Oyo · DAR Darfur · AIR Aïr · BON Bono · LOA Loango · TCH Tochtepec · TOT Totonacs · TLX Tlaxcala · PUR Purépecha · ZCT Zacatecos · MIX Tututepec · ZAP Zaachila · HUA Huastec · MAY Mayapan · QUI K'iche' · ITZ Itza · PIP Cuzcatlan · ZAQ Hunza · MUI Bacatá · COA Colla · CRC Charka · CHI Chincha · QTO Quito · CNR Cañari · DIA Diaguita · MAP Mapuche · TUP Tupinambá · GUA Guaraní · IRO Haudenosaunee · ALG Chesapeake Algonquians · COS Coosa · NAT Natchez · PUE Pueblo · CAL Calusa |
 
 **Sailing:** 1 months to a neighbouring sea zone (RULES.md §8); the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops (17 months).
 
@@ -1020,6 +1022,8 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Non-aggression pact, 5 years left | TEU Teutonic Order – POL Poland | The Peace of Brest (1435). |
 | Non-aggression pact, 7 years left | ENG England – SCO Scotland | The truce of 1438. |
 | Non-aggression pact, 3 years left | CAS Castile – GRA Granada | The truce of 1439. |
+| Non-aggression pact, 10 years left | FRA France – BUR Burgundy | The Peace of Arras (1435): Philip the Good left the English for Charles VII, and kept out of the war that followed. |
+| Non-aggression pact, 30 years left | OTT Ottoman Empire – MAM Mamluk Sultanate | Cairo and the Porte at peace until the war of 1485: the Mamluks sent envoys to Murad, and Mehmed II their congratulations on Constantinople. |
 | Non-aggression pact, 3 years left | OTT Ottoman Empire – KAR Karaman | The peace of 1437; Karaman attacked again in 1443. |
 | Defensive alliance | MNG Ming – JOS Joseon | Joseon, the most loyal of the tributaries; Ming armies came to its aid against Japan in 1592. |
 | Non-aggression pact, 10 years left | MNG Ming – JPN Ashikaga Japan | The Ashikaga shoguns accepted the title of King of Japan from the Ming, for the tally trade. |
@@ -1040,6 +1044,8 @@ Subjects from the first day, as if made so in play (RULES.md §10, Subjects): a 
 | HEJ Sharifate of Mecca | MAM Mamluk Sultanate | protectorate | The sharifs of Mecca held the holy cities under the Mamluk sultan, who named them. |
 | OUC Ōuchi | JPN Ashikaga Japan | protectorate | The Ōuchi, shugo of the western provinces under the Ashikaga — until the Ōnin War. |
 | SHM Shimazu | JPN Ashikaga Japan | protectorate | The Shimazu, shugo of Satsuma. |
+| SIL Silesia | BOH Bohemia | protectorate | The Silesian dukes and Breslau, fiefs of the Bohemian crown — Catholic and German, and against the Hussites: Breslau would not have Poděbrady as its king. |
+| PRM Great Perm | MOS Muscovy | protectorate | The princes of Great Perm on the Kama, Moscow's clients since Stephen of Perm brought the Komi the faith; Ivan III made it his own in 1472. |
 | RYA Ryazan | MOS Muscovy | protectorate | Moscow's client principality: Vasily II took the boy prince of Ryazan to Moscow to raise him in 1456, and Vasily III annexed it in 1521. |
 | NYU Northern Yuan | OIR Oirats | protectorate | Taisun Khan, of Chinggis's line, the khan of the Oirats' making and their puppet. |
 | KDL Kara Del | MNG Ming | protectorate | Hami, the Ming's guard on the Silk Road, its princes invested from Beijing. |
@@ -1184,6 +1190,55 @@ rebels, not its tributaries. Its computer never declares war on these, nor joins
 | Country | Tributaries | Why |
 |---|---|---|
 | MNG Ming | JOS, RYU, JPN, DVT, CHA, KHM, AYU, LNA, LXA, MLC, SAM, BRN, KDL, TIB | Joseon the most loyal, Ryukyu the most frequent; the Ashikaga for the tally trade (to 1549); Đại Việt after 1427; the kings of the south and the Indies whom Zheng He had visited; Hami's guard on the Silk Road; the lamas of Tibet. |
+
+### No wars of choice
+
+The Ming after Tumu (1449): the treasure fleets burnt, the court turned inward, the Great Wall rebuilt rather than the steppe
+conquered. Its computer declares no war but on a country holding one of its own core towns, joins no ally's attack (only its
+defence, as for Joseon in 1592), besieges and storms only its own cores, and in a peace asks for those and money, not land.
+
+| Countries | Why |
+|---|---|
+| MNG Ming | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
+
+### Events
+
+What history did on a date — if the game has come to look like it then (RULES.md §11, *History*). An event's country may be the
+holder of a town, whoever that is then (the Safavids rise against whoever holds Tabriz). From its year, on 1 January of
+each of the next ten years, an event befalls its country if the country is still in the game and any clause of **If** is true of
+it: **fewer towns** than it began with, in **debt**, a named country **holding** any of its towns of 1440, **weaker than** a named
+country — so a country doing well escapes it ("—": it always happens). A rising raises a share of each named town's people, less the
+country's own soldiers standing there, as one band, which takes the name given when it rises as a state. Five years before, the
+country is told; a country a rising threatens may buy relief and put it off ten years — unless **Relief** says no: Ming's peasants
+cannot be bought.
+
+| Event | Year | Country | Happens | If | Relief | Why |
+|---|---|---|---|---|---|---|
+| The haijin lifted | 1567 | MNG Ming | notice | — | no | Yuegang opened to private trade overseas; Ming's computer may build ships again (*Sea bans*). |
+| The Later Jin | 1616 | JIA Jianzhou Jurchens | strengthen: 8000 men, 150000 money, cores 164, 196, renamed Later Jin | — | no | Nurhaci united the Jurchen tribes, made the Eight Banners and proclaimed the Later Jin at Hetu Ala. |
+| The Seven Grievances | 1618 | JIA Jianzhou Jurchens | war on MNG | — | no | Nurhaci's declaration of war on the Ming: Fushun fell that year, Sarhu was won in 1619, Liaoyang taken in 1621. |
+| Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
+| The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
+| The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 25% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
+| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | yes | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
+| The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
+| The Great Horde broken | 1502 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a); 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466. |
+| Babur at Kabul | 1504 | the holder of 127 | state in 127: 30% as Mughal Empire (MUG, #649e5e) | fewer towns or debt | yes | Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan. |
+| Selim against the Mamluks | 1516 | OTT Ottoman Empire | war on MAM | stronger than MAM | no | Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year. |
+| Panipat | 1526 | MUG Mughal Empire | war on the holder of 269 | — | no | Babur's guns and twelve thousand men against Ibrahim Lodi's hundred thousand: the Mughal Empire begun. |
+| Mohács | 1526 | HUN Hungary | inherited by AUS | OTT holds its towns | no | Louis II drowned fleeing Suleiman's army; the crown of St Stephen went to Ferdinand of Habsburg. |
+| The Bohemian crown | 1526 | BOH Bohemia | inherited by AUS | OTT holds HUN's towns | no | Louis II was king of Bohemia too: the estates elected Ferdinand, and the lands of the Bohemian crown were the Habsburgs' for good. |
+| Talikota: Bijapur | 1565 | BIJ Bijapur Sultanate | war on VIJ | — | no | The Deccan sultans, rivals until then, joined against Rama Raya and sacked Vijayanagara. |
+| Talikota: Golconda | 1565 | GLK Golconda Sultanate | war on VIJ | — | no | The Qutb Shahis of Golconda in the league of 1564. |
+| Talikota: Ahmadnagar | 1565 | AHM Ahmadnagar Sultanate | war on VIJ | — | no | The Nizam Shahis of Ahmadnagar in the league of 1564. |
+| The Catholic Monarchs | 1479 | ARA Aragon | inherited by CAS | — | no | Ferdinand king of Aragon, married to Isabella of Castile since 1469: two crowns under one couple, Spain in all but name. |
+| Provence to the crown | 1481 | ANJ Anjou | inherited by FRA | — | no | René of Anjou died in 1480 and his nephew Charles in 1481: Provence and Anjou passed to Louis XI. |
+| The Burgundian succession: Dijon | 1482 | BUR Burgundy | cede 26 to FRA | weaker than FRA or fewer towns | no | Charles the Bold fell at Nancy (1477), and Louis XI took the duchy of Burgundy itself. |
+| The Burgundian succession | 1482 | BUR Burgundy | inherited by AUS | weaker than FRA or fewer towns | no | Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son. |
+| Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
+| Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
+| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 25% as Dutch Republic (NED, #f08a30), Protestant | debt or fewer towns | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
+| The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
 
 ### Revenue
 
@@ -1394,7 +1449,7 @@ from the Portuguese in the 1520s–40s, Japan from a Portuguese ship at Tanegash
 |---|---|
 | NOR, SWE, DEN, LIV, TEU, ENG, SCO, FRA, ANJ, BUR, BRI, SAV | The arquebus of the Burgundian and Italian wars, Europe's north and west. |
 | CAS, ARA, POR, GRA, MIL, VEN, GEN, FLO, PAP, NAP | Iberia and Italy: the arquebusiers of the Italian Wars, the Spanish musket. |
-| LUB, BRA, SAX, COL, TRI, MAI, PAL, BMU, BOH, AUS, STY, SWI | The Empire: the Hussites' handguns, the Landsknechts. |
+| LUB, BRA, SAX, COL, TRI, MAI, PAL, BMU, BOH, SIL, AUS, STY, SWI | The Empire: the Hussites' handguns, the Landsknechts. |
 | POL, LIT, HUN, WAL, MOL, MOS, NOV | Central and eastern Europe: the Black Army of Hungary, Muscovy's pishchal'niki. |
 | OTT, BYZ | The Ottomans: the Janissaries' tüfek from the late 1400s. |
 
@@ -1430,7 +1485,7 @@ Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. Jam
 
 **Uprisings rise by region** ([the rules](#rules-11)): peasants rise in a town and the towns within two roads of it, each raising 3% of
 its own people, not 3% of the whole country at its capital — an empire's peasants are no greater a danger than a small realm's where
-its garrisons stand. The great risings that overthrew the Ming in the 1640s are to come as the scenario's own events (TODO.md #65).
+its garrisons stand. The great risings that overthrew the Ming are the scenario's own events (*Events*): Shaanxi from 1628, Henan and Sichuan, Beijing in 1644.
 
 ### Where commerce took hold
 
@@ -1497,7 +1552,7 @@ table.*
 
 | Religion | Countries | Why |
 |---|---|---|
-| Orthodox | BYZ, WAL, MOL, MOS, NOV, TVE, RYA, PSK, TRE, GEO, ETH, ALW | Byzantium and the Romanian principalities, the Russian lands, Trebizond and Georgia. The churches of Ethiopia and Nubia, Miaphysite: of the Orthodox on this map. |
+| Orthodox | BYZ, WAL, MOL, MOS, NOV, TVE, RYA, PSK, PRM, TRE, GEO, ETH, ALW | Byzantium and the Romanian principalities, the Russian lands, Trebizond and Georgia. The churches of Ethiopia and Nubia, Miaphysite: of the Orthodox on this map. |
 | Hussite | BOH | Utraquist Bohemia between kings, the Compacts of Basel only four years old. |
 | Sunni | OTT, KAR, AQQ, GHO, KAZ, UZB, MOG, TIM, TRX, FRS, SHI, GRA, MRC, TLE, TUN, MAM, HEJ, YEM, HOR, OMN, DEL, LOD, JAU, BEN, MLW, GUJ, KHA, BAH, KSH, SND, MLC, SAM, BRN, ADA, AJU, MOM, MLN, BAN, KIL, MAL, SON, TUA, KNB, HAU, AIR | The Ottomans and the Turkmen, the Horde's khanates, the Timurids, the Maghreb, Egypt and Arabia. The Ibadi imams of Oman, of neither branch: counted with the Sunni. The sultans of India, most of their people Hindu (below). The new Muslim ports of the Indies. Adal and the Swahili towns. The Sahel's rulers; their peoples mostly kept the old faiths (below). |
 | Shia | QAR, ZAY | The Black Sheep Turkmen, and the Zaydi imams of Yemen's highlands. |
@@ -1522,11 +1577,10 @@ the country that held it in 1440.
 | Orthodox | 72 | Poland's Red Ruthenia. |
 | Orthodox | 79 | Belgrade, its people largely Serbian under the Hungarian crown. |
 | Orthodox | 47 | The Greeks of Crete under Venice. |
-| Catholic | 61 | Breslau, the Silesian city that held out against the Hussites. |
 | Hindu | 252–255, 258, 260–263, 268, 269, 272–277, 280–288 | India's Hindus under its sultans. |
 | Traditional | 326, 327, 329 | The Sahel's farmers, who kept the old faiths under Muslim kings. |
 
-**Lean to the Reformation:** SWE, DEN, NOR, ENG, SCO, LIV, TEU, LUB, BRA, SAX, PAL, SWI, BOH
+**Lean to the Reformation:** SWE, DEN, NOR, ENG, SCO, LIV, TEU, LUB, BRA, SAX, PAL, SWI, BOH, SIL
 
 **Bulwarks of the Church:** PAP, CAS, ARA, POR, FRA, AUS, STY, BMU, POL, LIT, MIL, VEN, GEN, FLO, NAP, SAV, COL, MAI, TRI
 
@@ -1569,7 +1623,8 @@ Europe Compact's.*
 | TRI | Diplomat | An elector-archbishop, whose weapon was his vote. |
 | MAI | Diplomat | The archbishop-elector of Mainz, Arch-Chancellor of the Empire. |
 | PAL | Opportunist | The electors Palatine, who rose by every feud they could win. |
-| BOH | Zealot | The Hussite crown, its knights and preachers still armed. |
+| BOH | Defender | Bohemia between kings: the Hussite wars ended at Lipany (1434), the boy Ladislaus in Vienna, the land ruled by its regents until Poděbrady. |
+| SIL | Merchant | Breslau, the Hanse's city on the Oder, and the Piast dukes of Silesia about it. |
 | BMU | Defender | The Munich dukes, holding their share. |
 | AUS | Diplomat | Frederick III, who outlasted his enemies. |
 | SWI | Conqueror | The cantons, who beat every army sent against them. |
@@ -1587,6 +1642,7 @@ Europe Compact's.*
 | MOS | Opportunist | Vasily II's Muscovy, which gathered the Russian lands one by one, each when it was weakest — Novgorod after Shelon, Tver when Lithuania would not help it. |
 | TVE | Diplomat | Boris of Tver, who played Moscow against Lithuania and married his daughter to Ivan III. |
 | RYA | Defender | The grand princes of Ryazan, on the steppe's edge, who kept their seat by keeping close to Moscow. |
+| PRM | Defender | The princes of Great Perm at Cherdyn, the fur country beyond the Kama, keeping their seat by keeping close to Moscow. |
 | PSK | Merchant | Lord Pskov, the little republic of the Hanse's trade behind the stoutest walls of Rus. |
 | NOV | Merchant | Lord Novgorod the Great, a republic of the fur trade. |
 | GHO | Opportunist | Küchük Muhammad's horde, raiding north and west. |

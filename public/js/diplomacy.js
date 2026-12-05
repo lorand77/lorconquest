@@ -98,8 +98,8 @@ export function diplomacyTab(ctx) {
         } }, label) : "");
     })) : mk("p", { class: "hint" }, "None.")));
 
-    // the Empire
-    out.push(empireSection(ctx));
+    // the Empire — only for a country it concerns (TODO.md #95: the world map's Ming has no business with it)
+    if (empireConcerns(game, me)) out.push(empireSection(ctx));
 
     // a country to deal with
     // (a country that is out of the game is no one to deal with)
@@ -110,6 +110,21 @@ export function diplomacyTab(ctx) {
     out.push(section(ctx, "Deal with", row(ctx, sel), mk("p", { class: "hint" }, "· borders you. Or click a country's land on the map.")));
     if (pick) out.push(...dealWith(ctx, pick));
     return out;
+}
+
+// does the Holy Roman Empire concern `me`: it holds land of it or borders it by land, is a German state, an elector, a candidate for the
+// crown or the Emperor, or has demanded the Empire or been bound into its League — everyone else is shown none of it
+export function empireConcerns(game, me) {
+    const st = game.state, hre = game.map.hre;
+    if (!hre?.size || !st.countries[me]) return false;
+    if (st.empire && (st.empire.emperor === me || candidatesOf(game).includes(me) || electorsOf(game).some((e) => e.holder === me))) return true;
+    if (st.memory?.empire?.[me] || Object.values(st.memory?.empire ?? {}).some((x) => x.league?.includes(me))) return true;
+    for (const s of Object.values(st.settlements)) {
+        if (s.owner !== me) continue;
+        if (hre.has(s.id)) return true;
+        if ((game.map.adj.get(String(s.id)) ?? []).some((e) => hre.has(Number(e.to)) || hre.has(game.map.nodes.get(e.to)?.land))) return true;
+    }
+    return false;
 }
 
 // the Holy Roman Empire: which land is in it (shown on the map at a click), who has demanded it and what came of it, and the

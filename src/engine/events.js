@@ -278,7 +278,8 @@ export function riseAsState(game, code, events) {
     const st = game.state, rebel = st.countries[code], of = rebel.of, parent = st.countries[of] ?? null;
     const held = ownedBy(st, code).sort((a, b) => b.pop - a.pop || a.id - b.id), capital = held[0];
     const town = game.map.nodes.get(String(capital.id)).name;
-    const name = rebel.faith ? `${RELIGION_NAMES[rebel.faith] ?? rebel.faith} League of ${town}` : `Peasant Republic of ${town}`;
+    // (a scenario event's rebels take the name it gives them: history.js — Li Zicheng's Shun)
+    const name = rebel.named ?? (rebel.faith ? `${RELIGION_NAMES[rebel.faith] ?? rebel.faith} League of ${town}` : `Peasant Republic of ${town}`);
     const pop = held.reduce((n, s) => n + s.pop, 0);
     const c = makeCountry({ code, name, capital: capital.id, religion: rebel.faith ?? parent?.religion ?? null,
         treasury: game.map.scenario.scaleX * pop * 2, techs: parent?.techs, arms: parent?.arms ?? null });

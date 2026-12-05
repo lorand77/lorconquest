@@ -526,22 +526,37 @@
    "capital": 65,
    "colour": "#e8b0a0",
    "settlements": [
-    61,
     65
    ],
-   "pop": 30000,
-   "army": 1200,
+   "pop": 20000,
+   "army": 800,
    "ships": 0,
    "hre": "all",
-   "character": "zealot",
+   "character": "defender",
    "religion": "hussite",
+   "leans": true
+  },
+  {
+   "code": "SIL",
+   "name": "Silesia",
+   "capital": 61,
+   "colour": "#f3a9a9",
+   "settlements": [
+    61
+   ],
+   "pop": 10000,
+   "army": 400,
+   "ships": 0,
+   "hre": "all",
+   "character": "merchant",
+   "religion": "catholic",
    "leans": true
   },
   {
    "code": "BMU",
    "name": "Bavaria",
    "capital": 66,
-   "colour": "#f3a9a9",
+   "colour": "#a7b9f0",
    "settlements": [
     66
    ],
@@ -573,7 +588,7 @@
    "code": "SWI",
    "name": "Swiss Confederacy",
    "capital": 68,
-   "colour": "#a7b9f0",
+   "colour": "#e9c4e2",
    "settlements": [
     68
    ],
@@ -589,7 +604,7 @@
    "code": "STY",
    "name": "Inner Austria",
    "capital": 69,
-   "colour": "#e9c4e2",
+   "colour": "#c6e3a4",
    "settlements": [
     69
    ],
@@ -669,8 +684,8 @@
     88,
     89
    ],
-   "pop": 80000,
-   "army": 3200,
+   "pop": 90000,
+   "army": 3600,
    "ships": 20,
    "hre": "none",
    "character": "conqueror",
@@ -740,7 +755,7 @@
    "code": "TRE",
    "name": "Trebizond",
    "capital": 91,
-   "colour": "#c6e3a4",
+   "colour": "#f1c69d",
    "settlements": [
     91
    ],
@@ -775,11 +790,10 @@
     93,
     94,
     95,
-    380,
-    381
+    380
    ],
-   "pop": 60000,
-   "army": 2400,
+   "pop": 50000,
+   "army": 2000,
    "ships": 0,
    "hre": "none",
    "character": "opportunist",
@@ -878,8 +892,8 @@
     107,
     108
    ],
-   "pop": 80000,
-   "army": 3200,
+   "pop": 70000,
+   "army": 2800,
    "ships": 20,
    "hre": "none",
    "character": "defender",
@@ -889,7 +903,7 @@
    "code": "HEJ",
    "name": "Sharifate of Mecca",
    "capital": 109,
-   "colour": "#f1c69d",
+   "colour": "#b4abdb",
    "settlements": [
     109
    ],
@@ -920,7 +934,7 @@
    "code": "ZAY",
    "name": "Zaydi Imamate",
    "capital": 112,
-   "colour": "#b4abdb",
+   "colour": "#dcd2a2",
    "settlements": [
     112
    ],
@@ -935,7 +949,7 @@
    "code": "OMN",
    "name": "Imamate of Oman",
    "capital": 113,
-   "colour": "#dcd2a2",
+   "colour": "#acdbea",
    "settlements": [
     113
    ],
@@ -983,7 +997,7 @@
    "code": "GEO",
    "name": "Georgia",
    "capital": 119,
-   "colour": "#acdbea",
+   "colour": "#e2abbb",
    "settlements": [
     119
    ],
@@ -998,7 +1012,7 @@
    "code": "SHI",
    "name": "Shirvan",
    "capital": 120,
-   "colour": "#e2abbb",
+   "colour": "#bfd8c6",
    "settlements": [
     120
    ],
@@ -1064,7 +1078,7 @@
    "code": "UZB",
    "name": "Uzbek Khanate",
    "capital": 130,
-   "colour": "#bfd8c6",
+   "colour": "#e5d3b3",
    "settlements": [
     130
    ],
@@ -1080,7 +1094,7 @@
    "code": "KAZ",
    "name": "Khanate of Kazan",
    "capital": 131,
-   "colour": "#e5d3b3",
+   "colour": "#e8b4a0",
    "settlements": [
     131
    ],
@@ -1129,7 +1143,7 @@
    "code": "NYU",
    "name": "Northern Yuan",
    "capital": 138,
-   "colour": "#e8b4a0",
+   "colour": "#a9c8e8",
    "settlements": [
     138
    ],
@@ -1145,7 +1159,7 @@
    "code": "KDL",
    "name": "Kara Del",
    "capital": 139,
-   "colour": "#a9c8e8",
+   "colour": "#b7d9a8",
    "settlements": [
     139
    ],
@@ -1253,7 +1267,7 @@
    "code": "JIA",
    "name": "Jianzhou Jurchens",
    "capital": 209,
-   "colour": "#b7d9a8",
+   "colour": "#f2d58c",
    "settlements": [
     209
    ],
@@ -1287,7 +1301,7 @@
    "code": "RYU",
    "name": "Ryukyu",
    "capital": 222,
-   "colour": "#f2d58c",
+   "colour": "#d5b3dc",
    "settlements": [
     222
    ],
@@ -1341,7 +1355,7 @@
    "code": "SHM",
    "name": "Shimazu",
    "capital": 221,
-   "colour": "#d5b3dc",
+   "colour": "#9fd6c9",
    "settlements": [
     221
    ],
@@ -1422,7 +1436,7 @@
    "code": "LNA",
    "name": "Lan Na",
    "capital": 233,
-   "colour": "#9fd6c9",
+   "colour": "#f3a9a9",
    "settlements": [
     233
    ],
@@ -1501,7 +1515,7 @@
    "code": "ARK",
    "name": "Arakan",
    "capital": 242,
-   "colour": "#f3a9a9",
+   "colour": "#cdcda4",
    "settlements": [
     242
    ],
@@ -1516,7 +1530,7 @@
    "code": "MLC",
    "name": "Malacca",
    "capital": 243,
-   "colour": "#cdcda4",
+   "colour": "#a7b9f0",
    "settlements": [
     243
    ],
@@ -1532,7 +1546,7 @@
    "code": "SAM",
    "name": "Samudera Pasai",
    "capital": 244,
-   "colour": "#a7b9f0",
+   "colour": "#e9c4e2",
    "settlements": [
     244
    ],
@@ -1563,7 +1577,7 @@
    "code": "SUN",
    "name": "Sunda",
    "capital": 247,
-   "colour": "#e9c4e2",
+   "colour": "#c6e3a4",
    "settlements": [
     247
    ],
@@ -1578,7 +1592,7 @@
    "code": "BRN",
    "name": "Brunei",
    "capital": 248,
-   "colour": "#c6e3a4",
+   "colour": "#f1c69d",
    "settlements": [
     248
    ],
@@ -1593,7 +1607,7 @@
    "code": "TER",
    "name": "Ternate",
    "capital": 251,
-   "colour": "#f1c69d",
+   "colour": "#b4abdb",
    "settlements": [
     251
    ],
@@ -1608,7 +1622,7 @@
    "code": "BAN",
    "name": "Banda",
    "capital": 376,
-   "colour": "#b4abdb",
+   "colour": "#dcd2a2",
    "settlements": [
     376
    ],
@@ -1638,7 +1652,7 @@
    "code": "RYA",
    "name": "Ryazan",
    "capital": 378,
-   "colour": "#dcd2a2",
+   "colour": "#acdbea",
    "settlements": [
     378
    ],
@@ -1653,7 +1667,7 @@
    "code": "PSK",
    "name": "Pskov",
    "capital": 379,
-   "colour": "#acdbea",
+   "colour": "#e2abbb",
    "settlements": [
     379
    ],
@@ -1665,10 +1679,25 @@
    "religion": "orthodox"
   },
   {
+   "code": "PRM",
+   "name": "Great Perm",
+   "capital": 381,
+   "colour": "#bfd8c6",
+   "settlements": [
+    381
+   ],
+   "pop": 10000,
+   "army": 400,
+   "ships": 0,
+   "hre": "none",
+   "character": "defender",
+   "religion": "orthodox"
+  },
+  {
    "code": "TON",
    "name": "Tondo",
    "capital": 249,
-   "colour": "#e2abbb",
+   "colour": "#e5d3b3",
    "settlements": [
     249
    ],
@@ -1683,7 +1712,7 @@
    "code": "LUW",
    "name": "Luwu",
    "capital": 250,
-   "colour": "#bfd8c6",
+   "colour": "#e8b4a0",
    "settlements": [
     250
    ],
@@ -1714,7 +1743,7 @@
    "code": "JSL",
    "name": "Jaisalmer",
    "capital": 257,
-   "colour": "#e5d3b3",
+   "colour": "#b7d9a8",
    "settlements": [
     257
    ],
@@ -1729,7 +1758,7 @@
    "code": "CHP",
    "name": "Champaner",
    "capital": 259,
-   "colour": "#e8b4a0",
+   "colour": "#9fd6c9",
    "settlements": [
     259
    ],
@@ -1863,7 +1892,7 @@
    "code": "KHA",
    "name": "Khandesh",
    "capital": 284,
-   "colour": "#b7d9a8",
+   "colour": "#d5b3dc",
    "settlements": [
     284
    ],
@@ -1939,7 +1968,7 @@
    "code": "VND",
    "name": "Venad",
    "capital": 297,
-   "colour": "#d5b3dc",
+   "colour": "#f3a9a9",
    "settlements": [
     297
    ],
@@ -1954,7 +1983,7 @@
    "code": "KOT",
    "name": "Kotte",
    "capital": 298,
-   "colour": "#9fd6c9",
+   "colour": "#cdcda4",
    "settlements": [
     298
    ],
@@ -1969,7 +1998,7 @@
    "code": "JAF",
    "name": "Jaffna",
    "capital": 299,
-   "colour": "#f3a9a9",
+   "colour": "#a7b9f0",
    "settlements": [
     299
    ],
@@ -2001,7 +2030,7 @@
    "code": "GWA",
    "name": "Gwalior",
    "capital": 302,
-   "colour": "#cdcda4",
+   "colour": "#e9c4e2",
    "settlements": [
     302
    ],
@@ -2016,7 +2045,7 @@
    "code": "KSH",
    "name": "Kashmir",
    "capital": 303,
-   "colour": "#a7b9f0",
+   "colour": "#c6e3a4",
    "settlements": [
     303
    ],
@@ -2031,7 +2060,7 @@
    "code": "SND",
    "name": "Sindh",
    "capital": 304,
-   "colour": "#e9c4e2",
+   "colour": "#f1c69d",
    "settlements": [
     304
    ],
@@ -2046,7 +2075,7 @@
    "code": "AHO",
    "name": "Ahom",
    "capital": 305,
-   "colour": "#f1c69d",
+   "colour": "#b4abdb",
    "settlements": [
     305
    ],
@@ -2061,7 +2090,7 @@
    "code": "NEP",
    "name": "Nepal",
    "capital": 306,
-   "colour": "#b4abdb",
+   "colour": "#dcd2a2",
    "settlements": [
     306
    ],
@@ -2076,7 +2105,7 @@
    "code": "GON",
    "name": "Gondwana",
    "capital": 307,
-   "colour": "#c6e3a4",
+   "colour": "#acdbea",
    "settlements": [
     307
    ],
@@ -2091,7 +2120,7 @@
    "code": "KMT",
    "name": "Kamata",
    "capital": 308,
-   "colour": "#dcd2a2",
+   "colour": "#e2abbb",
    "settlements": [
     308
    ],
@@ -2106,7 +2135,7 @@
    "code": "ALW",
    "name": "Alodia",
    "capital": 309,
-   "colour": "#acdbea",
+   "colour": "#bfd8c6",
    "settlements": [
     309
    ],
@@ -2166,7 +2195,7 @@
    "code": "AJU",
    "name": "Ajuran",
    "capital": 315,
-   "colour": "#e2abbb",
+   "colour": "#e5d3b3",
    "settlements": [
     315
    ],
@@ -2186,7 +2215,7 @@
    "code": "MOM",
    "name": "Mombasa",
    "capital": 316,
-   "colour": "#bfd8c6",
+   "colour": "#e8b4a0",
    "settlements": [
     316
    ],
@@ -2206,7 +2235,7 @@
    "code": "MLN",
    "name": "Malindi",
    "capital": 317,
-   "colour": "#e5d3b3",
+   "colour": "#a9c8e8",
    "settlements": [
     317
    ],
@@ -2247,7 +2276,7 @@
    "code": "MUT",
    "name": "Mutapa",
    "capital": 321,
-   "colour": "#e8b4a0",
+   "colour": "#f2d58c",
    "settlements": [
     321
    ],
@@ -2267,7 +2296,7 @@
    "code": "ZIM",
    "name": "Zimbabwe",
    "capital": 320,
-   "colour": "#a9c8e8",
+   "colour": "#d5b3dc",
    "settlements": [
     320
    ],
@@ -2308,7 +2337,7 @@
    "code": "KON",
    "name": "Kongo",
    "capital": 322,
-   "colour": "#f2d58c",
+   "colour": "#9fd6c9",
    "settlements": [
     322
    ],
@@ -2329,7 +2358,7 @@
    "code": "KIT",
    "name": "Kitara",
    "capital": 324,
-   "colour": "#d5b3dc",
+   "colour": "#f3a9a9",
    "settlements": [
     324
    ],
@@ -2349,7 +2378,7 @@
    "code": "KNB",
    "name": "Kanem-Bornu",
    "capital": 325,
-   "colour": "#9fd6c9",
+   "colour": "#cdcda4",
    "settlements": [
     325
    ],
@@ -2368,7 +2397,7 @@
    "code": "HAU",
    "name": "Kano",
    "capital": 326,
-   "colour": "#f3a9a9",
+   "colour": "#a7b9f0",
    "settlements": [
     326
    ],
@@ -2387,7 +2416,7 @@
    "code": "SON",
    "name": "Songhai",
    "capital": 327,
-   "colour": "#cdcda4",
+   "colour": "#e9c4e2",
    "settlements": [
     327
    ],
@@ -2406,7 +2435,7 @@
    "code": "TUA",
    "name": "Timbuktu",
    "capital": 328,
-   "colour": "#a7b9f0",
+   "colour": "#c6e3a4",
    "settlements": [
     328
    ],
@@ -2446,7 +2475,7 @@
    "code": "MSI",
    "name": "Mossi",
    "capital": 331,
-   "colour": "#e9c4e2",
+   "colour": "#f1c69d",
    "settlements": [
     331
    ],
@@ -2465,7 +2494,7 @@
    "code": "JOL",
    "name": "Jolof",
    "capital": 332,
-   "colour": "#c6e3a4",
+   "colour": "#b4abdb",
    "settlements": [
     332
    ],
@@ -2484,7 +2513,7 @@
    "code": "EDO",
    "name": "Benin",
    "capital": 333,
-   "colour": "#f1c69d",
+   "colour": "#dcd2a2",
    "settlements": [
     333
    ],
@@ -2504,7 +2533,7 @@
    "code": "OYO",
    "name": "Oyo",
    "capital": 334,
-   "colour": "#b4abdb",
+   "colour": "#acdbea",
    "settlements": [
     334
    ],
@@ -2523,7 +2552,7 @@
    "code": "DAR",
    "name": "Darfur",
    "capital": 335,
-   "colour": "#dcd2a2",
+   "colour": "#e2abbb",
    "settlements": [
     335
    ],
@@ -2542,7 +2571,7 @@
    "code": "AIR",
    "name": "Aïr",
    "capital": 336,
-   "colour": "#acdbea",
+   "colour": "#bfd8c6",
    "settlements": [
     336
    ],
@@ -2561,7 +2590,7 @@
    "code": "BON",
    "name": "Bono",
    "capital": 337,
-   "colour": "#e2abbb",
+   "colour": "#e5d3b3",
    "settlements": [
     337
    ],
@@ -2581,7 +2610,7 @@
    "code": "LOA",
    "name": "Loango",
    "capital": 338,
-   "colour": "#bfd8c6",
+   "colour": "#e8b4a0",
    "settlements": [
     338
    ],
@@ -2602,7 +2631,7 @@
    "code": "TCH",
    "name": "Tochtepec",
    "capital": 341,
-   "colour": "#e5d3b3",
+   "colour": "#a9c8e8",
    "settlements": [
     341
    ],
@@ -2648,7 +2677,7 @@
    "code": "TOT",
    "name": "Totonacs",
    "capital": 340,
-   "colour": "#e8b4a0",
+   "colour": "#b7d9a8",
    "settlements": [
     340
    ],
@@ -2671,7 +2700,7 @@
    "code": "TLX",
    "name": "Tlaxcala",
    "capital": 342,
-   "colour": "#a9c8e8",
+   "colour": "#f2d58c",
    "settlements": [
     342
    ],
@@ -2694,7 +2723,7 @@
    "code": "PUR",
    "name": "Purépecha",
    "capital": 343,
-   "colour": "#b7d9a8",
+   "colour": "#d5b3dc",
    "settlements": [
     343
    ],
@@ -2717,7 +2746,7 @@
    "code": "ZCT",
    "name": "Zacatecos",
    "capital": 344,
-   "colour": "#f2d58c",
+   "colour": "#9fd6c9",
    "settlements": [
     344
    ],
@@ -2740,7 +2769,7 @@
    "code": "MIX",
    "name": "Tututepec",
    "capital": 345,
-   "colour": "#d5b3dc",
+   "colour": "#f3a9a9",
    "settlements": [
     345
    ],
@@ -2763,7 +2792,7 @@
    "code": "ZAP",
    "name": "Zaachila",
    "capital": 346,
-   "colour": "#9fd6c9",
+   "colour": "#cdcda4",
    "settlements": [
     346
    ],
@@ -2786,7 +2815,7 @@
    "code": "HUA",
    "name": "Huastec",
    "capital": 347,
-   "colour": "#f3a9a9",
+   "colour": "#a7b9f0",
    "settlements": [
     347
    ],
@@ -2809,7 +2838,7 @@
    "code": "MAY",
    "name": "Mayapan",
    "capital": 348,
-   "colour": "#cdcda4",
+   "colour": "#e9c4e2",
    "settlements": [
     348
    ],
@@ -2832,7 +2861,7 @@
    "code": "QUI",
    "name": "K'iche'",
    "capital": 349,
-   "colour": "#a7b9f0",
+   "colour": "#c6e3a4",
    "settlements": [
     349
    ],
@@ -2855,7 +2884,7 @@
    "code": "ITZ",
    "name": "Itza",
    "capital": 350,
-   "colour": "#e9c4e2",
+   "colour": "#f1c69d",
    "settlements": [
     350
    ],
@@ -2878,7 +2907,7 @@
    "code": "PIP",
    "name": "Cuzcatlan",
    "capital": 351,
-   "colour": "#c6e3a4",
+   "colour": "#b4abdb",
    "settlements": [
     351
    ],
@@ -2901,7 +2930,7 @@
    "code": "ZAQ",
    "name": "Hunza",
    "capital": 353,
-   "colour": "#f1c69d",
+   "colour": "#dcd2a2",
    "settlements": [
     353
    ],
@@ -2924,7 +2953,7 @@
    "code": "MUI",
    "name": "Bacatá",
    "capital": 352,
-   "colour": "#b4abdb",
+   "colour": "#acdbea",
    "settlements": [
     352
    ],
@@ -2971,7 +3000,7 @@
    "code": "COA",
    "name": "Colla",
    "capital": 356,
-   "colour": "#dcd2a2",
+   "colour": "#e2abbb",
    "settlements": [
     356
    ],
@@ -2994,7 +3023,7 @@
    "code": "CRC",
    "name": "Charka",
    "capital": 357,
-   "colour": "#acdbea",
+   "colour": "#bfd8c6",
    "settlements": [
     357
    ],
@@ -3042,7 +3071,7 @@
    "code": "CHI",
    "name": "Chincha",
    "capital": 361,
-   "colour": "#e2abbb",
+   "colour": "#e5d3b3",
    "settlements": [
     361
    ],
@@ -3065,7 +3094,7 @@
    "code": "QTO",
    "name": "Quito",
    "capital": 362,
-   "colour": "#bfd8c6",
+   "colour": "#e8b4a0",
    "settlements": [
     362
    ],
@@ -3088,7 +3117,7 @@
    "code": "CNR",
    "name": "Cañari",
    "capital": 363,
-   "colour": "#e5d3b3",
+   "colour": "#a9c8e8",
    "settlements": [
     363
    ],
@@ -3111,7 +3140,7 @@
    "code": "DIA",
    "name": "Diaguita",
    "capital": 364,
-   "colour": "#e8b4a0",
+   "colour": "#b7d9a8",
    "settlements": [
     364
    ],
@@ -3134,7 +3163,7 @@
    "code": "MAP",
    "name": "Mapuche",
    "capital": 365,
-   "colour": "#a9c8e8",
+   "colour": "#f2d58c",
    "settlements": [
     365
    ],
@@ -3157,7 +3186,7 @@
    "code": "TUP",
    "name": "Tupinambá",
    "capital": 366,
-   "colour": "#b7d9a8",
+   "colour": "#d5b3dc",
    "settlements": [
     366
    ],
@@ -3180,7 +3209,7 @@
    "code": "GUA",
    "name": "Guaraní",
    "capital": 367,
-   "colour": "#f2d58c",
+   "colour": "#9fd6c9",
    "settlements": [
     367
    ],
@@ -3227,7 +3256,7 @@
    "code": "IRO",
    "name": "Haudenosaunee",
    "capital": 370,
-   "colour": "#d5b3dc",
+   "colour": "#f3a9a9",
    "settlements": [
     370
    ],
@@ -3250,7 +3279,7 @@
    "code": "ALG",
    "name": "Chesapeake Algonquians",
    "capital": 371,
-   "colour": "#9fd6c9",
+   "colour": "#cdcda4",
    "settlements": [
     371
    ],
@@ -3273,7 +3302,7 @@
    "code": "COS",
    "name": "Coosa",
    "capital": 372,
-   "colour": "#f3a9a9",
+   "colour": "#a7b9f0",
    "settlements": [
     372
    ],
@@ -3296,7 +3325,7 @@
    "code": "NAT",
    "name": "Natchez",
    "capital": 373,
-   "colour": "#cdcda4",
+   "colour": "#e9c4e2",
    "settlements": [
     373
    ],
@@ -3319,7 +3348,7 @@
    "code": "PUE",
    "name": "Pueblo",
    "capital": 374,
-   "colour": "#a7b9f0",
+   "colour": "#c6e3a4",
    "settlements": [
     374
    ],
@@ -3342,7 +3371,7 @@
    "code": "CAL",
    "name": "Calusa",
    "capital": 375,
-   "colour": "#e9c4e2",
+   "colour": "#f1c69d",
    "settlements": [
     375
    ],
@@ -4452,7 +4481,7 @@
   {
    "id": 36,
    "name": "Burgos",
-   "abbr": "Bur",
+   "abbr": "Bug",
    "label": {
     "area": 2177,
     "big": null,
@@ -5222,12 +5251,9 @@
     "area": 2228,
     "big": null,
     "small": null,
-    "near": [
-     3048,
-     550
-    ]
+    "near": null
    },
-   "country": "BOH",
+   "country": "SIL",
    "type": "town",
    "pop": 10000,
    "port": false,
@@ -5243,8 +5269,7 @@
     70,
     71
    ],
-   "straits": [],
-   "faith": "catholic"
+   "straits": []
   },
   {
    "id": 62,
@@ -5344,10 +5369,7 @@
     "area": 2830,
     "big": null,
     "small": null,
-    "near": [
-     3047,
-     550
-    ]
+    "near": null
    },
    "country": "BOH",
    "type": "city",
@@ -6061,7 +6083,7 @@
   {
    "id": 87,
    "name": "Bursa",
-   "abbr": "Bus",
+   "abbr": "Bur",
    "label": {
     "area": 2770,
     "big": null,
@@ -6072,8 +6094,8 @@
     "near": null
    },
    "country": "OTT",
-   "type": "town",
-   "pop": 10000,
+   "type": "city",
+   "pop": 20000,
    "port": false,
    "river": false,
    "hre": false,
@@ -6646,7 +6668,7 @@
   {
    "id": 105,
    "name": "Alexandria",
-   "abbr": "Alx",
+   "abbr": "Ale",
    "label": {
     "area": 1487,
     "big": null,
@@ -6737,7 +6759,7 @@
   {
    "id": 108,
    "name": "Aleppo",
-   "abbr": "Ale",
+   "abbr": "Alp",
    "label": {
     "area": 6217,
     "big": null,
@@ -6748,8 +6770,8 @@
     "near": null
    },
    "country": "MAM",
-   "type": "city",
-   "pop": 20000,
+   "type": "town",
+   "pop": 10000,
    "port": false,
    "river": true,
    "hre": false,
@@ -15582,7 +15604,7 @@
     ],
     "near": null
    },
-   "country": "MOS",
+   "country": "PRM",
    "type": "town",
    "pop": 10000,
    "port": false,
@@ -36156,6 +36178,7 @@
     "SAV",
     "SAX",
     "SCO",
+    "SIL",
     "STY",
     "SWE",
     "SWI",
@@ -36209,6 +36232,501 @@
    "TIB"
   ]
  },
+ "content": [
+  "MNG"
+ ],
+ "events": [
+  {
+   "id": "the-haijin-lifted",
+   "name": "The haijin lifted",
+   "year": 1567,
+   "country": "MNG",
+   "kind": "notice",
+   "noRelief": true,
+   "why": "Yuegang opened to private trade overseas; Ming's computer may build ships again (*Sea bans*)."
+  },
+  {
+   "id": "the-later-jin",
+   "name": "The Later Jin",
+   "year": 1616,
+   "country": "JIA",
+   "kind": "strengthen",
+   "men": 8000,
+   "money": 150000,
+   "cores": [
+    164,
+    196
+   ],
+   "rename": "Later Jin",
+   "noRelief": true,
+   "why": "Nurhaci united the Jurchen tribes, made the Eight Banners and proclaimed the Later Jin at Hetu Ala."
+  },
+  {
+   "id": "the-seven-grievances",
+   "name": "The Seven Grievances",
+   "year": 1618,
+   "country": "JIA",
+   "kind": "war",
+   "target": "MNG",
+   "noRelief": true,
+   "why": "Nurhaci's declaration of war on the Ming: Fushun fell that year, Sarhu was won in 1619, Liaoyang taken in 1621."
+  },
+  {
+   "id": "drought-in-shaanxi",
+   "name": "Drought in Shaanxi",
+   "year": 1628,
+   "country": "MNG",
+   "kind": "rising",
+   "towns": [
+    147,
+    199,
+    165,
+    169,
+    166
+   ],
+   "share": 0.25,
+   "as": "Shun",
+   "band": "Li Zicheng's rebels",
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "holds",
+     "by": "JIA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them."
+  },
+  {
+   "id": "the-rebels-in-henan-and-sichuan",
+   "name": "The rebels in Henan and Sichuan",
+   "year": 1641,
+   "country": "MNG",
+   "kind": "rising",
+   "towns": [
+    146,
+    171,
+    202,
+    148,
+    158
+   ],
+   "share": 0.25,
+   "as": "Shun",
+   "band": "Li Zicheng's rebels",
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "holds",
+     "by": "JIA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644)."
+  },
+  {
+   "id": "the-fall-of-beijing",
+   "name": "The fall of Beijing",
+   "year": 1644,
+   "country": "MNG",
+   "kind": "rising",
+   "towns": [
+    142,
+    159,
+    160,
+    193
+   ],
+   "share": 0.25,
+   "as": "Shun",
+   "band": "Li Zicheng's rebels",
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "holds",
+     "by": "JIA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan."
+  },
+  {
+   "id": "the-bahmani-split",
+   "name": "The Bahmani split",
+   "year": 1490,
+   "country": "BAH",
+   "kind": "split",
+   "groups": [
+    {
+     "towns": [
+      286
+     ],
+     "name": "Ahmadnagar Sultanate",
+     "code": "AHM",
+     "colour": "#a8b860"
+    },
+    {
+     "towns": [
+      287,
+      262
+     ],
+     "name": "Golconda Sultanate",
+     "code": "GLK",
+     "colour": "#7fa0c8"
+    },
+    {
+     "towns": [
+      261,
+      263,
+      264,
+      288
+     ],
+     "name": "Bijapur Sultanate",
+     "code": "BIJ",
+     "colour": "#9a7fc0"
+    }
+   ],
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "weaker",
+     "than": "VIJ"
+    }
+   ],
+   "why": "After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow."
+  },
+  {
+   "id": "the-safavids",
+   "name": "The Safavids",
+   "year": 1501,
+   "holderOf": 116,
+   "kind": "state",
+   "towns": [
+    116,
+    120
+   ],
+   "share": 0.25,
+   "as": "Safavid Persia",
+   "code": "SAF",
+   "colour": "#2f877f",
+   "faith": "shia",
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    }
+   ],
+   "why": "Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran."
+  },
+  {
+   "id": "the-great-horde-broken",
+   "name": "The Great Horde broken",
+   "year": 1502,
+   "country": "GHO",
+   "kind": "split",
+   "groups": [
+    {
+     "towns": [
+      98
+     ],
+     "name": "Crimean Khanate",
+     "code": "CRI",
+     "colour": "#c4a46a"
+    },
+    {
+     "towns": [
+      133
+     ],
+     "name": "Astrakhan Khanate",
+     "code": "AST",
+     "colour": "#b0a080"
+    }
+   ],
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "weaker",
+     "than": "MOS"
+    }
+   ],
+   "why": "Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466."
+  },
+  {
+   "id": "babur-at-kabul",
+   "name": "Babur at Kabul",
+   "year": 1504,
+   "holderOf": 127,
+   "kind": "state",
+   "towns": [
+    127
+   ],
+   "share": 0.3,
+   "as": "Mughal Empire",
+   "code": "MUG",
+   "colour": "#649e5e",
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    }
+   ],
+   "why": "Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan."
+  },
+  {
+   "id": "selim-against-the-mamluks",
+   "name": "Selim against the Mamluks",
+   "year": 1516,
+   "country": "OTT",
+   "kind": "war",
+   "target": "MAM",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "MAM"
+    }
+   ],
+   "noRelief": true,
+   "why": "Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year."
+  },
+  {
+   "id": "panipat",
+   "name": "Panipat",
+   "year": 1526,
+   "country": "MUG",
+   "kind": "war",
+   "targetHolderOf": 269,
+   "noRelief": true,
+   "why": "Babur's guns and twelve thousand men against Ibrahim Lodi's hundred thousand: the Mughal Empire begun."
+  },
+  {
+   "id": "mohacs",
+   "name": "Mohács",
+   "year": 1526,
+   "country": "HUN",
+   "kind": "inherit",
+   "by": "AUS",
+   "test": [
+    {
+     "kind": "holds",
+     "by": "OTT"
+    }
+   ],
+   "noRelief": true,
+   "why": "Louis II drowned fleeing Suleiman's army; the crown of St Stephen went to Ferdinand of Habsburg."
+  },
+  {
+   "id": "the-bohemian-crown",
+   "name": "The Bohemian crown",
+   "year": 1526,
+   "country": "BOH",
+   "kind": "inherit",
+   "by": "AUS",
+   "test": [
+    {
+     "kind": "holds",
+     "by": "OTT",
+     "of": "HUN"
+    }
+   ],
+   "noRelief": true,
+   "why": "Louis II was king of Bohemia too: the estates elected Ferdinand, and the lands of the Bohemian crown were the Habsburgs' for good."
+  },
+  {
+   "id": "talikota-bijapur",
+   "name": "Talikota: Bijapur",
+   "year": 1565,
+   "country": "BIJ",
+   "kind": "war",
+   "target": "VIJ",
+   "noRelief": true,
+   "why": "The Deccan sultans, rivals until then, joined against Rama Raya and sacked Vijayanagara."
+  },
+  {
+   "id": "talikota-golconda",
+   "name": "Talikota: Golconda",
+   "year": 1565,
+   "country": "GLK",
+   "kind": "war",
+   "target": "VIJ",
+   "noRelief": true,
+   "why": "The Qutb Shahis of Golconda in the league of 1564."
+  },
+  {
+   "id": "talikota-ahmadnagar",
+   "name": "Talikota: Ahmadnagar",
+   "year": 1565,
+   "country": "AHM",
+   "kind": "war",
+   "target": "VIJ",
+   "noRelief": true,
+   "why": "The Nizam Shahis of Ahmadnagar in the league of 1564."
+  },
+  {
+   "id": "the-catholic-monarchs",
+   "name": "The Catholic Monarchs",
+   "year": 1479,
+   "country": "ARA",
+   "kind": "inherit",
+   "by": "CAS",
+   "noRelief": true,
+   "why": "Ferdinand king of Aragon, married to Isabella of Castile since 1469: two crowns under one couple, Spain in all but name."
+  },
+  {
+   "id": "provence-to-the-crown",
+   "name": "Provence to the crown",
+   "year": 1481,
+   "country": "ANJ",
+   "kind": "inherit",
+   "by": "FRA",
+   "noRelief": true,
+   "why": "René of Anjou died in 1480 and his nephew Charles in 1481: Provence and Anjou passed to Louis XI."
+  },
+  {
+   "id": "the-burgundian-succession-dijon",
+   "name": "The Burgundian succession: Dijon",
+   "year": 1482,
+   "country": "BUR",
+   "kind": "cede",
+   "towns": [
+    26
+   ],
+   "to": "FRA",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "FRA"
+    },
+    {
+     "kind": "fewer"
+    }
+   ],
+   "noRelief": true,
+   "why": "Charles the Bold fell at Nancy (1477), and Louis XI took the duchy of Burgundy itself."
+  },
+  {
+   "id": "the-burgundian-succession",
+   "name": "The Burgundian succession",
+   "year": 1482,
+   "country": "BUR",
+   "kind": "inherit",
+   "by": "AUS",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "FRA"
+    },
+    {
+     "kind": "fewer"
+    }
+   ],
+   "noRelief": true,
+   "why": "Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son."
+  },
+  {
+   "id": "brittany-to-france",
+   "name": "Brittany to France",
+   "year": 1491,
+   "country": "BRI",
+   "kind": "inherit",
+   "by": "FRA",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "FRA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532."
+  },
+  {
+   "id": "charles-v-s-abdication",
+   "name": "Charles V's abdication",
+   "year": 1556,
+   "country": "AUS",
+   "kind": "cede",
+   "towns": [
+    27,
+    28
+   ],
+   "to": "CAS",
+   "test": [
+    {
+     "kind": "holds",
+     "by": "CAS",
+     "of": "ARA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one."
+  },
+  {
+   "id": "the-dutch-revolt",
+   "name": "The Dutch Revolt",
+   "year": 1568,
+   "holderOf": 28,
+   "kind": "state",
+   "towns": [
+    28
+   ],
+   "share": 0.25,
+   "as": "Dutch Republic",
+   "code": "NED",
+   "colour": "#f08a30",
+   "faith": "protestant",
+   "test": [
+    {
+     "kind": "debt"
+    },
+    {
+     "kind": "fewer"
+    }
+   ],
+   "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581."
+  },
+  {
+   "id": "the-union-of-lublin",
+   "name": "The Union of Lublin",
+   "year": 1569,
+   "country": "LIT",
+   "kind": "inherit",
+   "by": "POL",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "MOS"
+    }
+   ],
+   "noRelief": true,
+   "why": "Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth."
+  }
+ ],
  "indiesFirst": {
   "countries": {
    "POR": 1490
@@ -36448,6 +36966,18 @@
    },
    {
     "kind": "pact",
+    "a": "FRA",
+    "b": "BUR",
+    "yearsLeft": 10
+   },
+   {
+    "kind": "pact",
+    "a": "OTT",
+    "b": "MAM",
+    "yearsLeft": 30
+   },
+   {
+    "kind": "pact",
     "a": "OTT",
     "b": "KAR",
     "yearsLeft": 3
@@ -36514,6 +37044,16 @@
    {
     "subject": "SHM",
     "overlord": "JPN",
+    "kind": "protectorate"
+   },
+   {
+    "subject": "SIL",
+    "overlord": "BOH",
+    "kind": "protectorate"
+   },
+   {
+    "subject": "PRM",
+    "overlord": "MOS",
     "kind": "protectorate"
    },
    {

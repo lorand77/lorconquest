@@ -161,7 +161,7 @@ const EUROPE_KEEP = {
     CAS: ["Toledo", "Seville", "Murcia", "Valladolid", "Burgos", "Santiago"], ARA: ["Barcelona", "Zaragoza", "Valencia", "Palermo", "Cagliari"],
     POR: ["Lisbon", "Porto"], GRA: ["Granada"], MIL: ["Milan"], VEN: ["Venice", "Verona", "Candia"], GEN: ["Genoa"], FLO: ["Florence"],
     PAP: ["Rome", "Bologna"], NAP: ["Naples", "Bari"], LUB: ["Lübeck"], BRA: ["Brandenburg"], SAX: ["Wittenberg"], COL: ["Cologne"],
-    TRI: ["Trier"], MAI: ["Mainz"], PAL: ["Heidelberg"], BMU: ["Munich"], BOH: ["Prague", "Breslau"], AUS: ["Vienna"], STY: ["Graz"],
+    TRI: ["Trier"], MAI: ["Mainz"], PAL: ["Heidelberg"], BMU: ["Munich"], BOH: ["Prague"], SIL: ["Breslau"], AUS: ["Vienna"], STY: ["Graz"],
     SWI: ["Bern"], POL: ["Kraków", "Poznań", "Lwów"], LIT: ["Vilnius", "Smolensk", "Kiev"], HUN: ["Buda", "Zagreb", "Belgrade", "Kolozsvár"],
     WAL: ["Târgoviște"], MOL: ["Suceava"], OTT: ["Edirne", "Sofia", "Skopje", "Salonica", "Bursa", "Smyrna", "Ankara"],
     BYZ: ["Constantinople"], KAR: ["Konya"], TRE: ["Trebizond"], AQQ: ["Diyarbakır"], MOS: ["Moscow", "Vladimir", "Vologda"],
@@ -190,7 +190,7 @@ const WORLD_COUNTRIES = [
     ["LXA", "Lan Xang"], ["AVA", "Ava"], ["MMO", "Möng Mao"], ["HAN", "Hanthawaddy"], ["ARK", "Arakan"], ["MLC", "Malacca"], ["SAM", "Samudera Pasai"],
     ["MJP", "Majapahit", "#c0d8a0"], ["SUN", "Sunda"], ["BRN", "Brunei"], ["TER", "Ternate"], ["BAN", "Banda"], ["TON", "Tondo"], ["LUW", "Luwu"],
     // the Russian principalities Moscow had still to gather (added after the first map: their towns' ids after every other town's)
-    ["TVE", "Tver", "#c8b4d8"], ["RYA", "Ryazan"], ["PSK", "Pskov"],
+    ["TVE", "Tver", "#c8b4d8"], ["RYA", "Ryazan"], ["PSK", "Pskov"], ["PRM", "Great Perm"],
     // South Asia
     ["LOD", "Lodis"], ["JSL", "Jaisalmer"], ["CHP", "Champaner"], ["COC", "Cochin"], ["DEL", "Delhi Sultanate", "#a8d0c0"], ["JAU", "Jaunpur"], ["BEN", "Bengal Sultanate", "#c8d890"], ["ORI", "Gajapati Orissa"],
     ["MLW", "Malwa"], ["GUJ", "Gujarat Sultanate"], ["KHA", "Khandesh"], ["BAH", "Bahmani Sultanate", "#d8b8a0"],
@@ -318,9 +318,9 @@ const WORLD_SETTLEMENTS = [
     // the nutmeg islands' town, the only source in the world of nutmeg and mace (the Dutch took it in 1621)
     ["Banda Neira", "BAN", -4.53, 129.9, "port"],
     // the Russian lands of 1440 beyond Moscow's first three towns: Tver, Ryazan and Pskov, still their own; Nizhny Novgorod (Muscovy's
-    // since 1392) and Cherdyn, the seat of Great Perm, the fur country beyond the Kama, Moscow's client and its way over the Urals
+    // since 1392); and Cherdyn, the seat of Great Perm, the fur country beyond the Kama, Moscow's client and its way over the Urals
     ["Tver", "TVE", 56.86, 35.92, ""], ["Ryazan", "RYA", 54.63, 39.74, ""], ["Pskov", "PSK", 57.82, 28.33, ""],
-    ["Nizhny Novgorod", "MOS", 56.33, 44.0, ""], ["Cherdyn", "MOS", 60.40, 56.48, ""],
+    ["Nizhny Novgorod", "MOS", 56.33, 44.0, ""], ["Cherdyn", "PRM", 60.40, 56.48, ""],
     // colony sites (TODO.md #64): empty places on unheld coasts, each a town a country may found (RULES.md §2, Colonies) — no one's at the
     // start, and so in no country; ids after every town of 1440
     ["Quebec", "—", 46.81, -71.21, "port site"], ["Port Royal", "—", 44.74, -65.52, "port site"], ["Plymouth", "—", 41.96, -70.67, "port site"],

@@ -9,10 +9,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #95 No Holy Roman Empire for those outside it: a country that is not in the Empire and cannot join it (not a German state, no
-  land of the Empire, no elector's seat — every country on the world map but a few) sees none of it — no Empire panel or section, no
-  notices of elections, votes, reforms, bans or the Common Penny, no Empire on its map — only what touches it (a war the Emperor
-  calls on it) — screen, S
+- [ ] #96 How much a game sends each player every second: measure the socket traffic (bytes a second, by kind of change) on the world
+  map at speed 1 and the fastest, with many armies and wars, before and after #65's events — and cut what is not needed — server, S
 - [ ] #91 Check how subjects count in the score (victory.js, standings): land and people count a vassal's whole and a protectorate's
   land half for the overlord (as victory does), but wealth, research, army and navy only a country's own — so a realm of vassals may
   score less than one of provinces; decide, test, and say so in RULES.md (The score) — rules, S
@@ -28,9 +26,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #65 Scenario events, first the fall of the Ming (a planned China-wide mega uprising — the world map's uprisings are regional, U5): the Jurchens united as the Later Jin (1616), peasant risings in the north-west
-  from 1628 that took Beijing in 1644 — a scenario table of dated events (a state rising, uprisings in named towns) — rules, maps, M
-- [ ] #73 A super zoom: closer than the map's zoom goes now, for the crowded places (the Low Countries, the Rhine, India's coast) — screen, S
 - [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
   Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
@@ -45,15 +40,10 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
 - [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
-- [ ] #82 The Ming's sea ban lifted by an event: "1567: the haijin is lifted, Yuegang opens to the sea trade", with a notice, ending
-  the computer's ban on Ming ships (SCENARIO.md, Sea bans) — with #65's scenario events — rules, maps, S
 - [ ] #86 The Great Dying's gaps (critic): the Caribbean to Mexico is 2 years (historically 1492 → 1520), North America's 7 (de Soto 1539,
   New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
 - [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —
   learning from a country whose ships or ports reach it, not only a land neighbour — rules, S
-- [ ] #90 More formables on the world map: the great states a player could dream of rebuilding — the Roman Empire as it was at its height
-  (Italy, Gaul, Iberia, the Balkans, Anatolia, the Levant, Egypt, the Maghreb), the Caliphate, the Mongol Empire, Alexander's empire —
-  besides the ones of the age it has (SCENARIO.md, Special coring) — maps, S
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M

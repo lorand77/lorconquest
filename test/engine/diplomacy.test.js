@@ -53,6 +53,18 @@ test("defensive allies, guarantors and military allies of the target join; each 
     assert.deepEqual([game.state.countries.AAA.warmonger, game.state.countries.CCC.warmonger], [5, 0]);
 });
 
+test("a guarantor with a pact or a truce with the declarer stays out: not attacking outweighs defending", () => {
+    for (const bond of ["pact", "truce"]) {
+        const game = tinyGame();
+        agree(game, "guarantee", "EEE", "BBB");
+        agree(game, "guarantee", "DDD", "BBB");
+        agree(game, bond, "EEE", "AAA", 3650);
+        const events = order(game, cmd("AAA", "declareWar", { target: "BBB" }));
+        assert.deepEqual(ofType(events, "joins").map((e) => e.country), ["DDD"], bond);
+        assert.ok(hasAgreement(game.state, bond, "EEE", "AAA"), "the bond stands");
+    }
+});
+
 test("a military ally of the declarer is called and, as a computer, joins on the attacking side", () => {
     const game = tinyGame();
     agree(game, "military", "AAA", "DDD");

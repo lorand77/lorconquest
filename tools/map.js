@@ -376,7 +376,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [];
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -488,6 +488,95 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
         if (!under.length) { err(`Tributaries line ${r._line}: no tributary`); continue; }
         if (TRIBUTARIES[code]) err(`Tributaries: ${code} is listed twice`);
         TRIBUTARIES[code] = [...new Set(under)].sort();
+    }
+    // "### Events" (Event, Year, Country, Happens, If, Relief, Why): what history did on a date, if the game looks like it then (RULES.md
+    // §11, History; src/engine/history.js). Happens: "rising in 147, 199: 25% as Shun, band Li Zicheng's rebels" · "strengthen: 8000 men,
+    // 100000 money, cores 164, renamed Later Jin" · "war on MNG" or "war on the holder of 269" · "state in 116, 120: 25% as Safavid Persia
+    // (SAF, #2f877f), Shia" · "split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as …" · "inherited by AUS" · "cede 26 to FRA" ·
+    // "notice". Country:
+    // a code, or "the holder of 116". If: clauses joined by "or" — "fewer towns", "debt", "JIA holds its towns", "OTT holds HUN's towns",
+    // "weaker than OTT", "stronger than MAM" — or "—" for always. Relief: "yes" or "no" (it cannot be bought off)
+    {
+        const idList = (t) => t.split(",").flatMap((x) => { const m = /^\s*(\d+)\s*(?:[–-]\s*(\d+))?\s*$/.exec(x); if (!m) return [NaN]; const a = Number(m[1]), b = Number(m[2] ?? m[1]); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
+        const made = new Set();                       // the countries events make, which later events may name
+        const known = (c) => CN.has(c) || made.has(c);
+        const stateOf = (text, at) => {               // "Safavid Persia (SAF, #2f877f)" → { name, code, colour }
+            const m = /^(.+?) \(([A-Z]{3}), (#[0-9a-f]{6})\)$/.exec(text.trim());
+            if (!m) { err(`${at}: '${text}' is not like "Safavid Persia (SAF, #2f877f)"`); return null; }
+            if (known(m[2])) err(`${at}: ${m[2]} is a country already`);
+            made.add(m[2]);
+            return { name: m[1], code: m[2], colour: m[3] };
+        };
+        const slugOf = (n) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        for (const r of sub("Events")) {
+            const at = `Events line ${r._line}`, name = (r.Event ?? "").replace(/\*\*/g, "").trim(), year = Number(r.Year), what = (r.Happens ?? "").trim();
+            const holder = /^the holder of (\d+)$/.exec((r.Country ?? "").trim()), code = holder ? null : /\b([A-Z]{2,4})\b/.exec(r.Country ?? "")?.[1];
+            if (!name) { err(`${at}: no name`); continue; }
+            if (!(year > 1440 && year <= 1700)) { err(`${at}: the year is '${r.Year}'`); continue; }
+            if (holder ? !S.has(Number(holder[1])) : !code || !known(code)) { err(`${at}: no country '${r.Country}'`); continue; }
+            const ev = { id: slugOf(name), name, year, ...(holder ? { holderOf: Number(holder[1]) } : { country: code }) };
+            let m;
+            if ((m = /^rising in ([\d,\s–-]+): (\d+)%(?: as ([^,]+?))?(?:, band (.+))?$/.exec(what))) {
+                Object.assign(ev, { kind: "rising", towns: idList(m[1]), share: Number(m[2]) / 100, ...(m[3] ? { as: m[3].trim() } : {}), ...(m[4] ? { band: m[4].trim() } : {}) });
+                for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
+            } else if ((m = /^strengthen: (.+)$/.exec(what))) {
+                ev.kind = "strengthen";
+                for (const part of m[1].split(/,\s*(?=\d+ men|\d+ money|cores|renamed)/)) {
+                    let p;
+                    if ((p = /^(\d+) men$/.exec(part.trim()))) ev.men = Number(p[1]);
+                    else if ((p = /^(\d+) money$/.exec(part.trim()))) ev.money = Number(p[1]);
+                    else if ((p = /^cores (.+)$/.exec(part.trim()))) { ev.cores = idList(p[1]); for (const id of ev.cores) if (!S.has(id)) err(`${at}: no town ${id}`); }
+                    else if ((p = /^renamed (.+)$/.exec(part.trim()))) ev.rename = p[1].trim();
+                    else err(`${at}: '${part}' is none of "N men", "N money", "cores …", "renamed …"`);
+                }
+            } else if ((m = /^war on the holder of (\d+)$/.exec(what))) {
+                Object.assign(ev, { kind: "war", targetHolderOf: Number(m[1]) });
+                if (!S.has(ev.targetHolderOf)) err(`${at}: no town ${m[1]}`);
+            } else if ((m = /^war on ([A-Z]{2,4})$/.exec(what))) {
+                Object.assign(ev, { kind: "war", target: m[1] });
+                if (!known(m[1])) err(`${at}: no country ${m[1]}`);
+            } else if ((m = /^state in ([\d,\s–-]+): (\d+)% as (.+?\))(?:, (\w+))?$/.exec(what))) {
+                const s = stateOf(m[3], at);
+                Object.assign(ev, { kind: "state", towns: idList(m[1]), share: Number(m[2]) / 100, ...(s ? { as: s.name, code: s.code, colour: s.colour } : {}) });
+                if (m[4]) { if (RELIGIONS.includes(m[4].toLowerCase())) ev.faith = m[4].toLowerCase(); else err(`${at}: no faith '${m[4]}'`); }
+                for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
+            } else if ((m = /^split: (.+)$/.exec(what))) {
+                ev.kind = "split";
+                ev.groups = m[1].split(";").map((g) => { const p = /^\s*([\d,\s–-]+?) as (.+)$/.exec(g); if (!p) { err(`${at}: '${g}' is not like "287, 262 as Golconda Sultanate (GLK, #7fa0c8)"`); return null; } const s = stateOf(p[2], at); return s ? { towns: idList(p[1]), ...s } : null; }).filter(Boolean);
+                for (const id of ev.groups.flatMap((g) => g.towns)) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
+            } else if ((m = /^cede ([\d,\s–-]+?) to ([A-Z]{2,4})$/.exec(what))) {
+                Object.assign(ev, { kind: "cede", towns: idList(m[1]), to: m[2] });
+                if (!known(m[2])) err(`${at}: no country ${m[2]}`);
+                for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
+            } else if ((m = /^inherited by ([A-Z]{2,4})$/.exec(what))) {
+                Object.assign(ev, { kind: "inherit", by: m[1] });
+                if (!known(m[1])) err(`${at}: no country ${m[1]}`);
+            } else if (what === "notice") ev.kind = "notice";
+            else { err(`${at}: Happens '${what}' is no rising, strengthen, war, state, split, inheritance, cession or notice`); continue; }
+            const test = [];
+            for (const clause of (r.If ?? "—").trim() === "—" ? [] : r.If.split(/\s+or\s+/)) {
+                let p;
+                if (/^fewer towns$/.test(clause.trim())) test.push({ kind: "fewer" });
+                else if (/^debt$/.test(clause.trim())) test.push({ kind: "debt" });
+                else if ((p = /^([A-Z]{2,4}) holds its towns$/.exec(clause.trim()))) test.push({ kind: "holds", by: p[1] });
+                else if ((p = /^([A-Z]{2,4}) holds ([A-Z]{2,4})'s towns$/.exec(clause.trim()))) test.push({ kind: "holds", by: p[1], of: p[2] });
+                else if ((p = /^weaker than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "weaker", than: p[1] });
+                else if ((p = /^stronger than ([A-Z]{2,4})$/.exec(clause.trim()))) test.push({ kind: "stronger", than: p[1] });
+                else err(`${at}: If '${clause}' is none of "fewer towns", "debt", "CODE holds its towns", "CODE holds CODE's towns", "weaker than CODE", "stronger than CODE"`);
+            }
+            if (test.length) ev.test = test;
+            if (/^no$/i.test((r.Relief ?? "").trim())) ev.noRelief = true;
+            if (r.Why) ev.why = r.Why.trim();
+            if (EVENTS.some((e) => e.id === ev.id)) err(`${at}: two events named ${name}`);
+            EVENTS.push(ev);
+        }
+    }
+    // "### No wars of choice" (Countries, Why): countries whose computer declares no war but to take back its own core towns, and makes
+    // peace for its cores and money, not land (src/ai/util.js, content) — Ming after Tumu
+    for (const r of sub("No wars of choice")) {
+        const codes = codesIn(r.Countries ?? "");
+        if (!codes.length) err(`No wars of choice line ${r._line}: no country`);
+        for (const c of codes) CONTENT.add(c);
     }
     // "### First to the Indies" (Country, From, Why), with "Every other country that sails for the Indies: from YEAR": when the computer
     // of each goes after the spice ports (src/ai/util.js, spicePortsFor)
@@ -2018,7 +2107,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}) })),
     seaGrid: SEA_GRID,

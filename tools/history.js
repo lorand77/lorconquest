@@ -5,7 +5,8 @@
 //   node tools/history.js [--scenario world-1440] [--games 6] [--seed 1] [--jobs 3] [--out file.json]
 //
 // For each row and year: what history says, the games' mean and their range; a row whose mean is under half of history's is
-// "far short", over half again "far over". Then who held most at the end of each game, for the powers history did not foresee.
+// "far short", over half again "far over". Then who held most at the end of each game, for the powers history did not foresee, and
+// which of the scenario's events befell someone (RULES.md §11, History).
 // Games run on worker threads, --jobs at once (a world game takes about 6 minutes; mind the machine's memory: docs/setup.md).
 import fs from "node:fs";
 import path from "node:path";
@@ -62,10 +63,13 @@ function play({ scenarioName, seed }) {
     const at = YEARS.map((y) => dayOf(y)), out = {};
     const take = (y) => { out[y] = rows.map((r) => heldBy(game.state, r.codes)); };
     let pending = [];
+    const fired = [];
     while (!game.state.winner) {
         const events = [];
         for (const o of pending) { const r = game.command({ ...o.cmd, country: o.country }); if (r.ok) events.push(...r.events); }
         events.push(...game.advance());
+        // the scenario's events that befell someone (RULES.md §11, History), and relief bought
+        for (const e of events) if (e.type === "history" || e.type === "relief") fired.push(`${1440 + Math.floor(e.day / 365)} ${e.type === "relief" ? "relief: " : ""}${e.name}`);
         for (let i = 0; i < 2; i++) if (game.state.day === at[i]) take(YEARS[i]);
         pending = game.state.winner ? [] : ai.orders(game, events);
     }
@@ -73,7 +77,7 @@ function play({ scenarioName, seed }) {
     const st = game.state, own = {};
     for (const s of Object.values(st.settlements)) own[s.owner] = (own[s.owner] ?? 0) + 1;
     const top = Object.entries(own).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 5).map(([c, n]) => `${c} ${st.countries[c]?.name ?? c} ${n}`);
-    return { seed, winner: st.winner, held: out, top };
+    return { seed, winner: st.winner, held: out, top, fired };
 }
 
 // run as a command (not imported: its table reader is tested on its own)
@@ -115,7 +119,7 @@ if (isMainThread && process.argv[1] === import.meta.filename) {
     console.log(`\nFar short (under half of history): ${verdicts.filter((v) => v.mark === "short").map((v) => `${v.row} ${v.year} (${v.mean.toFixed(1)} of ${v.want})`).join(", ") || "none"}`);
     console.log(`Far over (half again or more): ${verdicts.filter((v) => v.mark === "over").map((v) => `${v.row} ${v.year} (${v.mean.toFixed(1)} of ${v.want})`).join(", ") || "none"}`);
     console.log(`\nThe biggest at the end, by their own towns:`);
-    for (const g of results) console.log(`- game ${g.seed} (${g.winner} wins): ${g.top.join(", ")}`);
+    for (const g of results) console.log(`- game ${g.seed} (${g.winner} wins): ${g.top.join(", ")}${g.fired.length ? `\n  events: ${g.fired.join("; ")}` : ""}`);
     const out = arg("out", null);
     if (out) fs.writeFileSync(out, JSON.stringify({ scenarioName, seeds, rows: rows.map((r) => ({ label: r.label, held: Object.fromEntries(YEARS.map((y) => [y, r.held[y].length])) })), results }, null, 1));
 } else if (!isMainThread) {

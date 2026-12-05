@@ -10,7 +10,7 @@ import { withoutImmunity } from "../engine/arms.js";
 import { CREW_PER_CANNON, MERCENARY_DAYS, MERCENARY_PRICE, hireRoom, mercenaryCapOf, armyList, besiegedIn, economyOf, isFriend, isRebel, mercenariesOf, routeFor, situation, siegeDays, voyage, wallDefence, lackedArms } from "../engine/index.js";
 import { WEAPONS, emptyMen } from "../engine/army.js";
 import { legKey } from "../engine/map.js";
-import { armyPower, enemiesOf, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
+import { armyPower, enemiesOf, mayWant, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
 
 // a garrison's defence in a storm against `guns` cannons (RULES.md §5): ×1.2, or behind walls ×1.8 less 0.3 a hundred × x
 const wallsFactor = (game, s, guns = 0) => wallDefence(s, guns, game.map.x);
@@ -254,7 +254,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
 
         // at an enemy settlement: hold the siege, or storm if it can be won now
         if (here.s && foes.has(here.s.owner) && here.garrison.length) {
-            if (defend) continue;
+            if (defend || !mayWant(game, code, here.s)) continue;              // (no wars of choice: not a town that is not its own)
             const sees = forcePower(here.garrison) * wallsFactor(game, here.s, guns);
             if (ours >= 1.35 * sees && mayFight(st, group, here.garrison)) out.push({ type: "storm", country: code, army: host.id });
             else if (!here.s.siege) out.push({ type: "besiege", country: code, army: host.id });
@@ -289,6 +289,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
         }
         if (!defend) for (const s of Object.values(st.settlements)) {
             if (!foes.has(s.owner)) continue;                                // peasants' towns too: theirs to take back, or anyone's
+            if (!mayWant(game, code, s)) continue;                           // (no wars of choice: its own cores alone — util.js, content)
             const key = String(s.id), days = reach.get(key);
             if (days === undefined) continue;
             const sit = situation(game, key), raw = forcePower(sit.garrison), def = raw * wallsFactor(game, s, guns);

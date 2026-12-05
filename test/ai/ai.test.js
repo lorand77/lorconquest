@@ -92,6 +92,20 @@ test("a scenario's tributaries are never a country's target (SCENARIO.md, Tribut
     assert.equal(bestTarget(setup({ BBB: ["AAA", "CCC"] }), "BBB", strong), null, "both: no war at all");
 });
 
+test("a country of no wars of choice goes only for one holding its own cores (SCENARIO.md, No wars of choice: Ming)", () => {
+    const strong = { aggression: 0.9, friendliness: 1, builder: 0.5 };
+    const setup = () => {
+        const game = tinyGame(1, (sc) => { sc.content = ["BBB"]; });
+        setArmy(game, 4, { pikes: 20000 });                                 // BBB is far the strongest
+        setArmy(game, 6, { swords: 1600 });
+        return game;
+    };
+    assert.equal(bestTarget(setup(), "BBB", strong), null, "no war of choice at all");
+    const game = setup();
+    game.state.settlements[6].cores.push("BBB");                           // Six, CCC's, is BBB's core too
+    assert.equal(bestTarget(game, "BBB", strong).target, "CCC", "but a war for its own core");
+});
+
 test("a rival is the target of choice, and is never proposed anything", () => {
     const strong = { aggression: 0.9, friendliness: 1, builder: 0.5 };
     // BBB borders AAA and CCC, a town of each next to its land, both as strong (1,600 men): alike to it, the tie goes to AAA

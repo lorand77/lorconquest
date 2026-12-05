@@ -14,6 +14,7 @@ export { spiceTaker, blockaded, contested, crossable, crewAtSea, fleetPower, shi
 export * from "./costs.js";
 export { COLONY_PRICE, COLONY_SETTLERS, COLONY_YEARS, colonyError, colonyPrice, coloniesOf, isOpenSite } from "./colony.js";
 export { OUTBID, POSTS_A_PORT, POST_MAX, POST_MONEY, POST_SPICE_SHARE, hasOpenPost, postAt, postError, postOpen, postPrice, CHARTER_YEARS, charterError, charterPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, spiceShares } from "./trade.js";
+export { HISTORY_AHEAD, HISTORY_WINDOW, dueYear, eventsOf, historyFor, reliefError, reliefPrice, testOf } from "./history.js";
 export { NOMAD_GUNS, NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, gunsAround, isNomad, landNeighbours, nomadLevy, settleError } from "./nomads.js";
 export { COMMERCE_FROM, COMMERCE_GROWTH, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "./commerce.js";
 export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, librariesByShare, researchRules, rivalBonus, rivalsOf, spreadShare, techFrom, techsOf, gunClosed, gunpowder } from "./research.js";
