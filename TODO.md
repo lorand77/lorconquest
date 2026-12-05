@@ -17,9 +17,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   once most of the rules are in — maps, rules, AI, M
 - [ ] #96 How much a game sends each player every second: measure the socket traffic (bytes a second, by kind of change) on the world
   map at speed 1 and the fastest, with many armies and wars, before and after #65's events — and cut what is not needed — server, S
-- [ ] #91 Check how subjects count in the score (victory.js, standings): land and people count a vassal's whole and a protectorate's
-  land half for the overlord (as victory does), but wealth, research, army and navy only a country's own — so a realm of vassals may
-  score less than one of provinces; decide, test, and say so in RULES.md (The score) — rules, S
 
 
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
@@ -46,10 +43,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
 - [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
-- [ ] #86 The Great Dying's gaps (critic): the Caribbean to Mexico is 2 years (historically 1492 → 1520), North America's 7 (de Soto 1539,
-  New England 1616–19) — an early Caribbean landing empties Mexico and the Andes years too soon — maps, S
-- [ ] #87 Africa learns arms by sea too (critic): guns reached Kongo, Ethiopia and Adal from the Portuguese and the Ottomans, by ship —
-  learning from a country whose ships or ports reach it, not only a land neighbour — rules, S
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M

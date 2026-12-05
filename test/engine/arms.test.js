@@ -185,3 +185,18 @@ test("a people of iron, started only without horses and cannons: swords as anyon
     order(game, { type: "hireMercenaries", country: "DDD", settlement: 7, lots: 1 });   // and companies, bankers, settlers as anyone
     order(game, { type: "borrow", country: "DDD", chunks: 1 });
 });
+
+test("a people with iron learns what it lacks by sea too — from ships in a zone of its ports — but a people without steel only by land", async () => {
+    const { giveFleet } = await import("../helpers/tiny.js");
+    // AAA, BBB and CCC with iron but no cannons or ships; BBB\x27s port Four lies in the south. DDD, far off, has everything
+    const ironed = (without) => tinyGame(1, (sc) => {
+        for (const c of sc.countries.filter((x) => ["AAA", "BBB", "CCC"].includes(x.code))) Object.assign(c, { arms: 0.8, without: c.code === "BBB" ? without : ["cannons", "cogs"] });
+    });
+    let game = ironed(["cannons", "cogs"]);
+    assert.deepEqual(learnableArms(game, "BBB"), [], "its neighbours by land lack them too");
+    giveFleet(game, "DDD", { cogs: 10 }, null, "south");                        // DDD\x27s ships in the zone of Four
+    assert.deepEqual(learnableArms(game, "BBB"), ["cannons", "cogs"]);
+    game = ironed(["swords", "pikes", "cannons", "cogs"]);                        // without steel: the sea teaches it nothing
+    giveFleet(game, "DDD", { cogs: 10 }, null, "south");
+    assert.deepEqual(learnableArms(game, "BBB"), []);
+});

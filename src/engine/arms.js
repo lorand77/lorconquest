@@ -1,7 +1,7 @@
 // What a scenario's peoples fight with, and what they die of (RULES.md §5, Arms; §11, The Great Dying): a country a scenario starts
 // without steel, pikes, horses, cannons or ships — the Americas of 1440 — fights at a share of its men's power until it has learnt
 // steel (and with it pikes), hires no mercenaries till then, and learns each of the rest only from a country that has it, bordering
-// it or at war with it. And the epidemics that came with the first outsiders, region by region: from the day one first reaches a town
+// it — or, for a people with iron (Africa), reaching it by sea. And the epidemics that came with the first outsiders, region by region: from the day one first reaches a town
 // of a region's peoples — or some years after a neighbouring region's began, the disease outrunning the conquerors — its towns lose
 // people every year, whoever holds them, hardest in the first years. Neither draws on the dice.
 
@@ -37,14 +37,33 @@ export const researchIdle = (game, code) => lacksSteel(game.state, code) && lear
 // the arms it may set out to learn today: those a neighbour by land already has — a war declared from across the ocean teaches
 // nothing; rebels teach nothing either — steel, cannons
 // and ships only from the Old World, a country without a share of its own (no other people the scenario starts without them, nor
-// one that has learnt them since); horses from anyone, as they spread from people to people across the Plains
+// one that has learnt them since); horses from anyone, as they spread from people to people across the Plains. A people with iron
+// (most of Africa) learns by sea too (TODO.md #87: Kongo's guns from the Portuguese, Ethiopia's and Adal's from them and the
+// Ottomans): from a country with a port in a sea zone of one of its ports, ships there, or a trading post in one of them
 export function learnableArms(game, code) {
     const st = game.state, lacked = lackedArms(st, code);
     if (!lacked.length) return [];
     const teachers = new Set(neighboursOf(game, code));
+    if (!lacksSteel(st, code)) for (const x of bySea(game, code)) teachers.add(x);
     const from = [...teachers].filter((x) => st.countries[x] && !isRebel(st, x) && st.countries[x].out === null);
     const teaches = (x, t) => !lackedArms(st, x).includes(t) && (t === "cavalry" || !st.countries[x].arms);
     return lacked.filter((t) => from.some((x) => teaches(x, t)));
+}
+
+// the countries that reach a country by sea: a port in a sea zone of one of its ports, ships in one, a trading post in one of its ports
+function bySea(game, code) {
+    const st = game.state, out = new Set(), zones = new Set();
+    for (const s of Object.values(st.settlements)) {
+        if (s.owner !== code) continue;
+        const n = game.map.nodes.get(String(s.id));
+        if (!n?.port) continue;
+        zones.add(n.zone);
+        for (const p of st.tradePosts?.[s.id] ?? []) out.add(p.owner);
+    }
+    for (const s of Object.values(st.settlements)) if (game.map.nodes.get(String(s.id))?.port && zones.has(game.map.nodes.get(String(s.id)).zone)) out.add(s.owner);
+    for (const f of Object.values(st.fleets)) if (zones.has(f.zone)) out.add(f.owner);
+    out.delete(code);
+    return [...out].sort();
 }
 
 // the region of the Great Dying a people belongs to (RULES.md §11; the scenario's No immunity table): its own, or that of the people its

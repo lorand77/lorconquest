@@ -116,9 +116,10 @@ const inGame = (state, code) => state.countries[code].out == null;
 // every country's standing today: { code: { standing, prosperity, land, people, wealth, research, army, navy } }, the measures as
 // shares of the world's (0-1) — land and people as victory counts them, a subject's for its overlord too; wealth what its land
 // yields a year (tax, its capitals', silver: economy.js, settlementMoney), before upkeep and interest — gross, so that an army paid
-// for or dismissed does not swing it, the army being counted on its own;
-// research its technologies at their worth; army and navy the averages kept in `avg` (military power; ships at their price, a cog 1).
-// A country out of the game stands at 0.
+// for or dismissed does not swing it, the army being counted on its own; army and navy the averages kept in `avg` (military power;
+// ships at their price, a cog 1). Wealth, army and navy count a subject's for its overlord too, as land does — a vassal's whole, a
+// protectorate's half, up the chain (TODO.md #91: a realm of vassals scores as one of provinces) — and so does the wealth per head;
+// research is its own alone, knowledge being nobody's to hold for another. A country out of the game stands at 0.
 function standings(game, avg) {
     const st = game.state, table = scores(st), codes = Object.keys(table).filter((c) => inGame(st, c));
     const raw = {};
@@ -126,6 +127,17 @@ function standings(game, avg) {
         const own = popOf(st, c);
         raw[c] = { land: table[c].settlements, people: table[c].pop, wealth: own > 0 ? economyOf(game, c).settlementMoney : 0,
             research: sum(st.countries[c].techs, techWorth), army: avg.army[c] ?? 0, navy: avg.navy[c] ?? 0, own };
+    }
+    // a subject's wealth, army, navy and people (for the wealth per head) added to each overlord up its chain, at a vassal's 1 and a
+    // protectorate's ½ a step, as scores() counts its land — from what each has of its own, so that none is counted twice over
+    const mine = Object.fromEntries(codes.map((c) => [c, { wealth: raw[c].wealth, army: raw[c].army, navy: raw[c].navy, own: raw[c].own }]));
+    for (const c of codes) {
+        let x = st.countries[c], share = 1;
+        for (let guard = 0; x.overlord && raw[x.overlord] && guard < 16; guard++) {
+            share *= x.subjectKind === "vassal" ? 1 : 0.5;
+            for (const k of ["wealth", "army", "navy", "own"]) raw[x.overlord][k] += share * mine[c][k];
+            x = st.countries[x.overlord];
+        }
     }
     const total = {};
     for (const k of [...SCORE_MEASURES, "own"]) total[k] = sum(codes, (c) => raw[c][k]);

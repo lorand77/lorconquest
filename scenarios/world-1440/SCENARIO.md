@@ -1298,15 +1298,16 @@ first time an outsider's army reaches one of a region's towns — or the years b
 running ahead of the conquerors — its towns lose the share below of their people each year, the first two years' and then the other,
 for thirty years in all, whoever holds them; and the region's armies with them. Smallpox reached the Caribbean in 1518, Mexico in 1520
 (killing perhaps a third of it, the emperor Cuitláhuac among them), the Andes by 1525–27 (killing Huayna Capac and setting off the
-civil war Pizarro walked into), the Mississippian towns with de Soto from 1539 and New England only in 1616–19.
+civil war Pizarro walked into), the Mississippian towns with de Soto from 1539 and New England only in 1616–19 — so Mexico's comes 25
+years after the Caribbean's, North America's 20 after Mexico's, unless an outsider's army brings it sooner.
 
 | Region | Countries | First two years | Then | Spreads from | Why |
 |---|---|---|---|---|---|
 | the Caribbean | TAI, CAL | 30% | 8% | Mexico (2) | The islands and Florida, where the first ships came: the Taíno nearly gone within two generations. |
-| Mexico | AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH | 15% | 3% | the Caribbean (2), the Andes (5) | Central Mexico and the Maya lands: the great epidemics of 1520, 1545 and 1576. |
+| Mexico | AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH | 15% | 3% | the Caribbean (25), the Andes (5) | Central Mexico and the Maya lands: the great epidemics of 1520, 1545 and 1576. |
 | the Andes | MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 15% | 3% | Mexico (5), the south (5) | New Granada and Tawantinsuyu: the smallpox of the 1520s, ahead of Pizarro. |
 | the south | MAP, TUP, GUA | 10% | 3% | the Andes (5) | Chile, Brazil and the Paraná, farther from the first contacts and more scattered. |
-| North America | IRO, ALG, COS, NAT, PUE | 10% | 3% | Mexico (7), the Caribbean (7) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19. |
+| North America | IRO, ALG, COS, NAT, PUE | 10% | 3% | Mexico (20), the Caribbean (45) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19. |
 
 ### Cores
 

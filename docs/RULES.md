@@ -544,7 +544,8 @@ serves it** (§8), **no banker lends to it or keeps its money** (§2), and **no 
 side of several countries fights at the share of each army's country, weighed by its men. A people the scenario starts **with swords** but without some of
 the rest — most of Africa, with iron but neither guns nor, south of the Sahel, horses — has none of the limits of steel: no stone, its
 research as anyone's, mercenaries, bankers and settlers as for anyone; it learns what it lacks, from a neighbour by land who has it
-(cannons and cogs from the Old World), beside its research.
+**or one who reaches it by sea** — a port in a sea zone of one of its ports, ships there, or a trading post in one of them: Kongo's guns came
+from the Portuguese, Ethiopia's and Adal's from them and the Ottomans — (cannons and cogs from the Old World), beside its research.
 
 ---
 
@@ -1383,12 +1384,14 @@ A country's **standing** is its share of the world's — of the countries still 
 |---|---|---|
 | Land | 25 | settlements, as victory counts them (a subject's for its overlord too) |
 | People | 20 | its own and its subjects' |
-| Wealth | 20 | what its land yields a year (§2): its settlements' tax, its capitals' money and silver, before upkeep, interest and tribute — the army is counted on its own |
-| Research | 15 | its technologies at their cost in millions of R (§4); swords, cavalry, cannons and cogs at what a people without them pays to learn them (§5, Arms) — so 1, 1, 1.5 and 1; pikes and stone nothing |
-| Army | 10 | its military power (§5), **averaged**: each month the average moves a 120th of the way to today's |
-| Navy | 10 | its ships at their price, a cog 1, a carrack 2, a galleon 3.3, a man-of-war 5, averaged as the army is |
+| Wealth | 20 | what its land yields a year (§2): its settlements' tax, its capitals' money and silver, before upkeep, interest and tribute — the army is counted on its own; a subject's for its overlord too |
+| Research | 15 | its own technologies at their cost in millions of R (§4); swords, cavalry, cannons and cogs at what a people without them pays to learn them (§5, Arms) — so 1, 1, 1.5 and 1; pikes and stone nothing |
+| Army | 10 | its military power (§5), **averaged**: each month the average moves a 120th of the way to today's; a subject's for its overlord too |
+| Navy | 10 | its ships at their price, a cog 1, a carrack 2, a galleon 3.3, a man-of-war 5, averaged as the army is; a subject's for its overlord too |
 
-times its **wealth per head** — that yield over its own people, against the world's — under a square root, kept between
+A subject counts for its overlord as victory counts its land — a **vassal's whole, a protectorate's half**, up a chain of subjects — in land,
+wealth, army and navy (and its people in full); its research is its own alone. All that times its **wealth per head** — that yield over
+its people, its subjects' counted the same way, against the world's — under a square root, kept between
 **0.5 and 2**. A country with all of everything, as rich a head as the rest, would stand at 100. Its **score** is its standing now
 **plus twice what it has gained** since the game began: standing + 2 × (standing − standing at the start). A country that holds what
 it had keeps its standing; one that grows from 2 to 7 scores 17; one that shrinks scores less than it stands at. A country risen in

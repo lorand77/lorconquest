@@ -119,3 +119,18 @@ test("a country risen in the game starts from its standing the month it is first
     const r = st.score.table.REB;
     assert.ok(Math.abs(r.points - (r.standing + 2 * (r.standing - first.standing))) < 1e-9);
 });
+
+test("a subject counts for its overlord in wealth, army and navy as in land — a vassal whole, a protectorate half — not in research", async () => {
+    const { setSubject } = await import("../../src/engine/diplomacy.js");
+    const measure = (kind) => {
+        const game = Game.create(scored());
+        if (kind) setSubject(game, "DDD", "AAA", kind, []);
+        scoreMonth(game);
+        return game.state.score.table.AAA;
+    };
+    const free = measure(null), vassal = measure("vassal"), protectorate = measure("protectorate");
+    for (const k of ["wealth", "army"]) {
+        assert.ok(vassal[k] > protectorate[k] && protectorate[k] > free[k], `${k}: a vassal counts more than a protectorate, which counts more than none`);
+    }
+    assert.ok(Math.abs(vassal.research - free.research) < 0.05, "research: its own alone");
+});
