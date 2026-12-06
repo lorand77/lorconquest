@@ -172,7 +172,12 @@ export function withPlacesIndexed(state, fn) {
 }
 
 export const warKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
-export const atWar = (state, a, b) => a !== b && state.wars.includes(warKey(a, b));
+// (while the memory is on, memo.js, from a set of the wars made once: asked tens of thousands of times a day by the computer players)
+export const atWar = (state, a, b) => {
+    if (a === b) return false;
+    const set = memoTable("warSet", () => new Set(state.wars));
+    return set ? set.has(warKey(a, b)) : state.wars.includes(warKey(a, b));
+};
 
 // what a country's men fight at (RULES.md §5, Arms): a scenario's lesser arms until it has learnt steel, 1 for everyone else
 // (a player's copy of the game does not know another country's techs: it counts that one as still without)

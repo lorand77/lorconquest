@@ -210,6 +210,11 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
     const base = stagingSettlement(game, code), baseKey = base ? String(base.id) : null;
     const enemyArmies = armyList(st).filter((a) => foes.has(a.owner));
     const field = enemyArmies.filter((a) => inTheOpen(st, a));
+    // each field army's place and power, worked out once for every host's reckoning below (the state stands still while it thinks)
+    const fieldAt = field.map((a) => [placeOf(a), armyPower(a)]);
+    // an enemy town's situation and its garrison's power, the same for every host: worked out once a town
+    const sitCache = new Map();
+    const sitOf = (key) => { if (!sitCache.has(key)) { const sit = situation(game, key); sitCache.set(key, { sit, raw: forcePower(sit.garrison) }); } return sitCache.get(key); };
     const ratio = 1.5 - 0.4 * fl.aggression;
     const sieges = besiegedOwn(game, code);
     // allies at war beside us (design.md, *The computer players*): their towns our enemies besiege are relieved as our own, a
@@ -262,9 +267,9 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
         }
 
         // the threat: enemy armies in the open that could reach a place about as soon as we can
-        const threat = (days) => field.reduce((n, a) => {
-            const p = placeOf(a), d = p === null ? undefined : reach.get(p);
-            return d !== undefined && d <= days + 40 ? n + armyPower(a) : n;
+        const threat = (days) => fieldAt.reduce((n, [p, power]) => {
+            const d = p === null ? undefined : reach.get(p);
+            return d !== undefined && d <= days + 40 ? n + power : n;
         }, 0);
 
         const options = [];
@@ -292,7 +297,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             if (!mayWant(game, code, s)) continue;                           // (no wars of choice: its own cores alone — util.js, content)
             const key = String(s.id), days = reach.get(key);
             if (days === undefined) continue;
-            const sit = situation(game, key), raw = forcePower(sit.garrison), def = raw * wallsFactor(game, s, guns);
+            const { sit, raw } = sitOf(key), def = raw * wallsFactor(game, s, guns);
             // its people in thousands, and 10 for being one more settlement towards victory (as a town's people: diplomacy.js, TOWN_WORTH)
             // and a treasure still with its first lords, for a newcomer (RULES.md §6): a 600,000 one worth 30 more
             const gold = game.map.treasure.get(s.id) && game.map.startOwner.get(s.id) === s.owner && !withoutImmunity(game, code) ? game.map.treasure.get(s.id) / 20000 : 0;

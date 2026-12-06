@@ -9,7 +9,7 @@ import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
 import { learnt, researchIdle } from "./arms.js";
 import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
     HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
-import { blockaded, crewAtSea, spiceTaker } from "./naval.js";
+import { blockaded, blockaders, crewAtSea, spiceTaker } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
 import { armiesOf, armyList, atWar, capitalsOf, isIndies, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
 import { coringDays } from "./religion.js";
@@ -144,7 +144,8 @@ function economyBaseNow(game, code) {
     const soldiers = soldiersOf(st, code), mercenaries = mercenariesOf(st, code), rebels = rebelsOf(st, code);
     const civilians = Math.max(0, pop - soldiers - rebels);
     // a commercial economy's yield on the tax (commerce.js); a nomad people's half (nomads.js)
-    const blocked = blockaded(game), revenue = (game.map.revenue.get(code) ?? 1) * (1 + commerceBonus(st, st.countries[code])) * (isNomad(st, code) ? NOMAD_TAX : 1);
+    // the blockading fleets, found once for every port asked about below (naval.js)
+    const blocking = blockaders(st), blocked = blockaded(game, blocking), revenue = (game.map.revenue.get(code) ?? 1) * (1 + commerceBonus(st, st.countries[code])) * (isNomad(st, code) ? NOMAD_TAX : 1);
     let settlementMoney = 0;
     for (const s of owned) {
         const civ = pop ? civilians * s.pop / pop : 0;
@@ -178,7 +179,7 @@ function economyBaseNow(game, code) {
     let spiceMoney = 0;
     const mult = isIndies(game, code) ? SPICE_EUROPE : 1;
     for (const [id, sp] of game.map.spice) {
-        const taker = spiceTaker(game, id), { owners, share } = spiceShares(st, id), others = owners.filter((o) => o !== taker);
+        const taker = spiceTaker(game, id, blocking), { owners, share } = spiceShares(st, id), others = owners.filter((o) => o !== taker);
         if (taker === code) spiceMoney += sp.money * (1 - share * others.length) * mult;
         else if (others.includes(code)) spiceMoney += sp.money * share * mult;
     }

@@ -237,6 +237,10 @@ for its player to come back.
   (`memoTable`): the armies of each owner and at each place, its fleets and settlements, each overlord's subjects, each country's
   rebels — every one in the order a look through the whole state would give, so nothing comes out otherwise — and the leader and
   standings once for everyone. That halved the computer's time again on Europe (experiments/, section 28).
+  Then the set of wars (`atWar`) and the fleets at sea by zone (`contested`), and in a war think each enemy army's place and power
+  and each enemy town's situation, once for every host; the search of where its armies reach from a heap — about an eighth off the
+  world map's computer, its worst days a sixth of what they were (experiments/, 41). Outside the memory the engine finds the
+  blockading fleets once per economy (`blockaders`), and its daily check of subjects breaking free remembers each power for the loop.
 - **Three layers**, so the expensive thinking is rare and the reactions are fast:
 
 | Layer | How often | Decides |

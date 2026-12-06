@@ -22,15 +22,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #101 Armies by sea further: a voyage reaches a port at most three sea zones away (RULES.md §8, Sea lanes), and a longer one lands
   on the way and sails again — more zones in one voyage, on the world map at least (its oceans are wide), with the ships needed on the
   way — rules, M
-- [ ] #102 The critic's notes on World 1440 (2026-12-06): the Crimean Khanate splits off in 1502, but Hacı Giray made it independent
-  in 1441 (recognised by 1449) — 1502 is the sack of Sarai; *In history* gives England Scotland by 1650, but no Union of the Crowns
-  (1603) event makes it, nor is there an Iberian Union (1580, broken 1640): two inheritance events; no Ōnin War — the Ashikaga stay
-  one country through the Sengoku: a split into great lords in 1467 (optional); the Calusa sit in the Caribbean's Great Dying (95%
-  in 30 years) but held out into the 1700s: North America's; the Inquisition's mechanic is the forced baptisms and expulsions of
-  1492–1609 more than the Inquisition itself — only the name is debatable — maps, rules, S
-- [ ] #104 The computer players think faster: less time a game day on the world map (dozens of countries, wide searches for roads
-  and targets), so that 4× keeps up and a day's tick stays within its time — profile src/ai (simulate.js times a day), cache what
-  does not change from day to day, spread the heavy thinking — AI, M
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,

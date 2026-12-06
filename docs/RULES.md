@@ -216,7 +216,8 @@ longer matters. A scenario without religions has none of this; of the scenarios,
   failed and none may try there again for **10 years**. You may have **one mission for every ten towns**, one at least; a town lost,
   or of your faith by then, ends its mission without a throw.
 - **The Inquisition**, for the countries and years the scenario lists (World 1440: Castile from 1478, Aragon 1484, Portugal 1536,
-  the Papal States 1542). On a town of your own of another faith, **once a year**: it takes your faith at once, for certain — but
+  the Papal States 1542) — standing for the forced baptisms and expulsions of the age as much as for the tribunals themselves:
+  Granada's Muslims baptised in 1502, the Moriscos expelled in 1609. On a town of your own of another faith, **once a year**: it takes your faith at once, for certain — but
   **a tenth of its people** are lost, expelled or fled, your chance of a peasant uprising is **5% higher for 10 years** (§11), and
   every country of the victims' faith thinks **15 the worse of you for 20 years** (§10).
 

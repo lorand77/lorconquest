@@ -36742,9 +36742,9 @@
    "why": "Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran."
   },
   {
-   "id": "the-great-horde-broken",
-   "name": "The Great Horde broken",
-   "year": 1502,
+   "id": "the-crimean-khanate",
+   "name": "The Crimean Khanate",
+   "year": 1441,
    "country": "GHO",
    "kind": "split",
    "groups": [
@@ -36755,7 +36755,18 @@
      "name": "Crimean Khanate",
      "code": "CRI",
      "colour": "#c4a46a"
-    },
+    }
+   ],
+   "noRelief": true,
+   "why": "Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help."
+  },
+  {
+   "id": "astrakhan-breaks-away",
+   "name": "Astrakhan breaks away",
+   "year": 1466,
+   "country": "GHO",
+   "kind": "split",
+   "groups": [
     {
      "towns": [
       133
@@ -36777,7 +36788,17 @@
      "than": "MOS"
     }
    ],
-   "why": "Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466."
+   "why": "Mahmud bin Küchük made Astrakhan a khanate of its own in the 1460s."
+  },
+  {
+   "id": "the-sack-of-sarai",
+   "name": "The sack of Sarai",
+   "year": 1502,
+   "country": "CRI",
+   "kind": "war",
+   "target": "GHO",
+   "noRelief": true,
+   "why": "Mengli Giray of Crimea, Ivan III's ally, sacked Sarai in 1502: the Great Horde was no more."
   },
   {
    "id": "babur-at-kabul",
@@ -37036,6 +37057,101 @@
    ],
    "noRelief": true,
    "why": "Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth."
+  },
+  {
+   "id": "the-iberian-union",
+   "name": "The Iberian Union",
+   "year": 1580,
+   "country": "POR",
+   "kind": "inherit",
+   "by": "CAS",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "CAS"
+    }
+   ],
+   "noRelief": true,
+   "why": "Sebastian fell at Alcácer Quibir (1578) without an heir; Philip II claimed the crown, and Alba's army made it good in 1580."
+  },
+  {
+   "id": "the-union-of-the-crowns",
+   "name": "The Union of the Crowns",
+   "year": 1603,
+   "country": "SCO",
+   "kind": "inherit",
+   "by": "ENG",
+   "noRelief": true,
+   "why": "Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns."
+  },
+  {
+   "id": "the-restoration-of-portugal",
+   "name": "The Restoration of Portugal",
+   "year": 1640,
+   "holderOf": 41,
+   "kind": "state",
+   "towns": [
+    41,
+    42,
+    366,
+    387,
+    388,
+    389,
+    394,
+    395,
+    319,
+    264,
+    267,
+    283,
+    243,
+    115,
+    114,
+    298,
+    251
+   ],
+   "share": 0.3,
+   "as": "Portugal",
+   "code": "PRT",
+   "colour": "#9fd29a",
+   "indies": true,
+   "ships": 20,
+   "test": [
+    {
+     "kind": "holds",
+     "by": "CAS",
+     "of": "POR"
+    }
+   ],
+   "why": "With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him."
+  },
+  {
+   "id": "the-onin-war",
+   "name": "The Ōnin War",
+   "year": 1467,
+   "country": "JPN",
+   "kind": "split",
+   "groups": [
+    {
+     "towns": [
+      212,
+      213
+     ],
+     "name": "Uesugi",
+     "code": "UES",
+     "colour": "#9db4d6"
+    },
+    {
+     "towns": [
+      215,
+      216
+     ],
+     "name": "Date",
+     "code": "DTE",
+     "colour": "#c9b0e0"
+    }
+   ],
+   "noRelief": true,
+   "why": "Hosokawa and Yamana fought over the shogun's succession in Kyoto for ten years; the great lords went their own way — the Sengoku."
   }
  ],
  "inquisition": {
@@ -37672,7 +37788,6 @@
   {
    "name": "the Caribbean",
    "peoples": [
-    "CAL",
     "TAI"
    ],
    "first": 0.3,
@@ -37761,6 +37876,7 @@
    "name": "North America",
    "peoples": [
     "ALG",
+    "CAL",
     "COS",
     "IRO",
     "NAT",

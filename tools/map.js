@@ -557,7 +557,8 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
                     else if ((p = /^navy ×(\d+(?:\.\d+)?)$/.exec(extra))) ev.navy = Number(p[1]);
                     else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "N ships", "navy ×N"`);
                 }
-                for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
+                // (a colony site may be named: it is a town of the new state if founded by then and held by the event's country — history.js)
+                for (const id of ev.towns) if (!S.has(id)) err(`${at}: no town ${id}`);
             } else if ((m = /^split: (.+)$/.exec(what))) {
                 ev.kind = "split";
                 ev.groups = m[1].split(";").map((g) => { const p = /^\s*([\d,\s–-]+?) as (.+)$/.exec(g); if (!p) { err(`${at}: '${g}' is not like "287, 262 as Golconda Sultanate (GLK, #7fa0c8)"`); return null; } const s = stateOf(p[2], at); return s ? { towns: idList(p[1]), ...s } : null; }).filter(Boolean);

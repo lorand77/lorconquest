@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, settlementsOf, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -25,7 +25,7 @@ export function lawFor(game, code, e, enemies) {
     const st = game.state, c = st.countries[code], real = enemies.filter((x) => !st.countries[x].rebel);
     const mine = Math.max(1, militaryPowerOf(st, code)), theirs = real.reduce((n, x) => n + militaryPowerOf(st, x), 0);
     const strongest = Math.max(0, ...real.map((x) => militaryPowerOf(st, x)));
-    const own = Object.values(st.settlements).filter((s) => s.owner === code), cores = Object.values(st.settlements).filter((s) => s.cores.includes(code));
+    const own = settlementsOf(st, code), cores = Object.values(st.settlements).filter((s) => s.cores.includes(code));
     const started = game.map.scenario.countries.find((x) => x.code === code)?.settlements ?? [];
     const lostStart = started.length ? started.filter((id) => st.settlements[id]?.owner !== code).length / started.length : 0;
     const lostCores = cores.length ? cores.filter((s) => s.owner !== code).length / cores.length : 0;
@@ -182,7 +182,7 @@ export function economyOrders(game, code, fl, ctx) {
     // (five years after the last change); down from those two as soon as the danger passes and the rules allow (a year), from the
     // milder ones after a year of peace, so a war that comes back does not find it locked low for five years
     // (no Feudal levy under a commercial economy: a Standing army at the least)
-    const law = lawAllowed(c, lawFor(game, code, e, enemies)) ? lawFor(game, code, e, enemies) : "standing";
+    const wanted = lawFor(game, code, e, enemies), law = lawAllowed(c, wanted) ? wanted : "standing";
     if (law !== c.law && st.day >= lawChangeDay(c, law)) {
         const down = LAWS[law].army < LAWS[c.law ?? "feudal"].army, harsh = LAWS[c.law ?? "feudal"].unrest > 0;
         if (!down || harsh || (!atWarNow && st.day - peaceSince(st, code) >= YEAR_DAYS)) cmd("setLaw", { law });

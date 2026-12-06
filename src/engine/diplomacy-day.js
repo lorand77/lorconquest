@@ -4,6 +4,7 @@
 import { YEAR_DAYS } from "./calendar.js";
 import { callStands, coalitions, defendEmpire, evictClosed, formLeague, freeSubject, joinWar, lapseCoalitions, removeAgreements } from "./diplomacy.js";
 import { empireDay } from "./empire.js";
+import { withMemo } from "./memo.js";
 import { militaryPowerOf } from "./opinion.js";
 import { atWar, isRebel } from "./state.js";
 
@@ -35,12 +36,15 @@ export function diplomacyDay(game, events) {
             events.push({ type: "lapsed", day: st.day, country: o.to, from: o.from, kind: o.kind });
         }
     }
-    // a subject whose military power is greater than its overlord's breaks free
-    for (const code of Object.keys(st.countries)) {
-        const c = st.countries[code];
-        if (!c.overlord || isRebel(st, code)) continue;
-        if (militaryPowerOf(st, code) > militaryPowerOf(st, c.overlord)) freeSubject(game, code, events);
-    }
+    // a subject whose military power is greater than its overlord's breaks free — each power worked out once for the loop (memo.js):
+    // a subject set free changes no army, nor any power
+    withMemo(() => {
+        for (const code of Object.keys(st.countries)) {
+            const c = st.countries[code];
+            if (!c.overlord || isRebel(st, code)) continue;
+            if (militaryPowerOf(st, code) > militaryPowerOf(st, c.overlord)) freeSubject(game, code, events);
+        }
+    });
     if (st.day % YEAR_DAYS === 0) {
         for (const c of Object.values(st.countries)) if (!c.rebel) c.warmonger = Math.max(0, c.warmonger - 2);
         lapseCoalitions(game, events);

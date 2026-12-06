@@ -10,6 +10,7 @@ import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
 import { MONTH, dayOf } from "./calendar.js";
 import { CREW_PER_SHIP, SHIPS, SHIP_POWER } from "./costs.js";
 import { hopInto, maySail, seaDepth } from "./map.js";
+import { memoTable } from "./memo.js";
 import { battleRoll } from "./random.js";
 import { atWar, fleetList, fleetsOf, killPeople } from "./state.js";
 
@@ -31,11 +32,13 @@ export const shipsIn = (state, country, zone, oceanGoing = false) =>
 // a fleet's hop into zone `z`: the zone's own days, where the scenario sizes its zones (map.js, hopInto)
 export const sailDays = (game, z) => hopInto(game.map, z);
 
-// the ports under blockade: settlements an enemy fleet blockades at sea in their zone
-export function blockaded(game) {
+// the fleets blockading at sea, in id order — a short list, found once by a caller that asks about many ports (economy.js)
+export const blockaders = (state) => fleetList(state).filter((f) => f.order?.type === "blockade" && atSea(f));
+
+// the ports under blockade: settlements an enemy fleet blockades at sea in their zone (`fleets`: blockaders(state), if the caller has it)
+export function blockaded(game, fleets = blockaders(game.state)) {
     const st = game.state, out = new Set();
-    for (const f of fleetList(st)) {
-        if (f.order?.type !== "blockade" || !atSea(f)) continue;
+    for (const f of fleets) {
         const s = st.settlements[f.order.port];
         if (s && game.map.nodes.get(String(s.id)).zone === f.zone && atWar(st, f.owner, s.owner)) out.add(s.id);
     }
@@ -44,11 +47,11 @@ export function blockaded(game) {
 
 // who takes a spice port's money this year (RULES.md §6, Spices): a country at war with its holder blockading it — the one with the
 // most ships there, then the lowest fleet — or else its holder
-export function spiceTaker(game, id) {
+export function spiceTaker(game, id, fleets = blockaders(game.state)) {
     const st = game.state, s = st.settlements[id];
     if (!s || !game.map.spice.has(Number(id))) return null;
     const zone = game.map.nodes.get(String(id)).zone;
-    const by = fleetList(st).filter((f) => f.order?.type === "blockade" && f.order.port === Number(id) && atSea(f) && f.zone === zone && atWar(st, f.owner, s.owner))
+    const by = fleets.filter((f) => f.order.port === Number(id) && f.zone === zone && atWar(st, f.owner, s.owner))
         .sort((a, b) => shipCount(b) - shipCount(a) || a.id - b.id)[0];
     return by ? by.owner : s.owner;
 }
@@ -59,7 +62,11 @@ export const crossable = (game, country, zone, oceanGoing = false) => shipsIn(ga
 
 // is an enemy fleet at sea in the zone — not in one of its ports, nor on its way somewhere (RULES.md §8): then the zone is not
 // the country's to cross, however many ships it has there
-export const contested = (state, country, zone) => fleetList(state).some((f) => f.zone === zone && atSea(f) && atWar(state, country, f.owner));
+// (while the memory is on, memo.js, from a table of the fleets at sea by zone made once)
+export const contested = (state, country, zone) => {
+    const t = memoTable("fleetsAtSeaByZone", () => { const m = new Map(); for (const f of fleetList(state)) if (atSea(f)) { if (!m.has(f.zone)) m.set(f.zone, []); m.get(f.zone).push(f); } return m; });
+    return (t ? t.get(zone) ?? [] : fleetList(state).filter((f) => f.zone === zone && atSea(f))).some((f) => atWar(state, country, f.owner));
+};
 // the open ocean (RULES.md §8, The open ocean): the zones a scenario marks so — the Atlantic between the Old World and the New on a
 // world map — no fleet sails into, nor army crosses by sea lane, before 1492; from then, a country that has researched carracks may,
 // with carracks and better: a fleet with cogs in it stays out

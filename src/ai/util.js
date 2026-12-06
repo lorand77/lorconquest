@@ -259,19 +259,46 @@ export function stagingSettlement(game, code) {
 
 // the days from a place to every place a country's armies may reach from it, in one sweep (Dijkstra over the legs, and the sea
 // lanes where its ships allow — their zones, waypoints, left out of what it returns)
+// (the next place to settle comes from a heap of [days, place], the fewest days first, then the lowest key: the same place a look
+// through every one found so far would choose, in a fraction of the time on a map of hundreds of places)
 export function reachFrom(game, country, from) {
-    const dist = new Map([[from, 0]]), done = new Set();
+    const dist = new Map([[from, 0]]), done = new Set(), heap = new Heap();
     const ok = (k) => canEnter(game, country, k), edgeOk = stepOk(game, country);
+    heap.push(0, from);
     for (;;) {
         let best = null;
-        for (const [k, d] of dist) if (!done.has(k) && (best === null || d < dist.get(best) || (d === dist.get(best) && k < best))) best = k;
+        while (heap.size) { const [d, k] = heap.pop(); if (!done.has(k) && d === dist.get(k)) { best = k; break; } }
         if (best === null) { for (const k of [...dist.keys()]) if (waypoint(k)) dist.delete(k); return dist; }
         done.add(best);
         for (const e of stepsOf(game.map, best, true)) {
             if (done.has(e.to) || (!waypoint(e.to) && !ok(e.to)) || !edgeOk(best, e)) continue;
             const d = dist.get(best) + e.days;
-            if (!dist.has(e.to) || d < dist.get(e.to)) dist.set(e.to, d);
+            if (!dist.has(e.to) || d < dist.get(e.to)) { dist.set(e.to, d); heap.push(d, e.to); }
         }
+    }
+}
+// a binary heap of [days, key], the least first: fewer days, then the lower key as strings compare
+class Heap {
+    constructor() { this.a = []; }
+    get size() { return this.a.length; }
+    static less([d1, k1], [d2, k2]) { return d1 < d2 || (d1 === d2 && k1 < k2); }
+    push(d, k) {
+        const a = this.a; a.push([d, k]);
+        for (let i = a.length - 1; i > 0;) { const p = (i - 1) >> 1; if (!Heap.less(a[i], a[p])) break; [a[i], a[p]] = [a[p], a[i]]; i = p; }
+    }
+    pop() {
+        const a = this.a, top = a[0], last = a.pop();
+        if (a.length) {
+            a[0] = last;
+            for (let i = 0; ;) {
+                const l = 2 * i + 1, r = l + 1; let m = i;
+                if (l < a.length && Heap.less(a[l], a[m])) m = l;
+                if (r < a.length && Heap.less(a[r], a[m])) m = r;
+                if (m === i) break;
+                [a[i], a[m]] = [a[m], a[i]]; i = m;
+            }
+        }
+        return top;
     }
 }
 

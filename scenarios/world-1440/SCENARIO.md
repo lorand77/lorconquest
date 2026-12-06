@@ -1247,7 +1247,9 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
 | The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | yes | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
-| The Great Horde broken | 1502 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a); 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mengli Giray of Crimea sacked Sarai in 1502; Astrakhan had gone its own way since 1466. |
+| The Crimean Khanate | 1441 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a) | — | no | Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help. |
+| Astrakhan breaks away | 1466 | GHO Great Horde | split: 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mahmud bin Küchük made Astrakhan a khanate of its own in the 1460s. |
+| The sack of Sarai | 1502 | CRI Crimean Khanate | war on GHO | — | no | Mengli Giray of Crimea, Ivan III's ally, sacked Sarai in 1502: the Great Horde was no more. |
 | Babur at Kabul | 1504 | the holder of 127 | state in 127: 30% as Mughal Empire (MUG, #649e5e) | fewer towns or debt | yes | Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan. |
 | Selim against the Mamluks | 1516 | OTT Ottoman Empire | war on MAM | stronger than MAM | no | Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year. |
 | Panipat | 1526 | MUG Mughal Empire | war on the holder of 269 | — | no | Babur's guns and twelve thousand men against Ibrahim Lodi's hundred thousand: the Mughal Empire begun. |
@@ -1264,6 +1266,10 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
 | The Dutch Revolt | 1568 | the holder of 28 | state in 28: 25% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
+| The Iberian Union | 1580 | POR Portugal | inherited by CAS | weaker than CAS | no | Sebastian fell at Alcácer Quibir (1578) without an heir; Philip II claimed the crown, and Alba's army made it good in 1580. |
+| The Union of the Crowns | 1603 | SCO Scotland | inherited by ENG | — | no | Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns. |
+| The Restoration of Portugal | 1640 | the holder of 41 | state in 41, 42, 366, 387, 388, 389, 394, 395, 319, 264, 267, 283, 243, 115, 114, 298, 251: 30% as Portugal (PRT, #9fd29a), indies, 20 ships | CAS holds POR's towns | yes | With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him. |
+| The Ōnin War | 1467 | JPN Ashikaga Japan | split: 212, 213 as Uesugi (UES, #9db4d6); 215, 216 as Date (DTE, #c9b0e0) | — | no | Hosokawa and Yamana fought over the shogun's succession in Kyoto for ten years; the great lords went their own way — the Sengoku. |
 
 ### Revenue
 
@@ -1322,11 +1328,11 @@ years after the Caribbean's, North America's 20 after Mexico's, unless an outsid
 
 | Region | Countries | First two years | Then | Spreads from | Why |
 |---|---|---|---|---|---|
-| the Caribbean | TAI, CAL | 30% | 8% | Mexico (2) | The islands and Florida, where the first ships came: the Taíno nearly gone within two generations. |
+| the Caribbean | TAI | 30% | 8% | Mexico (2) | The islands, where the first ships came: the Taíno nearly gone within two generations. |
 | Mexico | AZT, TOT, TLX, PUR, ZCT, MIX, ZAP, HUA, MAY, QUI, ITZ, PIP, TCH | 15% | 3% | the Caribbean (25), the Andes (5) | Central Mexico and the Maya lands: the great epidemics of 1520, 1545 and 1576. |
 | the Andes | MUI, ZAQ, INC, COA, CRC, CHM, CHI, QTO, CNR, DIA | 15% | 3% | Mexico (5), the south (5) | New Granada and Tawantinsuyu: the smallpox of the 1520s, ahead of Pizarro. |
 | the south | MAP, TUP, GUA | 10% | 3% | the Andes (5) | Chile, Brazil and the Paraná, farther from the first contacts and more scattered. |
-| North America | IRO, ALG, COS, NAT, PUE | 10% | 3% | Mexico (20), the Caribbean (45) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19. |
+| North America | IRO, ALG, COS, NAT, PUE, CAL | 10% | 3% | Mexico (20), the Caribbean (45) | The Mississippian towns and the peoples of the woodlands and the Pueblos: de Soto's march, and the New England epidemic of 1616–19; the Calusa of Florida, who held out into the 1700s. |
 
 ### Cores
 
@@ -2004,13 +2010,13 @@ A row may join several of 1440's countries that became one (Castile and Aragon a
 | OTT | 80–91, 98 | 76, 77, 79–92, 98, 103–112, 117, 118 | 76, 77, 79–92, 98, 102–109, 117, 118 | Rumelia, Anatolia and the Danube principalities; then Mohács, Egypt and Syria (1517), Baghdad (1534) and Yemen; Yemen lost again in 1635. |
 | MOS | 93–97, 131, 377–381 | 74, 93–97, 377–381 | 93–97, 130–133, 377–381, 393, 396–398 | Novgorod (1478), Tver (1485), Ryazan and Pskov its clients, Kazan its protectorate (1487–1521); Smolensk (1514–1618); Kazan (1552), Astrakhan (1556), Sibir and the forts. |
 | CAS, ARA | 32–40, 43, 54, 55, 368 | 27, 28, 32–40, 43, 44, 52–55, 339–349, 351–364, 368, 369 | 27, 32–40, 43, 44, 52–55, 249, 339–349, 351–364, 368, 369, 386, 390 | Granada (1492) and Hispaniola; Naples (1504), Milan (1535), the Netherlands, Mexico, Peru and New Granada; Manila (1571), St Augustine, Buenos Aires; the Dutch free (1581). |
-| POR | 41, 42 | 41, 42, 114, 115, 243, 251, 264, 267, 283, 319, 387–389, 395 | 41, 42, 264, 267, 283, 319, 387, 389, 394, 395 | The Estado da Índia — Goa, Malacca, Hormuz, Muscat, Diu, Ternate, Sofala, Mozambique — and Brazil; Malacca, Hormuz and Ternate lost, Recife Dutch (1630–54), Luanda gained. |
+| POR, PRT | 41, 42 | 41, 42, 114, 115, 243, 251, 264, 267, 283, 319, 387–389, 395 | 41, 42, 264, 267, 283, 319, 387, 389, 394, 395 | The Estado da Índia — Goa, Malacca, Hormuz, Muscat, Diu, Ternate, Sofala, Mozambique — and Brazil; Malacca, Hormuz and Ternate lost, Recife Dutch (1630–54), Luanda gained. |
 | ENG | 11–13, 23 | 11–13, 23 | 11–14, 384 | The Pale and Calais (lost 1558); Scotland (1603, the Commonwealth 1651) and Plymouth. |
 | FRA, BRI, ANJ | 15–22, 24–26, 29, 30, 44 | 15–22, 24–26, 29–31 | 15–26, 29, 30, 382, 383, 392 | Burgundy (1477), Provence (1481), Brittany (1491) and Milan (1499–1512); Piedmont (1536–59); Calais (1558), New France, Fort Dauphin. |
 | MNG | 142–203 | 142–203 | 155–157, 180 | All China until the Qing took Beijing in 1644; the Southern Ming in Guangxi, Guizhou and Yunnan in 1650. |
 | JIA | 209 | 209 | 142–154, 158–179, 181–203, 209 | The Later Jin (1616), the Qing (1636), Beijing (1644) and the south but the last of the Southern Ming. |
 | JOS | 204–208 | 204–208 | 204–208 | Joseon whole, through the Japanese and Manchu invasions. |
-| JPN, OUC, SHM | 210–221 | 210–221 | 210–222 | The shogun's realm, its lords his in name through the Sengoku; the Tokugawa's, and Ryukyu Satsuma's from 1609. |
+| JPN, OUC, SHM, UES, DTE | 210–221 | 210–221 | 210–222 | The shogun's realm, its lords his in name through the Sengoku; the Tokugawa's, and Ryukyu Satsuma's from 1609. |
 | VIJ | 265, 266, 289–295 | 263, 265, 266, 289–295 | — | The Deccan's south, Raichur won in 1520; broken at Talikota (1565). |
 | BAH | 261–264, 285–288 | — | — | The Bahmani sultanate, split into five by 1518. |
 | LOD, DEL | 252–255, 269, 270, 272, 273 | — | — | The Lodis' Delhi, Jaunpur (1479) and Bihar (1495); Babur's at Panipat (1526). |

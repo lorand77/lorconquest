@@ -1123,3 +1123,27 @@ the usual speed, 0.025 s at 4× (a probe script, not a tool):
   armies 0.14, events 0.09, agreements 0.09. A three-year computer game checks the page's copy against the view every month
   (`test/client/patch.test.js`).
 - Still the largest: 1 January, when the year's rolls touch every town (18 KB raw, 5 deflated).
+
+## 41. The computer players think faster (2026-12-06, TODO.md #104)
+
+A CPU profile of a world game to 1525 (`node --cpu-prof`) and `tools/simulate.js --slow` before and after; every change gives the
+same game — the same commands and the same fingerprint of the final state, on World 1440 (seeds 1 and 2, 40 years), Mitteleuropa
+(80) and Europe 1440 (60), against a copy of the code before.
+
+| World 1440, seed 1, 100 years | Before | After |
+|---|---|---|
+| The computer players a day: mean / p95 / p99 / slowest | 5.3 / 9.0 / 11.8 / 46 ms | 4.7 / 7.1 / 9.1 / 39 ms |
+| The engine a day | 3.6 ms | 2.6 ms |
+| The slowest days | Vijayanagara's war in 1519, 24–39 ms a look | the first day of the game (everyone at once), then 19–22 ms |
+
+- **A fifth of all the time went to three helpers of the engine's state** that look through every army or fleet: the spice ports
+  each looked through all the fleets for a blockade, in every country's economy (20 s of 314); the daily check of subjects
+  breaking free worked out each power afresh, pair by pair (19 s). Now the blockading fleets are found once per economy, and the
+  check remembers each power for its loop (a subject set free changes no army).
+- **Vijayanagara's war** weighed the enemy armies in the field anew for every town it might march on, for every host: 32 ms a
+  look on 8 September 1519, now 6 — each field army's place and power once a think, each enemy town's situation once.
+- The AI's search of how far its armies reach takes the next place from a heap (the same order: fewest days, then the key); while
+  the computer players think, whether two countries are at war and where enemy fleets are at sea come from tables made once; the
+  law is worked out once, not twice.
+- At 4× a day has 25 ms: the mean (7.3 ms with the engine) and p99 (about 12) are well inside it. What is left is spread thin —
+  diplomacy is 42% of the AI's time, over many small questions.
