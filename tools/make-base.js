@@ -331,7 +331,10 @@ for (let c = 0; c < bucket.length; c++) {
     }
     bucket[c] = undefined;
 }
-// pieces nobody reached: islands, by their owner in ISLAND_OWNER, else dropped if tiny, else the nearest settlement
+// pieces nobody reached: islands, by their owner in ISLAND_OWNER — "—", or "— jungle" and the like, for no one's: land of that kind
+// of waste (forest if none is named) — else dropped if tiny, else the nearest settlement that is no colony site, if it is within
+// ISLAND_REACH; farther than that, no one's too (TODO.md #99: no Falklands for Port Royal, no Mindanao for Tondo)
+const ISLAND_REACH = 150;
 {
     const done = new Map();
     for (const [la, lo, name] of PIECE_OWNER) {
@@ -346,12 +349,20 @@ for (let c = 0; c < bucket.length; c++) {
         if (done.has(p)) continue;
         done.set(p, 0);
         const ring = RINGNAME[LAND[i] - 1];
-        let owner = own(ISLAND_OWNER, ring) ? SID.get(ISLAND_OWNER[ring]) : undefined;
+        const spec = own(ISLAND_OWNER, ring) ? ISLAND_OWNER[ring] : undefined;
+        const nobody = (kind) => {
+            if (!WASTE_KINDS.includes(kind)) die(`ISLAND_OWNER: ${ring}'s kind ${kind} is none of the waste's (${WASTE_KINDS.join(", ")})\n`);
+            done.set(p, { waste: kind });
+        };
+        if (spec?.startsWith("—")) { nobody(spec.slice(1).trim() || "forest"); continue; }
+        let owner = spec !== undefined ? SID.get(spec) : undefined;
         if (!owner && PSIZE[p] < 60) done.set(p, "drop");
         else if (!owner) {
             const x = i % W, y = Math.trunc(i / W);
             const d2 = s => (s.x - x) ** 2 + (s.y - y) ** 2;
-            owner = S.slice(1).sort((a, b) => d2(a) - d2(b)).map(s => s.id)[0];
+            const near = S.slice(1).filter(s => !s.site).sort((a, b) => d2(a) - d2(b))[0];
+            if (d2(near) > ISLAND_REACH ** 2) { print(`  land near ${x},${y} (${ring}, ${PSIZE[p]} units): no settlement within ${ISLAND_REACH}, no one's\n`); nobody("forest"); continue; }
+            owner = near.id;
             print(`  land near ${x},${y} (${ring}, ${PSIZE[p]} units) has no settlement: given to ${S[owner].name}\n`);
         }
         if (owner) done.set(p, owner);
@@ -360,13 +371,33 @@ for (let c = 0; c < bucket.length; c++) {
         if (!LAND[i] || OWN[i] || WASTEPX[i]) continue;
         const o = done.get(PIECE[i]);
         if (o === "drop") LAND[i] = 0;
+        else if (o?.waste) WASTEPX[i] = WASTE_KINDS.indexOf(o.waste) + 1;
         else OWN[i] = o;
     }
 }
 // the waste is traced as more lands, WID and on, one for each kind, and written apart (map-base.svg's "waste" group); no road leads
 // into it
 const WID = S.length, isWasteId = (o) => o >= WID;
-for (let i = 0; i < W * H; i++) if (WASTEPX[i] && LAND[i]) OWN[i] = WID + WASTEPX[i] - 1;
+// a colony site's hinterland: the waste within HINTER_RADIUS of it — the nearest site's where two reach — traced as a land of its own,
+// HID and on, and written apart (map-base.svg's "hinterlands" group, "hinter-<site>"): drawn as the waste it lies in until the site is
+// founded, then in the founder's colour (public/js/mapview.js) — Quebec's St Lawrence, Bahia's Recôncavo. No road leads into it either
+const HINTER_RADIUS = 50, SITES = S.slice(1).filter((x) => x.site), HID = WID + WASTE_KINDS.length;
+const HINT = new Int32Array(W * H).fill(-1), HINTD = new Float64Array(W * H);
+SITES.forEach((s, k) => {
+    for (let dy = -HINTER_RADIUS; dy <= HINTER_RADIUS; dy++) for (let dx = -HINTER_RADIUS; dx <= HINTER_RADIUS; dx++) {
+        const x = s.x + dx, y = s.y + dy, d2 = dx * dx + dy * dy;
+        if (d2 > HINTER_RADIUS * HINTER_RADIUS || x < 0 || y < 0 || x >= W || y >= H) continue;
+        const i = y * W + x;
+        if (!WASTEPX[i] || !LAND[i] || (HINT[i] >= 0 && HINTD[i] <= d2)) continue;
+        HINT[i] = k;
+        HINTD[i] = d2;
+    }
+});
+// (each hinterland drawn as the waste it mostly lies in)
+const KINDCOUNT = SITES.map(() => new Map()), SITE_KIND = new Map();
+for (let i = 0; i < W * H; i++) if (HINT[i] >= 0) { const m = KINDCOUNT[HINT[i]]; m.set(WASTEPX[i], (m.get(WASTEPX[i]) ?? 0) + 1); }
+SITES.forEach((s, k) => { const top = [...KINDCOUNT[k]].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]; if (top) SITE_KIND.set(s.id, WASTE_KINDS[top[0] - 1] ?? ""); });
+for (let i = 0; i < W * H; i++) if (WASTEPX[i] && LAND[i]) OWN[i] = HINT[i] >= 0 ? HID + HINT[i] : WID + WASTEPX[i] - 1;
 
 // ---------- preview ----------
 function countryRgb(c) {
@@ -803,6 +834,9 @@ for (const l of [...POLY.keys()].sort(byNumber)) if (!isWasteId(l)) svg += `  <p
 const WASTE_IDS = WASTE_KINDS.map((k, n) => [k, WID + n]).filter(([, id]) => POLY.has(id));
 if (WASTE_IDS.length) svg += `</g>\n<g id="waste" fill="#d6d0c2" stroke="#7f7f7f" stroke-width="1">\n`
     + WASTE_IDS.map(([k, id]) => `  <path id="${k ? `waste-${k}` : "waste"}" d="${POLY.get(id).map(r => dl(r) + " Z").join(" ")}"/>\n`).join("");
+const HINTER_IDS = SITES.map((s, k) => [s, HID + k]).filter(([, id]) => POLY.has(id));
+if (HINTER_IDS.length) svg += `</g>\n<g id="hinterlands" fill="#d6d0c2" stroke="none">\n`
+    + HINTER_IDS.map(([s, id]) => `  <path id="hinter-${s.id}" data-kind="${SITE_KIND.get(s.id) ?? ""}" d="${POLY.get(id).map(r => dl(r) + " Z").join(" ")}"/>\n`).join("");
 svg += `</g>\n<g id="rivers" fill="none" stroke="#00a2e8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\n`;
 for (const [name, q] of RIVERLINES) svg += `  <path d="${dl(q)}"/><!-- ${name} -->\n`;
 svg += `</g>\n<g id="sea-zones" fill="none" stroke="#3d7f9c" stroke-width="1.5" stroke-dasharray="6 4">\n`;

@@ -576,6 +576,15 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
 
     return {
         get: (id) => live.get(Number(id)),
+        // why a game cannot be opened, for the page to say (socket.js, join): ended as outdated when the rules or its map changed, or
+        // over; null for one that is not there at all
+        closedWhy(id) {
+            const g = db.q.game.get(Number(id));
+            if (!g) return null;
+            if (g.status === "outdated") return `this game ended unfinished when the rules (now version ${RULES_VERSION}) or its map changed: start a new one`;
+            if (g.status === "finished") return "this game is over: its replay is in your games";
+            return null;
+        },
         mayWatch: (room, userId) => mayWatch(room, userId),
 
         // a new table, the host in the seat of `country`

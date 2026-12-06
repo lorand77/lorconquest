@@ -106,7 +106,8 @@ export function attachSockets({ io, rooms, sessions, log, tickMs, achievements =
 
         on("join", async (msg, ack) => {
             const r = await rooms.open(msg?.gameId, user.id);
-            if (!r) return reply(ack, { ok: false, error: "no such game" });
+            // (a game ended when the rules or its map changed says so, rather than "no such game")
+            if (!r) return reply(ack, { ok: false, error: rooms.closedWhy(msg?.gameId) ?? "no such game" });
             try {
                 await r.ready;
             } catch {

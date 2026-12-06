@@ -344,7 +344,7 @@ test("a game going on under rules the server no longer plays ends as outdated at
         const mine = (await api(server, "GET", "/api/games")).body;
         assert.deepEqual(mine.find((g) => g.id === id)?.status, "outdated", "still among its player's games");
         const s = await connect(server);
-        assert.equal((await emitAck(s, "join", { gameId: id })).error, "no such game");
+        assert.match((await emitAck(s, "join", { gameId: id })).error, /ended unfinished when the rules \(now version \d+\) or its map changed/, "it says why");
         s.close();
         const r = await api(server, "GET", `/api/games/${id}/replay`);
         assert.deepEqual([r.status, r.body.error], [409, "that game ended unfinished when the rules or its map changed: it has no replay"]);

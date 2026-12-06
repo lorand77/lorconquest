@@ -13,7 +13,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   Beijing: put them at Shanhaiguan; cede Liaodong to the Later Jin even after a peace between them; raise a share of Beijing's region
   for the Qing. **The Dutch** — the Republic rises in Amsterdam alone, about 2,500 men, and is crushed every time: Brussels too or a
   bigger share, walls on Amsterdam (its water defences), an English alliance (the Treaty of Nonsuch, 1585). **The Ottomans** — short
-  again since the navy keeps squadrons from straits it is outmatched about: a probe of whether that leaves the Bosporus unheld. To do
+  again since the navy keeps squadrons from straits it is outmatched about: a probe of whether that leaves the Bosporus unheld.
+  **Portugal** — gone in four of six games (experiments, run after 38), swallowed early, Castile over its 1500 size. **Peasant
+  republics** — a common uprising's rebels taking all China (Nanjing, Xi'an: 89–124 towns by 1500), outside the history events. To do
   once most of the rules are in — maps, rules, AI, M
 - [ ] #96 How much a game sends each player every second: measure the socket traffic (bytes a second, by kind of change) on the world
   map at speed 1 and the fastest, with many armies and wars, before and after #65's events — and cut what is not needed — server, S
@@ -42,10 +44,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
   Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
   holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M
-- [ ] #99 Borders that run oddly: a land reaching across water to an island it should not hold, or into land of another's — find them on
-  the world map (and the others) and redraw them in map-base.svg — maps, S
-- [ ] #67 The world map's day: a game of 210 years at one day every 0.1 s is two hours at speed 1, as on every map — whether the world's
-  should run faster, or its armies march at another pace (its sea zones already take time by their size: RULES.md §8) — maps, rules, S
 
 ## Ideas
 

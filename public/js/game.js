@@ -82,7 +82,12 @@ async function start() {
     // who we are is asked alongside the join, and the scenario's data alongside its map: one round trip each, not five in a row
     const whoAmI = fetch("/api/me").then((r) => r.json());
     const joined = await ask(watching ? "watch" : "join", { gameId });
-    if (!joined.ok) { $("panel").textContent = `Cannot open this game: ${joined.error}`; return; }
+    // (said over the map, where the player looks — not only in the panel — with the way back to the lobby)
+    if (!joined.ok) {
+        $("panel").textContent = `Cannot open this game: ${joined.error}`;
+        $("map").replaceChildren(make("div", { class: "map-closed" }, make("p", {}, `Cannot open this game: ${joined.error}.`), make("p", {}, make("a", { href: "/" }, "Back to the lobby"))));
+        return;
+    }
     ({ paused, tickMs, multi, seats } = joined);
     speed = joined.speed ?? 1;
     me = joined.me ?? null;

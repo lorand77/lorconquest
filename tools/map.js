@@ -923,11 +923,20 @@ const LANDS = new Map(), RIVERS = [], DIVIDERS = [];
 // land nobody holds (tools/make-base.js, WASTE): the paths with id "waste", or "waste-<kind>" for a kind of it (desert, jungle,
 // mountain, steppe, taiga: painted in its own colour); on the pixel grid it is all land under an id of its own, WASTE_ID — not sea,
 // and no settlement's: no road, port or border of a land comes from it
-const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID;
+// (and a colony site's hinterland, "hinter-<site>": waste on the grid like the rest, drawn on its own — as the waste it lies in until the
+// site is founded, then in the founder's colour: public/js/mapview.js)
+const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID, HINTERS = new Map();
 const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4", forest: "#bccfa8" };
 for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     const id = attr(m[1], "id"), d = attr(m[1], "d");
     if (d === undefined) continue;
+    const hm = id !== undefined && /^hinter-(\d+)$/.exec(id);
+    if (hm) {
+        const rings = parseD(d, id)[0].map((ring) => ring.map((p) => [rnd(p[0]), rnd(p[1])])), kind = attr(m[1], "data-kind") ?? "";
+        WASTES.push(...rings);
+        HINTERS.set(Number(hm[1]), { rings, kind });
+        continue;
+    }
     const wm = id !== undefined && /^waste(?:-([a-z]+))?$/.exec(id);
     if (wm) {
         const rings = parseD(d, id)[0].map((ring) => ring.map((p) => [rnd(p[0]), rnd(p[1])]));
@@ -961,6 +970,7 @@ for (const id of LIDS) if (!S.has(id)) err(`map-base.svg: land-${id} has no sett
 check("map-base.svg");
 const LC = [];                                        // land id -> country
 for (const [id, s] of S) LC[id] = s.site ? "site" : s.country;
+for (const id of HINTERS.keys()) if (!S.get(id)?.site) err(`map-base.svg: hinter-${id} is no colony site's hinterland`);
 
 function inside(x, y, rings) {
     let inn = false;
@@ -1693,6 +1703,8 @@ o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="$
     ...(WASTES.length ? [`<path id="waste" class="waste" d="${dRings(WASTES)}"/>`] : []),                  // land nobody holds, grey
     // and over it each kind of it in its own colour: the desert sand, the jungle green…
     ...[...WASTE_KIND.keys()].sort().map((k) => `<path id="waste-${k}" class="waste ${k}" data-kind="${k}" d="${dRings(WASTE_KIND.get(k))}"/>`),
+    // the colony sites' hinterlands, as the waste they lie in until founded (mapview.js recolours them)
+    ...(HINTERS.size ? ['<g id="hinterlands">', ...[...HINTERS.keys()].sort((a, b) => a - b).map((id) => { const h = HINTERS.get(id); return `  <path id="hinter-${id}" class="waste hinterland${h.kind ? ` ${h.kind}` : ""}"${h.kind ? ` data-kind="${h.kind}"` : ""} d="${dRings(h.rings)}"/>`; }), "</g>"] : []),
     `<path id="landmass" class="landmass" d="${LIDS.map((id) => dRings(LANDS.get(id))).join(" ")}"/>`,   // under the lands: hides hairline seams between them
     '<g id="lands">');
 for (const id of LIDS) o.push(`  <path id="land-${id}" class="land ${LC[id]}" d="${dRings(LANDS.get(id))}"/>`);

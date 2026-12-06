@@ -1509,7 +1509,8 @@ Sibir, Mangazeya (1601) from Chimgi-Tura or from Kholmogory by the Pomors' way, 
 founding in history (*Colony sites*, above). Whoever takes
 Chimgi-Tura, as Yermak's Cossacks did for Muscovy in 1582, has the way east. The sites on a coast are joined by road to each other and to the peoples about
 them — Quebec to Onondaga and Port Royal, Plymouth to New Amsterdam, St Augustine to Coosa and the Calusa, Bahia to Recife and
-Guanabara, Buenos Aires up the Paraná to the Guaraní — so a colony is no island, and one colony may found the next along its coast. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
+Guanabara, Buenos Aires up the Paraná to the Guaraní — so a colony is no island, and one colony may found the next along its coast. Once founded, a colony's hinterland — the unheld land
+about its site — is drawn in its founder's colour: New France along the St Lawrence, Portuguese Brazil along its coast. Jamestown and Rio are not among them: Werowocomoco and Guanabara stand there.
 
 **Uprisings rise by region** ([the rules](#rules-11)): peasants rise in a town and the towns within two roads of it, each raising 3% of
 its own people, not 3% of the whole country at its capital — an empire's peasants are no greater a danger than a small realm's where

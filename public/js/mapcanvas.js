@@ -68,6 +68,8 @@ export function createMapCanvas(svg, scenario) {
     const height = Number(sea?.getAttribute("height")) || Number(svg.getAttribute("viewBox").split(" ")[3]);
     const path = (el) => new Path2D(el.getAttribute("d"));
     const lands = [...svg.querySelectorAll("#lands [id^='land-']")].map((el) => ({ key: el.id.slice(5), p: path(el) }));
+    // the colony sites' hinterlands: drawn as their waste (data-kind, below) and, once their site is founded, in its founder's fill
+    const hinters = [...svg.querySelectorAll("#hinterlands [id^='hinter-']")].map((el) => ({ key: el.id.slice(7), p: path(el) }));
     const edges = [...svg.querySelectorAll("#edges [id^='edge-']")].map((el) => ({ ends: el.id.slice(5).split("-"), p: path(el) }));
     const rivers = [...svg.querySelectorAll("#rivers path")].map(path);
     const coast = svg.querySelector("#coast") ? path(svg.querySelector("#coast")) : null;
@@ -123,6 +125,12 @@ export function createMapCanvas(svg, scenario) {
             const f = fillOf(owner(l.key));
             ctx.fillStyle = typeof f === "string" ? f || "#ece6d6" : stripeOf(ctx, f);
             ctx.fill(l.p);
+        }
+        for (const hl of hinters) {
+            if (!owner(hl.key)) continue;
+            const f = fillOf(owner(hl.key));
+            ctx.fillStyle = typeof f === "string" ? f || "#ece6d6" : stripeOf(ctx, f);
+            ctx.fill(hl.p);
         }
         ctx.lineJoin = ctx.lineCap = "round";
         ctx.strokeStyle = "#00a2e8";

@@ -661,3 +661,6 @@ body.legal { max-width: 760px; margin: 2em auto; padding: 0 1em; }
 .map .lc-tradepost-flag { stroke: #222; stroke-width: 0.8px; pointer-events: none; }
 .map .lc-tradepost.dim { opacity: 0.4; }
 .riches { color: #b8860b; }
+
+/* a game that cannot be opened (game.js, start): said over the map */
+.map-closed { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); max-width: 32em; padding: 1em 1.4em; background: var(--panel, #fff); color: var(--text, #222); border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.25); text-align: center; }

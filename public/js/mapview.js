@@ -306,6 +306,8 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         // borders wherever two neighbouring lands have different owners
         colourLands(ownerOf, fillOf) {
             for (const land of svg.querySelectorAll("#lands [id^='land-']")) land.style.fill = paint(fillOf(ownerOf(land.id.slice(5))));
+            // a colony site's hinterland in its founder's fill once founded, else the waste it lies in (tools/map.js, hinterlands)
+            for (const h of svg.querySelectorAll("#hinterlands [id^='hinter-']")) { const o = ownerOf(h.id.slice(7)); h.style.fill = o ? paint(fillOf(o)) : ""; }
             for (const edge of svg.querySelectorAll("#edges [id^='edge-']")) {
                 const [a, b] = edge.id.slice(5).split("-");
                 const border = ownerOf(a) !== ownerOf(b);

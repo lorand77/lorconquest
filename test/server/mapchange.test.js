@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { newGame, startServer, sturdyRoot, tempDb } from "./helpers.js";
+import { connect, emitAck, newGame, startServer, sturdyRoot, tempDb } from "./helpers.js";
 
 test("a game whose map has changed since it began is ended as outdated on the next start; one on the same map goes on", async () => {
     const root = sturdyRoot([]), dbPath = tempDb();
@@ -23,6 +23,10 @@ test("a game whose map has changed since it began is ended as outdated on the ne
     server = await startServer({ dbPath, root });
     try {
         assert.equal(server.app.db.q.game.get(id).status, "outdated");
+        // opening it says why, not "no such game" (the page puts it over the map)
+        const s = await connect(server, "alice");
+        assert.match((await emitAck(s, "join", { gameId: id })).error, /ended unfinished when the rules \(now version \d+\) or its map changed/);
+        s.close();
     } finally {
         await server.close();
     }

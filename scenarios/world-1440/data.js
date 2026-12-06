@@ -355,9 +355,11 @@ for (const name of EUROPE_KEPT.keys()) if (!SETTLEMENTS.some((x) => x.name === n
 for (const [code] of WORLD_COUNTRIES) if (!WORLD_SETTLEMENTS.some((x) => x[1] === code)) throw new Error(`data.js: ${code} has no settlement`);
 
 const ISLAND_OWNER = {
-    "Honshu": "Kyoto", "Hokkaido": "Tosaminato", "Kyushu": "Hakata", "Shikoku": "Ōtakasaka", "Sumatra": "Palembang", "Java": "Trowulan",
-    "Borneo": "Brunei", "Sri Lanka": "Kotte", "Madagascar": "Kilwa", "Taiwan": "Quanzhou", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
-    "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Maisí", "Jamaica": "Maisí", "Puerto Rico": "Jaragua", "Sakhalin": "Liaoyang",
+    "Honshu": "Kyoto", "Hokkaido": "— forest", "Kyushu": "Hakata", "Shikoku": "Ōtakasaka", "Sumatra": "Palembang", "Java": "Trowulan",
+    "Borneo": "Brunei", "Sri Lanka": "Kotte", "Madagascar": "Kilwa", "Taiwan": "— jungle", "Hainan": "Qiongzhou", "Iceland": "Bergen", "Sulawesi": "Malangke",
+    "Luzon": "Tondo", "Hispaniola": "Jaragua", "Cuba": "Maisí", "Jamaica": "Maisí", "Puerto Rico": "Jaragua", "Sakhalin": "— taiga",
+    // no one's in 1440 (TODO.md #99): the Ainu's Ezo and Sakhalin, Taiwan's peoples, Mindanao's sultans, the Lusignans' Cyprus, the Knights' Rhodes
+    "Mindanao": "— jungle", "Cyprus": "— forest", "Rhodes": "— forest",
 };
 const PIECE_OWNER = [], SEEDS = {}, FORMABLES = [];
 // Mountains (decoration: tools/map.js moves one that touches something, or drops it): apexes along the world's great ranges, in the

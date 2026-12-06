@@ -144,7 +144,8 @@ town, its defence counts **twice**, and a **siege** of one lasts **twice as long
 **Colonies.** A scenario may have **colony sites** (World 1440: Quebec, Port Royal, Plymouth, New Amsterdam, St Augustine, Bahia,
 Recife, São Vicente, Buenos Aires, Luanda, Cape Town, Mozambique Island, Fort Dauphin, Okhotsk on the coasts; Tomsk, Mangazeya and Yakutsk
 inland, in Siberia): empty places on unheld land, drawn
-as an empty marker on their own small land. A site is **no one's**: no army enters it, no one counts it, it is no settlement until a
+as an empty marker on their own small land, with the unheld land about it — its **hinterland** — drawn in the founder's colour once it
+is founded (only a picture: the score and the rules count the town). A site is **no one's**: no army enters it, no one counts it, it is no settlement until a
 country **founds a colony** there. Founding takes **10 ships of your own in the site's sea zone** (as many as a strait's crossing
 needs: §8) — or, **by land**, a settlement of yours on a road to the site, the only way to an inland one (Tomsk from Chimgi-Tura, Yakutsk
 from Tomsk; the roads across the taiga are a year's march each); a coastal site by land only from a **colony** of yours (Okhotsk from
