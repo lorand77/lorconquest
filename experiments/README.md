@@ -1066,3 +1066,37 @@ Catholic Monarchs, Provence, the Burgundian succession, Brittany, Charles V's ab
   but Ming keeps 49–75 towns and the Jurchens never grow past one. The risings and the Later Jin are too small against Ming's army.
 - Still far off: France's growth after 1550, England, Portugal's empire, Vijayanagara (Talikota fired once: the sultans rarely
   survive to 1565), Scandinavia, and the Uzbeks.
+
+## 39. Missionaries and the Inquisition on the world map (2026-12-06, TODO.md #74)
+
+Converting (RULES.md §2): traditional towns taking their holder's faith after 25 years, missionaries on the dice, the Inquisition for
+Castile, Aragon, Portugal and the Papal States. Three AI-only games each round, seeds 1–3, 1440–1650 — settlements by their people's
+faith at the end (a probe script counting the events, not a tool):
+
+| Faith (1440) | First rules | Who sends, lower odds, failures (T1–T3) | Long rule only for the near faiths (H2) |
+|---|---|---|---|
+| Traditional (60) | 16–24 | 6–12 | 6–24 |
+| Hindu (56) | 28–42 | 30–40 | 46–48 |
+| Buddhist (32) | 14–25 | 27–31 | 29–31 |
+| Confucian (70) | 72–92 | 70–74 | 69–70 |
+| Orthodox (27) | 36–41 | 18–29 | 17–33 |
+| Sunni (59) | 76–107 | 90–106 | 77–89 |
+| Catholic (72) | 93–102 | 108–123 | 86–134 |
+
+- **First rules**: 370–465 missions a game, a third won. Everyone sent them — Vijayanagara, Đại Việt, Ming, a peasant republic in
+  China — and Confucian *grew*, from the Buddhist towns of Ming's and Đại Việt's neighbours. A town of a great faith was tried every
+  15 years at 15–25%: a dozen tries in the age, nearly certain to fall in the end. The computer set its Inquisition mostly on the
+  native towns of the Americas (exempt in history from 1571), which the missions and the years convert without the loss.
+- **T1–T3**: only Christian and Muslim countries send missions, Buddhists to traditional towns only; Hindu and Buddhist 8%,
+  Christian–Muslim 5%, Confucian 3%; −5% for each mission that failed in a town; the computer's Inquisition never on a traditional
+  town. Buddhist and Confucian land now holds; the Inquisition works 1–7 times a game, on Sunni and Hindu towns. Hindu still falls
+  — 15–26 Hindu towns a game turned Sunni by the Deccan sultans, Delhi, Bengal and Gujarat, the +10% for 20 years held doubling the
+  8%. Orthodox → Catholic 7–9 a game (the Union of Brest), Orthodox → Sunni 2–9 (Albania, Bosnia), Catholic ↔ Protestant both ways.
+- **Traditional towns by themselves**: the computer seldom waits for the 25 years — 54–62 missions a game to traditional towns
+  against 12–20 conversions by time. Of those missions 39–47 bought 10 years or more (the Americas a generation after the conquest,
+  as in history); 6–10 were wasted (the town would have turned before the mission ended) and 3–6 bought under 10 years. The computer
+  now leaves a traditional town to the years when it would turn within 10.
+- **H2**: the +10% for a town held 20 years only for a traditional one or one of the same family — long rule did not convert India
+  or the Balkans. Hindu holds at 46–48 (8–9 towns a game turned Sunni: about Bengal and Kashmir); 340–510 missions a game, a
+  quarter won; no mission to a traditional town about to turn by itself. The Inquisition 1–8 times a game, on Sunni, Protestant,
+  Hindu and Buddhist towns. Traditional ends at 6–24 — 24 in the game where the Iberians conquered little in the Americas.

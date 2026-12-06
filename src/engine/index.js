@@ -14,6 +14,7 @@ export { spiceTaker, blockaded, contested, crossable, crewAtSea, fleetPower, shi
 export * from "./costs.js";
 export { COLONY_PRICE, COLONY_SETTLERS, COLONY_YEARS, colonyError, colonyPrice, coloniesOf, isOpenSite } from "./colony.js";
 export { OUTBID, POSTS_A_PORT, POST_MAX, POST_MONEY, POST_SPICE_SHARE, hasOpenPost, postAt, postError, postOpen, postPrice, CHARTER_YEARS, charterError, charterPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, spiceShares } from "./trade.js";
+export { CONVERT_LIBRARY_YEARS, CONVERT_YEARS, MISSION_YEARS, inquisitionError, missionChance, missionError, missionPrice, missionSlots, missionsAllowed, sendsMissions } from "./missions.js";
 export { HISTORY_AHEAD, HISTORY_WINDOW, dueYear, eventsOf, historyFor, reliefError, reliefPrice, testOf } from "./history.js";
 export { NOMAD_GUNS, NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, gunsAround, isNomad, landNeighbours, nomadLevy, settleError } from "./nomads.js";
 export { COMMERCE_FROM, COMMERCE_GROWTH, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "./commerce.js";
@@ -25,7 +26,7 @@ export { positionOf, progress, routeFor } from "./movement.js";
 export { OCEAN_FROM, isOcean, mayEnter, oceanOpen } from "./naval.js";
 export { lackedArms, learnableArms } from "./arms.js";
 export { START_YEAR, YEAR_DAYS, MONTH_NAMES, dateOf, dayOf, formatDate, longDate, parseDate } from "./calendar.js";
-export { describeEvent, eventCountries, placeName } from "./text.js";
+export { describeEvent, eventCountries, placeName, settlementName } from "./text.js";
 export { buildMap, isVoyage, legKey, portsInReach } from "./map.js";
 export { boundTo, CANDIDATE_GERMAN, CAPITULATION_DAY, DEATH_CHANCE, INTERREGNUM_DAYS, PROMISE_MAX, PROMISE_MONEY, candidatesOf, electorScore, electorsOf, promiseError, voteBetween, voteOf, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, hasReform, reformError, reformsPassed } from "./empire.js";
 export { isHeir, proclaimCheck } from "./regions.js";

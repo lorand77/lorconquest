@@ -3,11 +3,11 @@
 // them, agreements with what to expect, demands — and the Empire, a section of its own. Like panels.js it only sends commands; the numbers (opinion,
 // war score, the bar an agreement must reach, the chance of a demand) are the engine's own, worked out in the browser from
 // the state it holds. Nothing here changes the game.
-import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, CHARTER_YEARS, charterError, charterPrice } from "/engine/index.js";
+import { COALITION_SCORE, boundTo, coalitionError, reformPassed, victoryOf, betrayalPenalty, BAN_COST, BAN_WARMONGER, REFORMS, banError, dietVotes, isGermanState, reformError, CANDIDATE_GERMAN, PROMISE_MONEY, candidatesOf, electorsOf, voteOf, ALLIANCE_YEARS, BAR, NEAR_VICTORY, agreementAnswer, areRivals, isAlliance, subjectChance, bordering, demandChance, germanStates, hreSettlementsOf, integrateError, integratePrice, integrateDays, INTEGRATE_DAYS, outOfReach, subjectWarmonger, withinDemandReach, unionError, unionInto, RELIGION_NAMES, faithOpinion, religionOf, isVassal, wouldCycle, longDate, militaryPowerOf, opinion, peaceAnswer, scores, subjectsOf, validateTerms, warJoiners, warScore, POST_MAX, POSTS_A_PORT, postError, postOpen, postPrice, postShipsError, postToClose, postsAllowed, postsAt, postsOf, seizeError, CHARTER_YEARS, charterError, charterPrice, settlementName } from "/engine/index.js";
 import { formatNumber } from "./mirror.js";
 
 // a settlement by its name alone, as peace terms show it (names are unique within a scenario)
-const town = (ctx, id) => ctx.game.map.nodes.get(String(id))?.name ?? String(id);
+const town = (ctx, id) => settlementName(ctx.game.map, ctx.game.state, id);
 
 const n = formatNumber;
 const AGREEMENT_NAMES = { defensive: "defensive alliance", military: "military alliance", guarantee: "guarantee (20 years)", pact: "non-aggression pact (10 years)", access: "military access" };
@@ -177,7 +177,7 @@ function empireSection(ctx) {
 // who holds each and whom it would vote for now — your own vote if you hold one, and your promises if you stand and one is called
 function crownParts(ctx) {
     const { state, game, me, make: mk } = ctx, emp = state.empire;
-    const name = (code) => state.countries[code]?.name ?? code, town = (id) => game.map.nodes.get(String(id))?.name ?? String(id);
+    const name = (code) => state.countries[code]?.name ?? code, town = (id) => settlementName(game.map, state, id);
     const candidates = candidatesOf(game), electors = electorsOf(game), unit = PROMISE_MONEY * game.map.x, who = (c) => (c === me ? "you" : name(c));
     // the Emperor for life, or the throne empty and the day the electors meet
     const out = [mk("p", {}, emp.emperor ? `Emperor: ${who(emp.emperor)}, for life. An election follows his death or a vacancy.`

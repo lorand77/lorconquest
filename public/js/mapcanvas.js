@@ -10,8 +10,7 @@
 // frameOf are pure, tested in Node; the rest needs a browser.
 import { longDate } from "/engine/calendar.js";
 import { capitalMarks, countryColour, countryLabels, landFill } from "./mapdraw.js";
-// the colours of the kinds of land nobody holds — tools/map.js's WASTE_COLOURS, which the map's own style gives
-const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4", forest: "#bccfa8" };
+import { WASTE_COLOURS, WASTE_MARKS, WASTE_TILE } from "./wastes.js";
 
 // the days a timelapse shows: one frame every `yearsPerSecond × 365 ÷ fps` days from `from` to `to`, the last day always among them
 export function framePlan(from, to, yearsPerSecond, fps = 30) {
@@ -76,8 +75,29 @@ export function createMapCanvas(svg, scenario) {
     // land nobody holds (a map's grey waste, tools/map.js) and where the lands meet it
     const waste = svg.querySelector("#waste") ? path(svg.querySelector("#waste")) : null;
     const wasteEdge = svg.querySelector("#waste-edge") ? path(svg.querySelector("#waste-edge")) : null;
-    // and its kinds, each in its colour (tools/map.js, WASTE_COLOURS — the same colours as the map's own style)
-    const kinds = [...svg.querySelectorAll("path[data-kind]")].map((el) => ({ p: path(el), fill: WASTE_COLOURS[el.getAttribute("data-kind")] ?? "#d6d0c2" }));
+    // and its kinds, each in its colour and texture (wastes.js — the same as the map's own patterns)
+    const kinds = [...svg.querySelectorAll("path[data-kind]")].map((el) => ({ p: path(el), kind: el.getAttribute("data-kind") }));
+    const textures = new Map();
+    // a kind's texture: its tile drawn at 4 pixels a map unit, scaled back to the map's units; a flat colour for a kind it does not know
+    function textureOf(ctx, kind) {
+        if (!WASTE_MARKS[kind]) return WASTE_COLOURS[kind] ?? "#d6d0c2";
+        if (!textures.has(kind)) {
+            const px = 4, tile = document.createElement("canvas");
+            tile.width = tile.height = WASTE_TILE * px;
+            const t = tile.getContext("2d");
+            t.fillStyle = WASTE_COLOURS[kind];
+            t.fillRect(0, 0, tile.width, tile.height);
+            t.scale(px, px);
+            t.lineCap = "round";
+            for (const m of WASTE_MARKS[kind]) {
+                if (m.fill) { t.fillStyle = m.fill; t.fill(new Path2D(m.d)); } else { t.strokeStyle = m.stroke; t.lineWidth = m.width; t.stroke(new Path2D(m.d)); }
+            }
+            const pattern = ctx.createPattern(tile, "repeat");
+            pattern.setTransform(new DOMMatrix().scale(1 / px));
+            textures.set(kind, pattern);
+        }
+        return textures.get(kind);
+    }
     const stripes = new Map();
 
     // a subject's stripes, as a pattern 10 map units across turned 45°: broad for a vassal, thin for a protectorate; a union's, even
@@ -120,7 +140,7 @@ export function createMapCanvas(svg, scenario) {
         ctx.fillRect(0, 0, w, h);
         ctx.setTransform(k, 0, 0, k, ox, oy);
         if (waste) { ctx.fillStyle = "#d6d0c2"; ctx.fill(waste); }
-        for (const x of kinds) { ctx.fillStyle = x.fill; ctx.fill(x.p); }
+        for (const x of kinds) { ctx.fillStyle = textureOf(ctx, x.kind); ctx.fill(x.p); }
         for (const l of lands) {
             const f = fillOf(owner(l.key));
             ctx.fillStyle = typeof f === "string" ? f || "#ece6d6" : stripeOf(ctx, f);

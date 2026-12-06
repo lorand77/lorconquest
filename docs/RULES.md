@@ -88,6 +88,7 @@ Taxing above 2 risks a **peasant uprising** (§11), rolled each year on your
 ```
 uprising chance per year = (average tax − 2)² × 25%   + the law's unrest (§9): +5% Mass levy, +15% Scrape the barrel
                            + the unrest of faith (Religion, below): up to +10%, and +5% for 5 years after the Reformation
+                           + 5% for 10 years after the Inquisition (Converting, below)
 ```
 
 | Tax | Settlement money | Uprising chance per year |
@@ -203,6 +204,39 @@ of it); only then may a Courthouse make it core. And each year your chance of a 
 **10% × the sum of the gaps of your settlements not core for you ÷ all the settlements you hold** — +3.3% for a realm a third
 of whose land is Catholic and not yet core under a Sunni ruler. Once core, the land is yours like any other: its faith no
 longer matters. A scenario without religions has none of this; of the scenarios, only Europe 1440 gives them.
+
+**Converting** — only where a scenario says *Missionaries may be sent* (World 1440). A settlement's people change faith three ways:
+
+- **By themselves.** A town of the **Traditional** faith held by a Christian or Muslim country takes its holder's faith after
+  **25 years** held, **15** with a library — as the Americas, the Canaries and the Philippines did. No dice, no price; checked each
+  1 January.
+- **Missionaries**, sent by a Christian or Muslim country — the orders, the Sufis — or by a Buddhist one to Traditional towns only
+  (the Mongols' conversion, 1578); a Hindu or Confucian country sends none. On a town of your own of another faith: they cost **a year of its tax** (its share of your settlement money),
+  **20,000** at least, work **5 years**, and then the dice decide (the table below) — the town takes your faith, or the mission
+  failed and none may try there again for **10 years**. You may have **one mission for every ten towns**, one at least; a town lost,
+  or of your faith by then, ends its mission without a throw.
+- **The Inquisition**, for the countries and years the scenario lists (World 1440: Castile from 1478, Aragon 1484, Portugal 1536,
+  the Papal States 1542). On a town of your own of another faith, **once a year**: it takes your faith at once, for certain — but
+  **a tenth of its people** are lost, expelled or fled, your chance of a peasant uprising is **5% higher for 10 years** (§11), and
+  every country of the victims' faith thinks **15 the worse of you for 20 years** (§10).
+
+The missionaries' chance, **+10%** with a library or a university in the town, **+10%** for a town you have held 20 years if
+it is Traditional or of your own family (long rule did not convert India or the Balkans), **−10%** while you are at war with a
+country of its faith (as the dice are thrown), **−5%** for each mission that failed there before — a town that keeps refusing
+stays itself:
+
+| Its people are | Chance |
+|---|---|
+| Traditional | 70% |
+| of the same family as you — another Christian church, the other Islam | 35% |
+| Hindu or Buddhist, or anything else not listed | 8% |
+| Muslim and you Christian, or Christian and you Muslim | 5% |
+| Confucian | 3% |
+
+The computer sends missionaries where the chance is best, when the price is no more than a quarter of its treasury — never to a
+Traditional town that will take its faith by itself within 10 years — and uses its
+Inquisition, when at peace, on its largest town of another faith — never a Traditional one, which it leaves to the years and the
+missionaries.
 
 **A commercial economy** — only where a scenario's *Society* says it may be adopted (World 1440). From **1500**, a country with a
 **market in a quarter of its settlements** (rounded up) may adopt it, once and for good — but not a people without steel (§5,
@@ -1099,6 +1133,7 @@ the sum of everything below that applies:
 | Your faiths (Religion, §2): the same | +15 |
 | … or Catholic and Orthodox −10, Catholic and Hussite −20, Catholic and Sunni −25, Orthodox and Hussite 0, Orthodox and Sunni −20, Hussite and Sunni −15 | as given |
 | Your warmonger score — in full if you share a border, half if you do not | −score, at most −60 |
+| Its faith persecuted by your Inquisition in the last 20 years (§2, Converting) | −15 |
 
 **A broken agreement is weighed by faith.** On a map with religions the −40 is multiplied by **1 + (its regard for the faith of
 the one you betrayed − its regard for yours) ÷ 40**, between ×0 and ×2, the regards from the faith table above: a betrayal of
@@ -1421,7 +1456,7 @@ Rolled at the start of each year.
 |---|---|---|
 | Good harvest | 10% | +10% money that year |
 | Plague | 5% | −10% pop |
-| Peasant uprising | (average tax − 2)² × 25% — **0%** at tax 2, **25%** at tax 3 (§2) — plus the law's unrest: +5% under Mass levy, +15% under Scrape the barrel (§9), plus the unrest of faith, up to +10%, and +5% for 5 years after adopting the Reformation (§2, Religion) | See below |
+| Peasant uprising | (average tax − 2)² × 25% — **0%** at tax 2, **25%** at tax 3 (§2) — plus the law's unrest: +5% under Mass levy, +15% under Scrape the barrel (§9), plus the unrest of faith, up to +10%, and +5% for 5 years after adopting the Reformation (§2, Religion), and +5% for 10 years after the Inquisition last worked (§2, Converting) | See below |
 
 **Peasant uprising.** Overtaxed peasants rise against you. Each country rolls once a year, on 1 January, against the chance in
 the table: at the starting tax of 2, under the Feudal levy, with no conquered land of another faith, it is **0%** — peasants rise

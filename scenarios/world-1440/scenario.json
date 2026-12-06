@@ -4820,16 +4820,13 @@
    "name": "Candia",
    "abbr": "Can",
    "label": {
-    "area": 2221,
-    "big": [
-     3178,
-     976
-    ],
-    "small": [
-     3180,
-     976
-    ],
-    "near": null
+    "area": 348,
+    "big": null,
+    "small": null,
+    "near": [
+     3232,
+     930
+    ]
    },
    "country": "VEN",
    "type": "town",
@@ -37041,6 +37038,285 @@
    "why": "Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth."
   }
  ],
+ "inquisition": {
+  "CAS": 1478,
+  "ARA": 1484,
+  "POR": 1536,
+  "PAP": 1542
+ },
+ "names": {
+  "1": [
+   {
+    "holders": [
+     "DEN",
+     "NOR"
+    ],
+    "name": "Christiania",
+    "from": 1624
+   }
+  ],
+  "9": [
+   {
+    "holders": [
+     "POL"
+    ],
+    "name": "Gdańsk"
+   }
+  ],
+  "10": [
+   {
+    "holders": [
+     "POL"
+    ],
+    "name": "Królewiec"
+   }
+  ],
+  "61": [
+   {
+    "holders": [
+     "BOH",
+     "POL"
+    ],
+    "name": "Wrocław"
+   }
+  ],
+  "76": [
+   {
+    "holders": [
+     "OTT"
+    ],
+    "name": "Budin"
+   }
+  ],
+  "78": [
+   {
+    "holders": [
+     "AUS"
+    ],
+    "name": "Agram"
+   }
+  ],
+  "80": [
+   {
+    "holders": [
+     "BYZ"
+    ],
+    "name": "Adrianople"
+   }
+  ],
+  "84": [
+   {
+    "holders": [
+     "OTT"
+    ],
+    "name": "Istanbul"
+   }
+  ],
+  "87": [
+   {
+    "holders": [
+     "BYZ"
+    ],
+    "name": "Prusa"
+   }
+  ],
+  "91": [
+   {
+    "holders": [
+     "OTT"
+    ],
+    "name": "Trabzon"
+   }
+  ],
+  "98": [
+   {
+    "holders": [
+     "MOS",
+     "RYA",
+     "TVE"
+    ],
+    "name": "Azov"
+   }
+  ],
+  "142": [
+   {
+    "holders": [
+     "KDL",
+     "NYU",
+     "OIR"
+    ],
+    "name": "Khanbaliq"
+   }
+  ],
+  "143": [
+   {
+    "holders": [
+     "JIA"
+    ],
+    "name": "Jiangning"
+   }
+  ],
+  "164": [
+   {
+    "holders": [
+     "JIA"
+    ],
+    "name": "Mukden",
+    "from": 1625
+   }
+  ],
+  "247": [
+   {
+    "holders": [
+     "ENG",
+     "NED"
+    ],
+    "name": "Batavia"
+   }
+  ],
+  "249": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Manila"
+   }
+  ],
+  "298": [
+   {
+    "holders": [
+     "NED",
+     "POR"
+    ],
+    "name": "Colombo"
+   }
+  ],
+  "339": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Mexico"
+   }
+  ],
+  "340": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Veracruz"
+   }
+  ],
+  "346": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Antequera"
+   }
+  ],
+  "349": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Santiago de Guatemala"
+   }
+  ],
+  "351": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "San Salvador"
+   }
+  ],
+  "352": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Santa Fe de Bogotá"
+   }
+  ],
+  "358": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Trujillo"
+   }
+  ],
+  "366": [
+   {
+    "holders": [
+     "POR"
+    ],
+    "name": "Rio de Janeiro"
+   }
+  ],
+  "367": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Asunción"
+   }
+  ],
+  "368": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Santo Domingo"
+   }
+  ],
+  "369": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Santiago de Cuba"
+   }
+  ],
+  "371": [
+   {
+    "holders": [
+     "ENG"
+    ],
+    "name": "Jamestown"
+   }
+  ],
+  "374": [
+   {
+    "holders": [
+     "ARA",
+     "CAS"
+    ],
+    "name": "Santa Fe"
+   }
+  ],
+  "385": [
+   {
+    "holders": [
+     "ENG"
+    ],
+    "name": "New York"
+   }
+  ]
+ },
+ "missions": true,
  "indiesFirst": {
   "countries": {
    "POR": 1490

@@ -1613,6 +1613,67 @@ the country that held it in 1440.
 
 **Bulwarks of the Church:** PAP, CAS, ARA, POR, FRA, AUS, STY, BMU, POL, LIT, MIL, VEN, GEN, FLO, NAP, SAV, COL, MAI, TRI
 
+### Converting
+
+Missionaries may be sent (RULES.md §2, *Converting*): the Franciscans in Mexico and the Jesuits in Brazil, Japan and China, the Sufi
+orders in the Indies and Africa. A town of a traditional faith held 25 years by a Christian or Muslim country takes its faith by itself
+— 15 with a library — as the peoples of the Americas and the Philippines did within a generation of the conquest; Hindus, Buddhists and
+the Confucian world did not, and missions there seldom win — nor does long rule help them: centuries of the sultans left India
+Hindu, of the Ottomans the Balkans mostly Christian. The missionaries are the Christian churches' and Islam's, and the Buddhists' to
+the steppe and the forest (the Mongols' conversion, 1578); the Hindu and Confucian worlds send none.
+
+### The Inquisition
+
+The Catholic monarchies' harsh tool for one faith in their lands: a town of another faith forced to theirs at once — Granada's Muslims
+baptised in 1502, the Moriscos expelled in 1609 — at a tenth of its people, the peasants restless for ten years, and the victims' faith
+remembering it for twenty.
+
+| Country | From | Why |
+|---|---|---|
+| CAS Castile | 1478 | Sixtus IV's bull for Ferdinand and Isabella: the Spanish Inquisition, Torquemada its first Inquisitor General (1483). |
+| ARA Aragon | 1484 | The Castilian Inquisition brought into the Crown of Aragon, against the resistance of its Cortes. |
+| POR Portugal | 1536 | John III's Inquisition, against the New Christians, and in Goa from 1560. |
+| PAP Papal States | 1542 | Paul III's Roman Inquisition, the Holy Office, against the Reformation in Italy. |
+
+### Names
+
+A town goes by the name its holder gave it: on the map, in the panels and the events, and in replays — under the
+countries given, from the year given if there is one; under anyone else, its 1440 name. The first line that fits wins.
+
+| Settlement | Holders | Name | From | Why |
+|---|---|---|---|---|
+| 84 Constantinople | OTT | Istanbul | | The Ottomans' city from 1453, Kostantiniyye in their documents and Istanbul in their speech. |
+| 80 Edirne | BYZ | Adrianople | | Hadrian's city, the Byzantines' name for it until the Ottomans took it (1369). |
+| 87 Bursa | BYZ | Prusa | | Prusa ad Olympum, Byzantine until Orhan took it (1326). |
+| 91 Trebizond | OTT | Trabzon | | The Ottomans' Trabzon, from 1461. |
+| 76 Buda | OTT | Budin | | The Ottoman province of Budin, from 1541. |
+| 78 Zagreb | AUS | Agram | | The German name of the Habsburgs' Croatian capital. |
+| 9 Danzig | POL | Gdańsk | | Royal Prussia's great port under the Polish crown after the Thirteen Years' War (1466). |
+| 10 Königsberg | POL | Królewiec | | The Polish name of the dukes' seat, a Polish fief from 1466. |
+| 61 Breslau | POL, BOH | Wrocław | | The Polish and Czech Wrocław, Vratislav; Breslau to its German burghers. |
+| 98 Azak | MOS, RYA, TVE | Azov | | The Russians' Azov, taken by the Don Cossacks in 1637. |
+| 1 Oslo | DEN, NOR | Christiania | 1624 | Christian IV rebuilt the city after the fire of 1624 and named it after himself. |
+| 142 Beijing | OIR, NYU, KDL | Khanbaliq | | The Great Khan's city, as the Mongols had called it under the Yuan. |
+| 143 Nanjing | JIA | Jiangning | | The Qing's Jiangning: Nanjing, the southern capital, demoted. |
+| 164 Liaoyang | JIA | Mukden | 1625 | Nurhaci moved his capital to Shenyang — Mukden — in 1625. |
+| 339 Tenochtitlan | CAS, ARA | Mexico | | Mexico City, built on the ruins of Tenochtitlan from 1521. |
+| 340 Cempoala | CAS, ARA | Veracruz | | Cortés founded the Villa Rica de la Vera Cruz by Cempoala in 1519. |
+| 346 Zaachila | CAS, ARA | Antequera | | Antequera de Oaxaca, the Spanish town of the Zapotec valley (1529). |
+| 349 Q'umarkaj | CAS, ARA | Santiago de Guatemala | | Alvarado burnt Q'umarkaj in 1524; the Spanish capital rose nearby. |
+| 351 Cuzcatlán | CAS, ARA | San Salvador | | Founded by the Pipil capital in 1525. |
+| 352 Bacatá | CAS, ARA | Santa Fe de Bogotá | | Jiménez de Quesada's city on the Muisca capital (1538). |
+| 358 Chan Chan | CAS, ARA | Trujillo | | Pizarro founded Trujillo by the ruins of Chan Chan in 1534. |
+| 367 Lambaré | CAS, ARA | Asunción | | Nuestra Señora de la Asunción, founded among the Guaraní in 1537. |
+| 368 Jaragua | CAS, ARA | Santo Domingo | | The first Spanish city of the Indies, on Hispaniola (1496). |
+| 369 Maisí | CAS, ARA | Santiago de Cuba | | Velázquez's capital of Cuba (1515). |
+| 374 Pecos | CAS, ARA | Santa Fe | | La Villa Real de la Santa Fe of New Mexico (1610), by the pueblos. |
+| 366 Guanabara | POR | Rio de Janeiro | | São Sebastião do Rio de Janeiro, founded on the bay in 1565. |
+| 371 Werowocomoco | ENG | Jamestown | | The English colony in the Powhatan country (1607). |
+| 249 Tondo | CAS, ARA | Manila | | Legazpi took Manila beside Tondo in 1571, the capital of the Spanish Philippines. |
+| 247 Pakuan | NED, ENG | Batavia | | The Dutch East India Company's Batavia, built on Jayakarta (1619). |
+| 298 Kotte | POR, NED | Colombo | | The Portuguese moved to their fort at Colombo; the Dutch kept it. |
+| 385 New Amsterdam | ENG | New York | | Taken by the English in 1664 and named for the Duke of York. |
+
 ## Characters
 
 *How the computer plays each country when no person does (docs/design.md, *Characters and rivalries*). Data: every country

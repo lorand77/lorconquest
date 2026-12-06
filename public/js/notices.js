@@ -62,7 +62,7 @@ export const NOTICE_KINDS = [
     { key: "research", label: "Research", text: "a technology done", computer: true, phone: true },
     { key: "diplomacy", label: "Diplomacy", text: "answers, agreements, allies and protectorates joining a war, peace, subjects, the Empire", computer: true, phone: false },
     { key: "armies", label: "Armies", text: "soldiers ready, mercenaries deserting, a strait not crossed, sharpshooters lost, a fleet paid off", computer: true, phone: false },
-    { key: "world", label: "The world", text: "the turning points of the age: the open ocean opening in 1492", computer: true, phone: true },
+    { key: "world", label: "The world", text: "the turning points of the age, each a card: the open ocean opening in 1492, the age of commerce in 1500, the Reformation in 1517", computer: true, phone: true },
     { key: "country", label: "Your country", text: "plague, bankruptcy, a default on loans, a good harvest, a treasure taken, what history foretells for you and what befalls you", computer: true, phone: false },
 ];
 
@@ -74,7 +74,7 @@ const KIND_OF_TYPE = {
     ended: "diplomacy", expired: "diplomacy", refused: "diplomacy", empire: "diplomacy", integrated: "diplomacy", broke: "diplomacy",
     ready: "armies", cancelled: "armies", desertion: "armies", crossFailed: "armies", postLost: "armies", scattered: "armies", fleetPaidOff: "armies",
     bankruptcy: "country", plague: "country", default: "country", harvest: "country", treasure: "country",
-    foretold: "country", history: "country", relief: "country",
+    foretold: "country", history: "country", relief: "country", converted: "country", missionFailed: "country", inquisition: "country",
 };
 
 // the kind of notice an event is for `me` (its countries: `who`), or null if it is none of theirs to pop up

@@ -8,6 +8,7 @@ import { YEAR_DAYS } from "./calendar.js";
 import { economyOf, popOf } from "./economy.js";
 import { alliesOf, overlordOf, subjectsOf } from "./relations.js";
 import { faithOpinion, faithRegard, religionOf } from "./religion.js";
+import { persecutionOpinion } from "./missions.js";
 import { armiesOf, armsOf, atWar, isGermanState, isRebel, reformPassed, warKey } from "./state.js";
 import { scores, victoryOf } from "./victory.js";
 import { memo } from "./memo.js";
@@ -89,6 +90,8 @@ export function opinion(game, holder, other) {
     if (within(st, m.refused[`${holder}>${other}`], 10)) o -= 30;
     // the two faiths (religion.js): +15 the same, down to −25 for Catholic and Sunni
     o += faithOpinion(game, holder, other);
+    // the Inquisition: persecuted the holder's faith in the last 20 years (missions.js)
+    o -= persecutionOpinion(st, holder, other);
     // the warmonger score: in full beside it, half further off, at most −60
     o -= Math.min(60, (st.countries[other].warmonger ?? 0) * (border ? 1 : 0.5));
     return Math.max(-100, Math.min(100, o));

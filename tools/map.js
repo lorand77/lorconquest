@@ -14,6 +14,7 @@ import { CHARACTERS, WARLIKE } from "../src/ai/characters.js";
 import { RELIGIONS } from "../src/engine/religion.js";
 import { TECHS } from "../src/engine/costs.js";
 import { abbreviate } from "./abbreviations.js";
+import { WASTE_COLOURS, wastePatterns } from "../public/js/wastes.js";
 import path from "node:path";
 
 const ROOT = path.dirname(import.meta.dirname);
@@ -376,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [];
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {};
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -590,6 +591,28 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
             if (EVENTS.some((e) => e.id === ev.id)) err(`${at}: two events named ${name}`);
             EVENTS.push(ev);
         }
+    }
+    // "### The Inquisition" (Country, From, Why): the countries that may set the Inquisition on a town of theirs of another faith, from the
+    // year given (RULES.md §2, Converting; src/engine/missions.js)
+    for (const r of sub("The Inquisition")) {
+        const code = codesIn(r.Country ?? "")[0], from = Number(r.From);
+        if (!code) { err(`The Inquisition line ${r._line}: no country`); continue; }
+        if (!(from >= 1440 && from <= 1700)) { err(`The Inquisition line ${r._line}: the year is '${r.From}'`); continue; }
+        INQUISITION[code] = from;
+    }
+    // "### Names" (Settlement, Holders, Name, From, Why): a town's name under the countries given — Constantinople as Istanbul under the
+    // Ottomans, Tenochtitlan as Mexico under Castile — from the year given, if one is (src/engine/text.js, settlementName). A holder may be a
+    // country of the scenario or one its events make; the first line that fits wins
+    const madeCodes = new Set(EVENTS.map((e) => e.code).filter(Boolean));
+    for (const r of sub("Names")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]), name = (r.Name ?? "").trim(), from = (r.From ?? "").trim();
+        const holders = [...new Set([...(r.Holders ?? "").matchAll(/\b([A-Z]{3})\b/g)].map((m) => m[1]))];
+        if (!S.has(id)) { err(`Names line ${r._line}: '${r.Settlement}' is no settlement number`); continue; }
+        const unknown = holders.filter((c) => !CN.has(c) && !madeCodes.has(c));
+        if (!holders.length || unknown.length) { err(`Names line ${r._line}: no holder, or one that is no country: ${unknown.join(", ") || r.Holders}`); continue; }
+        if (!name) { err(`Names line ${r._line}: no name`); continue; }
+        if (from && !(Number(from) >= 1440 && Number(from) <= 1700)) { err(`Names line ${r._line}: the year is '${from}'`); continue; }
+        (NAMES[id] ??= []).push({ holders: holders.sort(), name, ...(from ? { from: Number(from) } : {}) });
     }
     // "### No wars of choice" (Countries, Why): countries whose computer declares no war but to take back its own core towns, and makes
     // peace for its cores and money, not land (src/ai/util.js, content) — Ming after Tumu
@@ -921,12 +944,11 @@ const rnd = (v) => Number(v.toFixed(2));
 const attr = (a, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(a)?.[1];
 const LANDS = new Map(), RIVERS = [], DIVIDERS = [];
 // land nobody holds (tools/make-base.js, WASTE): the paths with id "waste", or "waste-<kind>" for a kind of it (desert, jungle,
-// mountain, steppe, taiga: painted in its own colour); on the pixel grid it is all land under an id of its own, WASTE_ID — not sea,
+// mountain, steppe, taiga: painted in its own colour and texture, public/js/wastes.js); on the pixel grid it is all land under an id of its own, WASTE_ID — not sea,
 // and no settlement's: no road, port or border of a land comes from it
 // (and a colony site's hinterland, "hinter-<site>": waste on the grid like the rest, drawn on its own — as the waste it lies in until the
 // site is founded, then in the founder's colour: public/js/mapview.js)
 const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID, HINTERS = new Map();
-const WASTE_COLOURS = { desert: "#e6d7a8", jungle: "#a9c99a", mountain: "#c4b6a6", steppe: "#d9dcae", taiga: "#c6d3c4", forest: "#bccfa8" };
 for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     const id = attr(m[1], "id"), d = attr(m[1], "d");
     if (d === undefined) continue;
@@ -1698,7 +1720,9 @@ const dRings = (rings) => rings.map((r) => dLine(r) + " Z").join(" ");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const o = [];
 o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"${EDGE.length ? ' data-wrap="true"' : ""} font-family="Arial, Helvetica, sans-serif">`,
-    `<!-- Generated by tools/map.js from ${DIR}/SCENARIO.md and ${DIR}/map-base.svg. Do not edit: change those and rerun. -->`, `<style>\n${STYLE}${WASTES.length ? ".waste{fill:#d6d0c2}\n" : ""}${[...WASTE_KIND.keys()].map((k) => `.waste.${k}{fill:${WASTE_COLOURS[k]}}\n`).join("")}</style>`,
+    `<!-- Generated by tools/map.js from ${DIR}/SCENARIO.md and ${DIR}/map-base.svg. Do not edit: change those and rerun. -->`, `<style>\n${STYLE}${WASTES.length ? ".waste{fill:#d6d0c2}\n" : ""}${[...WASTE_KIND.keys()].map((k) => `.waste.${k}{fill:url(#tex-${k})}\n`).join("")}</style>`,
+    // each kind's texture: its colour under dunes, trees, grass or scree (public/js/wastes.js)
+    ...(WASTE_KIND.size ? [`<defs>${wastePatterns([...WASTE_KIND.keys()].sort())}</defs>`] : []),
     `<rect id="sea" class="sea" width="${W}" height="${H}"/>`,
     ...(WASTES.length ? [`<path id="waste" class="waste" d="${dRings(WASTES)}"/>`] : []),                  // land nobody holds, grey
     // and over it each kind of it in its own colour: the desert sand, the jungle green…
@@ -2152,7 +2176,9 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}),
+    // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
+    ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}), ...(ZONE_MONTHS.has(z.name) ? { months: ZONE_MONTHS.get(z.name) } : {}) })),
     seaGrid: SEA_GRID,

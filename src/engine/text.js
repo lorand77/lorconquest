@@ -1,21 +1,30 @@
 // How the game reads in English: events as lines of text and places by name, for the runner in the terminal and
-// the event feed on screen alike.
+// the event feed on screen alike. A town goes by the name its holder gave it where the scenario lists one (SCENARIO.md, Names:
+// Constantinople as Istanbul under the Ottomans) — read from the state when one is given, else the 1440 name.
 
-import { longDate } from "./calendar.js";
+import { dayOf, longDate } from "./calendar.js";
 
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 
-// "48 Ulm", "pass P6", "the road 37 Munich–48 Ulm" for a leg key, or a sea zone's name
-export function placeName(map, key) {
-    if (map.zones.has(key)) return map.zones.get(key).name;
-    if (String(key).includes("|")) return `the road ${String(key).split("|").map((k) => placeName(map, k)).join("–")}`;
-    const n = map.nodes.get(String(key));
-    return n.kind === "pass" ? `pass ${n.id}` : `${n.id} ${n.name}`;
+// a settlement's name: the scenario's name for it under its holder in `state` (the first that fits, from its year), else its own
+export function settlementName(map, state, id) {
+    const n = map.nodes.get(String(id));
+    if (!n) return String(id);
+    const owner = state?.settlements?.[id]?.owner, names = owner ? map.scenario?.names?.[id] : null;
+    return names?.find((x) => x.holders.includes(owner) && (x.from == null || state.day >= dayOf(x.from)))?.name ?? n.name;
 }
 
-export function describeEvent(map, e) {
-    const place = (key) => placeName(map, key);
-    const town = (id) => map.nodes.get(String(id))?.name ?? String(id);          // peace terms name settlements without their numbers
+// "48 Ulm", "pass P6", "the road 37 Munich–48 Ulm" for a leg key, or a sea zone's name; a town by its holder's name with `state`
+export function placeName(map, key, state = null) {
+    if (map.zones.has(key)) return map.zones.get(key).name;
+    if (String(key).includes("|")) return `the road ${String(key).split("|").map((k) => placeName(map, k, state)).join("–")}`;
+    const n = map.nodes.get(String(key));
+    return n.kind === "pass" ? `pass ${n.id}` : `${n.id} ${settlementName(map, state, n.id)}`;
+}
+
+export function describeEvent(map, e, state = null) {
+    const place = (key) => placeName(map, key, state);
+    const town = (id) => settlementName(map, state, id);          // peace terms name settlements without their numbers
     const side = (s) => `${s.countries.join("+")} ${fmt(s.men)} ${s.unit ?? "men"}${s.cannons ? ` ${s.cannons} cannons` : ""} (×${s.roll}, power ${fmt(s.power)})`;
     const tech = (t) => t.replace(/([A-Z])/g, " $1").toLowerCase();
     switch (e.type) {
@@ -112,6 +121,10 @@ export function describeEvent(map, e) {
         case "peace": return `${e.country} and ${e.with} make peace${[e.terms?.take?.length && `, ${e.country} takes ${e.terms.take.map(town).join(", ")}`, e.terms?.give?.length && `, ${e.country} gives ${e.terms.give.map(town).join(", ")}`, e.terms?.money && `, ${fmt(Math.abs(e.terms.money))} paid`, e.terms?.makeSubject && `, ${e.with} becomes its ${e.terms.makeSubject}`, e.terms?.becomeSubject && `, ${e.country} becomes its ${e.terms.becomeSubject}`].filter(Boolean).join("")}`;
         case "subject": return `${e.country} becomes a ${e.kind} of ${e.overlord}`;
         case "nomadGuns": return `the guns have reached ${e.country}'s neighbours: its horsemen raise no more men than anyone's`;
+        case "converted": return `${place(String(e.settlement))} takes ${e.country}'s faith${e.how === "mission" ? ", won by its missionaries" : ", its people converted over the years"}`;
+        case "mission": return `${e.country} sends missionaries to ${place(String(e.settlement))}`;
+        case "missionFailed": return `${e.country}'s missionaries fail in ${place(String(e.settlement))}: not again for 10 years`;
+        case "inquisition": return `the Inquisition in ${place(String(e.settlement))}: its people forced to ${e.country}'s faith, ${fmt(e.lost)} expelled or fled`;
         case "foretold": return `history foretells for ${e.country}: ${e.name}, in ${e.year} — unless it is doing well`;
         case "history": return `${e.name} (${e.country})`;
         case "relief": return `${e.country} buys relief: ${e.name} is put off to ${e.year}`;
@@ -151,7 +164,7 @@ export function eventCountries(e) {
         case "subject": case "freedom": return [e.country, e.overlord];
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];
-        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": return [e.country];
+        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": return [e.country];
         case "eliminated": return [e.country];
         case "league": return e.members;
         case "surrender": return [e.owner, e.by];

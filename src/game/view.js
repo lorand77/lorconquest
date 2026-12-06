@@ -28,11 +28,17 @@ const publicCountry = (c) => ({ code: c.code, name: c.name, capital: c.capital, 
     // a commercial economy's day (commerce.js), where the map has one
     ...(c.commerce != null ? { commerce: c.commerce } : {}),
     // a people without steel's share in battle (RULES.md §5, Arms): public, as the scenario is; the screen shows its lessons by it
-    ...(c.arms ? { arms: c.arms } : {}) });
+    ...(c.arms ? { arms: c.arms } : {}),
+    // a nomad people until it settles down, and when the guns reached it (nomads.js) — sent always, so that settling down clears it; a
+    // country an event made sail for the Indies (history.js); the Inquisition's last day and the faiths it persecuted (missions.js)
+    nomad: Boolean(c.nomad), ...(c.nomadGuns != null ? { nomadGuns: c.nomadGuns } : {}), ...(c.indies ? { indies: true } : {}),
+    ...(c.inquisition != null ? { inquisition: c.inquisition } : {}), ...(c.persecuted ? { persecuted: c.persecuted } : {}) });
 // the private part, for its own player
 const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known"];
 const privateCountry = (c, state) => ({
     ...Object.fromEntries(PRIVATE.filter((k) => c[k] !== undefined).map((k) => [k, c[k]])),
+    // its last colony's day (colony.js) and its missions going (missions.js), sent always so that a mission ended clears
+    colonyDay: c.colonyDay ?? null, missions: c.missions ?? null,
     ...(c.rebel ? {} : { offers: state.offers.filter((o) => o.to === c.code || o.from === c.code) }),
     // where the end is scored, what its score is made of (victory.js): its shares of the world's wealth and research tell of its
     // money and techs, so they are its own
@@ -51,6 +57,8 @@ export function viewFor(state, country) {
         day: state.day, countries, settlements: state.settlements, armies: state.armies, fleets: state.fleets, posts: state.posts, wars: state.wars,
         agreements: state.agreements, warInfo: state.warInfo, memory: state.memory, humans: state.humans, winner: state.winner, empire: state.empire ?? null,
         mercenaries: state.mercenaries, victory: state.victory ?? null, holding: state.holding ?? null, score: scoreView(state), tradePosts: state.tradePosts ?? null,
+        // the scenario's events, what each has done (history.js), and where the Great Dying began (arms.js)
+        history: state.history ?? null, dying: state.dying ?? null,
     };
 }
 
@@ -82,7 +90,7 @@ export class Changes {
         const wars = JSON.stringify(state.wars);
         if (wars !== this.seen.wars) { this.seen.wars = wars; pub.wars = [...state.wars]; }
         // small whole things sent whole when they change
-        for (const name of ["agreements", "warInfo", "memory", "winner", "empire", "mercenaries", "victory", "holding", "score", "tradePosts"]) {
+        for (const name of ["agreements", "warInfo", "memory", "winner", "empire", "mercenaries", "victory", "holding", "score", "tradePosts", "history", "dying"]) {
             const json = JSON.stringify(name === "score" ? scoreView(state) : state[name] ?? null);
             if (this.seen.blobs.get(name) !== json) { this.seen.blobs.set(name, json); pub[name] = JSON.parse(json); }
         }

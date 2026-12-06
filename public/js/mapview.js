@@ -136,7 +136,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
     const siegeLayer = layer("lc-sieges"), routeLayer = layer("lc-route"), postLayer = layer("lc-posts"), fleetLayer = layer("lc-fleets"), armyLayer = layer("lc-armies");
     const blockadeLayer = layer("lc-blockades"), battleLayer = layer("lc-battles");             // battle signs, over everything (mirror.js, addBattleSigns)
     const markers = new Map(), ships = new Map(), battles = new Map();      // army id -> <g>, fleet id -> <g>, battle sign id -> <g>
-    let capitalKey = null, capitalsShown = [], richesKey = null, tradePostsKey = null, foundedKey = null;                       // the settlement groups marked as capitals now
+    let capitalKey = null, capitalsShown = [], richesKey = null, tradePostsKey = null, foundedKey = null, shownNames = new Map();                       // the settlement groups marked as capitals now
 
     // a subject's stripes: one pattern for each pair of colours and kind, made the first time it is needed. In map units, so
     // they zoom with the land: broad for a vassal, thin for a protectorate, at 45°; a union's, even bands of its members' colours
@@ -414,6 +414,20 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
             if (key === foundedKey) return;
             foundedKey = key;
             for (const id of ids) svg.querySelector(`#settlement-${id}`)?.classList.remove("site");
+        },
+
+        // the towns' names as their holders call them (SCENARIO.md, Names; the engine's settlementName): { id: name } for those not under
+        // their 1440 name — a label is written again only when its name changes
+        setNames(names) {
+            for (const id of new Set([...shownNames.keys(), ...Object.keys(names)])) {
+                const name = names[id] ?? null;
+                if ((shownNames.get(id) ?? null) === name) continue;
+                const label = svg.querySelector(`#settlement-${id} text.name`);
+                if (!label) continue;
+                if (!label.dataset.own) label.dataset.own = label.textContent;
+                label.textContent = name ?? label.dataset.own;
+                if (name) shownNames.set(id, name); else shownNames.delete(id);
+            }
         },
 
         // the trading posts: [{ id, x, y, owner, open }] — a small flag in the owner's colour above the port, dim while closed; drawn again

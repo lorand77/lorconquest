@@ -8,7 +8,7 @@
 //   buySharpshooters { pass, lots }  buyShips { kind, port, lots }
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
-//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }  settleDown {}  relief { event }
+//   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }  settleDown {}  relief { event }  sendMission { settlement }  inquisition { settlement }
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -24,6 +24,7 @@ import { commerceError, lawAllowed } from "./commerce.js";
 import { colonyError, foundColony } from "./colony.js";
 import { settleDown, settleError } from "./nomads.js";
 import { buyRelief, reliefError } from "./history.js";
+import { inquisition, inquisitionError, missionError, sendMission } from "./missions.js";
 import { gunClosed, librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
@@ -124,6 +125,24 @@ export const countryCommands = {
         if (why) return refuse(why);
         const events = [];
         buyRelief(game, c.code, cmd.event, events);
+        return done(events);
+    },
+
+    // missionaries sent to a town of one's own of another faith (RULES.md §2, Converting; missions.js): paid now, decided in 5 years
+    sendMission(game, cmd) {
+        const c = mine(game, cmd), why = missionError(game, c.code, Number(cmd.settlement));
+        if (why) return refuse(why);
+        const events = [];
+        sendMission(game, c.code, Number(cmd.settlement), events);
+        return done(events);
+    },
+
+    // the Inquisition in a town of one's own of another faith (RULES.md §2, Converting; missions.js): at once, at a price in people
+    inquisition(game, cmd) {
+        const c = mine(game, cmd), why = inquisitionError(game, c.code, Number(cmd.settlement));
+        if (why) return refuse(why);
+        const events = [];
+        inquisition(game, c.code, Number(cmd.settlement), events);
         return done(events);
     },
 

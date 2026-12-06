@@ -5,7 +5,7 @@
 // sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, lawAllowed, marketsNeeded, techFrom, gunClosed,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -127,6 +127,23 @@ export function economyOrders(game, code, fl, ctx) {
         const year = 1440 + Math.floor(st.day / YEAR_DAYS);
         const h = historyFor(game, code).find((x) => x.relief && !x.relief.error && x.test.met && x.year - year <= 5 && x.relief.price <= c.treasury / 3);
         if (h) cmd("relief", { event: h.id });
+    }
+
+    // faith (RULES.md §2, Converting; missions.js), where the map has missions — never for a person's country it looks after: missionaries
+    // to the town of another faith where they are likeliest to win and its people most, if a quarter of the treasury pays; and a country
+    // with the Inquisition, at peace, sets it on its largest such town once a year
+    if (!st.humans.includes(code) && missionsAllowed(game)) {
+        const others = ownSettlements(st, code).filter((s) => s.faith && c.religion && s.faith !== c.religion);
+        // a traditional town that will take its faith by itself within 10 years is left to the years (CONVERT_YEARS): a mission would
+        // end after it, or buy only a few years
+        const byItself = (s) => s.faith === "traditional" && sendsMissions(c.religion, "catholic") && st.day - s.heldSince >= ((s.library ? CONVERT_LIBRARY_YEARS : CONVERT_YEARS) - 10) * YEAR_DAYS;
+        const mission = others.filter((s) => !byItself(s) && !missionError(game, code, s.id) && missionPrice(game, code, s.id) <= c.treasury / 4)
+            .sort((a, b) => missionChance(game, code, b.id) * b.pop - missionChance(game, code, a.id) * a.pop || a.id - b.id)[0];
+        if (mission) cmd("sendMission", { settlement: mission.id });
+        // the Inquisition for the Muslims, the heretics and the other old faiths of its realm — never the traditional towns, which the
+        // missions and the years convert without the loss (the natives were exempt from 1571)
+        const forced = !atWarNow && others.filter((s) => s.id !== mission?.id && s.faith !== "traditional" && !inquisitionError(game, code, s.id)).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
+        if (forced) cmd("inquisition", { settlement: forced.id });
     }
 
     // a nomad people settles down as soon as it may (RULES.md §2, Nomads; nomads.js): a horde that has taken 5 towns rules them as their

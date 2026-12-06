@@ -2,7 +2,7 @@
 // round besieged settlements, the sharpshooter posts. Shared by the game page (which draws what its player may see, with
 // their own armies marked and one selected) and the replay page (which draws everything). Pure functions of a state and a
 // day, so they are tested in Node against real games.
-import { SHIP_POWER, SHIPS, atWar, menOf, capitalsOf } from "/engine/index.js";
+import { SHIP_POWER, SHIPS, atWar, menOf, capitalsOf, settlementName } from "/engine/index.js";
 import { armyPoint, fleetPoints, formatMen, richesMarks, tradePostMarks } from "./mirror.js";
 
 // ---------- markers (design.md, "The map on screen") ----------
@@ -142,8 +142,20 @@ export function paintMap(map, state, nodes, zones, legs, day, colourOf, options)
     if (options?.engineMap) map.setRiches?.(richesMarks(options.engineMap, state, nodes));
     // the colony sites founded (colony.js): ordinary towns now
     if (options?.engineMap) map.setFounded?.([...options.engineMap.sites].filter((id) => state.settlements[id]));
+    // the towns under the names their holders gave them (SCENARIO.md, Names)
+    if (options?.engineMap?.scenario.names) map.setNames?.(renamed(options.engineMap, state));
     // the trading posts, a flag in the owner's colour (mirror.js, tradePostMarks)
     map.setTradePosts?.(tradePostMarks(state, nodes, (a, b) => state.wars.includes([a, b].sort().join("|"))), colourOf);
+}
+
+// the towns not under their 1440 name today: { id: name } (the engine's settlementName)
+export function renamed(engineMap, state) {
+    const out = {};
+    for (const id of Object.keys(engineMap.scenario.names ?? {})) {
+        const name = settlementName(engineMap, state, id);
+        if (name !== engineMap.nodes.get(String(id))?.name) out[id] = name;
+    }
+    return out;
 }
 
 // a country as the map shows it: in the colour and under the code of the new state it proclaimed, if it did (SCENARIO.md,

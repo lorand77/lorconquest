@@ -2,9 +2,11 @@
 // draws it, and turns clicks into commands. The page never changes the game itself: every order goes to the
 // server, whose engine decides; the copy of the engine here only previews (routes and their days). Between ticks
 // marching armies glide, from their march's start and end days.
-import { COLONY_PRICE, COLONY_SETTLERS, colonyError, Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS } from "/engine/index.js";
+import { COLONY_PRICE, COLONY_SETTLERS, colonyError, Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS,
+    missionsAllowed, missionError, missionPrice, missionChance, inquisitionError } from "/engine/index.js";
 import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, postLine, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
+import { PICTURES, dateCard, datesPassed } from "./greatdates.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
 import { isPhone, kindOf, loadMarch, loadNotices, loadWrap, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices, wrapChoice } from "./notices.js";
 import { armyMarkers as drawArmies, countryColour, countryLabels, faithFill, faithOfLand, faithsKey, fleetMarkers as drawFleets, inMapCodes, landFill, mapCode, ownersKey, paintMap } from "./mapdraw.js";
@@ -118,6 +120,8 @@ async function start() {
     drawHelp();
     $("keys").addEventListener("click", () => { $("help").hidden = false; });
     $("help-close").addEventListener("click", () => { $("help").hidden = true; });
+    $("date-close").addEventListener("click", closeDate);
+    $("date").addEventListener("click", (e) => { if (e.target === $("date")) closeDate(); });         // a click on the map around the card
     window.addEventListener("storage", (e) => {                                                     // changed in another tab
         if (e.key === null || e.key === "lorconquest.notices") prefs = loadNotices();
         if (e.key === null || e.key === "lorconquest.march") marchClick = loadMarch();
@@ -175,7 +179,9 @@ async function start() {
         loading = true;
         ask(watching ? "watch" : "join", { gameId }).then((j) => {
             if (!j.ok) { loading = false; early.length = 0; notice(j.error, "system", 600000); return; }
+            const before = state.day;
             state = Object.assign(state, j.view);
+            for (const d of datesPassed(scenario, before, state.day)) showDate(d.key);       // a great date passed while away
             paused = j.paused;
             speed = j.speed ?? 1;
             seats = j.seats;
@@ -203,8 +209,10 @@ const rulersOf = (code) => seats.filter((s) => s.country === code).map((s) => s.
 function onTick(m) {
     // our country made part of another by a union: the page joins again, as the country we now rule with its own person
     if (me && m.events.some((e) => e.type === "union" && e.with === me)) { location.reload(); return; }
+    const before = state.day;
     applyChanges(state, m.changes);
     lastTick = performance.now();
+    for (const d of datesPassed(scenario, before, state.day)) showDate(d.key);
     if (m.events.some((e) => e.type === "battle")) battleSigns(m.events);
     news(m.events);
     onwards(m.events);
@@ -233,7 +241,7 @@ function news(events) {
         const kind = kindOf(e, me, who, state);
         // a gun researched arms nobody: the notice says how many still carry older weapons
         const old = kind && e.type === "tech" && e.country === me ? outdatedMen(state, me, e.tech) : 0;
-        if (kind) notice(inMapCodes(describeEvent(game.map, e), state, scenario) + (old ? ` — ${formatNumber(old)} of your men still carry older weapons: Modernise in an army's panel` : ""), kind);
+        if (kind && e.type !== "oceanOpen") notice(inMapCodes(describeEvent(game.map, e, state), state, scenario) + (old ? ` — ${formatNumber(old)} of your men still carry older weapons: Modernise in an army's panel` : ""), kind);
     }
 }
 
@@ -296,7 +304,7 @@ const ownerOfLand = (id) => state.settlements[id]?.owner;
 const atWar = (a, b) => state.wars.includes(a < b ? `${a}|${b}` : `${b}|${a}`);
 const enemies = () => Object.keys(state.countries).filter((c) => atWar(me, c));
 const armiesAt = (key) => Object.values(state.armies).filter((a) => a.at === key);
-const name = (key) => placeName(game.map, key);
+const name = (key) => placeName(game.map, key, state);          // a town by its holder's name (SCENARIO.md, Names)
 const destinationOf = (a) => (a.path.length ? a.path[a.path.length - 1] : a.march?.to);
 const displayDay = () => (paused ? state.day : state.day + Math.min(1, (performance.now() - lastTick) * speed / tickMs));
 const swatch = (code) => make("span", { class: "swatch", style: `background:${colourOf(code)}` });
@@ -470,7 +478,8 @@ function onKey(e) {
     const done = () => e.preventDefault();
     switch (name) {
         case "escape":
-            if (!$("help").hidden) $("help").hidden = true;                      // the card, the menu, the end screen, then the map
+            if (!$("help").hidden) $("help").hidden = true;                      // the cards, the menu, the end screen, then the map
+            else if (!$("date").hidden) { dateQueue = []; $("date").hidden = true; }
             else if (!$("notice-menu").hidden) $("notice-menu").hidden = true;
             else if (!$("end").hidden) $("end").hidden = true;
             else if (plan) { plan = null; renderAll(); }
@@ -945,6 +954,26 @@ function placePanel(key) {
     if (post) out.push(make("p", { class: "riches" }, post));
     const dying = dyingNote(game.map, state, s.id);
     if (dying) out.push(make("p", { class: "hint" }, dying));
+    // converting it, where the map has missions (RULES.md §2, Converting; missions.js): its own people of another faith than yours —
+    // missionaries at work, or to send, at their price and odds; and the Inquisition, for a country that has one
+    const mine = me && s.owner === me ? state.countries[me] : null;
+    if (mine && missionsAllowed(game) && s.faith && mine.religion && s.faith !== mine.religion) {
+        const at = (mine.missions ?? []).find((m) => m.settlement === s.id);
+        if (at) out.push(make("p", { class: "hint" }, `Missionaries at work: their five years end ${longDate(at.end)} (${Math.round(100 * missionChance(game, me, s.id))}% to win it).`));
+        else {
+            const why = missionError(game, me, s.id);
+            out.push(why ? make("p", { class: "hint" }, `Missionaries: ${why}.`)
+                : make("button", { onclick: async () => { const r = await send({ type: "sendMission", settlement: s.id }); if (r.ok) renderPanel(true); } },
+                    `Send missionaries — ${formatNumber(missionPrice(game, me, s.id))}, ${Math.round(100 * missionChance(game, me, s.id))}% in 5 years`));
+        }
+        const iq = inquisitionError(game, me, s.id);
+        if (iq !== "you have no Inquisition") out.push(iq ? make("p", { class: "hint" }, `The Inquisition: ${iq}.`)
+            : make("button", { class: "danger", onclick: async () => {
+                if (!confirm(`Set the Inquisition on ${name(key)}? Its people take your faith at once — a tenth of them expelled or fled; your peasants likelier to rise for 10 years; the countries of their faith think the worse of you for 20.`)) return;
+                const r = await send({ type: "inquisition", settlement: s.id });
+                if (r.ok) renderPanel(true);
+            } }, "The Inquisition…"));
+    }
     const comply = complianceBlock(ctx, s);                   // a settlement not core for its owner: how far its people comply
     if (comply) out.push(comply);
     out.push(here.length ? armyList(here) : make("p", {}, "No army here."));
@@ -969,13 +998,44 @@ function countryPanel(code) {
 // the Events tab: newest first; a click on one brings its place to the middle of the map and leaves the list open
 function feed(e) {
     const list = $("events");
-    const item = make("li", {}, make("span", { class: "when" }, longDate(e.day)), " ", inMapCodes(describeEvent(game.map, e), state, scenario));
+    const item = make("li", {}, make("span", { class: "when" }, longDate(e.day)), " ", inMapCodes(describeEvent(game.map, e, state), state, scenario));
     const where = e.settlement ?? e.place ?? e.at;
     const node = where !== undefined && !String(where).includes("|") ? game.map.nodes.get(String(where)) : null;
     if (node) item.addEventListener("click", () => map.centerOn(node.x, node.y));
     list.prepend(item);
     while (list.children.length > 200) list.lastChild.remove();
     if (tab !== "events") { unseen++; renderEventsTab(); }
+}
+
+// ---------- the great dates (greatdates.js, TODO.md #78) ----------
+// 1492, 1500, 1517 as the game passes them: a card with a picture and what the date means for the player's country — shown under
+// "The world" in the notices' choice; the game goes on behind it. Several at once (a day that passed two) wait their turn:
+// Continue shows the next
+let dateQueue = [];
+function showDate(key) {
+    if (!prefs.world) return;
+    if (!$("date").hidden) { dateQueue.push(key); return; }
+    const card = dateCard(key, game, me), NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 120 80");
+    svg.setAttribute("class", "date-picture");
+    svg.setAttribute("aria-hidden", "true");
+    for (const [tag, attrs] of PICTURES[key]) {
+        const el = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        svg.append(el);
+    }
+    $("date-picture").replaceChildren(svg);
+    $("date-when").textContent = card.date;
+    $("date-title").textContent = card.title;
+    $("date-lines").replaceChildren(...card.lines.map((l) => make("p", {}, l)), ...card.yours.map((l) => make("p", { class: "date-yours" }, l)));
+    $("date-close").textContent = dateQueue.length ? "Next" : "Continue";
+    $("date").hidden = false;
+}
+function closeDate() {
+    $("date").hidden = true;
+    const next = dateQueue.shift();
+    if (next) showDate(next);
 }
 
 const renderEventsTab = () => { $("events-label").textContent = unseen ? `Events (${unseen})` : "Events"; };

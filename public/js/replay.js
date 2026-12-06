@@ -54,7 +54,7 @@ let playing = false, owners = "", lastDraw = -1, working = false;
 function feed(events) {
     for (const e of events) {
         if (!WORTHY.has(e.type)) continue;
-        $("events").prepend(make("li", {}, make("span", { class: "when" }, longDate(e.day)), " ", inMapCodes(describeEvent(replayer.game.map, e), replayer.state, scenario)));
+        $("events").prepend(make("li", {}, make("span", { class: "when" }, longDate(e.day)), " ", inMapCodes(describeEvent(replayer.game.map, e, replayer.state), replayer.state, scenario)));
     }
     while ($("events").children.length > 150) $("events").lastChild.remove();
 }

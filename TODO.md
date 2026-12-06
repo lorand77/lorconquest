@@ -31,19 +31,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #74 Missionaries: sent to a settlement of another faith to convert it, as the Jesuits, the Franciscans in the Americas and the
-  Sufi orders did — a price, a time, a chance, the owner's leave or not — rules, screen, M
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
-- [ ] #78 Nicer pop-ups for the great dates: 1492 (the ocean opens), 1500 (a commercial economy may be adopted) and 31 October 1517 (the
-  Reformation) — a card with a picture and a few lines of what it means for the player, not a plain notice — screen, S
-- [ ] #80 Better-looking land of no one's on the world map: the desert, jungle, mountain, steppe and taiga drawn with a texture of
-  their own (dunes, trees, grass, peaks), not flat colour — maps, screen, S
 - [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
   stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
-- [ ] #93 Renaming settlements: a town's name by who holds it — Tenochtitlan as Mexico City under Castile, Constantinople as
-  Istanbul under the Ottomans, a colony by its founder (Nieuw Amsterdam, New Amsterdam) — from the scenario's list of names by
-  holder, or a player renaming their own; the map, the panels and replays follow — rules, maps, screen, M
+- [ ] #100 A player renames their own settlements as they like: any name, kept while they hold it (the scenario's name for the next holder, SCENARIO.md
+  *Names*, or the 1440 one when it passes on), checked for length and decency as usernames are, shown to everyone and in replays — rules, screen, S
 
 ## Ideas
 

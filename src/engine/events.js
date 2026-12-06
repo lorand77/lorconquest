@@ -28,6 +28,7 @@ import { follow, routeFor } from "./movement.js";
 import { random } from "./random.js";
 import { RELIGION_NAMES, faithUnrest, religionOf } from "./religion.js";
 import { commerceUnrest } from "./commerce.js";
+import { inquisitionUnrest } from "./missions.js";
 import { armiesAt, armyList, atWar, isCore, isRebel, makeCountry, newArmy, removeArmy, warKey } from "./state.js";
 
 // the part of the chance of an uprising that tax and the law make (RULES.md §11)
@@ -47,7 +48,7 @@ export function yearly(game, events) {
         const average = c.taxSum / YEAR_DAYS;
         c.taxSum = 0;
         // the first years of a commercial economy (commerce.js) add to the tax's and the law's part
-        const faith = faithUnrest(game, code), chance = taxUnrest(c, average) + commerceUnrest(st, c) + faith;
+        const faith = faithUnrest(game, code), chance = taxUnrest(c, average) + commerceUnrest(st, c) + inquisitionUnrest(st, c) + faith;
         // a religious uprising as much as faith made the chance, where any of its people are of another faith; a tax one otherwise
         if (rise < chance) (kind * chance < faith && religiousUprising(game, code, events)) || uprising(game, code, events);
     }

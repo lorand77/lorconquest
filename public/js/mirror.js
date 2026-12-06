@@ -23,6 +23,8 @@ export function applyChanges(state, changes) {
     if ("holding" in changes) state.holding = changes.holding;
     if ("score" in changes) state.score = changes.score;
     if ("tradePosts" in changes) state.tradePosts = changes.tradePosts ?? undefined;
+    if ("history" in changes) state.history = changes.history ?? undefined;
+    if ("dying" in changes) state.dying = changes.dying ?? undefined;
 }
 
 // one's own country's private changes (its treasury)

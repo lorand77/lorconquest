@@ -720,19 +720,20 @@ would break that.
   inheritance is `diplomacy.js`'s `absorb`; tested and fired on 1 January after the year's rolls, in the scenario's order, no dice; `historyFor` gives the
   Country tab its *History*; a rising's band carries `band` and the state name it rises as, `named`, which `riseAsState` takes), `nomads` (the peoples of the herds, where a scenario names them: `nomad` on the country until it settles down, public; three
   quarters of the tax, half again the levy until arquebuses reach half its neighbours by land — `nomadGuns`, the day it lost that, set on the
-  first of the month, so that the army cap is read from the state alone — and walls twice as strong against them; the computer settles down as soon as it may), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
+  first of the month, so that the army cap is read from the state alone — and walls twice as strong against them; the computer settles down as soon as it may), `missions` (converting, where a scenario says missionaries may be sent: traditional towns taking their holder's faith on 1 January, after `history`; missions — `missions` on the country, private, `[{ settlement, end }]`, and `missionAfter` on a town that failed — thrown on the day they end, with `state.rng`, before diplomacy; the Inquisition — `inquisition` (its day) and `persecuted` (`{ faith: day }`) on the country, public, read by `events` for the uprising roll and by `opinion`; all optional keys), `commerce` (a commercial economy, where a scenario has one: the day a country adopted it, `commerce` on the country, public; its
   yield on the tax in `economy`, its unrest in `events`' yearly roll, no Feudal levy in `setLaw`), `empire` (the Empire's crown: the Emperor, the electors — each vote cast by
   whoever holds its settlement — elections every 25 years or when the throne falls vacant — a majority, or a second round between the two leaders —
   candidates' promises, and how a
   computer elector votes, a formula of the engine's like every computer answer), `relations` (who is allied, guaranteed, subject or
   friend — pure questions over the state), `opinion` (military power, neighbours, opinion, and the formulas by which a
   computer answers), `regions` (whether a country may proclaim a region now — all of it held, or what its Needs say — one
-  answer for the command, the computer and the Country tab), `religion` (each country's and settlement's faith, read from the scenario and never state: what
+  answer for the command, the computer and the Country tab), `religion` (each country's and settlement's faith, read from the scenario into the state, which the Reformation and `missions` change: what
   two faiths think of each other, and how much longer land of another faith takes to comply and how much likelier it is to rise), `diplomacy` (wars, joining, peace, subjects, the Empire, coalitions), `diplomacy-day`
   (expiries, unanswered questions, subjects breaking free, the yearly step), `victory`, `elimination` (a country with no
   settlement left is out of the game, checked at the end of every day and command), `day`, `command-util`,
   `commands` (war and armies), `commands-country`, `commands-naval`, `commands-diplomacy`, `text` (events in
-  English), `game`.
+  English, and a town's name under its holder — `settlementName`, from the scenario's *Names*, `names` in scenario.json; `placeName` and
+  `describeEvent` take the state for it, and the map's labels follow through `mapdraw.js`, `renamed`, and `mapview.js`, `setNames`), `game`.
 - **Diplomacy in the state:** `agreements` (kind, the two countries, since, until — null for ever: a guarantee, access, a
   coalition's or the League's alliance; an alliance past its `until` stays while the two share an enemy, and `diplomacyDay`
   ends it the first day they do not); each country's `warmonger`,
@@ -804,6 +805,11 @@ clear of the coast (`seaZones[].harbours`: the spot below the town's marker fell
 zone's at sea in the column below its name, any spot of it on land or by the coast moved into clear water (`seaZones[].fleets`,
 where the lanes start). A fleet blockading a port is drawn off it, on the outer spots of the port's column. `test/tools/map.test.js`
 checks every spot and lane of both maps against the land.
+
+Land nobody holds is drawn by its kind — desert, jungle, forest, mountain, steppe, taiga — in its colour under a texture of its own
+(dunes, trees, firs, grass, scree): one tile of 20 map units, so that it reads as a grain when the whole world is in view and as
+marks close up. `public/js/wastes.js` holds the colours and marks for both drawings: `tools/map.js` writes them into map.svg as
+patterns (`tex-<kind>`, the style's `.waste.<kind>` fill), `mapcanvas.js` paints the same tiles for a picture or a timelapse.
 
 A subject's land keeps its own colour, striped at 45° with its overlord's (`mapdraw.js`, `landFill`; `mapview.js` makes one SVG
 pattern per pair of colours, in map units so the stripes zoom with the land): broad stripes for a vassal, thin ones for a
