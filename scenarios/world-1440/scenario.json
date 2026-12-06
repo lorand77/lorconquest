@@ -36364,6 +36364,7 @@
   }
  ],
  "wrap": true,
+ "seaLanes": 6,
  "victory": {
   "settlements": 188,
   "endYear": 1650,

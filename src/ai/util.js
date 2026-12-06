@@ -6,7 +6,7 @@
 import { combine } from "../engine/army.js";
 import { postError, postsAllowed, postsOf } from "../engine/trade.js";
 import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
-import { contested, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
+import { contested, farOk, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, isIndies, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
 import { landFounder } from "../engine/colony.js";
@@ -159,7 +159,8 @@ export const reserveOf = (e) => 0.3 * e.settlementMoney;
 // may an army of `country` take this step: a strait or sea lane only with its ships there and no enemy fleet at sea (RULES.md
 // §8) — a sea lane's zones between only clear of enemies, as the engine's own route search (movement.js)
 export const stepOk = (game, country) => (from, e) => {
-    if (e.sea) return e.sea.sail ? !contested(game.state, country, e.sea.sail) && mayEnter(game, country, e.sea.sail) : straitClear(game, country, e.sea.board ?? e.sea.land);
+    if (e.sea) return e.sea.sail ? !contested(game.state, country, e.sea.sail) && mayEnter(game, country, e.sea.sail) && farOk(game, country, Number(e.to.split("~")[2]))
+        : straitClear(game, country, e.sea.board ?? e.sea.land);
     return !e.strait || straitClear(game, country, e.strait);
 };
 

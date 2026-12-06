@@ -27,9 +27,10 @@
 //              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
 //              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
 // Fleets of its own idle at the same place are merged. Fleets in port cannot be fought (RULES.md §7): there is nothing to hunt.
-import { CREW_PER_SHIP as CREW, SHIPS, SHIP_POWER, SHIP_PRICE } from "../engine/costs.js";
+import { CREW_PER_SHIP as CREW, SEA_ZONES_MAX, SHIPS, SHIP_POWER, SHIP_PRICE } from "../engine/costs.js";
 import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach } from "../engine/index.js";
 import { maySail, seaDepth } from "../engine/map.js";
+import { farOk } from "../engine/naval.js";
 import { fleetsHome } from "./forces.js";
 import { postWanted, seaBanned, siteWanted, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
 import { colonyPrice } from "../engine/colony.js";
@@ -95,9 +96,11 @@ function landingZones(game, code, foes) {
             for (let ring = [[from, 1, false]], d = 1; ring.length; d++) {
                 const hit = ring.filter(([z]) => theirs.has(z)).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))[0];
                 if (hit !== undefined) { if (!best || d < best.d) best = { d, zones: [from, hit[0]], deep: hit[2] }; break; }
+                // (further than SEA_ZONES_MAX zones only with carracks researched, and then carracks at both ends, as across the ocean:
+                // naval.js, farOk)
                 ring = ring.flatMap(([z, depth, over]) => (map.sea.next.get(z) ?? []).filter((y) => maySail(map, y, depth))
-                    .map((y) => [y, seaDepth(map, y, depth), over || Boolean(map.zones.get(y)?.ocean)]))
-                    .filter(([y, depth]) => mayEnter(game, code, y) && !(seen.get(y) <= depth) && seen.set(y, depth));
+                    .map((y) => [y, seaDepth(map, y, depth), over || Boolean(map.zones.get(y)?.ocean) || seaDepth(map, y, depth) > SEA_ZONES_MAX]))
+                    .filter(([y, depth]) => mayEnter(game, code, y) && farOk(game, code, depth) && !(seen.get(y) <= depth) && seen.set(y, depth));
             }
         }
     }

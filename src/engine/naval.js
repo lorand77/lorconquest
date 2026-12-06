@@ -8,7 +8,7 @@
 import { shareOut } from "./army.js";
 import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
 import { MONTH, dayOf } from "./calendar.js";
-import { CREW_PER_SHIP, SHIPS, SHIP_POWER } from "./costs.js";
+import { CREW_PER_SHIP, SEA_ZONES_MAX, SHIPS, SHIP_POWER } from "./costs.js";
 import { hopInto, maySail, seaDepth } from "./map.js";
 import { memoTable } from "./memo.js";
 import { battleRoll } from "./random.js";
@@ -218,7 +218,7 @@ export function voyage(game, country, from, to, clear = true) {
         for (const [z, depth] of ring) for (const y of map.sea.next.get(z) ?? []) {
             if (!maySail(map, y, depth)) continue;
             const d = seaDepth(map, y, depth);
-            if ((best.has(y) && best.get(y) <= d) || (clear && y !== b && contested(game.state, country, y)) || !mayEnter(game, country, y)) continue;
+            if ((best.has(y) && best.get(y) <= d) || (clear && y !== b && contested(game.state, country, y)) || !mayEnter(game, country, y) || !farOk(game, country, d)) continue;
             best.set(y, d);
             prev.set(`${y}~${d}`, `${z}~${depth}`);
             next.push([y, d]);
@@ -234,17 +234,28 @@ export function voyage(game, country, from, to, clear = true) {
 
 // does a voyage cross the open ocean
 export const oceanic = (game, zones) => zones.some((z) => isOcean(game.map, z));
+// a voyage further than SEA_ZONES_MAX zones, where a scenario lets one go so far (map.js, laneZones: World 1440's six): only for a
+// country that has researched carracks, and with carracks and better at both ends, as across the open ocean — the long voyages were
+// the carracks' (RULES.md §8, Sea lanes). `depth`: how deep into the voyage a zone is (map.js, seaDepth)
+export const farOk = (game, country, depth) => depth <= SEA_ZONES_MAX || Boolean(game.state.countries[country]?.techs?.includes("carracks"));
+// does a voyage go further than SEA_ZONES_MAX zones somewhere (the open ocean's own not counted, as seaDepth counts)
+export function farVoyage(game, zones) {
+    let depth = 1;
+    for (const z of zones.slice(1)) { depth = seaDepth(game.map, z, depth); if (depth > SEA_ZONES_MAX) return true; }
+    return false;
+}
 
 // an army is about to set out by sea lane (RULES.md §8): the ships at both ends, no enemy fleet at sea on the way. Returns the
 // zones of its voyage, or null with the reason in `events`
 export function crossSea(game, army, from, to, events) {
     const st = game.state, owner = army.owner, map = game.map;
     const fail = (zone, why) => { events.push({ type: "crossFailed", day: st.day, army: army.id, owner, zone, why }); return null; };
-    // across the open ocean, the ships at both ends must be ones that sail it (carracks and better)
-    const way = voyage(game, owner, from, to, false), deep = Boolean(way && oceanic(game, way));
+    // across the open ocean, or further than SEA_ZONES_MAX zones, the ships at both ends must be carracks and better
+    const way = voyage(game, owner, from, to, false), deep = Boolean(way && oceanic(game, way)), far = Boolean(way && farVoyage(game, way));
     for (const zone of new Set([map.nodes.get(from).zone, map.nodes.get(to).zone])) {
         if (!crossable(game, owner, zone)) return fail(zone, "too few ships");
         if (deep && !crossable(game, owner, zone, true)) return fail(zone, "too few ships that sail the open ocean: carracks and better");
+        if (far && !crossable(game, owner, zone, true)) return fail(zone, `too few ships for a voyage of more than ${SEA_ZONES_MAX} zones: carracks and better`);
         if (contested(st, owner, zone)) return fail(zone, "an enemy fleet is at sea in the zone");
     }
     return voyage(game, owner, from, to) ?? fail(map.nodes.get(to).zone, "an enemy fleet is at sea on the way");

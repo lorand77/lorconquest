@@ -4,8 +4,9 @@
 // whatever its length, listed in `straits` with the sea zone it lies in: an army may take it only with ships
 // (src/engine/naval.js).
 //
-// Sea lanes (RULES.md §8): an army in a port may sail to any port up to SEA_ZONES_MAX zones off, a fleet's hop for each zone —
-// and across the open ocean, up to SEA_ZONES_MAX to its edge and as many beyond it, the ocean's own zones not counted (seaDepth).
+// Sea lanes (RULES.md §8): an army in a port may sail to any port up to SEA_ZONES_MAX zones off — or as many as its scenario says
+// (laneZones: World 1440's six, da Gama's way round the Cape) — a fleet's hop for each zone; and across the open ocean, up to that
+// many to its edge and as many beyond it, the ocean's own zones not counted (seaDepth).
 // They are not legs: the route search alone steps through the zones, as waypoints ("~<zone>~<depth>") a path never names, and
 // only when asked to (`sea`) — so retreats, and everything that walks the legs, never go to sea. Two ports one after the other
 // in a path, with no leg between them, are a voyage.
@@ -100,9 +101,13 @@ export function buildMap(scenario) {
         noImmunity: new Map(scenario.settlements.flatMap((s) => { const g = (scenario.dying ?? []).find((x) => x.peoples.includes(s.country)); return g ? [[s.id, { first: g.first, then: g.then, region: g }]] : []; })) };
 }
 
-// the ports a voyage from the port `key` could reach, whatever the fleets: all within SEA_ZONES_MAX zones, in order (the reach
+// the ports a voyage from the port `key` could reach, whatever the fleets: all within SEA_ZONES_MAX zones — never a scenario's
+// longer reach (laneZones), which is the carracks' alone — in order (the reach
 // of a peace, RULES.md §10) — never across the open ocean (RULES.md §8): no peace hands over land on its far side. Worked out once a
 // zone, and kept with the map, which never changes
+// how many zones a voyage by sea lane may cross: the scenario's own number (scenario.json, seaLanes), else SEA_ZONES_MAX
+export const laneZones = (map) => map.scenario?.seaLanes ?? SEA_ZONES_MAX;
+
 export function portsInReach(map, key) {
     const n = map.nodes.get(key);
     if (!n?.port || !n.zone) return [];
@@ -118,7 +123,7 @@ export function portsInReach(map, key) {
 // open ocean (RULES.md §8) counts none, and beyond it the count starts again; and may it sail on into `z`: while the voyage has
 // zones left, and into the ocean at any depth
 export const seaDepth = (map, z, depth) => (map.zones.get(z)?.ocean ? 0 : depth + 1);
-export const maySail = (map, z, depth) => depth < SEA_ZONES_MAX || Boolean(map.zones.get(z)?.ocean);
+export const maySail = (map, z, depth) => depth < laneZones(map) || Boolean(map.zones.get(z)?.ocean);
 
 // the days a fleet or an army at sea takes to enter zone `z` (RULES.md §8): the zone's own, by its size, where the scenario says so
 export const hopInto = (map, z) => map.sea.hop?.get(z) ?? map.sea.hopDays;

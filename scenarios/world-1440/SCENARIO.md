@@ -746,7 +746,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 
 **Sailing:** by the zones' size (RULES.md §8) — 0.5 months to enter the smallest (White Sea), 3 the largest (South Atlantic), 1 the middling; the furthest apart, Gulf of Riga and Eastern Black Sea, are 17 hops.
 
-**Naval powers:** 58 countries, 745 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to three zones off, needs 10 at each end, and no enemy fleet at sea on the way.
+**Naval powers:** 58 countries, 745 ships. Crossing a strait needs 10 ships (this map's own number) in the sea zone the strait lies in (RULES.md §8), so at the start a country can only cross the straits of its own ports' zones; for any other it must first sail 10 ships there. A voyage by sea lane, to a port up to six zones off, needs 10 at each end, and no enemy fleet at sea on the way.
 
 | Country | Ports held | Home zones | Ships | Can cross straits? |
 |---|---|---|---|---|
@@ -874,6 +874,10 @@ Ottomans (Kayser-i Rum) for Rome; anyone else who proclaims one gains its cores 
 belongs to the zone its coast faces; crossing a strait needs 10 ships (*Ships to cross*, above) in the zone the strait lies in (RULES.md
 §8). *Zone, X and Y are data — X, Y is where the name is drawn, and the zone it names is the one around that
 point; the other columns are generated from the map.*
+
+A voyage by sea lane reaches **6 zones** here, not 3 (RULES.md §8, *Sea lanes*): da Gama's way round the Cape — Lisbon to
+Mozambique, Goa, Hormuz or Malacca — in one voyage, for a country that has researched carracks and with carracks and better at each
+end; beyond three zones nobody sails with cogs. The open ocean's own zones are not counted, as on any map.
 
 | Zone | X | Y | Ports | Straits | Next to |
 |---|---|---|---|---|---|

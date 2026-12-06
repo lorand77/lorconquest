@@ -8,6 +8,7 @@ import { fight } from "../../src/engine/battle.js";
 import { outOfReach } from "../../src/engine/diplomacy.js";
 import { OCEAN_FROM, routeFor, withinDemandReach } from "../../src/engine/index.js";
 import { crossSea, voyage } from "../../src/engine/naval.js";
+import { portsInReach } from "../../src/engine/map.js";
 import { tinyGame, setArmy, runTo, order, giveFleet } from "../helpers/tiny.js";
 
 const cmd = (country, type, rest = {}) => ({ type, country, ...rest });
@@ -130,4 +131,32 @@ test("on 1 January 1492, on a map with an open ocean, every player is told — o
     const told = (g) => [g.advance(), g.advance(), g.advance()].flat().filter((e) => e.type === "oceanOpen");
     assert.deepEqual(told(ocean).map((e) => [e.day, e.everyone]), [[OCEAN_FROM, true]]);
     assert.deepEqual(told(plain), []);
+});
+
+test("a scenario may let a voyage reach further: five zones where it says five, and three where it says nothing", () => {
+    // the North and the South pulled apart by three coastal zones: North – A – B – C – South, five zones in all, no ocean
+    const apart = (lanes) => tinyGame(1, (sc) => {
+        const ids = ["north", "a", "b", "c", "south"];
+        const zone = (id) => sc.seaZones.find((z) => z.id === id) ?? (sc.seaZones.push({ id, name: id, label: { x: 0, y: 0 }, ports: [], straits: [], next: [] }), sc.seaZones.at(-1));
+        ids.forEach((id, i) => { zone(id).next = [ids[i - 1], ids[i + 1]].filter(Boolean); });
+        if (lanes) sc.seaLanes = lanes;
+    });
+    assert.equal(voyage(apart(null), "AAA", "1", "4", false), null, "three zones: it lands on the way");
+    assert.equal(voyage(apart(4), "AAA", "1", "4", false), null);
+    // beyond three zones only for a country that has researched carracks, and with carracks and better at both ends
+    const game = apart(5), army = game.state.armies[1];
+    assert.equal(voyage(game, "AAA", "1", "4", false), null, "no carracks researched: it lands on the way");
+    game.state.countries.AAA.techs.push("carracks");
+    assert.deepEqual(voyage(game, "AAA", "1", "4", false), ["north", "a", "b", "c", "south"]);
+    order(game, cmd("AAA", "declareWar", { target: "BBB" }));
+    giveFleet(game, "AAA", { cogs: 10 }, 1, "north");
+    giveFleet(game, "AAA", { cogs: 10 }, null, "south");
+    const events = [];
+    assert.equal(crossSea(game, army, "1", "4", events), null);
+    assert.match(events[0].why, /a voyage of more than 3 zones: carracks and better/);
+    giveFleet(game, "AAA", { carracks: 10 }, 1, "north");
+    giveFleet(game, "AAA", { carracks: 10 }, null, "south");
+    assert.deepEqual(crossSea(game, army, "1", "4", []), ["north", "a", "b", "c", "south"]);
+    // but a peace's reach stays three zones (RULES.md §10, the reach of a peace): the longer voyages are the carracks' alone
+    assert.equal(portsInReach(apart(5).map, "1").includes("4"), false);
 });

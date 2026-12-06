@@ -851,7 +851,10 @@ country's. The crossing takes 2 months whatever the length of the dashed line, a
 strait are at sea: they do not meet one another.
 
 **Sea lanes.** Beyond the straits, an army in a port may sail to **any port up to three sea zones away** — the zone it sets out
-in counted, so its own zone, one next to it, or one beyond that — and land there. A voyage needs **10 × x ships of yours in the
+in counted, so its own zone, one next to it, or one beyond that — and land there. A scenario may let a voyage reach further
+(World 1440: **six zones**, da Gama's way round the Cape to India in one voyage) — but beyond three zones only for a country
+that has researched **carracks**, and with **carracks and better** at both ends, as across the open ocean: the medieval seas stay
+three zones wide for galleys and cogs. "Three" below is then the scenario's number for a country with carracks. A voyage needs **10 × x ships of yours in the
 zone it sets out in and 10 × x in the zone it lands in** (the same ships, if the two are one), counted as for a strait, and **no
 enemy fleet at sea** in either, nor in any zone it sails through; the fewest zones are taken, the first by name among equals. It
 is checked when the army sets out, and takes **2 months for each zone** of the way (a fleet's sailing time): 2 months in its own

@@ -19,9 +19,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   once most of the rules are in — maps, rules, AI, M
 
 
-- [ ] #101 Armies by sea further: a voyage reaches a port at most three sea zones away (RULES.md §8, Sea lanes), and a longer one lands
-  on the way and sails again — more zones in one voyage, on the world map at least (its oceans are wide), with the ships needed on the
-  way — rules, M
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,

@@ -5,7 +5,7 @@
 
 import { menOf, peopleLost } from "./army.js";
 import { findNearest, findRoute, isVoyage, legKey, voyageDays } from "./map.js";
-import { contested, crossSea, crossStrait, mayEnter, straitClear, voyage } from "./naval.js";
+import { contested, crossSea, crossStrait, farOk, mayEnter, straitClear, voyage } from "./naval.js";
 import { atWar, canEnter, isFriend, isRebel, killPeople, removeArmy } from "./state.js";
 
 // how far along its leg a march is on `day`: 0 at the start, 1 on arrival (not clamped)
@@ -34,7 +34,8 @@ export function startLeg(game, army, from, to, start, zones = null) {
 // the zone it sets out in and the one it lands in, and none between may hold an enemy fleet at sea, nor be the open ocean while
 // it is closed to the country (naval.js, mayEnter)
 const straitOpen = (game, country) => (from, edge) => {
-    if (edge.sea) return edge.sea.sail ? !contested(game.state, country, edge.sea.sail) && mayEnter(game, country, edge.sea.sail) : straitClear(game, country, edge.sea.board ?? edge.sea.land);
+    if (edge.sea) return edge.sea.sail ? !contested(game.state, country, edge.sea.sail) && mayEnter(game, country, edge.sea.sail) && farOk(game, country, Number(edge.to.split("~")[2]))
+        : straitClear(game, country, edge.sea.board ?? edge.sea.land);
     return !edge.strait || straitClear(game, country, edge.strait);
 };
 
