@@ -143,6 +143,8 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         }
     }
     mine = mine.filter((f) => !merged.has(f.id));
+    // the fleets an army's voyage this think needs, where it boards and lands, stay there (ctx.voyages: util.js, voyageZonesOf)
+    for (const z of ctx.voyages ?? []) for (const f of mine) if (f.zone === z && !f.moving) keep.add(f.id);
     if (!foes.length) return [...out, ...fleetsHome(game, code, keep)];
 
     // what may fall on a fleet sent to zone z: the enemy's ships in it and in the zones next to it, one hop away — a squadron is not sent

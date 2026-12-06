@@ -14,7 +14,7 @@ import { economyOrders } from "./economy.js";
 import { forceOrders, tidyOrders } from "./forces.js";
 import { navyOrders } from "./navy.js";
 import { levelOf } from "./levels.js";
-import { crossingOf, endgame, flavorOf, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
+import { crossingOf, marchVoyageZones, voyageZonesOf, endgame, flavorOf, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
 import { scores } from "../engine/index.js";
 
 // the first by settlements, ahead of the second by less than a quarter: it holds what it has in the endgame; a bigger lead it
@@ -96,10 +96,14 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         // a move that cannot set out, its crossing short of ships: the navy sends them there (navy.js), and the move waits for them
         // (ordersNow drops it till then: util.js, crossingOf)
         ctx.crossings = [...new Set(war.map((o) => crossingOf(game, o)).filter((e) => e?.why === "too few ships").map((e) => e.zone))].sort();
-        out.push(...orders, ...war, ...lap("navy", () => navyOrders(game, code, ctx)));
-        // armies piled up in a settlement, merged — those this think left alone (forces.js, tidyOrders)
+        out.push(...orders, ...war);
+        // armies piled up in a settlement, merged — those this think left alone (forces.js, tidyOrders); before the navy, which gives no
+        // army an order, so that the ships their way home needs are kept too
         const busy = new Set(out.filter((o) => o.army !== undefined).flatMap((o) => [o.army, o.into]).filter((x) => x !== undefined));
-        out.push(...lap("tidy", () => tidyOrders(game, code, busy)));
+        const tidy = lap("tidy", () => tidyOrders(game, code, busy));
+        // and the zones the moves' voyages board and land in, where the navy keeps the ships they need (util.js, voyageZonesOf)
+        ctx.voyages = [...new Set([...[...war, ...tidy].flatMap((o) => voyageZonesOf(game, o)), ...marchVoyageZones(game, code)])].sort();
+        out.push(...tidy, ...lap("navy", () => navyOrders(game, code, ctx)));
         if (out.some((o) => ["split", "merge", "equip", "raise"].includes(o.type))) again.add(code);
         return out;
     }

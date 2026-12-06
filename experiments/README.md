@@ -1147,3 +1147,14 @@ same game — the same commands and the same fingerprint of the final state, on 
   law is worked out once, not twice.
 - At 4× a day has 25 ms: the mean (7.3 ms with the engine) and p99 (about 12) are well inside it. What is left is spread thin —
   diplomacy is 42% of the AI's time, over many small questions.
+
+## 42. Refused moves: armies stranded overseas (2026-12-06)
+
+A world game, seed 1, 210 years, every refused command printed (`SIM_DEBUG=1`): 84 moves refused "no way … through land it may
+enter", 68 of them in the 1640s, nearly all Castile's armies sent home to Toledo from Africa and the Indies. The way home was by
+sea, from Mogadishu; the move came from tidying (armies sent home to be merged), which ran after the navy — and the navy, not
+knowing, sailed the ships out of the zone the same tick (sending fleets home in peace), so the move was refused, again at every
+think, the army stranded for years. Now tidying runs before the navy, and the navy keeps its fleets where this think's moves, and
+the armies already on their way, board and land (`ctx.voyages`; util.js, `voyageZonesOf`, `marchVoyageZones`): 3 moves refused
+in the same game. And the computer no longer tries to buy cannons it has not unlocked (1,580 refusals a game, the Aztecs and the
+Inca).

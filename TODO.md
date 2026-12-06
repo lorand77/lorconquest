@@ -19,6 +19,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   once most of the rules are in — maps, rules, AI, M
 
 
+- [ ] #105 The computer buys fleets of 10 cogs it never uses: in a world game Castile piles them up in the Indian Ocean, ten more every
+  think or so (navy.js, "cogs bought only for a strait" — a crossing that stays short however many come?), before and after the
+  voyages of #101 — find why the zone stays wanted, and stop buying — AI, S
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,

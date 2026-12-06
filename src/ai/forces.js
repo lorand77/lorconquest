@@ -172,7 +172,8 @@ export function forceOrders(game, code, fl, ctx) {
     // three hundreds — each
     // hundred shortens a siege by a fifth and takes 0.3 off the walls in a storm (RULES.md §6). Bought into the reserve a
     // hundred at a time; the main host takes them on (war.js, siege guns).
-    if (foes.some((f) => !st.countries[f].rebel)) {
+    // (only once it has them: a people without them — the Aztecs, the Inca — learns them first, RULES.md §5, Arms)
+    if (c.techs.includes("cannons") && foes.some((f) => !st.countries[f].rebel)) {
         const lots = Math.max(1, Math.round(game.map.x)), step = 100 * lots, want = cap < 2000 ? 0 : step * Math.min(3, Math.max(1, Math.floor(cap / 4000)));
         const held = c.reserve.cannons + ownArmies(st, code).reduce((n, a) => n + a.cannons, 0);
         const price = CANNON_PRICE * lots;

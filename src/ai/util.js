@@ -5,9 +5,9 @@
 // (docs/design.md, "The computer players"): the AI's commands are logged and a replay applies them without running it.
 import { combine } from "../engine/army.js";
 import { postError, postsAllowed, postsOf } from "../engine/trade.js";
-import { findRoute, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
+import { findRoute, isVoyage, maySail, seaDepth, stepsOf, waypoint } from "../engine/map.js";
 import { contested, farOk, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
-import { YEAR_DAYS, isIndies, armiesOf, armyList, atWar, canEnter, dayOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
+import { YEAR_DAYS, isIndies, armiesOf, armyList, atWar, canEnter, dayOf, fleetsOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
 import { landFounder } from "../engine/colony.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
@@ -184,6 +184,29 @@ export function crossingOf(game, cmd) {
     const events = [];
     return mayDepart(game, army, army.at, found.path[0], events) === false ? events.find((e) => e.type === "crossFailed") ?? null : null;
 }
+
+// the sea zones a move's voyages by sea lane board and land in (RULES.md §8: the ships it needs are there), for the navy to keep its
+// fleets in them till the army has sailed (navy.js) — a fleet sailed off the same tick leaves the move with no way
+export function voyageZonesOf(game, cmd) {
+    const army = cmd?.type === "move" ? game.state.armies[cmd.army] : null;
+    if (!army?.at || !fleetsOf(game.state, army.owner).length) return [];
+    const found = routeFor(game, army, String(cmd.to));
+    if (!found?.path.length) return [];
+    const out = [];
+    return voyagesAlong(game, army.at, found.path);
+}
+// the zones the voyages ahead on a way board and land in: from `start` through `path`, each pair of ports with no leg between them
+function voyagesAlong(game, start, path) {
+    const out = [];
+    for (let i = 0, from = start; i < path.length; from = path[i++]) {
+        const to = path[i];
+        if (isVoyage(game.map, from, to)) out.push(game.map.nodes.get(from).zone, game.map.nodes.get(to).zone);
+    }
+    return out;
+}
+// …and those of the armies of `code` already on their way, ahead on the routes they march (army.path)
+export const marchVoyageZones = (game, code) => armiesOf(game.state, code).filter((a) => a.path?.length)
+    .flatMap((a) => voyagesAlong(game, a.march?.to ?? a.at, a.path));
 
 // the days an army of `country` takes to march from a place to another, through land it may enter, and by sea where it holds
 // both ends; Infinity if it cannot. Remembered for the length of one think.
