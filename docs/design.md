@@ -529,7 +529,11 @@ has no result.)
   game is played through again from before it (`replayer.js`, `jumpTo`). The
   warning matters because the design leans on one engine agreeing with itself: a browser whose arithmetic differs from Node's
   would play the log out differently. The server answers 409 for a game still going, and for one played under another rules
-  version, which cannot be replayed exactly.
+  version, which cannot be replayed exactly. For that one the replay page shows a **picture** instead (`GET /api/games/:id/picture`,
+  `rooms.js`, `pictureOf`): its last saved state — a finished game's final one — cut to what the map needs (owners, people,
+  capitals, subjects), which reads the same under any rules version; the map coloured as it stood, the twelve ahead and the PNG. Not
+  of a game whose map has changed since (its settlements no longer the map's); one cut off unfinished by a change of the rules
+  (outdated) only for its players.
 - **The map** is drawn by the same code on the game page and the replay page (`public/js/mapdraw.js`, pure functions of a state
   and a day, tested in Node).
 
@@ -624,7 +628,12 @@ How it is run is in [setup.md](setup.md); the program's parts for it are:
   for, held or ending), `chat`, and
   `over`; in the lobby `lobby:changed`, `table:started` and `table:cancelled`. Each list is in
   `src/game/socket.js`; what changed is worked out in the worker (`src/game/view.js`), entity by
-  entity, so a day sends only what moved.
+  entity, so a day sends only what moved — and of a thing the page has already, only what changed of it: a patch
+  (`public/js/patch.js`: the keys set, `{ $p }` for an object under one changed in part, `$del` for those gone), a town whose people
+  grew sending `{ pop }`, not the whole town; the blobs that are objects (memory, the Empire, the score…) and each player's private
+  part alike, and the agreements as the places of those the page has with the new ones whole (`{ $a }`). On the world map a day
+  came down from about 6 KB to 1 KB before compression, 1.2 KB to 0.4 after (Socket.IO's per-message deflate, over 512 bytes):
+  4 KB a second at the usual speed (experiments/, 40).
 - **Army positions are not sent each tick.** An army moves at an even pace along a route
   (RULES.md §8), so a march is known from its route, start day and arrival day; the client
   animates it from that. The server finds head-on meetings the same way: two enemy marches on

@@ -1100,3 +1100,26 @@ faith at the end (a probe script counting the events, not a tool):
   or the Balkans. Hindu holds at 46–48 (8–9 towns a game turned Sunni: about Bengal and Kashmir); 340–510 missions a game, a
   quarter won; no mission to a traditional town about to turn by itself. The Inquisition 1–8 times a game, on Sunni, Protestant,
   Hindu and Buddhist towns. Traditional ends at 6–24 — 24 in the game where the Iberians conquered little in the Americas.
+
+## 40. What a game sends each player (2026-12-06, TODO.md #96)
+
+Each day's tick (public changes and events) and a player's private part, as the server builds them (`src/game/view.js`), measured
+over an AI-only game, seed 1 — raw JSON and deflated as Socket.IO's per-message deflate does over 512 bytes; a day is 0.1 s at
+the usual speed, 0.025 s at 4× (a probe script, not a tool):
+
+| | World 1440, before (210 years) | World 1440, after (60 years) | Mitteleuropa, before (60 years) |
+|---|---|---|---|
+| A day's tick, raw / deflated | 5.9 / 1.21 KB | 0.98 / 0.38 KB | 1.14 / 0.25 KB |
+| A second at the usual speed, deflated | 12 KB | 3.8 KB | 2.5 KB |
+| A second at 4×, deflated | 48 KB | 15 KB | 10 KB |
+| A player's private part, a day | 0.78 KB | 0.03 KB | 0.47 KB |
+| Largest tick | 161 KB (the last day) | 31 KB | 33 KB |
+
+- **Before**: anything that changed went whole. The towns were half of it (3.1 KB a day: every town on the first of the month, its
+  people grown), then the memory (1.2 KB — the record of wars, sent whole when one line changed), the agreements (0.9) and the
+  private part (treasury, research…: whole every day).
+- **After**: a thing the page has comes as a patch of what changed of it (`public/js/patch.js`) — a town `{ pop }`; the blobs that
+  are objects and the private part alike; the agreements as the places of those the page has, the new whole. Towns 0.53 KB a day,
+  armies 0.14, events 0.09, agreements 0.09. A three-year computer game checks the page's copy against the view every month
+  (`test/client/patch.test.js`).
+- Still the largest: 1 January, when the year's rolls touch every town (18 KB raw, 5 deflated).

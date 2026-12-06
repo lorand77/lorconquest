@@ -1,17 +1,33 @@
 // How the game reads in English: events as lines of text and places by name, for the runner in the terminal and
-// the event feed on screen alike. A town goes by the name its holder gave it where the scenario lists one (SCENARIO.md, Names:
-// Constantinople as Istanbul under the Ottomans) — read from the state when one is given, else the 1440 name.
+// the event feed on screen alike. A town goes by the name its holder gave it: one a player chose (renameSettlement, kept while they
+// hold it), else the scenario's for its holder (SCENARIO.md, Names: Constantinople as Istanbul under the Ottomans) — read from the
+// state when one is given — else the 1440 name.
 
 import { dayOf, longDate } from "./calendar.js";
 
 const fmt = (n) => Math.round(n).toLocaleString("en-GB");
 
-// a settlement's name: the scenario's name for it under its holder in `state` (the first that fits, from its year), else its own
+// a settlement's name: the one its holder in `state` gave it, else the scenario's for that holder (the first that fits, from its
+// year), else its own
 export function settlementName(map, state, id) {
     const n = map.nodes.get(String(id));
     if (!n) return String(id);
-    const owner = state?.settlements?.[id]?.owner, names = owner ? map.scenario?.names?.[id] : null;
+    const s = state?.settlements?.[id], owner = s?.owner, names = owner ? map.scenario?.names?.[id] : null;
+    if (s?.named && s.named.by === owner) return s.named.name;
     return names?.find((x) => x.holders.includes(owner) && (x.from == null || state.day >= dayOf(x.from)))?.name ?? n.name;
+}
+
+// what is wrong with a name a player gives a town (renameSettlement), or null: 1 to 24 characters — letters of any language, spaces,
+// apostrophes, hyphens and full stops, a letter among them, no space at either end or two together. The server also turns away the
+// offensive ones (src/auth/usernamePolicy.js), which the engine does not judge
+export const NAME_MAX = 24;
+export function townNameError(name) {
+    if (typeof name !== "string" || !name.length) return "a name, please";
+    if (name.length > NAME_MAX) return `at most ${NAME_MAX} characters`;
+    if (!/^[\p{L}\p{M}'’ .-]+$/u.test(name)) return "letters, spaces, apostrophes, hyphens and full stops only";
+    if (!/\p{L}/u.test(name)) return "a letter at least";
+    if (/^\s|\s$|\s\s/.test(name)) return "no space at either end, nor two together";
+    return null;
 }
 
 // "48 Ulm", "pass P6", "the road 37 Munich–48 Ulm" for a leg key, or a sea zone's name; a town by its holder's name with `state`
@@ -122,6 +138,7 @@ export function describeEvent(map, e, state = null) {
         case "subject": return `${e.country} becomes a ${e.kind} of ${e.overlord}`;
         case "nomadGuns": return `the guns have reached ${e.country}'s neighbours: its horsemen raise no more men than anyone's`;
         case "converted": return `${place(String(e.settlement))} takes ${e.country}'s faith${e.how === "mission" ? ", won by its missionaries" : ", its people converted over the years"}`;
+        case "renamed": return `${e.country} renames ${e.settlement} ${e.from} ${e.name}`;
         case "mission": return `${e.country} sends missionaries to ${place(String(e.settlement))}`;
         case "missionFailed": return `${e.country}'s missionaries fail in ${place(String(e.settlement))}: not again for 10 years`;
         case "inquisition": return `the Inquisition in ${place(String(e.settlement))}: its people forced to ${e.country}'s faith, ${fmt(e.lost)} expelled or fled`;
@@ -164,7 +181,7 @@ export function eventCountries(e) {
         case "subject": case "freedom": return [e.country, e.overlord];
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];
-        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": return [e.country];
+        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": case "renamed": return [e.country];
         case "eliminated": return [e.country];
         case "league": return e.members;
         case "surrender": return [e.owner, e.by];

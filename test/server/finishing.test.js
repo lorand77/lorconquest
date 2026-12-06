@@ -161,6 +161,20 @@ test("a replay is given for a finished game only, to anyone signed in, and only 
         assert.equal(old.status, 409);
         assert.match(old.body.error, /played under rules version \d+, and this server plays \d+/);
         assert.equal((await api(server, "GET", `/api/games/${id}/final`, null, "carol")).status, 409);
+        // but a picture of it is drawn: its final state, owners and subjects only (TODO.md #81)
+        const pic = (await api(server, "GET", `/api/games/${id}/picture`, null, "carol")).body;
+        assert.deepEqual([pic.id, pic.scenario, pic.day, pic.final, pic.status, pic.winner], [id, "mitteleuropa", game.day, true, "finished", game.winner]);
+        assert.deepEqual(pic.humans, r.humans);
+        const ended = typeof end.state === "string" ? JSON.parse(end.state) : end.state;
+        assert.deepEqual(Object.values(pic.state.settlements).map((s) => s.owner), Object.values(ended.settlements).map((s) => s.owner));
+        assert.equal(JSON.stringify(pic).includes("treasury"), false, "nothing of a country's own: only what the map shows");
+        assert.equal((await api(server, "GET", `/api/games/${going}/picture`, null, "carol")).status, 409, "not of a game still going");
+        assert.equal((await api(server, "GET", `/api/games/${id}/picture`, null, null)).status, 401);
+        // one cut off unfinished by a change of the rules: its players' only
+        server.app.db.db.prepare("UPDATE games SET status = 'outdated' WHERE id = ?").run(id);
+        assert.equal((await api(server, "GET", `/api/games/${id}/picture`, null, "carol")).status, 403);
+        assert.equal((await api(server, "GET", `/api/games/${id}/picture`, null, "alice")).status, 200);
+        server.app.db.db.prepare("UPDATE games SET status = 'finished' WHERE id = ?").run(id);
         // the games list sends a finished game to its replay
         assert.deepEqual((await api(server, "GET", "/api/games", null, "alice")).body.map((g) => g.status), ["finished"]);
     } finally {

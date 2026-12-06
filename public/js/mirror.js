@@ -1,35 +1,35 @@
 // The browser's copy of the game and the geometry of drawing it: the state kept up to date from each day's
 // changes (src/game/view.js), where an army stands or marches on the map, the roads an order would take.
 // Pure functions, no DOM, so the tests run them in Node.
+import { apply as applyPatch, applyList, isList, isPatch } from "./patch.js";
 
-// one day's public changes into the mirrored state
+// one day's public changes into the mirrored state: a thing new to the page whole, one it has as a patch of what changed of it
+// (patch.js), one gone as null; the blobs whole or patched
 export function applyChanges(state, changes) {
     state.day = changes.day;
     for (const name of ["armies", "fleets", "settlements", "posts"]) {
         for (const [id, x] of Object.entries(changes[name] ?? {})) {
             if (x === null) delete state[name][id];
+            else if (isPatch(x)) state[name][id] = applyPatch(state[name][id] ?? {}, x.$p);
             else state[name][id] = x;
         }
     }
     for (const [code, c] of Object.entries(changes.countries ?? {})) {
         if (c === null) delete state.countries[code];               // an uprising that is over
+        else if (isPatch(c)) state.countries[code] = applyPatch(state.countries[code] ?? {}, c.$p);
         else state.countries[code] = { ...state.countries[code], ...c };
     }
     if (changes.wars) state.wars = changes.wars;
-    for (const name of ["agreements", "warInfo", "memory", "empire"]) if (changes[name]) state[name] = changes[name];
-    if ("winner" in changes) state.winner = changes.winner;
-    if ("mercenaries" in changes) state.mercenaries = changes.mercenaries;
-    if ("victory" in changes) state.victory = changes.victory;
-    if ("holding" in changes) state.holding = changes.holding;
-    if ("score" in changes) state.score = changes.score;
-    if ("tradePosts" in changes) state.tradePosts = changes.tradePosts ?? undefined;
-    if ("history" in changes) state.history = changes.history ?? undefined;
-    if ("dying" in changes) state.dying = changes.dying ?? undefined;
+    const blob = (name) => (isPatch(changes[name]) ? applyPatch(state[name] ?? {}, changes[name].$p) : isList(changes[name]) ? applyList(state[name] ?? [], changes[name]) : changes[name]);
+    for (const name of ["agreements", "warInfo", "memory", "empire"]) if (changes[name]) state[name] = blob(name);
+    for (const name of ["winner", "mercenaries", "victory", "holding", "score"]) if (name in changes) state[name] = blob(name);
+    for (const name of ["tradePosts", "history", "dying"]) if (name in changes) state[name] = blob(name) ?? undefined;
 }
 
 // one's own country's private changes (its treasury)
 export function applyPrivate(state, code, changes) {
-    state.countries[code] = { ...state.countries[code], ...changes };
+    if (isPatch(changes)) applyPatch(state.countries[code] ??= {}, changes.$p);
+    else state.countries[code] = { ...state.countries[code], ...changes };
 }
 
 // every leg's line on the map, both ways: "37>48" -> [[x, y], ...]. A route through a pass is split at the pass.

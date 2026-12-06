@@ -2,7 +2,7 @@
 // draws it, and turns clicks into commands. The page never changes the game itself: every order goes to the
 // server, whose engine decides; the copy of the engine here only previews (routes and their days). Between ticks
 // marching armies glide, from their march's start and end days.
-import { COLONY_PRICE, COLONY_SETTLERS, colonyError, Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS,
+import { COLONY_PRICE, COLONY_SETTLERS, NAME_MAX, colonyError, settlementName, townNameError, Game, buildMap, dateOf, describeEvent, friendly, victoryOf, eventCountries, economyOf, longDate, menOf, militaryPowerOf, placeName, routeFor, scores, spiceTaker, techCost, techsOf, RELIGION_NAMES, capitalsOf, landReligion, CREW_PER_CANNON, TECHS, WEAPONS,
     missionsAllowed, missionError, missionPrice, missionChance, inquisitionError } from "/engine/index.js";
 import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSigns, halfArmy, integrateTarget, victoryNote, holdLine, pauseButton, protectorateNews, speedAfter, speedName, armyPoint, fleetOrder, premovesDue, routeAsAtWar, seaZoneAt, hotkey, shortDate, shortMoney, sheetAfter, applyChanges, applyPrivate, armyStrength, buildLegs, cheapestOpenTech, endScreen, formatMen, formatNumber, isSelected, outdatedMen, pressGuard, routeLine, scoreboard, scoreNote, scoreText, tabForSelection, warAlert, dyingNote, postLine, richesLines } from "./mirror.js";
 import { createMapView } from "./mapview.js";
@@ -121,7 +121,7 @@ async function start() {
     $("keys").addEventListener("click", () => { $("help").hidden = false; });
     $("help-close").addEventListener("click", () => { $("help").hidden = true; });
     $("date-close").addEventListener("click", closeDate);
-    $("date").addEventListener("click", (e) => { if (e.target === $("date")) closeDate(); });         // a click on the map around the card
+    $("date-card").addEventListener("click", (e) => { if (e.target === $("date-card")) closeDate(); });         // a click on the map around the card
     window.addEventListener("storage", (e) => {                                                     // changed in another tab
         if (e.key === null || e.key === "lorconquest.notices") prefs = loadNotices();
         if (e.key === null || e.key === "lorconquest.march") marchClick = loadMarch();
@@ -479,7 +479,7 @@ function onKey(e) {
     switch (name) {
         case "escape":
             if (!$("help").hidden) $("help").hidden = true;                      // the cards, the menu, the end screen, then the map
-            else if (!$("date").hidden) { dateQueue = []; $("date").hidden = true; }
+            else if (!$("date-card").hidden) { dateQueue = []; $("date-card").hidden = true; }
             else if (!$("notice-menu").hidden) $("notice-menu").hidden = true;
             else if (!$("end").hidden) $("end").hidden = true;
             else if (plan) { plan = null; renderAll(); }
@@ -976,6 +976,16 @@ function placePanel(key) {
     }
     const comply = complianceBlock(ctx, s);                   // a settlement not core for its owner: how far its people comply
     if (comply) out.push(comply);
+    // a name of one's own for it (RULES.md §2, Names): kept while you hold it, once a year a town; the engine checks the shape, the server
+    // the decency
+    if (mine) out.push(make("button", { onclick: async () => {
+        const now = settlementName(game.map, state, s.id), typed = prompt(`A new name for ${now} (at most ${NAME_MAX} characters; everyone sees it, and it is yours while you hold the town):`, now);
+        if (typed == null) return;
+        const name = typed.trim().replace(/\s+/g, " "), why = townNameError(name);
+        if (why) { notice(`Not that name: ${why}.`, "refused"); return; }
+        const r = await send({ type: "renameSettlement", settlement: s.id, name });
+        if (r.ok) renderAll();
+    } }, "Rename…"));
     out.push(here.length ? armyList(here) : make("p", {}, "No army here."));
     return out;
 }
@@ -1014,7 +1024,7 @@ function feed(e) {
 let dateQueue = [];
 function showDate(key) {
     if (!prefs.world) return;
-    if (!$("date").hidden) { dateQueue.push(key); return; }
+    if (!$("date-card").hidden) { dateQueue.push(key); return; }
     const card = dateCard(key, game, me), NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 120 80");
@@ -1030,10 +1040,10 @@ function showDate(key) {
     $("date-title").textContent = card.title;
     $("date-lines").replaceChildren(...card.lines.map((l) => make("p", {}, l)), ...card.yours.map((l) => make("p", { class: "date-yours" }, l)));
     $("date-close").textContent = dateQueue.length ? "Next" : "Continue";
-    $("date").hidden = false;
+    $("date-card").hidden = false;
 }
 function closeDate() {
-    $("date").hidden = true;
+    $("date-card").hidden = true;
     const next = dateQueue.shift();
     if (next) showDate(next);
 }

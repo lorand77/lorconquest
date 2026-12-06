@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { dayOf, describeEvent, placeName, settlementName } from "../../src/engine/index.js";
-import { tinyGame } from "../helpers/tiny.js";
+import { order, refused, tinyGame } from "../helpers/tiny.js";
 
 const named = () => tinyGame(1, (sc) => {
     sc.names = { 5: [{ holders: ["AAA"], name: "Fiveburg", from: 1450 }, { holders: ["AAA", "CCC"], name: "Cinque" }] };
@@ -27,4 +27,28 @@ test("placeName and the events' lines name the town as its holder does", () => {
     assert.equal(placeName(game.map, "5", st), "5 Cinque");
     assert.equal(placeName(game.map, "5"), "5 Five");
     assert.match(describeEvent(game.map, { type: "capture", day: 0, to: "CCC", from: "BBB", settlement: 5, how: "storm" }, st), /Cinque/);
+});
+
+test("a player renames a town of their own: once a year, any letters, kept while they hold it", () => {
+    const game = named(), st = game.state;
+    assert.match(refused(game, { type: "renameSettlement", country: "AAA", settlement: 4, name: "Mine" }), /a town of your own/);
+    for (const [name, why] of [["", /a name/], ["a".repeat(25), /at most 24/], ["Town 4", /letters, spaces/], [" Town", /no space/], ["'-.", /a letter/]]) {
+        assert.match(refused(game, { type: "renameSettlement", country: "AAA", settlement: 2, name }), why);
+    }
+    const events = order(game, { type: "renameSettlement", country: "AAA", settlement: 2, name: "Saint-Étienne d'Été" });
+    assert.deepEqual(events.map((e) => [e.type, e.from, e.name]), [["renamed", "Two", "Saint-Étienne d'Été"]]);
+    assert.equal(settlementName(game.map, st, 2), "Saint-Étienne d'Été");
+    assert.match(describeEvent(game.map, events[0], st), /AAA renames 2 Two Saint-Étienne d'Été/);
+    assert.match(refused(game, { type: "renameSettlement", country: "AAA", settlement: 2, name: "Again" }), /once a year/);
+    st.day += 365;
+    order(game, { type: "renameSettlement", country: "AAA", settlement: 2, name: "Again" });
+    // taken: the next holder's name (the scenario's, else the 1440 one), and back to the player's if they take it again
+    st.settlements[2].owner = "BBB";
+    assert.equal(settlementName(game.map, st, 2), "Two");
+    st.settlements[2].owner = "AAA";
+    assert.equal(settlementName(game.map, st, 2), "Again");
+    // a player's name comes before the scenario's for them
+    st.settlements[5].owner = "AAA";
+    order(game, { type: "renameSettlement", country: "AAA", settlement: 5, name: "Quinta" });
+    assert.equal(settlementName(game.map, st, 5), "Quinta");
 });

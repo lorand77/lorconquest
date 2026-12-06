@@ -26,6 +26,8 @@
 //   achievements:progress {}      -> { ok, day, feats, awarded } | { ok: false, error }   what the player has earned so far, awarded (single-player)
 //
 // Leaving a game — a closed page, a lost connection — is what makes a player "away" (rooms.js).
+import { offensiveName } from "../auth/usernamePolicy.js";
+
 const reply = (ack, value) => { if (typeof ack === "function") ack(value); };
 
 // the speeds a single-player game may run at (RULES.md §1): days in the time one usually takes
@@ -155,6 +157,8 @@ export function attachSockets({ io, rooms, sessions, log, tickMs, achievements =
             if (!msg || typeof msg.cmd !== "object" || msg.cmd === null) return reply(ack, { ok: false, error: "no command" });
             // every command is kept in the game's log as it came: one padded with junk would fill the disk
             if (JSON.stringify(msg.cmd).length > COMMAND_MAX) return reply(ack, { ok: false, error: "that command is too long" });
+            // a town's new name is shown to everyone: the offensive ones are turned away here (the engine checks only its shape)
+            if (msg.cmd.type === "renameSettlement" && offensiveName(msg.cmd.name)) return reply(ack, { ok: false, error: "that name is not allowed" });
             const r = await rooms.command(room, seat, msg.cmd);
             reply(ack, { ok: r.ok, error: r.error, events: r.events, ...(r.waiting ? { waiting: r.waiting } : {}) });
         });

@@ -17,10 +17,20 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   **Portugal** — gone in four of six games (experiments, run after 38), swallowed early, Castile over its 1500 size. **Peasant
   republics** — a common uprising's rebels taking all China (Nanjing, Xi'an: 89–124 towns by 1500), outside the history events. To do
   once most of the rules are in — maps, rules, AI, M
-- [ ] #96 How much a game sends each player every second: measure the socket traffic (bytes a second, by kind of change) on the world
-  map at speed 1 and the fastest, with many armies and wars, before and after #65's events — and cut what is not needed — server, S
 
 
+- [ ] #101 Armies by sea further: a voyage reaches a port at most three sea zones away (RULES.md §8, Sea lanes), and a longer one lands
+  on the way and sails again — more zones in one voyage, on the world map at least (its oceans are wide), with the ships needed on the
+  way — rules, M
+- [ ] #102 The critic's notes on World 1440 (2026-12-06): the Crimean Khanate splits off in 1502, but Hacı Giray made it independent
+  in 1441 (recognised by 1449) — 1502 is the sack of Sarai; *In history* gives England Scotland by 1650, but no Union of the Crowns
+  (1603) event makes it, nor is there an Iberian Union (1580, broken 1640): two inheritance events; no Ōnin War — the Ashikaga stay
+  one country through the Sengoku: a split into great lords in 1467 (optional); the Calusa sit in the Caribbean's Great Dying (95%
+  in 30 years) but held out into the 1700s: North America's; the Inquisition's mechanic is the forced baptisms and expulsions of
+  1492–1609 more than the Inquisition itself — only the name is debatable — maps, rules, S
+- [ ] #104 The computer players think faster: less time a game day on the world map (dozens of countries, wide searches for roads
+  and targets), so that 4× keeps up and a day's tick stays within its time — profile src/ai (simulate.js times a day), cache what
+  does not change from day to day, spread the heavy thinking — AI, M
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,
@@ -33,10 +43,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
   engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
-- [ ] #81 A picture of every game, for those of an older rules version: a cheap stand-in for replaying them (#49) — the map as it
-  stood, saved as the game is played or as it ends, shown where the replay is refused — screen, server, S
-- [ ] #100 A player renames their own settlements as they like: any name, kept while they hold it (the scenario's name for the next holder, SCENARIO.md
-  *Names*, or the 1440 one when it passes on), checked for length and decency as usernames are, shown to everyone and in replays — rules, screen, S
 
 ## Ideas
 

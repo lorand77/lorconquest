@@ -74,7 +74,7 @@ const KIND_OF_TYPE = {
     ended: "diplomacy", expired: "diplomacy", refused: "diplomacy", empire: "diplomacy", integrated: "diplomacy", broke: "diplomacy",
     ready: "armies", cancelled: "armies", desertion: "armies", crossFailed: "armies", postLost: "armies", scattered: "armies", fleetPaidOff: "armies",
     bankruptcy: "country", plague: "country", default: "country", harvest: "country", treasure: "country",
-    foretold: "country", history: "country", relief: "country", converted: "country", missionFailed: "country", inquisition: "country",
+    foretold: "country", history: "country", relief: "country", converted: "country", missionFailed: "country", inquisition: "country", renamed: "country",
 };
 
 // the kind of notice an event is for `me` (its countries: `who`), or null if it is none of theirs to pop up

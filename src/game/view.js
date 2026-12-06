@@ -5,6 +5,8 @@
 // stand, subjects, warmonger scores, the winner, the Empire's crown with its electors' promises and choices — except the
 // questions waiting for a human's answer, which only the two countries concerned see. Runs in the game's worker.
 
+import { asPatch, diff as patchOf, listDiff } from "../../public/js/patch.js";
+
 // The day's events, split as the state is: most are public, but a question put to a person (and its lapsing), research, a
 // change of law, a default on loans and soldiers' training cancelled are only for the countries concerned — the state keeps
 // those private, and watchers must never see them (public/privacy.html). { pub: [event], priv: { code: [event] } }
@@ -63,8 +65,10 @@ export function viewFor(state, country) {
 }
 
 // Each day, only what changed: { pub, priv }. pub — { day, armies, fleets, settlements, countries, posts: { id: value |
-// null }, wars }, with only the parts that changed; priv — { code: private part } for countries whose private part
-// changed. Something removed is null.
+// { $p: patch } | null }, wars }, with only the parts that changed; priv — { code: private part } for countries whose private part
+// changed. Something removed is null; something the page has seen comes as a patch of what changed of it (public/js/patch.js) —
+// a town whose people grew sends { pop }, not the whole town — and so do the blobs that are objects (memory, the Empire, the score…).
+// TODO.md #96: on the world map this cut a day's tick from about 6 KB to 2 KB before compression (experiments/, 40).
 export class Changes {
     constructor(state) {
         this.seen = { armies: new Map(), fleets: new Map(), settlements: new Map(), countries: new Map(), posts: new Map(), priv: new Map(), wars: "", blobs: new Map() };
@@ -77,8 +81,12 @@ export class Changes {
             const seen = this.seen[name], out = {};
             let any = false;
             for (const [id, item] of Object.entries(items)) {
-                const json = JSON.stringify(part(item));
-                if (seen.get(id) !== json) { seen.set(id, json); out[id] = JSON.parse(json); any = true; }
+                const json = JSON.stringify(part(item)), was = seen.get(id);
+                if (was === json) continue;
+                seen.set(id, json);
+                const now = JSON.parse(json), p = was === undefined ? null : patchOf(JSON.parse(was), now);
+                out[id] = p ? asPatch(p) : now;
+                any = true;
             }
             for (const id of [...seen.keys()]) if (!(id in items)) { seen.delete(id); out[id] = null; any = true; }
             return any ? out : null;
@@ -91,12 +99,19 @@ export class Changes {
         if (wars !== this.seen.wars) { this.seen.wars = wars; pub.wars = [...state.wars]; }
         // small whole things sent whole when they change
         for (const name of ["agreements", "warInfo", "memory", "winner", "empire", "mercenaries", "victory", "holding", "score", "tradePosts", "history", "dying"]) {
-            const json = JSON.stringify(name === "score" ? scoreView(state) : state[name] ?? null);
-            if (this.seen.blobs.get(name) !== json) { this.seen.blobs.set(name, json); pub[name] = JSON.parse(json); }
+            const json = JSON.stringify(name === "score" ? scoreView(state) : state[name] ?? null), was = this.seen.blobs.get(name);
+            if (was === json) continue;
+            this.seen.blobs.set(name, json);
+            const now = JSON.parse(json), old = was === undefined ? null : JSON.parse(was);
+            const plain = (x) => x !== null && typeof x === "object" && !Array.isArray(x), p = plain(old) && plain(now) ? patchOf(old, now) : null;
+            pub[name] = p ? asPatch(p) : (Array.isArray(old) && listDiff(old, now)) || now;
         }
         for (const c of Object.values(state.countries)) {
-            const json = JSON.stringify(privateCountry(c, state));
-            if (this.seen.priv.get(c.code) !== json) { this.seen.priv.set(c.code, json); priv[c.code] = privateCountry(c, state); }
+            const json = JSON.stringify(privateCountry(c, state)), was = this.seen.priv.get(c.code);
+            if (was === json) continue;
+            this.seen.priv.set(c.code, json);
+            const now = JSON.parse(json), p = was === undefined ? null : patchOf(JSON.parse(was), now);
+            priv[c.code] = p ? asPatch(p) : now;
         }
         return { pub, priv };
     }

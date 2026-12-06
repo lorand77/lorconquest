@@ -2,7 +2,8 @@
 // routes.js (from LorCiv, converted to a module): nothing containing "lor" (the site's own prefix), nothing that
 // passes for staff or for a label the UI prints, no English profanity or
 // slurs. Only registration asks; existing accounts keep their names. The lists
-// live here, server-side only, so nobody can read them to find the gaps.
+// live here, server-side only, so nobody can read them to find the gaps. A name a player gives a town (renameSettlement) is held to
+// rule 3 alone (offensiveName): Florence and Salvador hold "lor", and a town may be called Staff or Bishop's Root.
 //
 // A name is compared in several readings, because the evasions that fit in
 // [A-Za-z0-9_] are case, underscores, digits for letters and stretched letters:
@@ -118,4 +119,21 @@ function usernameProblem(name) {
     return null;
 }
 
-export { usernameProblem };
+// rule 3 for a town's name: its words joined as a username's parts would be, the accents and apostrophes dropped — "Pussy Willow"
+// reads pussy_willow, "São Paulo" sao_paulo. True if it is offensive
+function offensiveName(name) {
+    const plain = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’.]/g, "").split(/[\s-]+/).filter(Boolean)
+        .map((w) => w.replace(/[^A-Za-z0-9]/g, "")).filter(Boolean);
+    if (!plain.length) return false;
+    const as = plain.map((w) => w.toLowerCase()).join("_");
+    const readings = [as.replace(/_/g, ""), ...leetOf(as.replace(/_/g, ""))];
+    const squeezed = leetOf(as.replace(/_/g, "")).map(squeeze);
+    const parts = plain.map((w) => w.toLowerCase()).flatMap((p) => leetOf(p));
+    const inside = (words, rs) => rs.some((r) => words.some((w) => r.includes(w)));
+    const squeezable = OFFENSIVE_ANYWHERE.filter((w) => !NO_SQUEEZE.has(w)).map(squeeze);
+    return inside(OFFENSIVE_ANYWHERE, readings.map((r) => withoutAllowed(r, false)))
+        || inside(squeezable, squeezed.map((r) => withoutAllowed(r, true)))
+        || parts.some((p) => OFFENSIVE_PARTS.includes(p));
+}
+
+export { offensiveName, usernameProblem };

@@ -238,6 +238,12 @@ Traditional town that will take its faith by itself within 10 years — and uses
 Inquisition, when at peace, on its largest town of another faith — never a Traditional one, which it leaves to the years and the
 missionaries.
 
+**Names.** A town goes by the name its holder gives it. A scenario may list the names its holders used (World 1440: Constantinople
+as Istanbul under the Ottomans, Tenochtitlan as Mexico under Castile), and you may give a town of your own any name — 1 to 24
+letters, with spaces, apostrophes, hyphens and full stops — **once a year** a town; everyone sees it. It is the town's name while
+you hold it: taken, it goes by its new holder's name, or its own, and by yours again if you take it back. A name that is offensive
+is refused.
+
 **A commercial economy** — only where a scenario's *Society* says it may be adopted (World 1440). From **1500**, a country with a
 **market in a quarter of its settlements** (rounded up) may adopt it, once and for good — but not a people without steel (§5,
 *Arms*), until it has learnt it: the end of serfdom and of the feudal levy,

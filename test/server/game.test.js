@@ -86,7 +86,7 @@ test("a command is applied and answered at once, not at the next day, paused or 
         const seen = waitFor(s, "private", () => true);
         const r1 = await emitAck(s, "command", { cmd: { type: "setTax", tax: 2.7 } });
         assert.equal(r1.ok, true);
-        assert.equal((await seen).changes.tax, 2.7);
+        assert.equal(((await seen).changes.$p ?? (await seen).changes).tax, 2.7);
         // running: just after a day, the answer comes before the next
         await emitAck(s, "pause", { paused: false });
         await waitFor(s, "tick", () => true, 15000);
@@ -276,17 +276,18 @@ test("money orders go through the worker; a country's private part reaches only 
         assert.equal(j.view.countries.ULM.reserve, undefined);
         const seen = [];
         s.on("tick", (t) => seen.push(t.changes));
-        const mine = waitFor(s, "private", (p) => p.changes.tax === 2.5);
+        const mine = waitFor(s, "private", (p) => (p.changes?.$p ?? p.changes)?.tax === 2.5);
         const ok = await emitAck(s, "command", { cmd: { type: "setTax", tax: 2.5 } });
         assert.equal(ok.ok, true);
         const got = await mine;
-        assert.equal(got.changes.tax, 2.5);
+        assert.equal((got.changes.$p ?? got.changes).tax, 2.5);
         const refused = await emitAck(s, "command", { cmd: { type: "setTax", tax: 9 } });
         assert.deepEqual([refused.ok, refused.error], [false, "the tax is from 2 to 3 in steps of 0.1"]);
         const bought = await emitAck(s, "command", { cmd: { type: "buyBuilding", building: "workshop", settlement: 37 } });
         assert.equal(bought.ok, true);
         await runUntil(s, 70);
-        for (const c of seen) for (const country of Object.values(c.countries ?? {})) {
+        for (const c of seen) for (const sent of Object.values(c.countries ?? {})) {
+            const country = sent?.$p ?? sent ?? {};          // whole, or a patch of what changed (public/js/patch.js)
             for (const secret of ["treasury", "tax", "law", "bank", "loans", "reserve", "techs"]) assert.equal(secret in country, false, `${secret} was sent to everyone`);
         }
         const fresh = (await emitAck(s, "join", { gameId: id })).view;
@@ -403,6 +404,23 @@ test("a game keeps how strong its computer players are, and the Empire's members
         assert.equal(db.q.game.get(short.body.id).game_length, "short");
         assert.equal((await api(server, "GET", "/api/tables")).body.find((t) => t.id === short.body.id).length, "short");
         db.close?.();
+    } finally {
+        await server.close();
+    }
+});
+
+test("a town's new name: an offensive one is turned away by the server, a fair one reaches the game and everyone's view", async () => {
+    const server = await startServer({ dbPath: tempDb() });
+    try {
+        const id = await newGame(server);
+        const s = await connect(server);
+        await emitAck(s, "join", { gameId: id });
+        const bad = await emitAck(s, "command", { cmd: { type: "renameSettlement", settlement: 37, name: "Shit Town" } });
+        assert.deepEqual([bad.ok, bad.error], [false, "that name is not allowed"]);
+        const good = await emitAck(s, "command", { cmd: { type: "renameSettlement", settlement: 37, name: "München" } });
+        assert.equal(good.ok, true);
+        const j = await emitAck(s, "join", { gameId: id });
+        assert.deepEqual(j.view.settlements[37].named, { by: "BAV", name: "München", day: 0 });
     } finally {
         await server.close();
     }

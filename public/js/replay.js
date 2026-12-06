@@ -2,10 +2,12 @@
 // command log, with a speed, a slider to go to any day, who is ahead — by settlements, people or military power, as the game's
 // scores — the events that mattered — and, at the end, whether
 // this replay came out exactly as the game did. Everything is drawn by the same code as the game page (mapdraw.js). A picture of
-// the day shown, and a timelapse video of any span of the game (mapcanvas.js), are a click away.
+// the day shown, and a timelapse video of any span of the game (mapcanvas.js), are a click away. A game with no replay — played under
+// older rules, or ended unfinished when they changed — is shown as a picture instead: the map as it stood at its last save, who led
+// and the PNG (TODO.md #81; the server's /picture).
 import { START_YEAR, YEAR_DAYS, buildMap, describeEvent, longDate, militaryPowerOf, scores, victoryOf } from "/engine/index.js";
 import { requireUser } from "./auth.js";
-import { countryColour, countryLabels, inMapCodes, landFill, ownersKey, paintMap } from "./mapdraw.js";
+import { capitalMarks, countryColour, countryLabels, inMapCodes, landFill, ownersKey, paintMap } from "./mapdraw.js";
 import { createMapView } from "./mapview.js";
 import { canvasFor, createMapCanvas, download, exportSpan, framePlan, frameOf, record, videoName, videoType } from "./mapcanvas.js";
 import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, addBattleSigns, buildLegs, scoreNote, scoreText, scoreboard, victoryNote } from "./mirror.js";
@@ -31,7 +33,45 @@ const WORTHY = new Set(["war", "peace", "capture", "victory", "holding", "holdBr
 const id = Number(new URLSearchParams(location.search).get("id"));
 const [me, res] = await Promise.all([requireUser(), fetch(`/api/games/${id}/replay`)]);
 const data = await res.json();
-if (!res.ok) { $("title").textContent = data.error ?? "No such replay."; throw new Error(data.error); }
+if (!res.ok) {
+    // refused (409): the picture of it, if the server has one; else why not
+    const picture = res.status === 409 ? await fetch(`/api/games/${id}/picture`).then((r) => (r.ok ? r.json() : null)) : null;
+    if (picture) await showPicture(picture, data.error);
+    else $("title").textContent = data.error ?? "No such replay.";
+    throw new Error(data.error);
+}
+
+// the picture of a game with no replay: its map coloured as at its last saved state, the twelve ahead, the date, why there is no
+// replay, and the PNG; the replay's controls hidden
+async function showPicture(pic, why) {
+    const [scenario, scenarios, map] = await Promise.all([fetch(`/scenario/${pic.scenario}/scenario.json`).then((r) => r.json()),
+        fetch("/api/scenarios").then((r) => r.json()), createMapView($("map"), `/scenario/${pic.scenario}/map.svg`, () => {})]);
+    const st = pic.state, colourOf = (code) => countryColour(st, scenario, code), nameOf = (code) => st.countries[code]?.name ?? code;
+    const scenarioName = scenarios.find((s) => s.id === pic.scenario)?.name ?? pic.scenario, player = new Map(pic.humans.map((h) => [h.country, h.username]));
+    map.colourLands((key) => st.settlements[key]?.owner, landFill(st, colourOf));
+    map.setLabels(countryLabels(st, scenario));
+    map.setCapitals(capitalMarks(st));
+    map.setFounded?.([...buildMap(scenario).sites].filter((s) => st.settlements[s]));
+    $("zoom-in").addEventListener("click", () => map.zoom(1 / 1.4));
+    $("zoom-out").addEventListener("click", () => map.zoom(1.4));
+    $("title").textContent = `Game ${pic.id}: ${scenarioName}${pic.humans.length ? ` — ${pic.humans.map((h) => `${nameOf(h.country)} (${h.username})`).join(", ")}` : ""}`;
+    $("date").textContent = longDate(pic.day);
+    for (const x of [$("seek"), $("play").parentElement, $("standing-tabs"), document.querySelector(".export")]) x.hidden = true;
+    for (const h of document.querySelectorAll("h3")) if (h.textContent === "Export") h.hidden = true;
+    $("verdict").textContent = `No replay: ${why}. This is the map as it stood ${pic.final ? "at its end" : "at its last save"}, on ${longDate(pic.day)}.`;
+    $("verdict").className = "verdict";
+    const alive = Object.keys(st.countries).filter((c) => !st.countries[c].rebel && (st.countries[c].out ?? null) === null);
+    $("standing").replaceChildren(...scoreboard({ table: scores(st), power: {}, alive, key: "settlements", n: 12 }).map((r) => make("li", { class: player.has(r.code) ? "person" : "" },
+        make("span", { class: "rank" }, String(r.rank)), make("span", { class: "swatch", style: `background:${colourOf(r.code)}` }),
+        make("span", { class: "who" }, `${nameOf(r.code)}${player.has(r.code) ? ` (${player.get(r.code)})` : ""}`),
+        make("span", { class: "val" }, scoreText("settlements", r.value)))));
+    $("standing-note").textContent = pic.winner ? `Won by ${nameOf(pic.winner)}.` : "";
+    $("snapshot").addEventListener("click", () => {
+        const painter = createMapCanvas($("map").querySelector("svg"), scenario), canvas = canvasFor(painter, 1080);
+        painter.draw(canvas.getContext("2d"), frameOf(st, scores(st)), { title: `${scenarioName} · game ${pic.id}` });
+        canvas.toBlob((blob) => download(blob, `lorconquest-${pic.id}-${longDate(pic.day).replace(/\s+/g, "-")}.png`), "image/png");
+    });
+}
 
 const [scenario, scenarios, map] = await Promise.all([fetch(`/scenario/${data.scenario}/scenario.json`).then((r) => r.json()),
     fetch("/api/scenarios").then((r) => r.json()), createMapView($("map"), `/scenario/${data.scenario}/map.svg`, () => {})]);

@@ -9,6 +9,7 @@
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
 //   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }  settleDown {}  relief { event }  sendMission { settlement }  inquisition { settlement }
+//   renameSettlement { settlement, name }
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -25,6 +26,7 @@ import { colonyError, foundColony } from "./colony.js";
 import { settleDown, settleError } from "./nomads.js";
 import { buyRelief, reliefError } from "./history.js";
 import { inquisition, inquisitionError, missionError, sendMission } from "./missions.js";
+import { settlementName, townNameError } from "./text.js";
 import { gunClosed, librariesByShare, techFrom } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
@@ -144,6 +146,19 @@ export const countryCommands = {
         const events = [];
         inquisition(game, c.code, Number(cmd.settlement), events);
         return done(events);
+    },
+
+    // a town of one's own given a name of one's choosing (RULES.md §2, Names), kept while one holds it: once a year a town
+    renameSettlement(game, cmd) {
+        const c = mine(game, cmd), st = game.state, s = st.settlements[cmd.settlement];
+        if (!s || s.owner !== c.code) return refuse("you may rename a town of your own");
+        const why = townNameError(cmd.name);
+        if (why) return refuse(why);
+        if (s.named?.by === c.code && st.day - s.named.day < YEAR_DAYS) return refuse("a town may be renamed once a year");
+        const from = settlementName(game.map, st, s.id);
+        if (from === cmd.name) return refuse(`it is called ${from} already`);
+        s.named = { by: c.code, name: cmd.name, day: st.day };
+        return done([{ type: "renamed", day: st.day, country: c.code, settlement: s.id, from, name: cmd.name }]);
     },
 
     // a nomad people settles down (RULES.md §2, Nomads; nomads.js): for good

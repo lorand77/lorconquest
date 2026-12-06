@@ -62,6 +62,14 @@ test("every element a page's script looks for is in the page", () => {
     }
 });
 
+test("no page has two elements with the same id: a script would find the first and never the other", () => {
+    // (the great dates' card once shared "date" with the game's date in the top bar, and never opened)
+    for (const html of fs.readdirSync(publicDir).filter((f) => f.endsWith(".html"))) {
+        const ids = [...read(html).matchAll(/\bid="([\w-]+)"/g)].map((m) => m[1]);
+        assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], `${html}: ids used twice`);
+    }
+});
+
 test("every import in the pages' scripts resolves, to a file of ours or the engine", () => {
     for (const file of fs.readdirSync(path.join(publicDir, "js"))) {
         for (const m of read(`js/${file}`).matchAll(/from "([^"]+)"/g)) {

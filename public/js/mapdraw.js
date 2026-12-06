@@ -142,16 +142,18 @@ export function paintMap(map, state, nodes, zones, legs, day, colourOf, options)
     if (options?.engineMap) map.setRiches?.(richesMarks(options.engineMap, state, nodes));
     // the colony sites founded (colony.js): ordinary towns now
     if (options?.engineMap) map.setFounded?.([...options.engineMap.sites].filter((id) => state.settlements[id]));
-    // the towns under the names their holders gave them (SCENARIO.md, Names)
-    if (options?.engineMap?.scenario.names) map.setNames?.(renamed(options.engineMap, state));
+    // the towns under the names their holders gave them (SCENARIO.md, Names; a player's own, renameSettlement)
+    if (options?.engineMap) map.setNames?.(renamed(options.engineMap, state));
     // the trading posts, a flag in the owner's colour (mirror.js, tradePostMarks)
     map.setTradePosts?.(tradePostMarks(state, nodes, (a, b) => state.wars.includes([a, b].sort().join("|"))), colourOf);
 }
 
-// the towns not under their 1440 name today: { id: name } (the engine's settlementName)
+// the towns not under their 1440 name today: { id: name } (the engine's settlementName) — those the scenario names for some holder,
+// and those a player renamed
 export function renamed(engineMap, state) {
     const out = {};
-    for (const id of Object.keys(engineMap.scenario.names ?? {})) {
+    const ids = new Set([...Object.keys(engineMap.scenario.names ?? {}), ...Object.values(state.settlements).filter((s) => s.named).map((s) => String(s.id))]);
+    for (const id of ids) {
         const name = settlementName(engineMap, state, id);
         if (name !== engineMap.nodes.get(String(id))?.name) out[id] = name;
     }

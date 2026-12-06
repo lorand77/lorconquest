@@ -15,6 +15,8 @@
 //   GET  /api/live               the games being played now, to watch: [{ id, scenario, day, multi, paused, people, mine }]
 //   GET  /api/games              the games you have a seat in: [{ id, scenario, status, winner, day, country, people, live }]
 //   GET  /api/games/:id/final    its last saved state — a finished game's final one — for the replay to go to the end at once
+//   GET  /api/games/:id/picture  a game over (any rules version): its last saved state, owners and subjects only — the replay page's
+//                                picture where the replay is refused (rooms.js, pictureOf)
 //   GET  /api/games/:id/replay   a finished or abandoned game, to play over in the browser: its seed, humans and every command,
 //                                with the fingerprint its final state must have; 409 while it is going on or if it was played
 //                                under other rules (src/game/rooms.js, replayOf)
@@ -97,6 +99,13 @@ export function gameRoutes(rooms, scenarios) {
         const r = rooms.finalOf(req.params.id);
         if (r.error) return res.status(r.status).json({ error: r.error });
         res.json(r.final);
+    });
+
+    // a picture of a game with no replay (played under older rules): its last saved state, owners and subjects only
+    router.get("/games/:id/picture", (req, res) => {
+        const r = rooms.pictureOf(req.params.id, req.user.id);
+        if (r.error) return res.status(r.status).json({ error: r.error });
+        res.json(r.picture);
     });
 
     router.get("/leaderboard", (req, res) => res.json(rooms.leaderboard()));

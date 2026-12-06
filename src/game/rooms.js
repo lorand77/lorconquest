@@ -735,6 +735,31 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             return { status: 200, final: { day: snap.day, final: g.status === "finished" && snap.day === g.day, state: snap.state } };
         },
 
+        // a picture of a game that has no replay — played under older rules, or ended unfinished when they changed (TODO.md #81): who
+        // held what in its last saved state (a finished game's final one, else the start of its last year), only what the map needs —
+        // owners, people, capitals and subjects — whatever rules it was played under. Not of a game still going, nor of one whose
+        // map has changed since (its settlements no longer the map's). A finished or abandoned game's is anyone's, as its replay would
+        // be; one cut off unfinished (outdated) only its players', for it may have been kept for the host's friends
+        pictureOf(id, userId) {
+            const g = db.q.game.get(Number(id));
+            if (!g || g.status === "lobby") return { status: 404, error: "no such game" };
+            if (g.status === "outdated" && !seatsOf(g.id).some((s) => s.userId === userId)) return { status: 403, error: "only its players may see a game that ended unfinished" };
+            if (g.status === "active" || g.status === "aborted") return { status: 409, error: g.status === "active" ? "that game is still being played" : "that game never began" };
+            const snap = db.q.snapshot.get(g.id), sc = scenarios.get(g.scenario)?.data;
+            if (!snap || !sc) return { status: 404, error: "that game has no saved state" };
+            const st = JSON.parse(snap.state), ids = new Set(sc.settlements.map((s) => s.id));
+            if (!Object.values(st.settlements ?? {}).every((s) => ids.has(s.id) || s.founded !== undefined)) return { status: 409, error: "that game's map has changed since it was played: no picture of it can be drawn" };
+            const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+            return { status: 200, picture: {
+                id: g.id, scenario: g.scenario, status: g.status, rulesVersion: g.rules_version, winner: g.winner, day: snap.day, final: g.status === "finished" && snap.day === g.day,
+                humans: seatsOf(g.id).map((s) => ({ country: s.country, username: s.username })),
+                state: { day: snap.day,
+                    settlements: Object.fromEntries(Object.entries(st.settlements).map(([k, s]) => [k, pick(s, ["id", "owner", "pop", "founded"])])),
+                    countries: Object.fromEntries(Object.entries(st.countries).map(([k, c]) => [k, pick(c, ["code", "name", "capital", "seats", "overlord", "subjectKind", "rebel", "out", "formed", "risen"])])),
+                    memory: { unions: st.memory?.unions ?? [] } },
+            } };
+        },
+
         // everyone, ranked over the games they finished: most firsts among people, then victories, the best average place,
         // the most games; those who have finished none come last, by name
         leaderboard: () => db.q.leaderboard.all().map(boardRow).sort((x, y) => y.firsts - x.firsts || y.victories - x.victories || (x.averagePlace ?? 99) - (y.averagePlace ?? 99) || y.games - x.games || (x.username < y.username ? -1 : 1)),

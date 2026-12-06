@@ -82,7 +82,7 @@ dependencies.
   members': the switches its layers read; hard bolder late in the game and quicker to gang up on a leader; the lobby's choice hidden till it measures stronger).
 - `public/` — the pages: `game.html` with `js/game.js` (the screen), `js/mapview.js` (the SVG map),
   `js/mirror.js` (the state copy and map geometry, tested in Node), `js/panels.js` (the Country, Shop and
-  Research tabs, fleets, an army's equipment), `js/diplomacy.js` (the Diplomacy tab), `js/greatdates.js` (the cards for 1492, 1500 and 1517, tested in Node); `index.html` is the lobby (`js/lobby.js`, with `js/lobbylogic.js` for what is tested in Node),
+  Research tabs, fleets, an army's equipment), `js/diplomacy.js` (the Diplomacy tab), `js/greatdates.js` (the cards for 1492, 1500 and 1517, tested in Node), `js/patch.js` (what changed of a thing, the day's changes sent as patches: view.js makes them, mirror.js applies them); `index.html` is the lobby (`js/lobby.js`, with `js/lobbylogic.js` for what is tested in Node),
   `profile.html` (`js/profile.js`: Stats and My Games) and `customize.html` (`js/customize.js`: the colours), which with the leaderboard
   have LorCiv's shell (`js/shell.js`: a top bar and a rail of sections on the left), and
   `login.html` the sign-in page (`js/login.js`, `js/auth.js`); `rules.html` the Rules page (`js/rules.js`: Start here, the Rules and
