@@ -17,6 +17,7 @@ import { postsMonth } from "./trade.js";
 import { nomadsMonth } from "./nomads.js";
 import { historyYear } from "./history.js";
 import { conversionsYear, missionsDay } from "./missions.js";
+import { atlanticYear } from "./atlantic.js";
 import { eliminations } from "./elimination.js";
 
 export function advanceDay(game) {
@@ -47,7 +48,7 @@ export function advanceDay(game) {
     rebelOrders(game, events);
     if (isMonthStart(st.day)) {
         attrition(game, events);
-        if (st.day % YEAR_DAYS === 0) { yearly(game, events); historyYear(game, events); conversionsYear(game, events); }
+        if (st.day % YEAR_DAYS === 0) { yearly(game, events); historyYear(game, events); conversionsYear(game, events); atlanticYear(game, events); }
         researchMonth(game);
         postsMonth(game, events);
         nomadsMonth(game, events);

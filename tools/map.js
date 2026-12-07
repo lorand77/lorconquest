@@ -377,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [];
 // "A voyage by sea lane reaches **N zones**" in the prose: the map's own reach of a voyage (RULES.md §8, Sea lanes), else 3
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 {
@@ -602,6 +602,13 @@ const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?
         if (!code) { err(`The Inquisition line ${r._line}: no country`); continue; }
         if (!(from >= 1440 && from <= 1700)) { err(`The Inquisition line ${r._line}: the year is '${r.From}'`); continue; }
         INQUISITION[code] = from;
+    }
+    // "### The Atlantic trade" (Settlement, Why): the towns of West and Central Africa the slave trade took people from (RULES.md §6,
+    // The Atlantic trade; src/engine/atlantic.js)
+    for (const r of sub("The Atlantic trade")) {
+        const id = Number(/^\d+/.exec(r.Settlement ?? "")?.[0]);
+        if (!S.has(id) || S.get(id).site) { err(`The Atlantic trade line ${r._line}: '${r.Settlement}' is no town`); continue; }
+        ATLANTIC.push(id);
     }
     // "### Names" (Settlement, Holders, Name, From, Why): a town's name under the countries given — Constantinople as Istanbul under the
     // Ottomans, Tenochtitlan as Mexico under Castile — from the year given, if one is (src/engine/text.js, settlementName). A holder may be a
@@ -2179,7 +2186,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}),
+    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}),
     // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
     ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),

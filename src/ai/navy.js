@@ -107,6 +107,23 @@ function landingZones(game, code, foes) {
     return best ? { zones: [...new Set(best.zones)], deep: best.deep } : { zones: [], deep: false };
 }
 
+// how many zones apart two zones are by the ways a fleet may sail (`ok`), up to NEAR_ZONES + 1 (further is "too far")
+const NEAR_ZONES = 2;
+function zonesApart(zones, from, to, ok) {
+    if (from === to) return 0;
+    const seen = new Set([from]);
+    for (let ring = [from], d = 1; ring.length && d <= NEAR_ZONES; d++) {
+        const next = [];
+        for (const z of ring) for (const y of zones.get(z)?.next ?? []) {
+            if (seen.has(y) || !ok(y)) continue;
+            if (y === to) return d;
+            seen.add(y); next.push(y);
+        }
+        ring = next;
+    }
+    return NEAR_ZONES + 1;
+}
+
 export function navyOrders(game, code, ctx = { budget: 0 }) {
     const st = game.state, zones = game.map.zones, out = [], keep = new Set();
     const cmd = (type, rest) => out.push({ type, country: code, ...rest });
@@ -143,8 +160,12 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         }
     }
     mine = mine.filter((f) => !merged.has(f.id));
-    // the fleets an army's voyage this think needs, where it boards and lands, stay there (ctx.voyages: util.js, voyageZonesOf)
-    for (const z of ctx.voyages ?? []) for (const f of mine) if (f.zone === z && !f.moving) keep.add(f.id);
+    // the fleets an army's voyage this think needs, where it boards and lands, stay there (ctx.voyages: util.js, voyageZonesOf) — as
+    // many as it needs, the lowest-numbered first: the rest are free to sail on
+    for (const z of ctx.voyages ?? []) {
+        let held = 0;
+        for (const f of mine) if (f.zone === z && !f.moving && held < game.map.scenario.straitShips) { keep.add(f.id); held += shipCount(f); }
+    }
     if (!foes.length) return [...out, ...fleetsHome(game, code, keep)];
 
     // what may fall on a fleet sent to zone z: the enemy's ships in it and in the zones next to it, one hop away — a squadron is not sent
@@ -158,7 +179,9 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         const coming = mine.filter((f) => f.moving && f.moving.to === z).reduce((n, f) => n + shipCount(f), 0);
         if (have + coming >= need) { for (const f of mine) if (f.moving) keep.add(f.id); continue; }
         const lack = need - have;
-        const able = mine.filter((f) => !f.moving && f.zone !== z && !keep.has(f.id) && shipCount(f) >= lack && hop(zones, f.zone, z, mayF(f)));
+        // (from no further than NEAR_ZONES: a fleet sent from the far side of the world is still on its way at the next think, not counted
+        // as coming, and another would be sent after it — TODO.md #105, Castile's carracks piled up in the Indian Ocean for the Irish Sea)
+        const able = mine.filter((f) => !f.moving && f.zone !== z && !keep.has(f.id) && shipCount(f) >= lack && hop(zones, f.zone, z, mayF(f)) && zonesApart(zones, f.zone, z, mayF(f)) <= NEAR_ZONES);
         // (a match for what may fall on it there, with ours already in the zone — or not sent at all)
         const ours = powerIn(st, [code], z), threat = danger(z), holds = (p) => p + ours >= threat;
         const fit = able.filter((f) => shipCount(f) < 2 * lack && holds(fleetPower(f))).sort((a, b) => shipCount(a) - shipCount(b) || a.id - b.id)[0];

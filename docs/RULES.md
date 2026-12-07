@@ -650,6 +650,14 @@ its SCENARIO.md (*Plantations*): each pays its holder a sum a year from the year
 **sails for the Indies** (§8) or has a **commercial economy** (§2) — one that works it for Europe's markets; anyone else earns nothing
 from it. Its cloth makes a port of India a spice port too (*Spices*, above: Gujarat's and Bengal's cotton cloth).
 
+**The Atlantic trade.** A scenario may list the towns the Atlantic slave trade took people from (World 1440: West and Central
+Africa — *The Atlantic trade*). The game shows it by what it did, not as something to do: no player buys or sells anyone. Each
+1 January, while any plantation is worked (above: its year come, its holder one it pays), **one person for every 150** of the
+worked plantations' yearly money is taken from those towns — whoever holds them, in proportion to their people, **at most 2%** of
+them a year. **Six in seven** reach the plantations, the rest dying on the crossing, and **a third** of those are added to the
+plantation towns' people, shared among the worked ones by their money: the plantations killed most within a few years. The demand
+drove it: with no plantation worked, nobody is taken.
+
 **Furs.** A scenario may make settlements **fur towns** — Siberia's Mangazeya, Tomsk and Yakutsk, Kazan and Cherdyn, Quebec and New
 Amsterdam on the world map — in its SCENARIO.md (*Furs*): each pays its holder a sum a year, the sables and the yasak, the tribute in
 furs of the peoples about it, the beaver of the Hudson — like a mine's yield, free of tax, law and harvest. A fur town may be a colony site (above, §2): it pays from the day it is founded.

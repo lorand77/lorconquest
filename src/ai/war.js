@@ -167,9 +167,11 @@ export function turnBacks(game, code, fl, out) {
         const field = theirs.filter((e) => !garrison.includes(e));
         const against = forcePower(field) + forcePower(garrison) * (a.storm ? wallsFactor(game, s, ours.reduce((n, x) => n + x.cannons, 0)) : 1);
         if (against <= 0 || forcePower(ours) >= TURN_BACK(fl) * against) continue;
+        // the friendly town it came from, else its staging settlement, else back the way it came — the first it has a way to (the
+        // steppe's armies cannot always reach the capital: an order it would be refused, given again at every look)
         const from = a.march?.from && friendlyTown(a.march.from) ? a.march.from : null;
-        const home = from ?? (staging ? String(staging.id) : null);
-        if (home && home !== dest) out.push({ type: "move", country: code, army: a.id, to: home, storm: false });
+        const home = [from, staging ? String(staging.id) : null, a.march?.from ?? null].find((k) => k && k !== dest && routeFor(game, a, k));
+        if (home) out.push({ type: "move", country: code, army: a.id, to: home, storm: false });
     }
 }
 

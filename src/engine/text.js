@@ -138,6 +138,7 @@ export function describeEvent(map, e, state = null) {
         case "subject": return `${e.country} becomes a ${e.kind} of ${e.overlord}`;
         case "nomadGuns": return `the guns have reached ${e.country}'s neighbours: its horsemen raise no more men than anyone's`;
         case "converted": return `${place(String(e.settlement))} takes ${e.country}'s faith${e.how === "mission" ? ", won by its missionaries" : ", its people converted over the years"}`;
+        case "atlantic": return `the Atlantic trade: ${fmt(e.taken)} people taken from West and Central Africa this year, ${fmt(e.arrived)} reaching the plantations alive`;
         case "renamed": return `${e.country} renames ${e.settlement} ${e.from} ${e.name}`;
         case "mission": return `${e.country} sends missionaries to ${place(String(e.settlement))}`;
         case "missionFailed": return `${e.country}'s missionaries fail in ${place(String(e.settlement))}: not again for 10 years`;
@@ -182,6 +183,7 @@ export function eventCountries(e) {
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];
         case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": case "renamed": return [e.country];
+        case "atlantic": return e.countries;
         case "eliminated": return [e.country];
         case "league": return e.members;
         case "surrender": return [e.owner, e.by];

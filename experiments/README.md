@@ -1158,3 +1158,10 @@ think, the army stranded for years. Now tidying runs before the navy, and the na
 the armies already on their way, board and land (`ctx.voyages`; util.js, `voyageZonesOf`, `marchVoyageZones`): 3 moves refused
 in the same game. And the computer no longer tries to buy cannons it has not unlocked (1,580 refusals a game, the Aztecs and the
 Inca).
+
+Then (TODO.md #105) the navy's squadrons: ships for a landing or a strait were sent from anywhere, and only those sailing straight
+into the zone counted as coming — Castile split ten carracks off its fleet in the eastern Indian Ocean every think for a landing in
+the Irish Sea, five zones off, and they piled up on the way (held there, too, by the voyages' keep). Now ships are sent from two zones
+off at most, and a voyage keeps only the ten it needs. And an army turning back from a march it would lose (war.js, turnBacks) went
+to its staging town whether or not it had a way there — an Ottoman army on the steppe, refused 80 times: now the first of the friendly
+town it came from, the staging town and the way it came that it can reach. A whole world game: 10 moves refused.

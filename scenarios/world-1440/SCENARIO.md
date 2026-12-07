@@ -54,6 +54,10 @@ Möng Mao in the south-west. Europe is Europe Compact's, trimmed; Islam reaches 
 Tenochtitlan or Cusco by force carries off its gold, and the silver of Potosí flows from 1545. Faith matters: Catholic, Orthodox,
 Hussite, Sunni and Shia, Hindu, Buddhist, the Confucian court of China, and the old faiths of Africa and the Americas.
 
+The plantations of the Americas — Hispaniola's and Brazil's sugar, Virginia's tobacco — were worked by enslaved Africans. The game does
+not make the slave trade something a player does; it shows what it did: while plantations are worked, the towns of West and Central
+Africa lose people year by year, and those who survived the crossing swell the plantation towns (*The Atlantic trade*, below).
+
 ## Countries
 
 *Code, Country and Capital are data (Capital is a settlement ID; the script adds the name); the other columns are generated. A country that owns a city must have one as its capital (RULES.md §2).*
@@ -1184,6 +1188,24 @@ Jaragua grows no sugar for Lisbon; a Castilian governor does.
 | 388 Recife | sugar | 60,000 | 1540 | Pernambuco, the greatest sugar country in the world by 1600 — and the Dutch West India Company's prize of 1630. |
 | 387 Bahia | sugar | 50,000 | 1550 | The Recôncavo's mills about Salvador, Brazil's capital. |
 | 371 Werowocomoco | tobacco | 30,000 | 1612 | John Rolfe's sweet-scented leaf, the crop that saved Jamestown and made Virginia. |
+
+### The Atlantic trade
+
+The plantations above were worked by enslaved Africans: the largest forced migration of the age, some twelve million people carried
+across the Atlantic from 1500 to the 1860s — about a million of them by 1650 — and perhaps one in seven dying on the crossing
+(RULES.md §6, *The Atlantic trade*). The game shows it by what it did, not as a trade to play: each year, while any plantation is
+worked, the towns below lose people in proportion to the plantations' money; of those who survive the crossing, a third are added
+to the plantation towns — the plantations' work killed most of the rest within a few years. The towns stand for the coasts and their hinterlands the trade drew on.
+
+| Settlement | Why |
+|---|---|
+| 332 Linguère | Senegambia: the Jolof kingdom and its neighbours, the first coast of the Portuguese trade (from the 1440s, Arguin and Cape Verde). |
+| 337 Bono Manso | The Gold Coast and its hinterland: Elmina (1482), gold first, then captives. |
+| 334 Oyo-Ile | The Bight of Benin, the "Slave Coast": Allada and Whydah, Oyo's wars inland. |
+| 333 Benin | The kingdom of Benin, which closed its own trade in men early, and the Niger delta about it. |
+| 338 Loango | Loango and the coast north of the Congo, where the Dutch traded from the 1590s. |
+| 322 Mbanza Kongo | Kongo, whose kings wrote to Lisbon against the trade (Afonso I, 1526) and could not stop it. |
+| 323 Kabasa | Ndongo and Angola: Luanda (1576) and the Portuguese wars inland, the largest source of the age. |
 
 ### First to the Indies
 
