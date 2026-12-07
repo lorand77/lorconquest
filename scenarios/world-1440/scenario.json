@@ -36577,12 +36577,6 @@
     164
    ],
    "to": "JIA",
-   "test": [
-    {
-     "kind": "war",
-     "with": "JIA"
-    }
-   ],
    "noRelief": true,
    "why": "Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there."
   },
@@ -36617,12 +36611,33 @@
    "why": "Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan."
   },
   {
+   "id": "wu-sangui-opens-shanhaiguan",
+   "name": "Wu Sangui opens Shanhaiguan",
+   "year": 1644,
+   "country": "MNG",
+   "kind": "cede",
+   "towns": [
+    196
+   ],
+   "to": "JIA",
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "The general holding the pass against the Manchus let them through to avenge the emperor on Li Zicheng."
+  },
+  {
    "id": "the-qing-through-shanhaiguan",
    "name": "The Qing through Shanhaiguan",
    "year": 1644,
    "country": "JIA",
    "kind": "strengthen",
    "men": 40000,
+   "at": 196,
    "cores": [
     142,
     146,
@@ -36649,6 +36664,37 @@
    ],
    "noRelief": true,
    "why": "Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there."
+  },
+  {
+   "id": "the-qing-take-the-north",
+   "name": "The Qing take the north",
+   "year": 1644,
+   "country": "MNG",
+   "kind": "cede",
+   "towns": [
+    146,
+    147,
+    159,
+    160,
+    161,
+    163,
+    171,
+    183,
+    193,
+    194,
+    195,
+    199
+   ],
+   "to": "JIA",
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order."
   },
   {
    "id": "the-qing-against-shun",
@@ -36715,6 +36761,7 @@
      "than": "VIJ"
     }
    ],
+   "noRelief": true,
    "why": "After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow."
   },
   {
@@ -36814,14 +36861,7 @@
    "as": "Mughal Empire",
    "code": "MUG",
    "colour": "#649e5e",
-   "test": [
-    {
-     "kind": "fewer"
-    },
-    {
-     "kind": "debt"
-    }
-   ],
+   "noRelief": true,
    "why": "Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan."
   },
   {
@@ -37020,13 +37060,15 @@
    "towns": [
     28
    ],
-   "share": 0.25,
+   "share": 0.4,
    "as": "Dutch Republic",
    "code": "NED",
    "colour": "#f08a30",
    "faith": "protestant",
    "commerce": true,
    "indies": true,
+   "walls": true,
+   "guard": "ENG",
    "ships": 30,
    "navy": 2,
    "test": [
@@ -37042,6 +37084,250 @@
     }
    ],
    "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581."
+  },
+  {
+   "id": "the-wars-of-the-roses",
+   "name": "The Wars of the Roses",
+   "year": 1455,
+   "country": "ENG",
+   "kind": "rising",
+   "towns": [
+    12
+   ],
+   "share": 0.3,
+   "as": "House of York",
+   "band": "the Yorkists",
+   "noRelief": true,
+   "why": "Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself."
+  },
+  {
+   "id": "varna",
+   "name": "Varna",
+   "year": 1444,
+   "country": "OTT",
+   "kind": "strengthen",
+   "men": 10000,
+   "noRelief": true,
+   "why": "Murad II came back from his abdication to crush the Hungarian crusade at Varna."
+  },
+  {
+   "id": "mehmed-s-great-guns",
+   "name": "Mehmed's great guns",
+   "year": 1453,
+   "country": "OTT",
+   "kind": "strengthen",
+   "men": 20000,
+   "money": 200000,
+   "noRelief": true,
+   "why": "Mehmed II's army of 80,000 and Orban's cannon before Constantinople."
+  },
+  {
+   "id": "the-fall-of-constantinople",
+   "name": "The fall of Constantinople",
+   "year": 1453,
+   "country": "OTT",
+   "kind": "war",
+   "target": "BYZ",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "BYZ"
+    }
+   ],
+   "noRelief": true,
+   "why": "The Theodosian walls breached on 29 May 1453: the Roman Empire's end, the Ottomans' capital."
+  },
+  {
+   "id": "moctezuma-i",
+   "name": "Moctezuma I",
+   "year": 1441,
+   "country": "AZT",
+   "kind": "strengthen",
+   "men": 3000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "Moctezuma I and his brother Tlacaelel made the Triple Alliance an empire of tribute."
+  },
+  {
+   "id": "the-huasteca",
+   "name": "The Huasteca",
+   "year": 1458,
+   "country": "AZT",
+   "kind": "war",
+   "target": "HUA",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "HUA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Moctezuma I's armies on the Gulf coast in the late 1450s."
+  },
+  {
+   "id": "totonacapan",
+   "name": "Totonacapan",
+   "year": 1460,
+   "country": "AZT",
+   "kind": "war",
+   "target": "TOT",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "TOT"
+    }
+   ],
+   "noRelief": true,
+   "why": "Cempoala and the Totonac country made tributaries in the 1460s."
+  },
+  {
+   "id": "the-chinantla",
+   "name": "The Chinantla",
+   "year": 1463,
+   "country": "AZT",
+   "kind": "war",
+   "target": "TCH",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "TCH"
+    }
+   ],
+   "noRelief": true,
+   "why": "The lowlands of the Chinantec and Mazatec, conquered under Moctezuma I and Axayacatl."
+  },
+  {
+   "id": "ahuitzotl",
+   "name": "Ahuitzotl",
+   "year": 1486,
+   "country": "AZT",
+   "kind": "strengthen",
+   "men": 4000,
+   "noRelief": true,
+   "why": "The greatest conqueror of the Mexica, from the Gulf to Soconusco."
+  },
+  {
+   "id": "ahuitzotl-against-the-zapotecs",
+   "name": "Ahuitzotl against the Zapotecs",
+   "year": 1487,
+   "country": "AZT",
+   "kind": "war",
+   "target": "ZAP",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "ZAP"
+    }
+   ],
+   "noRelief": true,
+   "why": "The wars of Oaxaca, which ended with Zapotec tribute and a marriage."
+  },
+  {
+   "id": "pachacuti-s-reforms",
+   "name": "Pachacuti's reforms",
+   "year": 1445,
+   "country": "INC",
+   "kind": "strengthen",
+   "men": 4000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes."
+  },
+  {
+   "id": "the-charka",
+   "name": "The Charka",
+   "year": 1450,
+   "country": "INC",
+   "kind": "war",
+   "target": "CRC",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "CRC"
+    }
+   ],
+   "noRelief": true,
+   "why": "The highlands of Charcas, south of the Titicaca."
+  },
+  {
+   "id": "the-chincha",
+   "name": "The Chincha",
+   "year": 1458,
+   "country": "INC",
+   "kind": "war",
+   "target": "CHI",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "CHI"
+    }
+   ],
+   "noRelief": true,
+   "why": "The rich traders of the coast, bound to Cusco by the 1460s."
+  },
+  {
+   "id": "topa-inca-against-chimor",
+   "name": "Topa Inca against Chimor",
+   "year": 1463,
+   "country": "INC",
+   "kind": "war",
+   "target": "CHM",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "CHM"
+    }
+   ],
+   "noRelief": true,
+   "why": "The coastal kingdom of Chan Chan, conquered about 1470 when the Inca cut its canals."
+  },
+  {
+   "id": "the-canari",
+   "name": "The Cañari",
+   "year": 1470,
+   "country": "INC",
+   "kind": "war",
+   "target": "CNR",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "CNR"
+    }
+   ],
+   "noRelief": true,
+   "why": "Topa Inca's conquest of the southern Ecuadorian highlands; the Cañari never forgave it."
+  },
+  {
+   "id": "quito",
+   "name": "Quito",
+   "year": 1480,
+   "country": "INC",
+   "kind": "war",
+   "target": "QTO",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "QTO"
+    }
+   ],
+   "noRelief": true,
+   "why": "Topa Inca and Huayna Capac took the north, Quito their second capital."
+  },
+  {
+   "id": "the-diaguita",
+   "name": "The Diaguita",
+   "year": 1485,
+   "country": "INC",
+   "kind": "war",
+   "target": "DIA",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "DIA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Topa Inca's march south, into the Diaguita valleys and on to the Maule."
   },
   {
    "id": "the-union-of-lublin",
@@ -37684,6 +37970,12 @@
     "a": "CAS",
     "b": "GRA",
     "yearsLeft": 3
+   },
+   {
+    "kind": "pact",
+    "a": "CAS",
+    "b": "POR",
+    "yearsLeft": 35
    },
    {
     "kind": "pact",

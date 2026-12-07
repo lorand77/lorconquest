@@ -535,6 +535,8 @@ const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?
                 for (const part of m[1].split(/,\s*(?=\d+ men|\d+ money|cores|renamed)/)) {
                     let p;
                     if ((p = /^(\d+) men$/.exec(part.trim()))) ev.men = Number(p[1]);
+                    // "40000 men at 196": raised in that town if the country holds it then, else in its capital
+                    else if ((p = /^(\d+) men at (\d+)$/.exec(part.trim()))) { ev.men = Number(p[1]); ev.at = Number(p[2]); if (!S.has(ev.at)) err(`${at}: no town ${p[2]}`); }
                     else if ((p = /^(\d+) money$/.exec(part.trim()))) ev.money = Number(p[1]);
                     else if ((p = /^cores (.+)$/.exec(part.trim()))) { ev.cores = idList(p[1]); for (const id of ev.cores) if (!S.has(id)) err(`${at}: no town ${id}`); }
                     else if ((p = /^renamed (.+)$/.exec(part.trim()))) ev.rename = p[1].trim();
@@ -555,9 +557,11 @@ const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?
                     if (RELIGIONS.includes(extra.toLowerCase())) ev.faith = extra.toLowerCase();
                     else if (extra === "commerce") ev.commerce = true;
                     else if (extra === "indies") ev.indies = true;
+                    else if (extra === "walls") ev.walls = true;
+                    else if ((p = /^guarded by ([A-Z]{3})$/.exec(extra))) { ev.guard = p[1]; if (!CN.has(p[1])) err(`${at}: no country ${p[1]}`); }
                     else if ((p = /^(\d+) ships$/.exec(extra))) ev.ships = Number(p[1]);
                     else if ((p = /^navy ×(\d+(?:\.\d+)?)$/.exec(extra))) ev.navy = Number(p[1]);
-                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "N ships", "navy ×N"`);
+                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "walls", "guarded by CODE", "N ships", "navy ×N"`);
                 }
                 // (a colony site may be named: it is a town of the new state if founded by then and held by the event's country — history.js)
                 for (const id of ev.towns) if (!S.has(id)) err(`${at}: no town ${id}`);

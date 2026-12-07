@@ -377,6 +377,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         for (const rv of [...rivals].sort()) {
             const bonds = agreementsBetween(st, code, rv).map((x) => x.kind);
             if (!st.countries[rv] || st.countries[rv].out !== null || bonds.length !== 1 || bonds[0] !== "pact" || !bordering(game, code, rv)) continue;
+            // (never one its scenario began with: the truces of 1440 held — England's with Scotland, Castile's with Portugal)
+            if (agreementsBetween(st, code, rv).some((x) => x.since === 0)) continue;
             const { ours, theirs } = sideOf(game, code, rv);
             if (ours < 2.5 * Math.max(theirs, 1)) continue;
             cmd("breakAgreement", { with: rv, kind: "pact" });

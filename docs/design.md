@@ -346,7 +346,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   its size it offers to be its protectorate before it gives up land — one such offer a think. It asks a neighbour for
   military access when an enemy cannot be reached otherwise; a friendly country guarantees a much weaker neighbour that
   borders its rival; it cancels access it gave to a rival or to the enemy of a friend; a very warlike one may break a pact
-  with a rival it would crush, and plans the war. At sea, at war: it blockades the richest enemy port of a zone where its side
+  with a rival it would crush, and plans the war — never one its scenario began with (the truces of 1440 held). At sea, at war: it blockades the richest enemy port of a zone where its side
   is 1.3 times the stronger (patrolling once every port there is blockaded, or when enemy ships are at sea), merges idle
   fleets in one place (not while a strait is short of ships), splits off what a strait needs from a big fleet, and only
   against a stronger enemy fleet where it holds a port builds and researches warships better than cogs (`navy.js`,

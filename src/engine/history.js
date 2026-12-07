@@ -22,7 +22,7 @@
 import { meleeOf } from "./arms.js";
 import { emptyMen, menOf } from "./army.js";
 import { YEAR_DAYS } from "./calendar.js";
-import { absorb, declareWar, evictClosed, openWar } from "./diplomacy.js";
+import { absorb, declareWar, evictClosed, openWar, addAgreement } from "./diplomacy.js";
 import { economyOf, ownedBy } from "./economy.js";
 import { settle } from "./fighting.js";
 import { joinArmy } from "./forces.js";
@@ -124,10 +124,12 @@ function fire(game, ev, events) {
             settle(game, String(id), events);
         }
     } else if (ev.kind === "strengthen") {
-        if (ev.men && st.settlements[c.capital]?.owner === ev.country) {
+        // raised in the town the event names if the country holds it (the Qing at Shanhaiguan), else in its capital
+        const where = ev.at != null && st.settlements[ev.at]?.owner === ev.country ? ev.at : c.capital;
+        if (ev.men && st.settlements[where]?.owner === ev.country) {
             const men = emptyMen();
             men[meleeOf(c)] = ev.men;
-            joinArmy(st, ev.country, String(c.capital), { men });
+            joinArmy(st, ev.country, String(where), { men });
         }
         c.treasury += ev.money ?? 0;
         for (const id of ev.cores ?? []) if (st.settlements[id] && !st.settlements[id].cores.includes(ev.country)) st.settlements[id].cores.push(ev.country);
@@ -138,6 +140,10 @@ function fire(game, ev, events) {
     } else if (ev.kind === "state") {
         const towns = ev.towns.filter((id) => st.settlements[id]?.owner === code);
         const made = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
+        // behind walls where the scenario says so (the Dutch Republic's water defences)
+        if (ev.walls) for (const id of towns) st.settlements[id].walls = true;
+        // and guaranteed by another country where the scenario says so (the Treaty of Nonsuch: England for the Dutch)
+        if (ev.guard && inGame(st, ev.guard) && ev.guard !== code) addAgreement(game, "guarantee", ev.guard, ev.code);
         // its army: a share of each town's people, in it; the country it rose against at war with it
         for (const id of towns) {
             const n = Math.round(ev.share * st.settlements[id].pop);

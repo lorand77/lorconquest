@@ -157,3 +157,21 @@ test("a test may ask whether the country is at war with another, or whether one 
     st.settlements[4].owner = "AAA";
     assert.equal(testOf(game, lost).met, true);
 });
+
+test("a strengthening raised at a named town the country holds, else at its capital; a new state behind walls, guaranteed by another", () => {
+    const game = withEvents([
+        { id: "qing", name: "Qing", year: 1441, country: "AAA", kind: "strengthen", men: 5000, at: 3, test: [] },
+        { id: "dutch", name: "Dutch", year: 1441, holderOf: 4, kind: "state", towns: [4], share: 0.25, as: "Dutch Republic", code: "NED", colour: "#f08a30", walls: true, guard: "CCC", test: [] },
+    ]), st = game.state;
+    const before = garrison(st, "AAA", 3);
+    runTo(game, Y(1441) + 1);
+    assert.equal(garrison(st, "AAA", 3) - before, 5000, "at Three, not at its capital One");
+    assert.equal(st.settlements[4].owner, "NED");
+    assert.equal(st.settlements[4].walls, true);
+    assert.ok(st.agreements.some((x) => x.kind === "guarantee" && x.a === "CCC" && x.b === "NED"));
+    // a town not its own: the men at its capital
+    const other = withEvents([{ id: "q", name: "Q", year: 1441, country: "AAA", kind: "strengthen", men: 5000, at: 5, test: [] }]);
+    const atCapital = garrison(other.state, "AAA", 1);
+    runTo(other, Y(1441) + 1);
+    assert.equal(garrison(other.state, "AAA", 1) - atCapital, 5000);
+});

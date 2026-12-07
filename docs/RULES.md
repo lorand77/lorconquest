@@ -1564,13 +1564,14 @@ Do well and it passes you by; an event with no test always comes. It may be:
 - a **rising**: in each named town you hold, a share of its people **less your own soldiers standing there** rises, all of them one
   band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
 - a **new state** rising in the named towns you hold — a share of each town's people its army — at war with you (the Safavids at Tabriz);
-  it may come with a commercial economy (§2), the Indies to sail for (§6), a fleet in its port and a sea power's allowance of ships
-  (the Dutch Republic);
+  it may come with a commercial economy (§2), the Indies to sail for (§6), walls on its towns, another country's guarantee (§10), a fleet
+  in its port and a sea power's allowance of ships (the Dutch Republic, behind its water defences and England's guarantee);
 - a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
   Aragon to Castile in 1479);
 - a **cession**: named towns you hold pass to another country, core for it, without a war (Dijon to France in 1482);
-- a **strengthening**: an army at your capital, money, cores on named towns, perhaps a new name;
+- a **strengthening**: an army at your capital — or at a named town, if you hold it (the Qing at Shanhaiguan) — money, cores on
+  named towns, perhaps a new name;
 - a **war** you declare, as declaring does; or only the news.
 
 An event may befall **whoever holds a town** then, not a named country (the Safavids rise against the holder of Tabriz).
