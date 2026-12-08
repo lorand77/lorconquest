@@ -56,8 +56,14 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
     const memory = { plans: new Map(), asked: new Map() }, caretaken = new Map(), again = new Set(), flavors = new Map();
     // a country's character: the scenario's for it, varied by the seed (characters.js) — and its level, which every layer may read: the
     // Empire's members', if the game gives them one, else the game's (levels.js), worked out each time, as membership changes
+    // (rebels risen as a state — a peasant republic, a league of the faithful — hold what they took: defenders; those a scenario's event
+    // names, Li Zicheng's Shun, are played as any country)
+    const risenCharacter = (game, code) => {
+        const c = game.state.countries[code];
+        return c?.risen && !(game.map.scenario.events ?? []).some((e) => e.as === c.name) ? "defender" : null;
+    };
     const character = (game, code) => {
-        if (!flavors.has(code)) flavors.set(code, flavorOf(seed, code, game.map.scenario.countries.find((c) => c.code === code)?.character ?? null));
+        if (!flavors.has(code)) flavors.set(code, flavorOf(seed, code, game.map.scenario.countries.find((c) => c.code === code)?.character ?? risenCharacter(game, code)));
         return flavors.get(code);
     };
     const flavor = (game, code) => {

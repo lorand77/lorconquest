@@ -315,6 +315,22 @@ test("rebels holding land for 5 years rise as a state: a country like any, at wa
     assert.deepEqual(ofType(events, "risen").map((e) => [e.country, e.name, e.war]), [[reb, "Peasant Republic of Three", true]]);
 });
 
+test("a scenario may give rebels more years to rise as a state (riseYears: World 1440's 10)", async () => {
+    const { rebelStates } = await import("../../src/engine/events.js");
+    const game = tinyGame(1, (sc) => { sc.riseYears = 10; }), st = game.state;
+    uprising(game, "AAA", []);
+    const reb = rebelsAt(game, "1")[0].owner;
+    st.settlements[3].owner = reb;
+    st.day = 365;
+    rebelStates(game, []);
+    st.day = 365 + 5 * 365;
+    rebelStates(game, []);
+    assert.ok(st.countries[reb].rebel, "five years: still rebels");
+    st.day = 365 + 10 * 365;
+    rebelStates(game, []);
+    assert.equal(st.countries[reb].rebel, undefined, "ten: a state");
+});
+
 test("a band losing its land starts the 5 years again; rebels whose country is out rise at once, at war with nobody", async () => {
     const { rebelStates } = await import("../../src/engine/events.js");
     const game = tinyGame(), st = game.state;

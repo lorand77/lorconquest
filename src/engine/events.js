@@ -255,7 +255,8 @@ export function rebelRecruits(game) {
 }
 
 // rebels who hold out become a state (RULES.md §11): at the start of each month, rebels holding land — religious rebels, all the land
-// of their faith, their country holding none of it — for 5 years on end, or holding any once their country is out of the game
+// of their faith, their country holding none of it — for 5 years on end (or as many as the scenario says: World 1440, 10), or holding
+// any once their country is out of the game
 const RISE_YEARS = 5;
 export function rebelStates(game, events) {
     const st = game.state;
@@ -266,7 +267,7 @@ export function rebelStates(game, events) {
         const holds = ownedBy(st, code).length > 0 && (!rebel.faith || gone || !ownedBy(st, rebel.of).some((s) => s.faith === rebel.faith));
         if (!holds) { rebel.holding = null; continue; }
         rebel.holding ??= st.day;
-        if (gone || st.day - rebel.holding >= RISE_YEARS * YEAR_DAYS) riseAsState(game, code, events);
+        if (gone || st.day - rebel.holding >= (game.map.scenario.riseYears ?? RISE_YEARS) * YEAR_DAYS) riseAsState(game, code, events);
     }
 }
 

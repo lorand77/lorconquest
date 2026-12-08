@@ -1525,14 +1525,16 @@ rebels have no army and hold no settlement. **A new uprising while the country's
 new peasants are added to their army where they rise, if it stands there, or form a new army of the same rebels — not a
 band of their own.
 
-**Rebels who hold out become a state.** Rebels who have held land for **5 years on end** — religious rebels, all the land
+**Rebels who hold out become a state.** Rebels who have held land for **5 years on end** (or as many as a scenario says: World
+1440, **10**) — religious rebels, all the land
 of their faith, the country they rose against holding none of it — or who hold any once that country is **out of the game**, rise
 as a country of their own: a *Peasant Republic of* their largest town, or for religious rebels an *Orthodox* (or other) *League of*
 it. That town is its capital and every town they hold its core; it begins with a treasury of x × pop × 2, as every country began
 (§2), the knowledge of the country it rose against, and that country's faith or its own. Its men are its own soldiers now, no
 longer the people of the country they rose from. Its wars as rebels end; with the country it rose against, if that is still in
 the game, it is at war — a war like any other, with a score, allies and a peace. From then on the computer plays it like any
-country: it raises men from its own people, trades, makes alliances and peace. On the map it has a code from its capital's name and
+country: it raises men from its own people, trades, makes alliances and peace — as a *defender*, holding what it took rather than
+conquering more (one a scenario's event names, as Li Zicheng's Shun, as any other). On the map it has a code from its capital's name and
 a colour of its own. Losing all its land before the 5 years are up starts them again.
 
 **Who fights the rebels.** The rebels are at war with the country they rose against **and with every country at war with

@@ -42,7 +42,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Ideas
 
-- [ ] #54 An easter egg: play as rebels — start an uprising in a country and lead it — rules, screen, M
+- [ ] #54 An easter egg: play as rebels — start an uprising in a country and lead it — rules, screen, M. Once they hold out, a choice:
+  become a regular country (as the computer's risen do), or — the egg — a true Peasant Republic of the World, at war with every country
+  for good, no peace with anyone ever, and cores on every town it takes (the computer's never do this)
 - [ ] #43 World maps — maps, L: World: Grand (~400 settlements, ± 100) and World (~200, ± 50), each with an Old World map cut from it
   (the Americas left out, as Italy 1440 was first cut from Europe's data). Coastlines typed by hand, Europe's reused. Steps 1–4 are
   done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's
