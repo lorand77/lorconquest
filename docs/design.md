@@ -333,7 +333,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   **Tributaries** (SCENARIO.md, *Tributaries*: Ming's Joseon, Đại Việt, Ayutthaya…): the computer never declares war on a country's
   tributaries nor joins a war against them (`diplomacy.js`, `bound`, beside pacts and alliances); attacked by one, it fights back — the
   computer's choice only, as the sea ban is.
-  **No wars of choice** (SCENARIO.md: Ming after Tumu): the computer declares no war but on a country holding one of its core towns
+  **No wars of choice** (SCENARIO.md: Ming after Tumu; Castile till 1474, its *Until*): the computer declares no war but on a country holding one of its core towns
   (`diplomacy.js`, `bestTarget`), joins no protectorate's attack, besieges and storms only its own cores (`war.js`), and asks in a peace
   for those and money (`peaceTerms`) — `util.js`, `content` and `mayWant`.
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,

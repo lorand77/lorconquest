@@ -1245,9 +1245,10 @@ The Ming after Tumu (1449): the treasure fleets burnt, the court turned inward, 
 conquered. Its computer declares no war but on a country holding one of its own core towns, joins no ally's attack (only its
 defence, as for Joseon in 1592), besieges and storms only its own cores, and in a peace asks for those and money, not land.
 
-| Countries | Why |
-|---|---|
-| MNG Ming | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
+| Countries | Until | Why |
+|---|---|---|
+| MNG Ming | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
+| CAS Castile | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 
 ### Events
 
@@ -1313,6 +1314,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Cañari | 1470 | INC Inca | war on CNR | stronger than CNR | no | Topa Inca's conquest of the southern Ecuadorian highlands; the Cañari never forgave it. |
 | Quito | 1480 | INC Inca | war on QTO | stronger than QTO | no | Topa Inca and Huayna Capac took the north, Quito their second capital. |
 | The Diaguita | 1485 | INC Inca | war on DIA | stronger than DIA | no | Topa Inca's march south, into the Diaguita valleys and on to the Maule. |
+| The Granada War | 1482 | CAS Castile | war on GRA | stronger than GRA | no | Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
 | The Iberian Union | 1580 | POR Portugal | inherited by CAS | weaker than CAS | no | Sebastian fell at Alcácer Quibir (1578) without an heir; Philip II claimed the crown, and Alba's army made it good in 1580. |
 | The Union of the Crowns | 1603 | SCO Scotland | inherited by ENG | — | no | Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns. |
@@ -1768,7 +1770,7 @@ Europe Compact's.*
 | ANJ | Diplomat | René of Anjou, a prince of many crowns and few victories. |
 | SAV | Diplomat | Its dukes, princes of the Empire and of France, playing one against the other — Amadeus VIII was pope in 1440. |
 | CAS | Zealot | The crown of the Reconquista, its eyes on Granada. |
-| ARA | Conqueror | Alfonso V, who spent his reign conquering Naples and left Aragon to his queen. |
+| ARA | Opportunist | Alfonso V, who spent his reign conquering Naples and left Aragon to his queen — one great war, not many. |
 | POR | Merchant | Henry the Navigator's Portugal, turned to the sea and the African coast. |
 | GRA | Defender | The last Muslim kingdom of Iberia, behind its mountains and its truces. |
 | MIL | Conqueror | Filippo Maria Visconti, at war with Venice for Lombardy all his life. |

@@ -492,7 +492,9 @@ export function siteWanted(game, code) {
 // does the country make no wars of choice (SCENARIO.md, No wars of choice: Ming after Tumu): it declares no war but on one holding
 // a town that is its core, joins no attack, besieges and storms only its own cores, and asks in a peace for them and money, not land.
 // The computer's choice only: a person playing it is free
-export const content = (game, code) => (game.map.scenario.content ?? []).includes(code);
+// (until the year the scenario gives, if it gives one: Castile till the Catholic Monarchs, 1474)
+export const content = (game, code) => (game.map.scenario.content ?? []).includes(code)
+    && (game.map.scenario.contentUntil?.[code] == null || game.state.day < dayOf(game.map.scenario.contentUntil[code]));
 // …and may it want this town: its own core, or any town for everyone else
 export const mayWant = (game, code, s) => !content(game, code) || s.cores.includes(code);
 

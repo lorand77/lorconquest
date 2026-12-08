@@ -266,7 +266,7 @@
    "ships": 35,
    "navy": 1.1666666666666667,
    "hre": "none",
-   "character": "conqueror",
+   "character": "opportunist",
    "religion": "catholic",
    "bulwark": true,
    "indies": true
@@ -36467,8 +36467,12 @@
   ]
  },
  "content": [
+  "CAS",
   "MNG"
  ],
+ "contentUntil": {
+  "CAS": 1474
+ },
  "events": [
   {
    "id": "the-haijin-lifted",
@@ -37348,6 +37352,22 @@
    ],
    "noRelief": true,
    "why": "Topa Inca's march south, into the Diaguita valleys and on to the Maule."
+  },
+  {
+   "id": "the-granada-war",
+   "name": "The Granada War",
+   "year": 1482,
+   "country": "CAS",
+   "kind": "war",
+   "target": "GRA",
+   "test": [
+    {
+     "kind": "stronger",
+     "than": "GRA"
+    }
+   ],
+   "noRelief": true,
+   "why": "Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492."
   },
   {
    "id": "the-union-of-lublin",
