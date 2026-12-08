@@ -1033,6 +1033,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Non-aggression pact, 5 years left | TEU Teutonic Order – POL Poland | The Peace of Brest (1435). |
 | Non-aggression pact, 7 years left | ENG England – SCO Scotland | The truce of 1438. |
 | Non-aggression pact, 3 years left | CAS Castile – GRA Granada | The truce of 1439. |
+| Non-aggression pact, 23 years left | OTT Ottoman Empire – VEN Venice | The peace of 1430 after Thessalonica fell, renewed until the long war of 1463. |
 | Non-aggression pact, 35 years left | CAS Castile – POR Portugal | The Treaty of Medina del Campo (1431), the peace that held until the War of the Castilian Succession (1475). |
 | Non-aggression pact, 10 years left | FRA France – BUR Burgundy | The Peace of Arras (1435): Philip the Good left the English for Charles VII, and kept out of the war that followed. |
 | Non-aggression pact, 30 years left | OTT Ottoman Empire – MAM Mamluk Sultanate | Cairo and the Porte at peace until the war of 1485: the Mamluks sent envoys to Murad, and Mehmed II their congratulations on Constantinople. |
@@ -1298,6 +1299,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Varna | 1444 | OTT Ottoman Empire | strengthen: 10000 men | — | no | Murad II came back from his abdication to crush the Hungarian crusade at Varna. |
 | Mehmed's great guns | 1453 | OTT Ottoman Empire | strengthen: 20000 men, 200000 money | — | no | Mehmed II's army of 80,000 and Orban's cannon before Constantinople. |
 | The fall of Constantinople | 1453 | OTT Ottoman Empire | war on BYZ | stronger than BYZ | no | The Theodosian walls breached on 29 May 1453: the Roman Empire's end, the Ottomans' capital. |
+| Constantinople taken | 1453 | BYZ Byzantium | cede 84 to OTT | weaker than OTT | no | After fifty-three days of siege the city fell: Constantine XI died on the walls. |
 | Moctezuma I | 1441 | AZT Triple Alliance | strengthen: 1000 men, 100000 money | — | no | Moctezuma I and his brother Tlacaelel made the Triple Alliance an empire of tribute. |
 | The Huasteca | 1458 | AZT Triple Alliance | war on HUA | stronger than HUA | no | Moctezuma I's armies on the Gulf coast in the late 1450s. |
 | Totonacapan | 1460 | AZT Triple Alliance | war on TOT | stronger than TOT | no | Cempoala and the Totonac country made tributaries in the 1460s. |
@@ -1791,7 +1793,7 @@ Europe Compact's.*
 | POL | Diplomat | The Jagiellon kingdom, which grew by union and marriage. |
 | LIT | Conqueror | Casimir Jagiellon's Lithuania, still reaching east. |
 | HUN | Conqueror | A kingdom at war with the Ottomans and with itself. |
-| OTT | Conqueror | Murad II, who took the Balkans back after Ankara and pushed on to Hungary. |
+| OTT | Opportunist | Murad II and Mehmed II, who took one enemy at a time — Hungary at Varna, then Byzantium, Serbia, Trebizond, Karaman — with truces covering the rest. |
 | BYZ | Diplomat | The last of the Romans, living on diplomacy and appeals to the West. |
 | WAL | Opportunist | Vlad Dracul, between Hungary and the Sultan. |
 | MOL | Defender | A principality defending itself between greater neighbours. |

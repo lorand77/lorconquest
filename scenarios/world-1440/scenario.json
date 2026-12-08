@@ -688,7 +688,7 @@
    "army": 3600,
    "ships": 20,
    "hre": "none",
-   "character": "conqueror",
+   "character": "opportunist",
    "religion": "sunni"
   },
   {
@@ -37139,6 +37139,25 @@
    "why": "The Theodosian walls breached on 29 May 1453: the Roman Empire's end, the Ottomans' capital."
   },
   {
+   "id": "constantinople-taken",
+   "name": "Constantinople taken",
+   "year": 1453,
+   "country": "BYZ",
+   "kind": "cede",
+   "towns": [
+    84
+   ],
+   "to": "OTT",
+   "test": [
+    {
+     "kind": "weaker",
+     "than": "OTT"
+    }
+   ],
+   "noRelief": true,
+   "why": "After fifty-three days of siege the city fell: Constantine XI died on the walls."
+  },
+  {
    "id": "moctezuma-i",
    "name": "Moctezuma I",
    "year": 1441,
@@ -37977,6 +37996,12 @@
     "a": "CAS",
     "b": "GRA",
     "yearsLeft": 3
+   },
+   {
+    "kind": "pact",
+    "a": "OTT",
+    "b": "VEN",
+    "yearsLeft": 23
    },
    {
     "kind": "pact",
