@@ -24,7 +24,7 @@
 import { YEAR_DAYS } from "./calendar.js";
 import { done, refuse } from "./command-util.js";
 import { OFFER_DAYS, addAgreement, coalitionError, signCoalition, banWar, defendEmpire, freeSubject, refuseDefence, joinByChoice, callStands, declareWar, demandSubject, withinDemandReach, evictClosed, hreSettlementsOf, integrate, integrateError, makePeace, mayPropose, notePropose, proposeEmpire, removeAgreements, punishBreak,
-    setSubject, takeSubject, validateTerms, joinWar, GUARANTEE_DAYS, PACT_DAYS, unionError, unionInto, unite } from "./diplomacy.js";
+    setSubject, takeSubject, validateTerms, joinWar, GUARANTEE_DAYS, PACT_DAYS, unionError, unionInto, unite, neverSubject } from "./diplomacy.js";
 import { refuseEmpire } from "./diplomacy-day.js";
 import { banError, candidatesOf, electorsOf, promiseError, proposeReform, reformError } from "./empire.js";
 import { ALLIANCE_YEARS, agreementAnswer, isAlliance, peaceAnswer } from "./opinion.js";
@@ -283,6 +283,7 @@ export const diplomacyCommands = {
         if (error) return refuse(error);
         if (!["vassal", "protectorate"].includes(cmd.kind)) return refuse("ask for a vassal or a protectorate");
         if (atWar(st, cmd.country, c)) return refuse(`you cannot demand this of ${c} while at war: make it a term of the peace`);
+        if (neverSubject(game, c)) return refuse(`${c} will be no one's subject`);
         const upgrade = overlordOf(st, c) === cmd.country && st.countries[c].subjectKind === "protectorate" && cmd.kind === "vassal";
         if (overlordOf(st, c) && !upgrade) return refuse(`${c} is already ${overlordOf(st, c) === cmd.country ? "your subject" : "a subject"}`);
         if (!upgrade && !withinDemandReach(game, cmd.country, c)) return refuse(`${c} borders neither you nor your subjects: a subject is demanded only of a neighbour`);

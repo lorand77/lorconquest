@@ -11,6 +11,7 @@
 // rules: a rival's proposal is still answered by the engine's formula, like anyone's.
 import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, bordering, need, hasAgreement, hreSettlementsOf, isVassal, mayPropose, militaryPowerOf, neighboursOf, overlordOf,
     peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
+import { neverSubject } from "../engine/diplomacy.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
 import { content, dice, enemiesOf, farLand, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
@@ -400,7 +401,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         if (upgrade) ask("demandSubject", upgrade, "demand-vassal", { target: upgrade, kind: "vassal" });
         else if (mine.length < subjectCap(game, code, fl)) {
             for (const n of neighbours) {
-                if (overlordOf(st, n) || !weak(n)) continue;
+                if (overlordOf(st, n) || neverSubject(game, n) || !weak(n)) continue;
                 const kind = ["vassal", "protectorate"].find((k) => likely(n, k));
                 if (kind) { ask("demandSubject", n, `demand-${kind}`, { target: n, kind }); break; }
             }

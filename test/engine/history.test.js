@@ -161,14 +161,17 @@ test("a test may ask whether the country is at war with another, or whether one 
 test("a strengthening raised at a named town the country holds, else at its capital; a new state behind walls, guaranteed by another", () => {
     const game = withEvents([
         { id: "qing", name: "Qing", year: 1441, country: "AAA", kind: "strengthen", men: 5000, at: 3, test: [] },
-        { id: "dutch", name: "Dutch", year: 1441, holderOf: 4, kind: "state", towns: [4], share: 0.25, as: "Dutch Republic", code: "NED", colour: "#f08a30", walls: true, guard: "CCC", test: [] },
+        { id: "dutch", name: "Dutch", year: 1441, holderOf: 4, kind: "state", towns: [4], share: 0.25, as: "Dutch Republic", code: "NED", colour: "#f08a30", fortress: true, guard: "CCC", truces: true, test: [] },
     ]), st = game.state;
     const before = garrison(st, "AAA", 3);
     runTo(game, Y(1441) + 1);
     assert.equal(garrison(st, "AAA", 3) - before, 5000, "at Three, not at its capital One");
     assert.equal(st.settlements[4].owner, "NED");
-    assert.equal(st.settlements[4].walls, true);
+    assert.deepEqual([st.settlements[4].walls, st.settlements[4].starFort], [true, true]);
     assert.ok(st.agreements.some((x) => x.kind === "guarantee" && x.a === "CCC" && x.b === "NED"));
+    // truces with its neighbours but the one it rose against (BBB, the holder of 4)
+    const truces = st.agreements.filter((x) => x.kind === "truce" && [x.a, x.b].includes("NED")).map((x) => (x.a === "NED" ? x.b : x.a)).sort();
+    assert.ok(truces.length > 0 && !truces.includes("BBB"), JSON.stringify(truces));
     // a town not its own: the men at its capital
     const other = withEvents([{ id: "q", name: "Q", year: 1441, country: "AAA", kind: "strengthen", men: 5000, at: 5, test: [] }]);
     const atCapital = garrison(other.state, "AAA", 1);

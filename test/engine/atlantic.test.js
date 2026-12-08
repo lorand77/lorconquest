@@ -1,5 +1,5 @@
 // The Atlantic trade (RULES.md §6; atlantic.js): while plantations are worked, the listed towns lose people in proportion to the
-// worked plantations' money, at most 2% of theirs a year; six in seven reach the plantations and a third of them stay, shared by money; nobody is
+// worked plantations' money, at most 0.2% of theirs a year; six in seven reach the plantations and a third of them stay, shared by money; nobody is
 // taken while none is worked, nor on a map without the list. On the tiny map 7 and 8 are the towns taken from, 2 and 3 AAA's plantations.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -28,16 +28,16 @@ test("worked plantations draw people from the listed towns, by their money, and 
     const taken = 20000 / ATLANTIC_MONEY;
     assert.deepEqual(pops(st).map(Math.round), [Math.round(10000 + taken * ATLANTIC_ARRIVE * ATLANTIC_STAY), 10000, Math.round(10000 - taken / 2), Math.round(10000 - taken / 2)]);
     assert.deepEqual([events[0].type, events[0].taken, events[0].countries], ["atlantic", Math.round(taken), ["AAA", "DDD", "EEE"]]);
-    assert.match(describeEvent(game.map, events[0], st), /the Atlantic trade: 133 people taken from West and Central Africa this year, 114 reaching the plantations alive/);
+    assert.match(describeEvent(game.map, events[0], st), /the Atlantic trade: 10 people taken from West and Central Africa this year, 9 reaching the plantations alive/);
     // a year on, both crops worked: shared two to one
     st.day = 365;
     const p2 = st.settlements[2].pop, p3 = st.settlements[3].pop;
     atlanticYear(game, []);
-    const arrived = 30000 / ATLANTIC_MONEY * ATLANTIC_ARRIVE * ATLANTIC_STAY;          // (under the 2% cap)
+    const arrived = 30000 / ATLANTIC_MONEY * ATLANTIC_ARRIVE * ATLANTIC_STAY;          // (under the cap)
     assert.ok(Math.abs(st.settlements[2].pop - p2 - arrived * 2 / 3) < 1e-6 && Math.abs(st.settlements[3].pop - p3 - arrived / 3) < 1e-6);
 });
 
-test("at most 2% of the listed towns' people a year; and nothing on a map without the list", () => {
+test("at most 0.2% of the listed towns' people a year; and nothing on a map without the list", () => {
     const game = trade({ money: [10000000, 0] }), st = game.state;
     st.countries.AAA.indies = true;
     const pool = st.settlements[7].pop + st.settlements[8].pop;

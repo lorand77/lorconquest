@@ -377,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [];
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set();
 // "A voyage by sea lane reaches **N zones**" in the prose: the map's own reach of a voyage (RULES.md §8, Sea lanes), else 3
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 {
@@ -558,10 +558,12 @@ const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?
                     else if (extra === "commerce") ev.commerce = true;
                     else if (extra === "indies") ev.indies = true;
                     else if (extra === "walls") ev.walls = true;
+                    else if (extra === "fortress") ev.fortress = true;
+                    else if (extra === "truces") ev.truces = true;
                     else if ((p = /^guarded by ([A-Z]{3})$/.exec(extra))) { ev.guard = p[1]; if (!CN.has(p[1])) err(`${at}: no country ${p[1]}`); }
                     else if ((p = /^(\d+) ships$/.exec(extra))) ev.ships = Number(p[1]);
                     else if ((p = /^navy ×(\d+(?:\.\d+)?)$/.exec(extra))) ev.navy = Number(p[1]);
-                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "walls", "guarded by CODE", "N ships", "navy ×N"`);
+                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "walls", "fortress", "truces", "guarded by CODE", "N ships", "navy ×N"`);
                 }
                 // (a colony site may be named: it is a town of the new state if founded by then and held by the event's country — history.js)
                 for (const id of ev.towns) if (!S.has(id)) err(`${at}: no town ${id}`);
@@ -606,6 +608,19 @@ const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?
         if (!code) { err(`The Inquisition line ${r._line}: no country`); continue; }
         if (!(from >= 1440 && from <= 1700)) { err(`The Inquisition line ${r._line}: the year is '${r.From}'`); continue; }
         INQUISITION[code] = from;
+    }
+    // "### Never subjects" (Country, Why): countries that never become another's subject, by demand or peace (src/engine/diplomacy.js,
+    // neverSubject) — a country of the scenario or one its events make
+    for (const r of sub("Never subjects")) {
+        const code = /\b([A-Z]{3})\b/.exec(r.Country ?? "")?.[1];
+        if (!code || !(CN.has(code) || EVENTS.some((e) => e.code === code))) { err(`Never subjects line ${r._line}: no country`); continue; }
+        NEVER_SUBJECT.add(code);
+    }
+    // "### Tolerance" (Country, Why): the countries whose people of another faith rise half as often (src/engine/religion.js, faithUnrest)
+    for (const r of sub("Tolerance")) {
+        const code = codesIn(r.Country ?? "")[0];
+        if (!code) { err(`Tolerance line ${r._line}: no country`); continue; }
+        TOLERANT.add(code);
     }
     // "### The Atlantic trade" (Settlement, Why): the towns of West and Central Africa the slave trade took people from (RULES.md §6,
     // The Atlantic trade; src/engine/atlantic.js)
@@ -2190,7 +2205,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}),
+    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}),
     // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
     ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),

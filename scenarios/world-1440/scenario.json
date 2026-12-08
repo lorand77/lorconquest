@@ -37067,7 +37067,8 @@
    "faith": "protestant",
    "commerce": true,
    "indies": true,
-   "walls": true,
+   "fortress": true,
+   "truces": true,
    "guard": "ENG",
    "ships": 30,
    "navy": 2,
@@ -37094,7 +37095,7 @@
    "towns": [
     12
    ],
-   "share": 0.3,
+   "share": 0.15,
    "as": "House of York",
    "band": "the Yorkists",
    "noRelief": true,
@@ -37143,7 +37144,7 @@
    "year": 1441,
    "country": "AZT",
    "kind": "strengthen",
-   "men": 3000,
+   "men": 1000,
    "money": 100000,
    "noRelief": true,
    "why": "Moctezuma I and his brother Tlacaelel made the Triple Alliance an empire of tribute."
@@ -37202,7 +37203,7 @@
    "year": 1486,
    "country": "AZT",
    "kind": "strengthen",
-   "men": 4000,
+   "men": 1500,
    "noRelief": true,
    "why": "The greatest conqueror of the Mexica, from the Gulf to Soconusco."
   },
@@ -37727,6 +37728,12 @@
   334,
   337,
   338
+ ],
+ "tolerant": [
+  "OTT"
+ ],
+ "neverSubject": [
+  "NED"
  ],
  "missions": true,
  "indiesFirst": {

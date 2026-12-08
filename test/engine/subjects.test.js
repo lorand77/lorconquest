@@ -3,7 +3,7 @@
 // 68,800, CCC's 17,200.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { addAgreement, formLeague, setSubject, warJoiners } from "../../src/engine/diplomacy.js";
+import { addAgreement, formLeague, setSubject, validateTerms, warJoiners } from "../../src/engine/diplomacy.js";
 import { INTEGRATE_DAYS, atWar, demandChance, subjectChance, economyOf, germanStates, hasAgreement, opinion, scores, wouldCycle } from "../../src/engine/index.js";
 import { tinyGame, setArmy, runTo, order, refused, rigRoll } from "../helpers/tiny.js";
 
@@ -653,4 +653,11 @@ test("a long game: 60% of the map, held for 2 years — dropping below starts th
     assert.deepEqual([lengthsFor(game.map.scenario), lengthsFor({ settlements: Array(300) })], [["normal", "long"], ["normal", "long", "short"]]);
     // a scenario whose own number is more than 60% keeps it in a long game too, held 2 years
     assert.deepEqual(victoryFor({ ...game.map.scenario, victory: { settlements: 6, endYear: 1500 } }, "long"), { settlements: 6, hold: 730 });
+});
+
+test("a country its scenario names never a subject refuses a demand, and no peace makes it one", () => {
+    const game = tinyGame(1, (sc) => { sc.neverSubject = ["CCC"]; });
+    assert.match(refused(game, { type: "demandSubject", country: "BBB", target: "CCC", kind: "vassal" }), /CCC will be no one's subject/);
+    assert.match(validateTerms(game, "BBB", "CCC", { take: [], give: [], money: 0, makeSubject: "vassal", becomeSubject: null, release: [] }) ?? "", /no one's subject/);
+    assert.match(validateTerms(game, "CCC", "BBB", { take: [], give: [], money: 0, makeSubject: null, becomeSubject: "protectorate", release: [] }) ?? "", /no one's subject/);
 });

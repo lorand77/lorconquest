@@ -10,7 +10,9 @@
 import { dayOf } from "./calendar.js";
 import { isIndies } from "./state.js";
 
-export const ATLANTIC_MONEY = 150, ATLANTIC_MAX = 0.02, ATLANTIC_ARRIVE = 6 / 7, ATLANTIC_STAY = 1 / 3;
+// (a game person stands for about a hundred: some 10,000 people a year by 1600, 0.8–1 million by 1650, as the Slave Voyages estimates
+// give — the trade's worst years came after 1700)
+export const ATLANTIC_MONEY = 2000, ATLANTIC_MAX = 0.002, ATLANTIC_ARRIVE = 6 / 7, ATLANTIC_STAY = 1 / 3;
 
 // does `code` work its plantations for Europe's markets (economy.js, cropMoney: the same holders)
 const works = (game, code) => Boolean(code) && (isIndies(game, code) || game.state.countries[code]?.commerce != null);

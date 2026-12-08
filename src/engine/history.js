@@ -26,7 +26,7 @@ import { absorb, declareWar, evictClosed, openWar, addAgreement } from "./diplom
 import { economyOf, ownedBy } from "./economy.js";
 import { settle } from "./fighting.js";
 import { joinArmy } from "./forces.js";
-import { militaryPowerOf } from "./opinion.js";
+import { militaryPowerOf, neighboursOf } from "./opinion.js";
 import { RELIGION_NAMES } from "./religion.js";
 import { armiesAt, atWar, makeCountry, newFleet, warKey } from "./state.js";
 import { commerceAllowed } from "./commerce.js";
@@ -96,6 +96,8 @@ export function historyYear(game, events) {
     }
 }
 
+const TRUCE_YEARS = 10;
+
 function fire(game, ev, events) {
     const st = game.state, code = countryOf(st, ev), c = st.countries[code];
     ev = { ...ev, country: code };
@@ -140,10 +142,14 @@ function fire(game, ev, events) {
     } else if (ev.kind === "state") {
         const towns = ev.towns.filter((id) => st.settlements[id]?.owner === code);
         const made = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
-        // behind walls where the scenario says so (the Dutch Republic's water defences)
-        if (ev.walls) for (const id of towns) st.settlements[id].walls = true;
+        // behind walls where the scenario says so — or a star fort over them (the Dutch Republic: the trace italienne and its waters)
+        if (ev.walls || ev.fortress) for (const id of towns) st.settlements[id].walls = true;
+        if (ev.fortress) for (const id of towns) st.settlements[id].starFort = true;
         // and guaranteed by another country where the scenario says so (the Treaty of Nonsuch: England for the Dutch)
         if (ev.guard && inGame(st, ev.guard) && ev.guard !== code) addAgreement(game, "guarantee", ev.guard, ev.code);
+        // and ten years' truce with its neighbours but the country it rose against, where the scenario says so: no opportunist takes it
+        // in its cradle (the Dutch Republic, France busy with its own wars of religion)
+        if (ev.truces) for (const n of neighboursOf(game, ev.code)) if (n !== code && inGame(st, n) && !st.countries[n].rebel) addAgreement(game, "truce", ev.code, n, TRUCE_YEARS * YEAR_DAYS);
         // its army: a share of each town's people, in it; the country it rose against at war with it
         for (const id of towns) {
             const n = Math.round(ev.share * st.settlements[id].pop);

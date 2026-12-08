@@ -77,5 +77,8 @@ export function faithUnrest(game, code) {
     for (const s of own) if (!s.cores.includes(code)) gap += faithGap(game, code, s.id);
     const reformed = game.state.countries[code]?.reformed;
     const fresh = reformed !== null && reformed !== undefined && game.state.day - reformed < REFORMATION_YEARS * YEAR_DAYS;
-    return gap / own.length * FAITH_UNREST + (fresh ? REFORMATION_UNREST : 0);
+    // (half for a country its scenario names tolerant — the Ottomans' millets, each faith governed by its own: SCENARIO.md, Tolerance)
+    const tolerant = game.map.scenario.tolerant?.includes(code) ? TOLERANCE : 1;
+    return gap / own.length * FAITH_UNREST * tolerant + (fresh ? REFORMATION_UNREST : 0);
 }
+export const TOLERANCE = 0.5;

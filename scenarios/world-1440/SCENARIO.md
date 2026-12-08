@@ -1293,16 +1293,16 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Burgundian succession | 1482 | BUR Burgundy | inherited by AUS | weaker than FRA or fewer towns | no | Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son. |
 | Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
-| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, walls, guarded by ENG, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
-| The Wars of the Roses | 1455 | ENG England | rising in 12: 30% as House of York, band the Yorkists | — | no | Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself. |
+| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
+| The Wars of the Roses | 1455 | ENG England | rising in 12: 15% as House of York, band the Yorkists | — | no | Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself. |
 | Varna | 1444 | OTT Ottoman Empire | strengthen: 10000 men | — | no | Murad II came back from his abdication to crush the Hungarian crusade at Varna. |
 | Mehmed's great guns | 1453 | OTT Ottoman Empire | strengthen: 20000 men, 200000 money | — | no | Mehmed II's army of 80,000 and Orban's cannon before Constantinople. |
 | The fall of Constantinople | 1453 | OTT Ottoman Empire | war on BYZ | stronger than BYZ | no | The Theodosian walls breached on 29 May 1453: the Roman Empire's end, the Ottomans' capital. |
-| Moctezuma I | 1441 | AZT Triple Alliance | strengthen: 3000 men, 100000 money | — | no | Moctezuma I and his brother Tlacaelel made the Triple Alliance an empire of tribute. |
+| Moctezuma I | 1441 | AZT Triple Alliance | strengthen: 1000 men, 100000 money | — | no | Moctezuma I and his brother Tlacaelel made the Triple Alliance an empire of tribute. |
 | The Huasteca | 1458 | AZT Triple Alliance | war on HUA | stronger than HUA | no | Moctezuma I's armies on the Gulf coast in the late 1450s. |
 | Totonacapan | 1460 | AZT Triple Alliance | war on TOT | stronger than TOT | no | Cempoala and the Totonac country made tributaries in the 1460s. |
 | The Chinantla | 1463 | AZT Triple Alliance | war on TCH | stronger than TCH | no | The lowlands of the Chinantec and Mazatec, conquered under Moctezuma I and Axayacatl. |
-| Ahuitzotl | 1486 | AZT Triple Alliance | strengthen: 4000 men | — | no | The greatest conqueror of the Mexica, from the Gulf to Soconusco. |
+| Ahuitzotl | 1486 | AZT Triple Alliance | strengthen: 1500 men | — | no | The greatest conqueror of the Mexica, from the Gulf to Soconusco. |
 | Ahuitzotl against the Zapotecs | 1487 | AZT Triple Alliance | war on ZAP | stronger than ZAP | no | The wars of Oaxaca, which ended with Zapotec tribute and a marriage. |
 | Pachacuti's reforms | 1445 | INC Inca | strengthen: 4000 men, 100000 money | — | no | Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes. |
 | The Charka | 1450 | INC Inca | war on CRC | stronger than CRC | no | The highlands of Charcas, south of the Titicaca. |
@@ -1673,6 +1673,23 @@ orders in the Indies and Africa. A town of a traditional faith held 25 years by 
 the Confucian world did not, and missions there seldom win — nor does long rule help them: centuries of the sultans left India
 Hindu, of the Ottomans the Balkans mostly Christian. The missionaries are the Christian churches' and Islam's, and the Buddhists' to
 the steppe and the forest (the Mongols' conversion, 1578); the Hindu and Confucian worlds send none.
+
+### Never subjects
+
+Countries that became no one's subject, whatever was demanded or offered in a peace (RULES.md §10, *Subjects*).
+
+| Country | Why |
+|---|---|
+| NED Dutch Republic | The Republic fought eighty years for its freedom from Spain, and offered its sovereignty to Anjou and Elizabeth only to be refused or let down: it was no one's vassal. |
+
+### Tolerance
+
+The countries that governed their people of other faiths through those faiths' own leaders, so that they rose half as often for their
+faith (RULES.md §2, *Religion*): the unrest of faith halved.
+
+| Country | Why |
+|---|---|
+| OTT Ottoman Empire | The millets: the Orthodox under their Patriarch, the Armenians and the Jews under theirs — the Balkans Christian for centuries under the Sultans. |
 
 ### The Inquisition
 

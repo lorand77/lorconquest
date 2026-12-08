@@ -202,7 +202,8 @@ faith or a pair at 0, 1 for Catholic and Sunni, 0.4 for Catholic and Orthodox. A
 **20 × (1 + gap) years** to grow fully compliant — up to 40 — and pays by the same longer clock (a quarter of a core's after half
 of it); only then may a Courthouse make it core. And each year your chance of a peasant uprising (§11) rises by
 **10% × the sum of the gaps of your settlements not core for you ÷ all the settlements you hold** — +3.3% for a realm a third
-of whose land is Catholic and not yet core under a Sunni ruler. Once core, the land is yours like any other: its faith no
+of whose land is Catholic and not yet core under a Sunni ruler — half that for a country its scenario names tolerant (World 1440: the
+Ottomans' millets). Once core, the land is yours like any other: its faith no
 longer matters. A scenario without religions has none of this; of the scenarios, only Europe 1440 gives them.
 
 **Converting** — only where a scenario says *Missionaries may be sent* (World 1440). A settlement's people change faith three ways:
@@ -652,9 +653,9 @@ from it. Its cloth makes a port of India a spice port too (*Spices*, above: Guja
 
 **The Atlantic trade.** A scenario may list the towns the Atlantic slave trade took people from (World 1440: West and Central
 Africa — *The Atlantic trade*). The game shows it by what it did, not as something to do: no player buys or sells anyone. Each
-1 January, while any plantation is worked (above: its year come, its holder one it pays), **one person for every 150** of the
-worked plantations' yearly money is taken from those towns — whoever holds them, in proportion to their people, **at most 2%** of
-them a year. **Six in seven** reach the plantations, the rest dying on the crossing, and **a third** of those are added to the
+1 January, while any plantation is worked (above: its year come, its holder one it pays), **one person for every 2,000** of the
+worked plantations' yearly money is taken from those towns — whoever holds them, in proportion to their people, **at most 0.2%** of
+them a year — at the game's scale of about a person for a hundred, some 10,000 people a year by 1600, as in history. **Six in seven** reach the plantations, the rest dying on the crossing, and **a third** of those are added to the
 plantation towns' people, shared among the worked ones by their money: the plantations killed most within a few years. The demand
 drove it: with no plantation worked, nobody is taken.
 
@@ -985,6 +986,9 @@ drops by **40 for 10 years** (see *Computer countries*).
 | Joins your wars | every war, automatically — it cannot refuse | never obliged — but may, by choice, as you may join its |
 | Its own diplomacy | none: it cannot declare war, make agreements or sign peace | keeps it |
 | Counts as your military ally (§5) | yes | only if it chooses to join the war |
+
+A scenario may name countries that are **no one's subject**: no demand, nor any peace, makes them one (World 1440: the Dutch
+Republic).
 
 A country becomes your subject through a peace treaty, by agreeing to your demand, or — protectorates
 only — through the Holy Roman Empire ([SCENARIO.md](../scenarios/mitteleuropa/SCENARIO.md#the-holy-roman-empire)). **A subject is
@@ -1564,8 +1568,8 @@ Do well and it passes you by; an event with no test always comes. It may be:
 - a **rising**: in each named town you hold, a share of its people **less your own soldiers standing there** rises, all of them one
   band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
 - a **new state** rising in the named towns you hold — a share of each town's people its army — at war with you (the Safavids at Tabriz);
-  it may come with a commercial economy (§2), the Indies to sail for (§6), walls on its towns, another country's guarantee (§10), a fleet
-  in its port and a sea power's allowance of ships (the Dutch Republic, behind its water defences and England's guarantee);
+  it may come with a commercial economy (§2), the Indies to sail for (§6), walls or a star fort on its towns, another country's guarantee (§10), ten years' truce with its other neighbours,
+  a fleet in its port and a sea power's allowance of ships (the Dutch Republic, behind its star forts and waters and England's guarantee);
 - a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
   Aragon to Castile in 1479);

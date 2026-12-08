@@ -422,6 +422,8 @@ export function validateTerms(game, mine, other, terms) {
     if (t.makeSubject && !withinDemandReach(game, mine, other)) return `${other} borders neither you nor your subjects: a subject is made only of a neighbour`;
     if (t.becomeSubject && !withinDemandReach(game, other, mine)) return `you border neither ${other} nor its subjects: a subject is made only of a neighbour`;
     // a subject has one overlord, and there is no ring of them
+    if (t.makeSubject && neverSubject(game, other)) return `${other} will be no one's subject`;
+    if (t.becomeSubject && neverSubject(game, mine)) return "your country will be no one's subject";
     if (t.makeSubject && ((overlordOf(st, other) && overlordOf(st, other) !== mine) || wouldCycle(st, other, mine))) return `${other} cannot become your subject`;
     if (t.becomeSubject && ((overlordOf(st, mine) && overlordOf(st, mine) !== other) || wouldCycle(st, mine, other))) return "you cannot become its subject";
     return null;
@@ -667,6 +669,9 @@ export function unite(game, into, from, events) {
 // ---------- asking a country to become a subject ----------
 
 // a computer rolls; a refusal is remembered for 10 years
+// a country its scenario says is no one's subject, whatever it is asked or offered (SCENARIO.md, Never subjects: the Dutch Republic)
+export const neverSubject = (game, code) => Boolean(game.map.scenario.neverSubject?.includes(code));
+
 export function demandSubject(game, demander, target, kind, events) {
     const st = game.state;
     if (random(st) * 100 < subjectChance(game, target, demander, kind).chance) {
