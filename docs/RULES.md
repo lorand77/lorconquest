@@ -1010,7 +1010,8 @@ become yours and **core** for you at once; its armies, fleets, sharpshooters, so
 treasury, bank deposit, loans and research pool become yours, and its own subjects become your subjects (a vassal among them
 counting its years afresh). It is then out of the game — integrated, not defeated: nothing of it vanishes. Your warmonger
 score rises by **1 for each settlement** (× the warmonger scale, *Warmongers* below). A computer-run vassal has no say; a person's is **asked**, and their yes counts
-only if all of this still holds when they give it. A person whose country is integrated has lost it, as if eliminated.
+only if all of this still holds when they give it. A person whose country is integrated has lost it, as if eliminated. A scenario may say
+the computer **keeps its vassals** (World 1440): it integrates none — a person still may.
 
 **Union.** Two countries played by people may become one, ruled by both. Either **proposes a union** to the other, who is
 **asked**; no answer in 6 months is a no. It is possible while neither is anyone's subject, they are at peace with each other

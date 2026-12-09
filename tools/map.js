@@ -382,6 +382,8 @@ const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 // "Rebels rise as a state after N years" in the prose: the years rebels must hold land to become a country (RULES.md §11), else 5
 const RISE_YEARS = Number(/Rebels rise as a state after (\d+) years/.exec(PROSE)?.[1]) || null;
+// "The computer keeps its vassals" in the prose: it integrates none (src/ai/economy.js) — a person still may
+const KEEP_VASSALS = /The computer keeps its vassals/.test(PROSE);
 {
     const codesIn = (text) => [...new Set([...text.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
     const sub = (heading) => {
@@ -2208,7 +2210,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), ...(RISE_YEARS ? { riseYears: RISE_YEARS } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(Object.keys(CONTENT_UNTIL).length ? { contentUntil: CONTENT_UNTIL } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}),
+    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), ...(RISE_YEARS ? { riseYears: RISE_YEARS } : {}), ...(KEEP_VASSALS ? { keepVassals: true } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(Object.keys(CONTENT_UNTIL).length ? { contentUntil: CONTENT_UNTIL } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}),
     // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
     ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),

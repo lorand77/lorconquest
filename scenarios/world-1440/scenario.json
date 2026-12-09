@@ -36366,6 +36366,7 @@
  "wrap": true,
  "seaLanes": 6,
  "riseYears": 10,
+ "keepVassals": true,
  "victory": {
   "settlements": 188,
   "endYear": 1650,

@@ -1551,6 +1551,9 @@ the end of serfdom and of the feudal levy — the peasants' dues turned into ren
 grows 2% a year, up to half as much again; the Feudal levy is gone; for ten years the peasants and the lords who lost their dues are
 likelier to rise. Ming's light, fixed land tax stays light under it: the growth is of what its treasury sees.
 
+The computer keeps its vassals here: it integrates none (RULES.md §10, *Integration* — a person still may). Moldavia and Wallachia
+stayed the Sultan's tributaries for centuries, Crimea his vassal, the Empire's princes the Emperor's: in the age, a vassal stayed one.
+
 Rebels rise as a state after 10 years here, not 5 (RULES.md §11): a country that loses a province to its peasants has a decade to take it
 back — the great risings of the age were put down far more often than they founded states.
 

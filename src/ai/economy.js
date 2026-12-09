@@ -207,7 +207,9 @@ export function economyOrders(game, code, fl, ctx) {
     // person anything (diplomacy.js, mayAsk), and not while a question of ours waits for them.
     const askable = (v) => !st.humans.includes(v) || (!st.offers.some((o) => o.from === code && o.to === v)
         && st.day - (ctx.asked?.get(`${code}>${v}>integrate`) ?? -Infinity) >= YEAR_DAYS);
-    const ripe = subjectsOf(st, code).filter((v) => !integrateError(game, code, v) && integratePrice(game, v) <= ctx.budget && askable(v)).sort();
+    // — never where its scenario says the computer keeps its vassals (World 1440: Moldavia and Wallachia stayed the Sultan's for
+    // centuries, the Empire's princes the Emperor's)
+    const ripe = game.map.scenario.keepVassals ? [] : subjectsOf(st, code).filter((v) => !integrateError(game, code, v) && integratePrice(game, v) <= ctx.budget && askable(v)).sort();
     if (ripe.length) {
         ctx.budget -= integratePrice(game, ripe[0]);
         if (st.humans.includes(ripe[0])) ctx.asked?.set(`${code}>${ripe[0]}>integrate`, st.day);
