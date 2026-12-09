@@ -38,7 +38,7 @@ an ocean's, by the square root of each zone's area (RULES.md §8; TODO.md #67).
 **Longest march:** 12 months — no one march takes longer, however far round over grey land its road runs (RULES.md §8).
 
 <!-- generated:summary -->
-398 settlements (58 cities, 340 towns) · 183 countries · 4,390,000 people · 760 land routes, 20 straits, 23 mountain passes
+398 settlements (60 cities, 338 towns) · 183 countries · 4,410,000 people · 760 land routes, 20 straits, 23 mountain passes
 <!-- /generated -->
 
 ![Map](map.svg)
@@ -71,7 +71,7 @@ Africa lose people year by year, and those who survived the crossing swell the p
 | TEU | Teutonic Order | 9 Danzig | #d4d4d4 | 9, 10 | 20K | 800 | 10 | — |
 | ENG | England | 11 London | #ea9999 | 11, 12, 13, 23, 24, 25 | 70K | 2,800 | 25 | — |
 | SCO | Scotland | 14 Edinburgh | #b8d8f0 | 14 | 10K | 400 | 5 | — |
-| FRA | France | 15 Paris | #8fb4ea | 15, 16, 17, 18, 19, 20, 21, 22 | 90K | 3,600 | 10 | — |
+| FRA | France | 15 Paris | #8fb4ea | 15, 16, 17, 18, 19, 20, 21, 22 | 110K | 4,400 | 10 | — |
 | BUR | Burgundy | 27 Brussels | #c4a0d8 | 26, 27, 28 | 40K | 1,600 | 25 | part |
 | BRI | Brittany | 29 Nantes | #d8d8cc | 29 | 10K | 400 | 5 | — |
 | ANJ | Anjou | 30 Marseille | #f2c7a6 | 30 | 10K | 400 | 5 | — |
@@ -280,9 +280,9 @@ Africa lose people year by year, and those who survived the crossing swell the p
 | 16 | Orléans | FRA | town |  |  | 2819 | 621 | 15, 17, 18, 24 |  |
 | 17 | Bourges | FRA | town |  |  | 2826 | 639 | 16, 18, 19, 21, 26 |  |
 | 18 | Poitiers | FRA | town |  |  | 2790 | 650 | 16, 17, 19, 25, 29 |  |
-| 19 | Toulouse | FRA | town |  |  | 2807 | 716 | 17, 18, 20, 25, 38, 39 |  |
+| 19 | Toulouse | FRA | city |  |  | 2807 | 716 | 17, 18, 20, 25, 38, 39 |  |
 | 20 | Montpellier | FRA | town | port |  | 2850 | 716 | 19, 21, 30, 39 |  |
-| 21 | Lyon | FRA | town |  |  | 2868 | 668 | 17, 20, 26, 30, 31, 68 |  |
+| 21 | Lyon | FRA | city |  |  | 2868 | 668 | 17, 20, 26, 30, 31, 68 |  |
 | 22 | Reims | FRA | town |  |  | 2856 | 592 | 15, 23, 26, 27, 62 |  |
 | 23 | Calais | ENG | town | port |  | 2821 | 560 | 15, 22, 24, 27 | 11 |
 | 24 | Rouen | ENG | town | port |  | 2806 | 588 | 15, 16, 23, 29 |  |
@@ -721,7 +721,7 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 ## Overview
 
 <!-- generated:overview -->
-**Cities (20K):** 11, 15, 27, 32, 33, 39, 41, 43, 44, 45, 48, 49, 50, 52, 57, 59, 65, 67, 70, 76, 80, 84, 87, 93, 96, 99, 102, 104, 107, 116, 117, 121, 122, 125, 126, 142, 143, 144, 145, 146, 147, 148, 149, 154, 204, 210, 223, 230, 245, 269, 270, 272, 274, 282, 285, 289, 339, 354 — all other settlements are towns (10K).
+**Cities (20K):** 11, 15, 19, 21, 27, 32, 33, 39, 41, 43, 44, 45, 48, 49, 50, 52, 57, 59, 65, 67, 70, 76, 80, 84, 87, 93, 96, 99, 102, 104, 107, 116, 117, 121, 122, 125, 126, 142, 143, 144, 145, 146, 147, 148, 149, 154, 204, 210, 223, 230, 245, 269, 270, 272, 274, 282, 285, 289, 339, 354 — all other settlements are towns (10K).
 
 **HRE settlements (17):** 27, 28, 31, 44, 57–69 — held by 16 of the 183 countries.
 
@@ -736,9 +736,9 @@ Decoration only — mountains have no rules effect outside the passes. Apex posi
 | Pop | Countries |
 |---|---|
 | 710K | 1: MNG Ming |
-| 110K | 1: VIJ Vijayanagara |
+| 110K | 2: FRA France · VIJ Vijayanagara |
 | 100K | 1: JPN Ashikaga Japan |
-| 90K | 2: FRA France · OTT Ottoman Empire |
+| 90K | 1: OTT Ottoman Empire |
 | 80K | 2: CAS Castile · BAH Bahmani Sultanate |
 | 70K | 2: ENG England · MAM Mamluk Sultanate |
 | 60K | 4: ARA Aragon · JOS Joseon · JAU Jaunpur · BEN Bengal Sultanate |
@@ -1031,7 +1031,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Defensive alliance | FRA France – CAS Castile | The Franco-Castilian alliance of the Trastámaras. |
 | Defensive alliance | ENG England – POR Portugal | The Treaty of Windsor (1386). |
 | Non-aggression pact, 5 years left | TEU Teutonic Order – POL Poland | The Peace of Brest (1435). |
-| Non-aggression pact, 7 years left | ENG England – SCO Scotland | The truce of 1438. |
+| Non-aggression pact, 20 years left | ENG England – SCO Scotland | The truce of 1438, renewed through the 1450s: no war of note till Roxburgh (1460). |
 | Non-aggression pact, 3 years left | CAS Castile – GRA Granada | The truce of 1439. |
 | Non-aggression pact, 23 years left | OTT Ottoman Empire – VEN Venice | The peace of 1430 after Thessalonica fell, renewed until the long war of 1463. |
 | Non-aggression pact, 35 years left | CAS Castile – POR Portugal | The Treaty of Medina del Campo (1431), the peace that held until the War of the Castilian Succession (1475). |
@@ -1411,6 +1411,7 @@ cannons), as if built in play. Every other settlement begins without.
 | 74 Smolensk | Lithuania's fortress on the Dnieper, fought over by Moscow for a century. |
 | 43 Granada | The Alhambra: Granada fell only after the ten years' war of 1482–1492. |
 | 23 Calais | England's fortress in France, held until 1558. |
+| 15 Paris | Charles V's walls of the 1370s, the largest of Europe: Joan of Arc failed before them in 1429, and the English held the city only by Burgundy's favour till 1436. |
 | 142 Beijing | The walls of 1419 that Esen's Oirats could not break in 1449. |
 | 160 Datong, 195 Xuanfu, 182 Yulin, 196 Shanhaiguan | The garrisons of the Great Wall, the nine frontier commands; Shanhaiguan held until 1644. |
 | 286 Daulatabad | Devagiri, the fortress on a rock that was never stormed. |
@@ -1770,9 +1771,9 @@ Europe Compact's.*
 | DEN | Conqueror | The Union's kings, at war for Sweden, Schleswig and the Sound for two centuries. |
 | LIV | Zealot | The Livonian branch of the Teutonic Order. |
 | TEU | Zealot | A crusading order of knights, beaten at Grunwald but still armed. |
-| ENG | Conqueror | A century of war in France, and Henry VI's council not yet ready to give it up. |
+| ENG | Opportunist | A century of war in France, and Henry VI's council not yet ready to give it up — one war at a time, as its means allowed. |
 | SCO | Defender | A small kingdom whose wars were to keep England out. |
-| FRA | Conqueror | Charles VII's France, with a standing army from 1445, taking its lands back one by one. |
+| FRA | Opportunist | Charles VII's France, with a standing army from 1445, taking its lands back one by one — from England alone, not Aragon too. |
 | BUR | Diplomat | Philip the Good, who gathered the Low Countries by marriage, purchase and treaty. |
 | BRI | Defender | The dukes of Brittany, keeping out of the war between France and England. |
 | ANJ | Diplomat | René of Anjou, a prince of many crowns and few victories. |

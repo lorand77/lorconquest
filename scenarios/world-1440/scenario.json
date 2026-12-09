@@ -117,7 +117,7 @@
    "army": 2800,
    "ships": 25,
    "hre": "none",
-   "character": "conqueror",
+   "character": "opportunist",
    "religion": "catholic",
    "leans": true,
    "indies": true
@@ -153,11 +153,11 @@
     21,
     22
    ],
-   "pop": 90000,
-   "army": 3600,
+   "pop": 110000,
+   "army": 4400,
    "ships": 10,
    "hre": "none",
-   "character": "conqueror",
+   "character": "opportunist",
    "religion": "catholic",
    "bulwark": true,
    "indies": true
@@ -3844,6 +3844,7 @@
     24
    ],
    "straits": [],
+   "walls": true,
    "university": true
   },
   {
@@ -3952,8 +3953,8 @@
     ]
    },
    "country": "FRA",
-   "type": "town",
-   "pop": 10000,
+   "type": "city",
+   "pop": 20000,
    "port": false,
    "river": true,
    "hre": false,
@@ -4017,8 +4018,8 @@
     ]
    },
    "country": "FRA",
-   "type": "town",
-   "pop": 10000,
+   "type": "city",
+   "pop": 20000,
    "port": false,
    "river": true,
    "hre": false,
@@ -38030,7 +38031,7 @@
     "kind": "pact",
     "a": "ENG",
     "b": "SCO",
-    "yearsLeft": 7
+    "yearsLeft": 20
    },
    {
     "kind": "pact",
