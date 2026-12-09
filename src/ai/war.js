@@ -371,8 +371,8 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
         const field = fieldForces(st, foes);                        // peasants too: they go for the poorly held first
         for (const [key, g] of [...garrisons(st, code)].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
             const s = st.settlements[key];
-            // (an inland settlement keeps nobody: its whole army marches to the staging settlement instead, forces.js, tidyOrders)
-            if (!s || s.owner !== code || s.siege || g.march || thinned.has(g.id) || inland(game, code, s)) continue;
+            // (an inland settlement too: its garrison keeps the floor, what is over it musters like any other's)
+            if (!s || s.owner !== code || s.siege || g.march || thinned.has(g.id)) continue;
             // only armed men leave, so only armed men count towards the floor that stays: never a garrison of unarmed men alone
             const armed = armedIn(g), excess = armed - garrisonNeed(game, code, s, g, field);
             if (excess < Math.max(400, 0.2 * armed)) continue;

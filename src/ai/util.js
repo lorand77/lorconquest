@@ -253,9 +253,11 @@ export function inland(game, code, s) {
 
 // the men a settlement's garrison should keep: its starting 4% where an enemy could come from, 1.5% at the capital or with
 // peasants up, none inland (inland)
+// (an inland one too: a town left empty is walked into by the first peasants to rise — Ming in 1442, its army at Dali against
+// Möng Mao, lost the south to one regional rising, the Ottomans their Balkans the same year)
 export function garrisonFloor(game, code, s) {
     if (exposed(game, code, String(s.id))) return 0.04 * s.pop;
-    return inland(game, code, s) ? 0 : 0.015 * s.pop;
+    return 0.015 * s.pop;
 }
 
 // each own settlement's garrison army: the lowest-numbered army of the country standing in it (not outside its walls)

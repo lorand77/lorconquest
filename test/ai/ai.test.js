@@ -5,6 +5,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import docsScenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "json" };
 import { Game, TECHS, armyCapOf, armyList, armySoldiersOf, atWar, economyOf, replay, scores } from "../../src/engine/index.js";
+import { newArmy } from "../../src/engine/state.js";
+import { emptyMen } from "../../src/engine/army.js";
 import { warKey } from "../../src/engine/state.js";
 import { createAI } from "../../src/ai/index.js";
 import { answerOffers, callAnswers } from "../../src/ai/caretaker.js";
@@ -712,21 +714,18 @@ test("armies piled up in a settlement are merged, the smallest into the largest,
     assert.deepEqual(tidyOrders(game, "AAA", new Set(Object.keys(st.armies).map(Number))), []);
 });
 
-test("a settlement every route from which leads to the country's own land keeps no garrison: its army marches to the staging settlement", () => {
+test("a settlement every route from which leads to the country's own land keeps its garrison: only the other armies there march to the staging settlement", () => {
     const game = tinyGame(), st = game.state;
     st.countries.AAA.capital = 2;                                              // One, AAA's own all round, is not the capital now
     const one = st.settlements[1];
     assert.equal(inland(game, "AAA", one), true);
-    assert.equal(garrisonFloor(game, "AAA", one), 0);
-    assert.equal(inland(game, "AAA", st.settlements[2]), false, "the capital keeps its garrison");
+    assert.equal(garrisonFloor(game, "AAA", one), 0.015 * one.pop, "an inland town keeps a garrison too: an empty one is walked into by rebels");
+    assert.equal(tidyOrders(game, "AAA").filter((o) => o.army === 1).length, 0, "its garrison, army 1, stays");
+    // a second army standing there marches to the staging settlement
+    const extra = newArmy(st, "AAA", "1", { ...emptyMen(), swords: 500 });
     const orders = tidyOrders(game, "AAA");
-    assert.deepEqual(orders.filter((o) => o.army === 1).map((o) => o.type), ["move"]);
-    assert.notEqual(orders.find((o) => o.army === 1).to, "1");
-    // with its own peasants up, it keeps a garrison
-    st.countries.R1 = { code: "R1", name: "Rebels of AAA", capital: null, rebel: true, of: "AAA", treasury: 0, overlord: null, subjectKind: null, out: null };
-    st.wars.push("AAA|R1");
-    assert.equal(inland(game, "AAA", one), false);
-    assert.ok(garrisonFloor(game, "AAA", one) > 0);
+    assert.deepEqual(orders.filter((o) => o.army === extra.id).map((o) => o.type), ["move"]);
+    assert.notEqual(orders.find((o) => o.army === extra.id).to, "1");
 });
 
 test("the chance of winning a battle is worked out on the rules' dice, never rolled", () => {

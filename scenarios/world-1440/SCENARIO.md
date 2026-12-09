@@ -1248,6 +1248,7 @@ defence, as for Joseon in 1592), besieges and storms only its own cores, and in 
 | Countries | Until | Why |
 |---|---|---|
 | MNG Ming | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
+| MAM Mamluk Sultanate | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
 | CAS Castile | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 
 ### Events
@@ -1274,7 +1275,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
 | Wu Sangui opens Shanhaiguan | 1644 | MNG Ming | cede 196 to JIA | MNG lost 142 | no | The general holding the pass against the Manchus let them through to avenge the emperor on Li Zicheng. |
 | The Qing through Shanhaiguan | 1644 | JIA Jianzhou Jurchens | strengthen: 40000 men at 196, cores 142, 146, 147, 159–161, 163, 171, 183, 193–196, 199, renamed Qing | MNG lost 142 | no | Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there. |
-| The Qing take the north | 1644 | MNG Ming | cede 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 199 to JIA | MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
+| The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA | JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
 | The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
 | The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
@@ -1295,7 +1296,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Burgundian succession | 1482 | BUR Burgundy | inherited by AUS | weaker than FRA or fewer towns | no | Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son. |
 | Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
-| The Dutch Revolt | 1568 | the holder of 28 | state in 28: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
+| The Dutch Revolt | 1568 | the holder of 28 | state in 28, 27: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
 | The Wars of the Roses | 1455 | ENG England | rising in 12: 15% as House of York, band the Yorkists | — | no | Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself. |
 | Varna | 1444 | OTT Ottoman Empire | strengthen: 10000 men | — | no | Murad II came back from his abdication to crush the Hungarian crusade at Varna. |
 | Mehmed's great guns | 1453 | OTT Ottoman Empire | strengthen: 20000 men, 200000 money | — | no | Mehmed II's army of 80,000 and Orban's cannon before Constantinople. |
@@ -1315,6 +1316,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Quito | 1480 | INC Inca | war on QTO | stronger than QTO | no | Topa Inca and Huayna Capac took the north, Quito their second capital. |
 | The Diaguita | 1485 | INC Inca | war on DIA | stronger than DIA | no | Topa Inca's march south, into the Diaguita valleys and on to the Maule. |
 | The Granada War | 1482 | CAS Castile | war on GRA | stronger than GRA | no | Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492. |
+| Shaybani Khan | 1500 | UZB Uzbek Khanate | strengthen: 8000 men, 100000 money | — | no | Muhammad Shaybani led the Uzbeks south: Bukhara (1499), Samarkand (1500), Herat (1507) — the Timurids' Transoxiana theirs. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
 | The Iberian Union | 1580 | POR Portugal | inherited by CAS | weaker than CAS | no | Sebastian fell at Alcácer Quibir (1578) without an heir; Philip II claimed the crown, and Alba's army made it good in 1580. |
 | The Union of the Crowns | 1603 | SCO Scotland | inherited by ENG | — | no | Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns. |

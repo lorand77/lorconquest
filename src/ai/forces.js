@@ -9,7 +9,7 @@
 import { menOf } from "../engine/army.js";
 import { CANNON_PRICE, MERCENARY_PRICE, MERCENARY_UPKEEP, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SOLDIER_UPKEEP, WEAPON_PRICE } from "../engine/costs.js";
 import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, peopleRoom, trainingRoom, lackedArms } from "../engine/index.js";
-import { exposed, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
+import { exposed, garrisons, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
 import { routeFor } from "../engine/index.js";
 import { threatRatio } from "./economy.js";
 
@@ -240,10 +240,12 @@ export function forceOrders(game, code, fl, ctx) {
 export const MAX_AT_ONCE = 3;
 export function tidyOrders(game, code, busy = new Set()) {
     const st = game.state, out = [], places = new Map(), staging = stagingSettlement(game, code);
+    // (each town's garrison — its lowest-numbered army — stays, inland or not: the others there go to the staging settlement)
+    const garrison = garrisons(st, code);
     for (const a of ownArmies(st, code)) {
         if (!a.at || a.retreating || a.march || a.path.length || busy.has(a.id) || st.settlements[a.at]?.owner !== code) continue;
         const s = st.settlements[a.at];
-        if (staging && String(staging.id) !== a.at && !s.siege && !a.relief && inland(game, code, s) && routeFor(game, a, String(staging.id))) {
+        if (staging && String(staging.id) !== a.at && !s.siege && !a.relief && inland(game, code, s) && garrison.get(a.at) !== a && routeFor(game, a, String(staging.id))) {
             out.push({ type: "move", country: code, army: a.id, to: String(staging.id), storm: false });
             continue;
         }

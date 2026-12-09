@@ -36470,6 +36470,7 @@
  },
  "content": [
   "CAS",
+  "MAM",
   "MNG"
  ],
  "contentUntil": {
@@ -36678,6 +36679,7 @@
    "country": "MNG",
    "kind": "cede",
    "towns": [
+    142,
     146,
     147,
     159,
@@ -36689,10 +36691,15 @@
     193,
     194,
     195,
+    196,
     199
    ],
    "to": "JIA",
    "test": [
+    {
+     "kind": "holds",
+     "by": "JIA"
+    },
     {
      "kind": "lost",
      "who": "MNG",
@@ -37064,7 +37071,8 @@
    "holderOf": 28,
    "kind": "state",
    "towns": [
-    28
+    28,
+    27
    ],
    "share": 0.4,
    "as": "Dutch Republic",
@@ -37370,6 +37378,17 @@
    ],
    "noRelief": true,
    "why": "Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492."
+  },
+  {
+   "id": "shaybani-khan",
+   "name": "Shaybani Khan",
+   "year": 1500,
+   "country": "UZB",
+   "kind": "strengthen",
+   "men": 8000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "Muhammad Shaybani led the Uzbeks south: Bukhara (1499), Samarkand (1500), Herat (1507) — the Timurids' Transoxiana theirs."
   },
   {
    "id": "the-union-of-lublin",
