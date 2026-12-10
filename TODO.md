@@ -9,14 +9,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #97 History events that do not take yet (experiments/, 38 and after): **the Qing** — their 40,000 men appear at Jianzhou, far from
-  Beijing: put them at Shanhaiguan; cede Liaodong to the Later Jin even after a peace between them; raise a share of Beijing's region
-  for the Qing. **The Dutch** — the Republic rises in Amsterdam alone, about 2,500 men, and is crushed every time: Brussels too or a
-  bigger share, walls on Amsterdam (its water defences), an English alliance (the Treaty of Nonsuch, 1585). **The Ottomans** — short
-  again since the navy keeps squadrons from straits it is outmatched about: a probe of whether that leaves the Bosporus unheld.
-  **Portugal** — gone in four of six games (experiments, run after 38), swallowed early, Castile over its 1500 size. **Peasant
-  republics** — a common uprising's rebels taking all China (Nanjing, Xi'an: 89–124 towns by 1500), outside the history events. To do
-  once most of the rules are in — maps, rules, AI, M
+- [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
+  its 1650 size (33 towns against 17: Burgundy and the Empire before 1562); the Qing small (6 against 59: Beijing rarely falls to Shun);
+  the Uzbeks gone before 1500; Bengal and the Deccan sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
 
 
 - [ ] #106 A player renames their country: a name of their own on their screen and everyone's (the panels, the scoreboard, the events, the

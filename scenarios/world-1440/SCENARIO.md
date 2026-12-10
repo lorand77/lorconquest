@@ -1261,11 +1261,12 @@ The Ming after Tumu (1449): the treasure fleets burnt, the court turned inward, 
 conquered. Its computer declares no war but on a country holding one of its own core towns, joins no ally's attack (only its
 defence, as for Joseon in 1592), besieges and storms only its own cores, and in a peace asks for those and money, not land.
 
-| Countries | Until | Why |
-|---|---|---|
-| MNG Ming | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
-| MAM Mamluk Sultanate | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
-| CAS Castile | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
+| Countries | From | Until | Why |
+|---|---|---|---|
+| MNG Ming | | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
+| MAM Mamluk Sultanate | | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
+| CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
+| FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
 
 ### Events
 

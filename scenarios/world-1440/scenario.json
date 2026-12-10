@@ -36471,11 +36471,16 @@
  },
  "content": [
   "CAS",
+  "FRA",
   "MAM",
   "MNG"
  ],
  "contentUntil": {
-  "CAS": 1474
+  "CAS": 1474,
+  "FRA": 1598
+ },
+ "contentFrom": {
+  "FRA": 1562
  },
  "events": [
   {
