@@ -314,7 +314,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   side has 1.3 times their power, going back to port when outmatched or alone; it researches no warships it would not build.
   **Across the open ocean** (a world map; TODO.md #43): a country with ports a voyage across it starts from — one of those its
   scenario says *Sail for the Indies*, where it names any (`util.js`, `sailsForIndies`) — researches carracks
-  first from 1460; from 1492 the countries of the far side are targets beside its neighbours — all their land and their riches
+  first from 1460; from 1492 — or the year its scenario gives it, *Across the ocean*: England 1585 — the countries of the far side are targets beside its neighbours — all their land and their riches
   (a treasure still with its first lords, a silver mine at half its yearly yield, counted as people)
   worth half again (`diplomacy.js`, `overseasOf`, `OVERSEAS`) — every country on the far side's land, the inland empires too (`util.js`,
   `farLand`), a treasure at a fifth of its gold; a portless foe is landed on through a port of its own over there, and its armies count a

@@ -1220,6 +1220,22 @@ the port holder's — the others only once it has shown the way, and with half a
 
 **Every other country that sails for the Indies:** from 1510
 
+### Across the ocean
+
+When the computer of a country first goes to war with one across the open ocean — the conquests of the Americas began with Castile
+on Hispaniola (1493); England's with Roanoke (1585) and Jamestown (1607), France's with New France, the Dutch with their companies.
+
+| Country | From | Why |
+|---|---|---|
+| CAS Castile | 1492 | Columbus's second voyage (1493) brought soldiers and settlers to Hispaniola; Cortés landed in Mexico in 1519. |
+| ARA Aragon | 1492 | With Castile, the Catholic Monarchs' enterprise of the Indies. |
+| POR Portugal | 1500 | Cabral's landing in Brazil; the forts of the Estado da Índia from 1505. |
+| ENG England | 1585 | Raleigh's Roanoke; before it, Cabot's voyage (1497) and Hawkins's raids, no conquest. |
+| FRA France | 1600 | Champlain's Quebec (1608), after Cartier's voyages and the wars of religion. |
+| NED Dutch Republic | 1600 | The East and West India Companies (1602, 1621). |
+
+**Every other country across the ocean:** from 1600
+
 ### Sea bans
 
 A country whose computer buys no ships until the year given — its fleet of the start sails on, its coast guard. A person playing it

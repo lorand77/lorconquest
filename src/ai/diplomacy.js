@@ -146,8 +146,13 @@ function spur(game, code, t, fl) {
 // across the open ocean (RULES.md §8; TODO.md #43): once its ships may sail it, a country with ports on it that sails for the Indies
 // (util.js, sailsForIndies) looks at the far side
 // too — every country there with a port a voyage of its reaches
+// (not before the year its scenario gives it, where it gives one: SCENARIO.md, Across the ocean — Castile from 1492, England from 1585)
+const overseasYet = (game, code) => {
+    const o = game.map.scenario.overseasFrom;
+    return !o || 1440 + game.state.day / YEAR_DAYS >= (o.countries?.[code] ?? o.rest ?? 1440);
+};
 function overseasOf(game, code) {
-    if (!oceanOpen(game, code) || !sailsForIndies(game, code)) return [];
+    if (!oceanOpen(game, code) || !sailsForIndies(game, code) || !overseasYet(game, code)) return [];
     const map = game.map, st = game.state;
     // every country there a landing reaches: one with a port in the far side's seas — an inland empire only once it borders land of ours
     // over there (a neighbour: bestTarget), as Cortés marched from Veracruz and Pizarro from Tumbes
@@ -162,7 +167,7 @@ function overseasOf(game, code) {
 }
 // the countries on the far side's land (util.js, farLand), for a country that sails for the Indies once it may
 function farSideOf(game, code) {
-    if (!oceanOpen(game, code) || !sailsForIndies(game, code)) return new Set();
+    if (!oceanOpen(game, code) || !sailsForIndies(game, code) || !overseasYet(game, code)) return new Set();
     const map = game.map, st = game.state;
     return new Set(oceanPorts(game, code).flatMap((s) => [...farLand(map, map.nodes.get(String(s.id)).zone)]).filter((id) => st.settlements[id]).map((id) => st.settlements[id].owner));
 }

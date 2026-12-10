@@ -377,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {}, OVERSEAS_FROM = {};
 // "A voyage by sea lane reaches **N zones**" in the prose: the map's own reach of a voyage (RULES.md §8, Sea lanes), else 3
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 // "Rebels rise as a state after N years" in the prose: the years rebels must hold land to become a country (RULES.md §11), else 5
@@ -666,6 +666,20 @@ const KEEP_VASSALS = /The computer keeps its vassals/.test(PROSE);
         const rest = /Every other country that sails for the Indies:\*?\*? from (\d{4})/.exec(PROSE);
         if (INDIES_FIRST.countries && !rest) err("First to the Indies: no 'Every other country that sails for the Indies: from YEAR' line");
         if (rest) INDIES_FIRST.rest = Number(rest[1]);
+    }
+    // "### Across the ocean" (Country, From, Why), with "Every other country: from YEAR": the year the computer of each first goes to war
+    // with a country across the open ocean (src/ai/diplomacy.js, overseasOf) — Castile from 1492, England from 1585
+    for (const r of sub("Across the ocean")) {
+        // (a country of the scenario, or one its events make: the Dutch Republic)
+        const made = /\b([A-Z]{3})\b/.exec(r.Country ?? "")?.[1];
+        const code = codesIn(r.Country ?? "")[0] ?? (made && EVENTS.some((e) => e.code === made) ? made : undefined), from = Number(r.From);
+        if (!code || !(from >= 1440 && from <= 1700)) { err(`Across the ocean line ${r._line}: a country and a year`); continue; }
+        (OVERSEAS_FROM.countries ??= {})[code] = from;
+    }
+    {
+        const rest = /Every other country across the ocean:\*?\*? from (\d{4})/.exec(PROSE);
+        if (OVERSEAS_FROM.countries && !rest) err("Across the ocean: no 'Every other country across the ocean: from YEAR' line");
+        if (rest) OVERSEAS_FROM.rest = Number(rest[1]);
     }
     // "### Across the map's edge" (Right edge, Left edge, Why) under the sea zones: zones on the map's right edge next to zones on its left, the
     // Pacific one sea across the seam of a world map (TODO.md #63) — the map then wraps round on screen (public/js/mapview.js)
@@ -2212,7 +2226,7 @@ const json = {
     ...(EDGE.length ? { wrap: true } : {}),
     ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), ...(RISE_YEARS ? { riseYears: RISE_YEARS } : {}), ...(KEEP_VASSALS ? { keepVassals: true } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(Object.keys(CONTENT_UNTIL).length ? { contentUntil: CONTENT_UNTIL } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}),
     // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
-    ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
+    ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), ...(OVERSEAS_FROM.countries ? { overseasFrom: OVERSEAS_FROM } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
         fleets: ZONE_SPOTS.get(z.name) ?? [], harbours: HARBOURS.get(z.name), ...(OCEAN.has(z.name) ? { ocean: true } : {}), ...(ZONE_MONTHS.has(z.name) ? { months: ZONE_MONTHS.get(z.name) } : {}) })),
     seaGrid: SEA_GRID,
