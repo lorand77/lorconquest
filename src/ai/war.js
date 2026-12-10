@@ -375,7 +375,8 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             if (!s || s.owner !== code || s.siege || g.march || thinned.has(g.id)) continue;
             // only armed men leave, so only armed men count towards the floor that stays: never a garrison of unarmed men alone
             const armed = armedIn(g), excess = armed - garrisonNeed(game, code, s, g, field);
-            if (excess < Math.max(400, 0.2 * armed)) continue;
+            // (from a hundred men: a town keeps its floor, the rest go — a country of many towns, France in 1440, keeps a field army)
+            if (excess < Math.max(100, 0.2 * armed)) continue;
             const f = excess / armed, men = {};
             for (const w of WEAPONS) if (w !== "unarmed" && g.men[w]) men[w] = Math.floor(g.men[w] * f);
             if (Object.values(men).some((n) => n > 0)) out.push({ type: "split", country: code, army: g.id, men });

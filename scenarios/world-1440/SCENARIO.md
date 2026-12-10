@@ -1003,7 +1003,6 @@ listed — a military alliance only calls an ally into wars declared from now on
 
 | War | Attacking side | Defending side | What happened |
 |---|---|---|---|
-| **Hundred Years' War** (since 1337) | ENG England | FRA France | England held Normandy and Guyenne; Paris had been French again since 1436. Normandy fell in 1450, Bordeaux in 1453. |
 | **Dutch–Hanseatic War** (since 1438) | LUB Lübeck | BUR Burgundy | The Wendish towns of the Hansa fought Holland's ships out of the Baltic trade; peace at Copenhagen in 1441. |
 | **Wars in Lombardy** (since 1438) | MIL Milan | VEN Venice, FLO Florence, PAP Papal States | The Visconti against Venice and her allies for the Lombard plain — Anghiari was fought in 1440; peace at Cremona in 1441. |
 | **War of the Neapolitan Succession** (since 1435) | ARA Aragon | NAP Naples, GEN Genoa | Alfonso V of Aragon against René of Anjou for Naples, with Genoa on René's side; Alfonso took the city in 1442. |
@@ -1031,6 +1030,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Defensive alliance | FRA France – CAS Castile | The Franco-Castilian alliance of the Trastámaras. |
 | Defensive alliance | ENG England – POR Portugal | The Treaty of Windsor (1386). |
 | Non-aggression pact, 5 years left | TEU Teutonic Order – POL Poland | The Peace of Brest (1435). |
+| Non-aggression pact, 9 years left | ENG England – FRA France | The lull of the Hundred Years' War: the 1440s were raids and talks, then the Truce of Tours (1444) and Henry VI's marriage to Margaret of Anjou. France, rebuilt, broke it in 1449 and took Normandy within a year, Guyenne by 1453. |
 | Non-aggression pact, 20 years left | ENG England – SCO Scotland | The truce of 1438, renewed through the 1450s: no war of note till Roxburgh (1460). |
 | Non-aggression pact, 3 years left | CAS Castile – GRA Granada | The truce of 1439. |
 | Non-aggression pact, 23 years left | OTT Ottoman Empire – VEN Venice | The peace of 1430 after Thessalonica fell, renewed until the long war of 1463. |

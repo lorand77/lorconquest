@@ -37849,15 +37849,6 @@
  "start": {
   "wars": [
    {
-    "name": "Hundred Years' War",
-    "attackers": [
-     "ENG"
-    ],
-    "defenders": [
-     "FRA"
-    ]
-   },
-   {
     "name": "Dutch–Hanseatic War",
     "attackers": [
      "LUB"
@@ -38026,6 +38017,12 @@
     "a": "TEU",
     "b": "POL",
     "yearsLeft": 5
+   },
+   {
+    "kind": "pact",
+    "a": "ENG",
+    "b": "FRA",
+    "yearsLeft": 9
    },
    {
     "kind": "pact",
