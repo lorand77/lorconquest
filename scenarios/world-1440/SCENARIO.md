@@ -1828,7 +1828,7 @@ Europe Compact's.*
 | KAR | Opportunist | The beylik of Karaman, the Ottomans' rival in Anatolia, ready to strike when they were busy. |
 | TRE | Diplomat | The Grand Komnenoi, who lived by marrying their daughters to their neighbours. |
 | AQQ | Conqueror | The White Sheep Turkmen, whose Uzun Hasan took Tabriz and Baghdad from the Black Sheep. |
-| MOS | Opportunist | Vasily II's Muscovy, which gathered the Russian lands one by one, each when it was weakest — Novgorod after Shelon, Tver when Lithuania would not help it. |
+| MOS | Conqueror | Vasily II's and Ivan III's Muscovy, which gathered the Russian lands by war — Novgorod (Shelon, 1471; annexed 1478), Tver (1485), Kazan, Lithuania's Russian towns. |
 | TVE | Diplomat | Boris of Tver, who played Moscow against Lithuania and married his daughter to Ivan III. |
 | RYA | Defender | The grand princes of Ryazan, on the steppe's edge, who kept their seat by keeping close to Moscow. |
 | PRM | Defender | The princes of Great Perm at Cherdyn, the fur country beyond the Kama, keeping their seat by keeping close to Moscow. |
