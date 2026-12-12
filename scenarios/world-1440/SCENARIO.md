@@ -1630,7 +1630,7 @@ population (own settlements and subjects).
 ## Achievements
 
 This scenario's own achievements, beside the ones every scenario has (docs/design.md, *Achievements*): the great states of the age
-outside Europe, and the riches of the Indies. The **Goal** is for `tools/map.js` and the server: clauses joined by `;`, all met by
+outside Europe, the riches of the Indies, Europe's empires — and what might have been. The **Goal** is for `tools/map.js` and the server: clauses joined by `;`, all met by
 your country in one game — `as` the countries you may play, `win`, `survive` (still in at the end), `proclaim` a region by its id
 (*Special coring*), `hold` settlements all at once, `keep` settlements held at the end, `eliminate` a country (take its last
 settlement), `by` a year (everything else done before it begins).
@@ -1638,7 +1638,10 @@ settlement), `by` a year (everything else done before it begins).
 | Achievement | Icon | Goal | Description |
 |---|---|---|---|
 | Two Empires | 🐴 | `hold 339 354` | Hold Tenochtitlan and Cusco at once — what Spain had done by 1533. |
-| Silver Fleet | 🪙 | `keep 357 344` | Hold Potosí and Zacatecas at the end, the silver of the Indies yours. |
+| The Sun Never Sets | ☀️ | `keep 41 339 354 243` | Hold Lisbon, Tenochtitlan, Cusco and Malacca at the end — Philip II's empire after 1580, on which the sun never set. |
+| Pater Europae | 🌐 | `hold 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 93 94 95 96 97 98 131 132 133 377 378 379 380 381` | Hold every settlement of Europe at once, all hundred — Lisbon to Kazan, Bergen to Candia, the Urals, the Caucasus and the Bosporus its bounds: what Charlemagne, "father of Europe", held a third of. |
+| Dual Monarchy | 🤴 | `as ENG; keep 11 15` | As England, hold London and Paris at the end: the boy Henry VI's two crowns, of Westminster (1429) and Notre-Dame (1431), kept. |
+| The Fifth Sun in Seville | 🌽 | `as AZT INC; hold 33` | As the Triple Alliance or the Inca, take Seville: the conquest the other way round. |
 | Sapa Inca | 🦙 | `as INC; proclaim tawantinsuyu` | As the Inca, proclaim Tawantinsuyu, the four quarters from Quito to the Maule. |
 | One Sun over Anahuac | 🐆 | `as AZT; proclaim anahuac` | As the Triple Alliance, proclaim Anahuac — Tlaxcala and the Purépecha bowing at last. |
 | The Great Mughal | 🐘 | `proclaim hindustan` | Proclaim Hindustan, the Indus and the Ganges under one throne, as Akbar ruled them. |
@@ -1646,7 +1649,7 @@ settlement), `by` a year (everything else done before it begins).
 | Tenka Fubu | 🏯 | `proclaim japan` | Proclaim Japan, every island under one ruler — Nobunaga's motto, Hideyoshi's work. |
 | Conqueror of the Ten Directions | 🐅 | `proclaim toungoo-empire` | Proclaim the Toungoo Empire, Bayinnaung's, from the Shan hills to Ayutthaya. |
 | Askia | 🐪 | `as SON; proclaim songhai-empire` | As Songhai, proclaim the Songhai Empire on the Niger bend. |
-| Mandate of Heaven | 🐉 | `as OIR NYU JIA MOG KDL; hold 142 143` | As a people of the steppe or the forests, hold Beijing and Nanjing at once — as the Manchus did by 1645. |
+| Mandate of Heaven | 🐉 | `as OIR NYU JIA MOG KDL; hold 142 143; by 1644` | As a people of the steppe or the forests, hold Beijing and Nanjing at once before 1644 — by your own hand, before the Manchus were let through Shanhaiguan. |
 | Prester John | 🕯️ | `as ETH; eliminate ADA` | As Ethiopia, take Adal's last town: the realm the West dreamt of, triumphant. |
 | Albuquerque's Keys | 🌶️ | `as POR; hold 243 115 296` | As Portugal, hold Malacca, Hormuz and Calicut at once, the keys of the Indian Ocean. |
 | Mansa | 🌾 | `proclaim mali-empire` | Proclaim the Mali Empire, the realm whose king went to Mecca with so much gold he lowered its price in Cairo. |

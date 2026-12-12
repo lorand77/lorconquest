@@ -6,8 +6,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Now
 
-- [ ] #110 Before World 1440's release, go over its achievements (its SCENARIO.md, *Achievements*) with the user and change some: too
-  few for Europe's countries, too few of alternative history (what did not happen but could have) — maps, S
 
 ## Next
 

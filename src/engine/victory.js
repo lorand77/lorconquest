@@ -157,9 +157,9 @@ function standings(game, avg) {
 }
 
 // the month's score (day.js, on the first of the month; Game.create, as the game begins): the army and navy averages move a
-// 120th of the way to today's, then every country's standing and its points — standing + 2 × (standing − its standing at the
+// 120th of the way to today's, then every country's standing and its points — standing + SCORE_GAIN × (standing − its standing at the
 // start); a country risen since the start (from rebels: RULES.md §11) starts from its standing the first month it is counted, so that
-// only what it gains after is counted twice — not the land it rose with (the Peasant Republic of Hangzhou, Ming's rebels, would
+// only what it gains after counts again — not the land it rose with (the Peasant Republic of Hangzhou, Ming's rebels, would
 // otherwise count all China as gained)
 export function scoreMonth(game) {
     const st = game.state;
