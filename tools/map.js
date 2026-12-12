@@ -507,7 +507,7 @@ const KEEP_VASSALS = /The computer keeps its vassals/.test(PROSE);
     // "### Events" (Event, Year, Country, Happens, If, Relief, Why): what history did on a date, if the game looks like it then (RULES.md
     // §11, History; src/engine/history.js). Happens: "rising in 147, 199: 25% as Shun, band Li Zicheng's rebels" · "strengthen: 8000 men,
     // 100000 money, cores 164, renamed Later Jin" · "war on MNG" or "war on the holder of 269" · "state in 116, 120: 25% as Safavid Persia
-    // (SAF, #2f877f), Shia" · "split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as …" · "inherited by AUS" · "cede 26 to FRA" ·
+    // (SAF, #2f877f), Shia" · "split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as …" · "inherited by AUS" · "cede 26 to FRA" (or "… for good": its own core goes) ·
     // "notice". Country:
     // a code, or "the holder of 116". If: clauses joined by "or" — "fewer towns", "debt", "JIA holds its towns", "OTT holds HUN's towns",
     // "weaker than OTT", "stronger than MAM" — or "—" for always. Relief: "yes" or "no" (it cannot be bought off)
@@ -575,8 +575,9 @@ const KEEP_VASSALS = /The computer keeps its vassals/.test(PROSE);
                 ev.kind = "split";
                 ev.groups = m[1].split(";").map((g) => { const p = /^\s*([\d,\s–-]+?) as (.+)$/.exec(g); if (!p) { err(`${at}: '${g}' is not like "287, 262 as Golconda Sultanate (GLK, #7fa0c8)"`); return null; } const s = stateOf(p[2], at); return s ? { towns: idList(p[1]), ...s } : null; }).filter(Boolean);
                 for (const id of ev.groups.flatMap((g) => g.towns)) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
-            } else if ((m = /^cede ([\d,\s–-]+?) to ([A-Z]{2,4})$/.exec(what))) {
+            } else if ((m = /^cede ([\d,\s–-]+?) to ([A-Z]{2,4})( for good)?$/.exec(what))) {
                 Object.assign(ev, { kind: "cede", towns: idList(m[1]), to: m[2] });
+                if (m[3]) ev.forGood = true;                         // its claim given up too: no core left for a war to take them back
                 if (!known(m[2])) err(`${at}: no country ${m[2]}`);
                 for (const id of ev.towns) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
             } else if ((m = /^inherited by ([A-Z]{2,4})$/.exec(what))) {
@@ -585,6 +586,9 @@ const KEEP_VASSALS = /The computer keeps its vassals/.test(PROSE);
             } else if (what === "notice") ev.kind = "notice";
             else { err(`${at}: Happens '${what}' is no rising, strengthen, war, state, split, inheritance, cession or notice`); continue; }
             const test = [];
+            // "for a person: …" — the test only where a person plays the country; a computer's always meets it (src/engine/history.js)
+            const forPeople = /^for a person:\s*/i.test((r.If ?? "").trim());
+            if (forPeople) { ev.forPeople = true; r.If = r.If.trim().replace(/^for a person:\s*/i, ""); }
             for (const clause of (r.If ?? "—").trim() === "—" ? [] : r.If.split(/\s+or\s+/)) {
                 let p;
                 if (/^fewer towns$/.test(clause.trim())) test.push({ kind: "fewer" });

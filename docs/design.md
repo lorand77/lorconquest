@@ -334,7 +334,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   tributaries nor joins a war against them (`diplomacy.js`, `bound`, beside pacts and alliances); attacked by one, it fights back — the
   computer's choice only, as the sea ban is.
   **No wars of choice** (SCENARIO.md: Ming after Tumu; Castile till 1474, France 1562–1598, its *From* and *Until*): the computer declares no war but on a country holding one of its core towns
-  (`diplomacy.js`, `bestTarget`), joins no protectorate's attack, besieges and storms only its own cores (`war.js`), and asks in a peace
+  (`diplomacy.js`, `bestTarget`), joins no protectorate's attack, besieges and storms only its own cores, and marches neither to nor by way of an enemy town that is not — the march would stop there and take it, by siege or empty; a host standing at one goes home (`war.js`; the Ming chased the Later Jin home to Jianzhou and ended them), and asks in a peace
   for those and money (`peaceTerms`) — `util.js`, `content` and `mayWant`.
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).

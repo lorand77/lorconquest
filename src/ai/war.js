@@ -10,7 +10,7 @@ import { withoutImmunity } from "../engine/arms.js";
 import { CREW_PER_CANNON, MERCENARY_DAYS, MERCENARY_PRICE, hireRoom, mercenaryCapOf, armyList, besiegedIn, economyOf, isFriend, isRebel, mercenariesOf, routeFor, situation, siegeDays, voyage, wallDefence, lackedArms } from "../engine/index.js";
 import { WEAPONS, emptyMen } from "../engine/army.js";
 import { legKey, voyageDays } from "../engine/map.js";
-import { armyPower, enemiesOf, mayWant, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
+import { armyPower, content, enemiesOf, mayWant, forcePower, garrisonFloor, garrisons, inland, ownArmies, ownSettlements, reachFrom, reserveOf, stagingSettlement, threatsOf, winChance } from "./util.js";
 
 // a garrison's defence in a storm against `guns` cannons (RULES.md §5): ×1.2, or behind walls ×1.8 less 0.3 a hundred × x
 const wallsFactor = (game, s, guns = 0) => wallDefence(s, guns, game.map.x);
@@ -260,8 +260,9 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
         if (post && ours >= 1.5 * postPower(post)) { out.push({ type: "stormPost", country: code, army: host.id }); continue; }
 
         // at an enemy settlement: hold the siege, or storm if it can be won now
-        if (here.s && foes.has(here.s.owner) && here.garrison.length) {
-            if (defend || !mayWant(game, code, here.s)) continue;              // (no wars of choice: not a town that is not its own)
+        // (no wars of choice: not a town that is not its own — nor stands there, where its siege would take it all the same: it goes)
+        if (here.s && foes.has(here.s.owner) && here.garrison.length && mayWant(game, code, here.s)) {
+            if (defend) continue;
             const sees = forcePower(here.garrison) * wallsFactor(game, here.s, guns);
             if (ours >= 1.35 * sees && mayFight(st, group, here.garrison)) out.push({ type: "storm", country: code, army: host.id });
             else if (!here.s.siege) out.push({ type: "besiege", country: code, army: host.id });
@@ -274,7 +275,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             return d !== undefined && d <= days + 40 ? n + power : n;
         }, 0);
 
-        const options = [];
+        let options = [];
         for (const b of sieges) {
             const days = reach.get(b.key);
             if (days === undefined || b.key === at) continue;
@@ -320,6 +321,13 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             if (days !== undefined && ours >= 1.5 * their) options.push({ key: a.at, score: (8 + menIn(a) / 500) / (1 + days / 40), storm: false });
         }
         options.sort((x, y) => y.score - x.score || (x.key < y.key ? -1 : 1));
+        // no wars of choice: never to an enemy's town that is not its own core, nor by way of one — a march stops there and
+        // besieges it, or takes it if empty (the Ming chasing the Later Jin home to Jianzhou)
+        const astray = (key) => content(game, code) && (routeFor(game, host, key)?.path ?? []).some((k) => {
+            const s = st.settlements[k];
+            return Boolean(s) && foes.has(s.owner) && !mayWant(game, code, s);
+        });
+        options = options.filter((o) => !astray(o.key));
         if (raider) {
             // a raiding party: the best undefended town within reach, else back to the host at the staging settlement
             const take = options.find((o) => o.open && o.days <= RAID_DAYS);
@@ -342,7 +350,8 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
             out.push({ type: "move", country: code, army: host.id, to: options[0].key, storm: options[0].storm });
             if (options[0].defends) covered.add(options[0].key);
         }
-        else if (!defend && baseKey && at !== baseKey && reach.has(baseKey)) out.push({ type: "move", country: code, army: host.id, to: baseKey, storm: false });
+        // (and one of no wars of choice at a town it may not want goes home, defending or not, rather than take it by siege)
+        else if ((!defend || (here.s && foes.has(here.s.owner) && here.garrison.length)) && baseKey && at !== baseKey && reach.has(baseKey) && !astray(baseKey)) out.push({ type: "move", country: code, army: host.id, to: baseKey, storm: false });
     }
 
     // a core town nobody marches to the defence of: mercenaries, if they arrive before the enemy (a month), as many as make it hold

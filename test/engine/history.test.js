@@ -127,6 +127,11 @@ test("a cession: the named towns the country holds pass to another, core for it,
     assert.deepEqual(ofType(events, "history").map((e) => e.event), ["dijon"]);
     assert.deepEqual([st.settlements[5].owner, st.settlements[5].cores.includes("AAA"), st.settlements[7].owner], ["AAA", true, "DDD"], "Seven was never BBB's");
     assert.ok(!st.wars.includes("AAA|BBB"));
+    assert.ok(st.settlements[5].cores.includes("BBB"), "still a core of BBB's: a war may take it back");
+    // for good: no longer BBB's core (Liaodong to the Later Jin)
+    const good = withEvents([{ id: "liaodong", name: "Liaodong", year: 1441, country: "BBB", kind: "cede", towns: [5], to: "AAA", forGood: true }]);
+    runTo(good, Y(1441) + 1);
+    assert.deepEqual([good.state.settlements[5].owner, good.state.settlements[5].cores], ["AAA", ["AAA"]]);
 });
 
 test("a new state may come with a commercial economy, the Indies, a fleet and a sea power's allowance; a test may name a faith", async () => {
@@ -177,4 +182,17 @@ test("a strengthening raised at a named town the country holds, else at its capi
     const atCapital = garrison(other.state, "AAA", 1);
     runTo(other, Y(1441) + 1);
     assert.equal(garrison(other.state, "AAA", 1) - atCapital, 5000);
+});
+
+test("a test for people only: a computer's country always meets it, a person's only if they do", () => {
+    const ev = { id: "fall", name: "Fall", year: 1441, country: "AAA", kind: "strengthen", money: 1000, forPeople: true, test: [{ kind: "debt" }] };
+    const computer = withEvents([ev]);
+    runTo(computer, Y(1441) + 1);
+    assert.ok(computer.state.history?.fall?.fired, "the computer's AAA, out of debt, has it all the same");
+    const person = tinyGame(1, (sc) => { sc.events = [ev]; }, ["AAA"]);
+    runTo(person, Y(1441) + 1);
+    assert.equal(person.state.history?.fall?.fired, undefined, "a person out of debt escapes it");
+    person.state.countries.AAA.treasury = -1e6;
+    runTo(person, Y(1442) + 1);
+    assert.ok(person.state.history.fall.fired, "in debt, it befalls them");
 });

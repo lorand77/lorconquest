@@ -58,8 +58,11 @@ export function holdsOf(game, by, code) {
 }
 
 // the event's test, clause by clause, for its country today: { met, clauses: [{ text, met }] } — no clauses: always met
+// — one for people only (forPeople: "for a person" in the scenario) a computer's country always meets: the computer's late Ming falls as
+// history's did, a person's only if it plays as badly
 export function testOf(game, ev) {
     const st = game.state, code = countryOf(st, ev), name = (c) => st.countries[c]?.name ?? c;
+    if (ev.forPeople && !isHuman(st, code)) return { met: true, clauses: [] };
     const clauses = (ev.test ?? []).map((t) => {
         if (t.kind === "fewer") { const now = ownedBy(st, code).length, then = startTowns(game, code).length; return { text: `fewer towns than in 1440 (${now} of ${then})`, met: now < then }; }
         if (t.kind === "debt") return { text: "in debt", met: (st.countries[code]?.treasury ?? 0) < 0 };
@@ -186,6 +189,7 @@ function fire(game, ev, events) {
             s.heldSince = st.day;
             s.courthouse = false;
             if (!s.cores.includes(ev.to)) s.cores.push(ev.to);
+            if (ev.forGood) s.cores = s.cores.filter((c) => c !== code);   // (for good: its claim given up with it — Liaodong, never won back)
             events.push({ type: "capture", day: st.day, settlement: id, from: code, to: ev.to, how: "peace" });
             settle(game, String(id), events);                        // (ceded to an enemy: the soldiers still in it fight or go)
         }

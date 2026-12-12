@@ -108,6 +108,35 @@ test("a country of no wars of choice goes only for one holding its own cores (SC
     assert.equal(bestTarget(game, "BBB", strong).target, "CCC", "but a war for its own core");
 });
 
+test("a country of no wars of choice marches neither to nor by way of an enemy town not its own, and leaves one it stands at", () => {
+    const fl = { aggression: 0.9, friendliness: 1, builder: 0.5 };
+    const setup = (content, at) => {
+        const game = tinyGame(1, (sc) => { if (content) sc.content = ["BBB"]; });
+        game.command({ type: "declareWar", country: "CCC", target: "BBB" });
+        newArmy(game.state, "BBB", at, { ...emptyMen(), pikes: 20000 });
+        return game;
+    };
+    const hostOf = (game) => Object.values(game.state.armies).find((a) => a.owner === "BBB" && a.id > 8);
+    const ordersOf = (game) => warOrders(game, "BBB", fl).filter((o) => o.army === hostOf(game).id);
+    // standing at Six, CCC's: anyone else lays siege or storms; it goes
+    assert.ok(ordersOf(setup(false, "6")).some((o) => o.type === "storm" || o.type === "besiege"));
+    const leaves = ordersOf(setup(true, "6"));
+    assert.equal(leaves.some((o) => o.type === "storm" || o.type === "besiege"), false);
+    assert.ok(leaves.some((o) => o.type === "move" && o.to !== "6"), "it goes");
+    // Six a core of its own: it may take it
+    const core = setup(true, "6");
+    core.state.settlements[6].cores.push("BBB");
+    assert.ok(ordersOf(core).some((o) => o.type === "storm" || o.type === "besiege"));
+    // at Seven, beyond Six, every road home or to CCC's men out in the open at Five by way of Six: anyone else marches; it stays
+    const march = (content) => {
+        const game = setup(content, "7");
+        newArmy(game.state, "CCC", "5", { ...emptyMen(), swords: 500 });
+        return ordersOf(game).some((o) => o.type === "move");
+    };
+    assert.equal(march(false), true);
+    assert.equal(march(true), false);
+});
+
 test("a rival is the target of choice, and is never proposed anything", () => {
     const strong = { aggression: 0.9, friendliness: 1, builder: 0.5 };
     // BBB borders AAA and CCC, a town of each next to its land, both as strong (1,600 men): alike to it, the tie goes to AAA

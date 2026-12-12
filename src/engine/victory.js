@@ -105,7 +105,8 @@ export const SCORE_WEIGHTS = { land: 25, people: 20, wealth: 20, research: 15, a
 export const SCORE_MEASURES = Object.keys(SCORE_WEIGHTS);
 // what each point of standing gained since the start adds besides; the months the army and navy are averaged over; the bounds of
 // the wealth-per-head factor
-export const SCORE_GAIN = 2, SCORE_MONTHS = 120, PROSPERITY_MIN = 0.5, PROSPERITY_MAX = 2;
+// (once what it gained, not twice: with twice the Americas counted three times over for whoever took them, Castile five games in six)
+export const SCORE_GAIN = 1, SCORE_MONTHS = 120, PROSPERITY_MIN = 0.5, PROSPERITY_MAX = 2;
 // a technology's worth: its cost in millions of R (costs.js) — the arms of the start at what a people without them pays to learn them,
 // swords at steel's (pikes come with it), stone nothing
 export const techWorth = (t) => TECHS[t]?.cost ?? (t === "swords" ? LEARNT_ARMS.steel : LEARNT_ARMS[t]) ?? 0;

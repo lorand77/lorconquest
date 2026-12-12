@@ -1,10 +1,10 @@
 // The score (RULES.md §10, The score; victory.js): a scenario that scores the end is won at the end year by the highest score — a
-// country's share of the world, times its wealth per head, plus twice its gain since the start — not by the most settlements.
+// country's share of the world, times its wealth per head, plus its gain since the start — not by the most settlements.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Game } from "../../src/engine/index.js";
 import { dayOf } from "../../src/engine/calendar.js";
-import { SCORE_MEASURES, scoreMonth, scores, techWorth } from "../../src/engine/victory.js";
+import { SCORE_GAIN, SCORE_MEASURES, scoreMonth, scores, techWorth } from "../../src/engine/victory.js";
 import { viewFor } from "../../src/game/view.js";
 import { rankHumans } from "../../src/game/results.js";
 import { tinyScenario } from "../helpers/tiny.js";
@@ -35,14 +35,14 @@ test("a scored game begins with every country's standing, and its score is its s
     assert.equal(scores(Game.create(tinyScenario()).state).AAA.points, undefined);
 });
 
-test("a gain counts three times over: the standing now and twice what it gained", () => {
+test("a gain counts twice: the standing now and what it gained", () => {
     const game = Game.create(scored());
     const before = game.state.score.table.EEE.standing;
     give(game, 7, "EEE");
     scoreMonth(game);
     const r = game.state.score.table.EEE;
     assert.ok(r.standing > before);
-    assert.ok(Math.abs(r.points - (r.standing + 2 * (r.standing - before))) < 1e-9);
+    assert.ok(Math.abs(r.points - (r.standing + SCORE_GAIN * (r.standing - before))) < 1e-9);
     assert.ok(game.state.score.table.DDD.points < 0);                                // lost everything it had
 });
 
@@ -59,7 +59,8 @@ test("at the end year the highest score wins, not the most settlements", () => {
     for (const score of [false, true]) {
         const sc = score ? scored() : tinyScenario();
         const game = Game.create(sc);
-        give(game, 7, "EEE");                                                         // EEE doubles; AAA keeps its three
+        give(game, 7, "EEE");                                                         // EEE triples; AAA keeps its three
+        give(game, 6, "EEE");
         game.state.day = dayOf(sc.victory.endYear) - 1;
         game.advance();
         assert.equal(game.state.winner, score ? "EEE" : "AAA", score ? "scored" : "settlements");
@@ -104,7 +105,7 @@ test("a finished scored game ranks its people by score", () => {
     assert.deepEqual(rankHumans(seats, plain).map((r) => r.country), ["AAA", "EEE"]);
 });
 
-test("a country risen in the game starts from its standing the month it is first counted: only what it gains after counts twice", async () => {
+test("a country risen in the game starts from its standing the month it is first counted: only what it gains after counts again", async () => {
     const { makeCountry } = await import("../../src/engine/state.js");
     const game = Game.create(scored()), st = game.state;
     st.countries.REB = makeCountry({ code: "REB", name: "Peasant Republic", capital: 7, treasury: 0 });
@@ -117,7 +118,7 @@ test("a country risen in the game starts from its standing the month it is first
     give(game, 8, "REB");
     scoreMonth(game);
     const r = st.score.table.REB;
-    assert.ok(Math.abs(r.points - (r.standing + 2 * (r.standing - first.standing))) < 1e-9);
+    assert.ok(Math.abs(r.points - (r.standing + SCORE_GAIN * (r.standing - first.standing))) < 1e-9);
 });
 
 test("a subject counts for its overlord in wealth, army and navy as in land — a vassal whole, a protectorate half — not in research", async () => {

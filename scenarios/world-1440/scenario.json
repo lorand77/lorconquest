@@ -36472,6 +36472,7 @@
  "content": [
   "CAS",
   "FRA",
+  "JOS",
   "MAM",
   "MNG"
  ],
@@ -36534,6 +36535,7 @@
    "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
+   "forPeople": true,
    "test": [
     {
      "kind": "fewer"
@@ -36565,6 +36567,7 @@
    "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
+   "forPeople": true,
    "test": [
     {
      "kind": "fewer"
@@ -36590,8 +36593,9 @@
     164
    ],
    "to": "JIA",
+   "forGood": true,
    "noRelief": true,
-   "why": "Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there."
+   "why": "Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there; the Ming never won Liaodong back."
   },
   {
    "id": "the-fall-of-beijing",
@@ -36608,6 +36612,7 @@
    "share": 0.5,
    "as": "Shun",
    "band": "Li Zicheng's rebels",
+   "forPeople": true,
    "test": [
     {
      "kind": "fewer"
@@ -36701,6 +36706,7 @@
     199
    ],
    "to": "JIA",
+   "forPeople": true,
    "test": [
     {
      "kind": "holds",
@@ -36731,6 +36737,84 @@
    ],
    "noRelief": true,
    "why": "The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645."
+  },
+  {
+   "id": "the-qing-take-the-south",
+   "name": "The Qing take the south",
+   "year": 1645,
+   "country": "MNG",
+   "kind": "cede",
+   "towns": [
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203
+   ],
+   "to": "JIA",
+   "forPeople": true,
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out."
   },
   {
    "id": "the-bahmani-split",

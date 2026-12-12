@@ -1259,12 +1259,13 @@ rebels, not its tributaries. Its computer never declares war on these, nor joins
 
 The Ming after Tumu (1449): the treasure fleets burnt, the court turned inward, the Great Wall rebuilt rather than the steppe
 conquered. Its computer declares no war but on a country holding one of its own core towns, joins no ally's attack (only its
-defence, as for Joseon in 1592), besieges and storms only its own cores, and in a peace asks for those and money, not land.
+defence, as for Joseon in 1592), besieges and storms only its own cores — and marches by no other town of its enemy's — and in a peace asks for those and money, not land.
 
 | Countries | From | Until | Why |
 |---|---|---|---|
 | MNG Ming | | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
 | MAM Mamluk Sultanate | | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
+| JOS Joseon | | | Sejong's campaigns against the Jurchens (1433, 1437) pushed the border to the Yalu and the Tumen and stopped there: after them Joseon fought only to defend itself — against Japan (1592) and the Manchus (1627, 1636). |
 | CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 | FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
 
@@ -1286,14 +1287,15 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The haijin lifted | 1567 | MNG Ming | notice | — | no | Yuegang opened to private trade overseas; Ming's computer may build ships again (*Sea bans*). |
 | The Later Jin | 1616 | JIA Jianzhou Jurchens | strengthen: 30000 men, 300000 money, cores 164, 196, renamed Later Jin | — | no | Nurhaci united the Jurchen tribes, made the Eight Banners and proclaimed the Later Jin at Hetu Ala. |
 | The Seven Grievances | 1618 | JIA Jianzhou Jurchens | war on MNG | — | no | Nurhaci's declaration of war on the Ming: Fushun fell that year, Sarhu was won in 1619, Liaoyang taken in 1621. |
-| Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
-| The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
-| Liaodong falls | 1621 | MNG Ming | cede 164 to JIA | — | no | Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there. |
-| The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
+| Drought in Shaanxi | 1628 | MNG Ming | rising in 147, 199, 165, 169, 166: 50% as Shun, band Li Zicheng's rebels | for a person: fewer towns or debt or JIA holds its towns | no | Famine in the north-west, soldiers unpaid, the courier stations closed: Li Zicheng and Zhang Xianzhong rose among them. |
+| The rebels in Henan and Sichuan | 1641 | MNG Ming | rising in 146, 171, 202, 148, 158: 50% as Shun, band Li Zicheng's rebels | for a person: fewer towns or debt or JIA holds its towns | no | Li Zicheng took Luoyang (1641) and Kaifeng (1642), promising land and no taxes; Zhang Xianzhong took Chengdu (1644). |
+| Liaodong falls | 1621 | MNG Ming | cede 164 to JIA for good | — | no | Sarhu (1619) broke Ming's field army; Shenyang and Liaoyang fell in 1621, and the Later Jin moved its capital there; the Ming never won Liaodong back. |
+| The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | for a person: fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
 | Wu Sangui opens Shanhaiguan | 1644 | MNG Ming | cede 196 to JIA | MNG lost 142 | no | The general holding the pass against the Manchus let them through to avenge the emperor on Li Zicheng. |
 | The Qing through Shanhaiguan | 1644 | JIA Jianzhou Jurchens | strengthen: 40000 men at 196, cores 142, 146, 147, 159–161, 163, 171, 183, 193–196, 199, renamed Qing | MNG lost 142 | no | Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there. |
-| The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA | JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
+| The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA | for a person: JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
 | The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
+| The Qing take the south | 1645 | MNG Ming | cede 142–154, 158–179, 181–203 to JIA | for a person: MNG lost 142 | no | Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out. |
 | The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
 | The Crimean Khanate | 1441 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a) | — | no | Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help. |
@@ -1618,7 +1620,7 @@ A people without steel — the Americas' before they learn it — has none.
 
 **End date: 1650.** The game ends when a player reaches 188 — half the map, as on the other maps — or at the start of **1650** —
 210 years, about 2 hours 8 minutes of play. At the end date the highest **score** wins ([the rules](#rules-10)): a country's share
-of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus twice what that
+of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus what that
 has gained since 1440. Ming starts with a sixth of the world and six times the land of anyone else: on settlements it would win by
 holding what it has; on the score it must grow, as everyone must. A tie goes to the most settlements, then the larger total
 population (own settlements and subjects).

@@ -6,12 +6,14 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Now
 
+- [ ] #110 Before World 1440's release, go over its achievements (its SCENARIO.md, *Achievements*) with the user and change some: too
+  few for Europe's countries, too few of alternative history (what did not happen but could have) — maps, S
 
 ## Next
 
 - [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
-  its 1650 size (33 towns against 17: Burgundy and the Empire before 1562); the Qing small (6 against 59: Beijing rarely falls to Shun);
-  the Uzbeks gone before 1500; Bengal and the Deccan sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
+  its 1650 size (32 towns against 17: Burgundy and the Empire before 1562); the Uzbeks gone before 1500; Bengal and the Deccan
+  sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
 
 
 - [ ] #106 A player renames their country: a name of their own on their screen and everyone's (the panels, the scoreboard, the events, the

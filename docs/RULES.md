@@ -1461,9 +1461,9 @@ A subject counts for its overlord as victory counts its land — a **vassal's wh
 wealth, army and navy (and its people in full); its research is its own alone. All that times its **wealth per head** — that yield over
 its people, its subjects' counted the same way, against the world's — under a square root, kept between
 **0.5 and 2**. A country with all of everything, as rich a head as the rest, would stand at 100. Its **score** is its standing now
-**plus twice what it has gained** since the game began: standing + 2 × (standing − standing at the start). A country that holds what
-it had keeps its standing; one that grows from 2 to 7 scores 17; one that shrinks scores less than it stands at. A country risen in
-the game (§11) starts from its standing the first month it is counted: only what it gains after counts twice. The score is worked out on the first of every month: everyone sees each country's score, and only its
+**plus what it has gained** since the game began: standing + (standing − standing at the start). A country that holds what
+it had keeps its standing; one that grows from 2 to 7 scores 12; one that shrinks scores less than it stands at. A country risen in
+the game (§11) starts from its standing the first month it is counted: only what it gains after counts again. The score is worked out on the first of every month: everyone sees each country's score, and only its
 own player what it is made of (its wealth and research tell of its money and techs). At the end year the highest score wins, then the
 most settlements, then the most people, then the lower code; a long or short game is scored the same way.
 
@@ -1576,14 +1576,16 @@ Do well and it passes you by; an event with no test always comes. It may be:
 - a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
   Aragon to Castile in 1479);
-- a **cession**: named towns you hold pass to another country, core for it, without a war (Dijon to France in 1482);
+- a **cession**: named towns you hold pass to another country, core for it, without a war (Dijon to France in 1482) — and **for good**
+  if the scenario says so: no longer core for you either, so no war for them back but as for any other town (Liaodong to the Later Jin);
 - a **strengthening**: an army at your capital — or at a named town, if you hold it (the Qing at Shanhaiguan) — money, cores on
   named towns, perhaps a new name;
 - a **war** you declare, as declaring does; or only the news.
 
 An event may befall **whoever holds a town** then, not a named country (the Safavids rise against the holder of Tabriz).
 
-**Five years before** its year an event is foretold to you, and the Country tab's *History* lists what the next 20 years hold, with its
+A test may be for **people only** (World 1440's late Ming): a computer's country meets it always — the computer's Ming falls as
+history's did — and a person's only if they play as badly. **Five years before** its year an event is foretold to you, and the Country tab's *History* lists what the next 20 years hold, with its
 test and where you stand. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
 years of the tax of the towns it names (of all your land if it names none) — but never less than **half a year of all your tax** — as much
 again the second time, and **no more than twice**; unless the scenario says it
