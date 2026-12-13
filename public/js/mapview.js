@@ -63,6 +63,10 @@ function stateGlyph(state) {
 const chainGlyph = () => [el("ellipse", { class: "lc-sign", cx: -1.6, cy: 0, rx: 2.2, ry: 1.4 }), el("ellipse", { class: "lc-sign", cx: 1.6, cy: 0, rx: 2.2, ry: 1.4 })];
 // a marker's chip: its colour, its number, its signs, its state and its stack, the extras drawn again only when they change
 function chip(g, m, w, signs, state) {                 // signs: a function making the signs, called only when they change
+    // nothing written where nothing changed: a world map redraws some 600 markers a day, as many as 40 days a second
+    const all = JSON.stringify([w, m.colour, m.label, m.arm ?? m.best, m.cannons, m.atSea, state, m.count, m.stack, m.mine, Boolean(m.enemy), m.selected, m.x.toFixed(1), m.y.toFixed(1)]);
+    if (g.dataset.drawn === all) return;
+    g.dataset.drawn = all;
     const [rect, text, extra] = g.children;
     rect.setAttribute("width", w);
     rect.setAttribute("fill", m.colour);
@@ -365,7 +369,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
 
         moveFleet(id, x, y) {
             const g = ships.get(id);
-            if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+            if (g) { g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); delete g.dataset.drawn; }      // (chip draws it whole next time)
         },
 
         // sharpshooter posts: [{ x, y, n, colour }] beside their pass
@@ -381,7 +385,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         // move one marker without redrawing it (between ticks)
         moveArmy(id, x, y) {
             const g = markers.get(id);
-            if (g) g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+            if (g) { g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); delete g.dataset.drawn; }      // (chip draws it whole next time)
         },
 
         // siege rings: [{ x, y, frac }], frac the share of the siege gone by

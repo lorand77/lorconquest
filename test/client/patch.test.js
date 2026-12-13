@@ -31,7 +31,7 @@ test("a list of objects goes as the places of those the page has and the new one
 
 test("over three years of a computer game, the page's copy kept by patches is the player's view", () => {
     const game = Game.create(scenario, { seed: 3, humans: [] }), ai = createAI({ seed: 3, humans: [] }), me = "BAV";
-    const changes = new Changes(game.state), copy = JSON.parse(JSON.stringify(viewFor(game.state, me)));
+    const changes = new Changes(game.state, [me]), copy = JSON.parse(JSON.stringify(viewFor(game.state, me)));
     let pending = [];
     while (game.day < 3 * 365) {
         const events = [];

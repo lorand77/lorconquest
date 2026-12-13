@@ -69,8 +69,11 @@ export function viewFor(state, country) {
 // changed. Something removed is null; something the page has seen comes as a patch of what changed of it (public/js/patch.js) —
 // a town whose people grew sends { pop }, not the whole town — and so do the blobs that are objects (memory, the Empire, the score…).
 // TODO.md #96: on the world map this cut a day's tick from about 6 KB to 2 KB before compression (experiments/, 40).
+// The private parts are only those of `own`, the countries people play (state.humans): no one else is sent one, and on the world map
+// following all 185 had cost a day as much as the rest of the changes together.
 export class Changes {
-    constructor(state) {
+    constructor(state, own = state.humans ?? []) {
+        this.own = [...own];
         this.seen = { armies: new Map(), fleets: new Map(), settlements: new Map(), countries: new Map(), posts: new Map(), priv: new Map(), wars: "", blobs: new Map() };
         this.next(state);
     }
@@ -106,7 +109,9 @@ export class Changes {
             const plain = (x) => x !== null && typeof x === "object" && !Array.isArray(x), p = plain(old) && plain(now) ? patchOf(old, now) : null;
             pub[name] = p ? asPatch(p) : (Array.isArray(old) && listDiff(old, now)) || now;
         }
-        for (const c of Object.values(state.countries)) {
+        for (const code of this.own) {
+            const c = state.countries[code];
+            if (!c) continue;
             const json = JSON.stringify(privateCountry(c, state)), was = this.seen.priv.get(c.code);
             if (was === json) continue;
             this.seen.priv.set(c.code, json);

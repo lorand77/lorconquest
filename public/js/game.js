@@ -52,6 +52,10 @@ let tab = "selection";     // selection (the Map tab) | country | shop | researc
 // choices the panels keep while the page is open: the country the Diplomacy tab deals with, the weapon soldiers are raised with
 const ui = { target: null, raiseWeapon: null, raiseAt: null, hireAt: null, buildAt: null, shipKind: null, empire: false, faith: false };
 let panelHtml = "";        // what the panel shows now, so it is rebuilt only when it changes
+const PANEL_MS = 250;          // the open tab rebuilt at most this often while the days go by (panelSoon)
+let panelAt = 0, panelTimer = null;
+const MAP_MS = 100;            // and the map (mapSoon)
+let mapAt = 0, mapTimer = null;
 const press = pressGuard((fn) => setTimeout(fn, 0));    // a hand pressing in the panel: the days do not rebuild it under it
 let war = null;            // what the war banner shows: { attackers, against, allies }, or null when it is closed
 let askLater = false;      // the research banner put off until the next tech is done
@@ -226,7 +230,22 @@ function onTick(m) {
         else notice(`${ally[0].toUpperCase()}${ally.slice(1)} is at war with ${enemy}: you may join it on its side (the Diplomacy tab, ${country(p.ally).name}).`, "questions");
     }
     prune();
-    renderAll();
+    renderTop();
+    mapSoon();
+    panelSoon();
+}
+
+// the open tab while the days go by: rebuilt at most every PANEL_MS, and once after the last day — a world map's Diplomacy tab takes
+// some 20 ms to build, and at 4× a day comes every 25 ms. What a click does is drawn at once (renderAll).
+function panelSoon() {
+    if (panelTimer) return;
+    panelTimer = setTimeout(() => { panelTimer = null; renderPanel(); }, Math.max(0, PANEL_MS - (performance.now() - panelAt)));
+}
+// the map likewise, at most every MAP_MS — every day at 1×, every fourth at 4× (some 600 armies worked out each time on a world map);
+// the armies on the road glide between (frame)
+function mapSoon() {
+    if (mapTimer) return;
+    mapTimer = setTimeout(() => { mapTimer = null; renderMap(); }, Math.max(0, MAP_MS - (performance.now() - mapAt)));
 }
 
 // the day's events into the feed, and the ones that matter to the player as a toast
@@ -739,10 +758,10 @@ function renderPhoneBar() {
 // the open stack: one clicked to show its armies or fleets one by one (mapdraw.js)
 let openStack = null;
 const markerOptions = () => ({ me, selected: sel, open: openStack });
-const armyMarkers = (day) => drawArmies(state, game.map.nodes, legs, day, colourOf, markerOptions());
 
 let empireShown = false;
 function renderMap() {
+    mapAt = performance.now();
     // the lands by owner — or, while the Country tab's Faith asks, by their people's faith (mapdraw.js, faithFill)
     const now = ui.faith ? `faith|${faithsKey(state)}` : ownersKey(state);
     if (now !== owners) {
@@ -771,13 +790,20 @@ function battleSigns(events) {
 function frame() {
     if (battles.some((b) => performance.now() - b.born >= BATTLE_MS)) battleSigns([]);
     if (state && !paused) {
-        for (const m of armyMarkers(displayDay())) if (state.armies[m.id]?.march) map.moveArmy(m.id, m.x, m.y);
+        // only the armies on the road, where mapdraw.js's armyMarkers puts one: not every army's marker worked out 60 times a second
+        const day = displayDay();
+        for (const a of Object.values(state.armies)) {
+            if (!a.march || a.at) continue;
+            const [x, y] = armyPoint(a, day, legs, game.map.nodes);
+            map.moveArmy(a.id, x, y - 12);
+        }
         for (const m of drawFleets(state, game.map.nodes, game.map.zones, displayDay(), colourOf, markerOptions())) if (state.fleets[m.id]?.moving) map.moveFleet(m.id, m.x, m.y);
     }
     requestAnimationFrame(frame);
 }
 
 function renderPanel(force = false) {
+    panelAt = performance.now();
     const panel = $("panel");
     // the Events tab shows the event list (kept by feed) where the panel was
     $("events").hidden = tab !== "events";
