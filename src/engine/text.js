@@ -17,7 +17,7 @@ export function settlementName(map, state, id) {
     return names?.find((x) => x.holders.includes(owner) && (x.from == null || state.day >= dayOf(x.from)))?.name ?? n.name;
 }
 
-// what is wrong with a name a player gives a town (renameSettlement), or null: 1 to 24 characters — letters of any language, spaces,
+// what is wrong with a name a player gives a town (renameSettlement) or their country (renameCountry), or null: 1 to 24 characters — letters of any language, spaces,
 // apostrophes, hyphens and full stops, a letter among them, no space at either end or two together. The server also turns away the
 // offensive ones (src/auth/usernamePolicy.js), which the engine does not judge
 export const NAME_MAX = 24;
@@ -140,6 +140,7 @@ export function describeEvent(map, e, state = null) {
         case "converted": return `${place(String(e.settlement))} takes ${e.country}'s faith${e.how === "mission" ? ", won by its missionaries" : ", its people converted over the years"}`;
         case "atlantic": return `the Atlantic trade: ${fmt(e.taken)} people taken from West and Central Africa this year, ${fmt(e.arrived)} reaching the plantations alive`;
         case "renamed": return `${e.country} renames ${e.settlement} ${e.from} ${e.name}`;
+        case "countryRenamed": return `${e.from} (${e.country}) is now called ${e.name}`;
         case "mission": return `${e.country} sends missionaries to ${place(String(e.settlement))}`;
         case "missionFailed": return `${e.country}'s missionaries fail in ${place(String(e.settlement))}: not again for 10 years`;
         case "inquisition": return `the Inquisition in ${place(String(e.settlement))}: its people forced to ${e.country}'s faith, ${fmt(e.lost)} expelled or fled`;
@@ -182,7 +183,7 @@ export function eventCountries(e) {
         case "subject": case "freedom": return [e.country, e.overlord];
         case "integrated": return [e.country, e.subject];
         case "union": return [e.country, e.with];
-        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": case "renamed": return [e.country];
+        case "reformation": case "commerce": case "settled": case "nomadGuns": case "foretold": case "history": case "relief": case "converted": case "mission": case "missionFailed": case "inquisition": case "renamed": case "countryRenamed": return [e.country];
         case "atlantic": return e.countries;
         case "eliminated": return [e.country];
         case "league": return e.members;

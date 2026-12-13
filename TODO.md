@@ -14,13 +14,15 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
 - [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
   and no rival there; to be tried with Hermes — maps, AI, S
+- [ ] #112 A colony's borders: once founded, its hinterland takes the founder's colour, but no border line moves — the map's border
+  edges run only between lands (mapview.js), and a hinterland is a fill over the waste (tools/map.js, hinterlands) with none of its own
+  — screen, maps, S
+- [ ] #113 World 1440's colonies to their historical founders: in computer games Castile founds most sites (Plymouth, New Amsterdam,
+  Bahia, Cape Town, even Quebec), the Dutch none, England's land in Siberia. A *For* column in *Colony sites* naming each site's founder
+  (Quebec France, Plymouth England, New Amsterdam the Dutch, Bahia Portugal…); any other computer country waits for the site's real year,
+  30 later — a person free, a founder gone no bar — maps, AI, S
 
 
-- [ ] #106 A player renames their country: a name of their own on their screen and everyone's (the panels, the scoreboard, the events, the
-  map's label) — the name only, its code and rules unchanged; checked as town names are (#100) — screen, S
-- [ ] #107 A flair by one's name: a player chooses an emoji to show after their username — in the lobby, the games, the leaderboard and
-  the profile — from the achievements they have earned (each achievement's icon); none by default, changed on the Customize page — screen,
-  server, S
 - [ ] #109 The Dutch Republic takes the Netherlands' colonies: when it rises (the Dutch Revolt), the colonies founded from Amsterdam's
   holder's Low Countries — Burgundy's or the Habsburgs' — go with it, as Portugal's empire goes with the Restoration (a list in the
   event, or the colonies whose founder held Amsterdam) — maps, rules, S

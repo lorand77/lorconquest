@@ -136,6 +136,8 @@ export function openDb(file) {
     // how a game ended: the fingerprint of its final state (src/engine/hash.js), and each seat's standing (src/game/results.js)
     addColumnIfMissing("games", "result_hash", "TEXT");
     addColumnIfMissing("games", "final_names", "TEXT");                             // JSON { code: name }: countries renamed by a new state
+    // the flair by one's name (TODO.md #107; achievements/routes.js): the icon of an achievement one has earned, or none
+    addColumnIfMissing("users", "flair", "TEXT");
     addColumnIfMissing("game_seats", "place", "INTEGER");
     addColumnIfMissing("game_seats", "settlements", "REAL");
     addColumnIfMissing("game_seats", "pop", "REAL");
@@ -189,7 +191,11 @@ export function openDb(file) {
             WHERE (f.requester_id = ? OR f.addressee_id = ?) AND u.username NOT LIKE 'deleted-%' AND u.deactivated_at IS NULL
             ORDER BY f.status = 'accepted' DESC, u.username COLLATE NOCASE`),
         deleteSessionsOf: db.prepare("DELETE FROM sessions WHERE user_id = ?"),
-        scrubUser: db.prepare("UPDATE users SET username = 'deleted-' || id, password_hash = '' WHERE id = ?"),
+        scrubUser: db.prepare("UPDATE users SET username = 'deleted-' || id, password_hash = '', flair = NULL WHERE id = ?"),
+        // the flairs (TODO.md #107): one's own, set or cleared; everyone's shown, by username — not a deleted or deactivated account's
+        setFlair: db.prepare("UPDATE users SET flair = ? WHERE id = ?"),
+        flairOf: db.prepare("SELECT flair FROM users WHERE id = ?"),
+        flairs: db.prepare("SELECT username, flair FROM users WHERE flair IS NOT NULL AND username NOT LIKE 'deleted-%' AND deactivated_at IS NULL"),
         deletionSummary: db.prepare(`SELECT
                 (SELECT COUNT(*) FROM game_seats s JOIN games g ON g.id = s.game_id WHERE s.user_id = ?1 AND g.status IN ('finished', 'abandoned', 'outdated')) AS games,
                 (SELECT COUNT(*) FROM games WHERE status = 'lobby' AND host_id = ?1) AS tables,

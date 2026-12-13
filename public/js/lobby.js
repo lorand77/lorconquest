@@ -6,6 +6,7 @@
 import { longDate } from "/engine/calendar.js";          // calendar.js alone: index.js would bring the whole engine
 import { requireUser } from "./auth.js";
 import { mountShell } from "./shell.js";
+import { loadFlairs, withFlair } from "./flair.js";
 import * as Friends from "./friends.js";
 import { toast as achievementToast } from "./achievements.js";
 import { AI_LEVEL_CHOICE, countryLabel, scenarioLabel, formatCountdown, gameLine, tableActions } from "./lobbylogic.js";
@@ -26,7 +27,7 @@ const post = async (url, body = {}) => {
     return { ok: res.ok, ...(await res.json().catch(() => ({}))) };
 };
 
-const [me, scenarios] = await Promise.all([requireUser(), fetch("/api/scenarios").then((r) => r.json())]);
+const [me, scenarios] = await Promise.all([requireUser(), fetch("/api/scenarios").then((r) => r.json()), loadFlairs()]);
 mountShell(me);
 const scenarioOf = (id) => scenarios.find((s) => s.id === id);
 let rejoinTimer = null;                                  // the countdown of a game waiting for its players (drawRejoin)
@@ -70,10 +71,10 @@ $("start").addEventListener("submit", async (e) => {
 // ---------- tables ----------
 function tableItem(t) {
     const scenario = scenarioOf(t.scenario);
-    if (!scenario) return make("li", { class: "table" }, `${t.host}'s room, on a scenario this server no longer has`);
+    if (!scenario) return make("li", { class: "table" }, `${withFlair(t.host)}'s room, on a scenario this server no longer has`);
     const a = tableActions(t, me, scenario);
     const li = make("li", { class: "table" });
-    li.append(make("b", {}, `${scenario.name}, ${t.host}'s room`), t.visibility === "friends" ? make("span", { class: "tag friend", title: "only the host's friends see it and may join" }, " 👥 friends only ") : "", t.length === "long" ? make("span", { class: "tag", title: "60% of the map to win, held for 2 years" }, " ⏳ long game ") : t.length === "short" ? make("span", { class: "tag", title: "a third of the map to win" }, " ⚡ short game ") : "", ` — ${t.seats.map((s) => `${nameOf(t.scenario, s.country)} ${popOf(t.scenario, s.country)} (${s.username})`).join(", ")}`);
+    li.append(make("b", {}, `${scenario.name}, ${withFlair(t.host)}'s room`), t.visibility === "friends" ? make("span", { class: "tag friend", title: "only the host's friends see it and may join" }, " 👥 friends only ") : "", t.length === "long" ? make("span", { class: "tag", title: "60% of the map to win, held for 2 years" }, " ⏳ long game ") : t.length === "short" ? make("span", { class: "tag", title: "a third of the map to win" }, " ⚡ short game ") : "", ` — ${t.seats.map((s) => `${nameOf(t.scenario, s.country)} ${popOf(t.scenario, s.country)} (${withFlair(s.username)})`).join(", ")}`);
     const row = make("div", { class: "row" });
     const err = make("span", { class: "error" });
     const act = async (url, body) => { const r = await post(url, body); if (!r.ok) err.textContent = r.error; else if (r.id !== undefined && url.endsWith("/start")) location.href = `/game.html?id=${r.id}`; else refresh(); };
@@ -101,7 +102,7 @@ async function refresh() {
     // games being played now: watch someone else's, open your own
     $("live-count").textContent = live.length ? `(${live.length})` : "";
     $("live").replaceChildren(...live.map((g) => make("li", {},
-        `${scenarioOf(g.scenario)?.name ?? g.scenario}: ${g.people.map((p) => `${nameOf(g.scenario, p.country)} (${p.username})`).join(", ")} · ${longDate(g.day)}${g.paused ? " · paused" : ""} — `,
+        `${scenarioOf(g.scenario)?.name ?? g.scenario}: ${g.people.map((p) => `${nameOf(g.scenario, p.country)} (${withFlair(p.username)})`).join(", ")} · ${longDate(g.day)}${g.paused ? " · paused" : ""} — `,
         g.mine ? make("a", { href: `/game.html?id=${g.id}` }, "open") : make("a", { href: `/game.html?id=${g.id}&watch=1` }, "👁 watch"))));
     if (!live.length) $("live").textContent = "None right now.";
     $("tables").replaceChildren(...tables.map(tableItem));
@@ -129,7 +130,7 @@ socket.on("online", (list) => drawOnline((online = list)));
 function drawOnline(list) {
     $("online-count").textContent = `(${list.length})`;
     $("online").replaceChildren(...list.map((p) => make("li", {},
-        make("a", { href: `/profile.html?name=${encodeURIComponent(p.username)}`, title: `${p.username}'s profile` }, p.username),
+        make("a", { href: `/profile.html?name=${encodeURIComponent(p.username)}`, title: `${p.username}'s profile` }, withFlair(p.username)),
         p.playing ? make("span", { class: "tag" }, "playing") : "",
         p.username === me.username ? make("span", { class: "tag you" }, "you") : "",
         Friends.relation(Friends.current(), p.username).kind === "friend" ? make("span", { class: "tag friend", title: "a friend of yours" }, "★") : "")));

@@ -52,3 +52,20 @@ test("a player renames a town of their own: once a year, any letters, kept while
     order(game, { type: "renameSettlement", country: "AAA", settlement: 5, name: "Quinta" });
     assert.equal(settlementName(game.map, st, 5), "Quinta");
 });
+
+test("a player renames their country: the name only, once a year, never another's; everyone sees it", async () => {
+    const { viewFor } = await import("../../src/game/view.js");
+    const game = named(), st = game.state;
+    assert.match(refused(game, { type: "renameCountry", country: "AAA", name: "Realm 1" }), /letters, spaces/);
+    assert.match(refused(game, { type: "renameCountry", country: "AAA", name: "bbb" }), /BBB is another country's name/);
+    const events = order(game, { type: "renameCountry", country: "AAA", name: "Grand Duchy of Ā" });
+    assert.deepEqual(events.map((e) => [e.type, e.from, e.name]), [["countryRenamed", "AAA", "Grand Duchy of Ā"]]);
+    assert.deepEqual([st.countries.AAA.name, st.countries.AAA.code, st.countries.AAA.named], ["Grand Duchy of Ā", "AAA", 0]);
+    assert.match(describeEvent(game.map, events[0], st), /AAA \(AAA\) is now called Grand Duchy of Ā/);
+    assert.equal(viewFor(st, "BBB").countries.AAA.name, "Grand Duchy of Ā", "everyone's view");
+    assert.equal(viewFor(st, "BBB").countries.AAA.named, undefined, "when, only its own");
+    assert.match(refused(game, { type: "renameCountry", country: "AAA", name: "Again" }), /once a year/);
+    st.day += 365;
+    order(game, { type: "renameCountry", country: "AAA", name: "Again" });
+    assert.equal(st.countries.AAA.name, "Again");
+});

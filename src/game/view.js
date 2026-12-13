@@ -36,7 +36,7 @@ const publicCountry = (c) => ({ code: c.code, name: c.name, capital: c.capital, 
     nomad: Boolean(c.nomad), ...(c.nomadGuns != null ? { nomadGuns: c.nomadGuns } : {}), ...(c.indies ? { indies: true } : {}),
     ...(c.inquisition != null ? { inquisition: c.inquisition } : {}), ...(c.persecuted ? { persecuted: c.persecuted } : {}) });
 // the private part, for its own player
-const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known"];
+const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known", "named"];
 const privateCountry = (c, state) => ({
     ...Object.fromEntries(PRIVATE.filter((k) => c[k] !== undefined).map((k) => [k, c[k]])),
     // its last colony's day (colony.js) and its missions going (missions.js), sent always so that a mission ended clears

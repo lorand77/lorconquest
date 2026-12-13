@@ -221,3 +221,22 @@ test("in a game with other people the 🏅 check is refused: what each has earne
         await server.close();
     }
 });
+
+test("a flair by one's name: only the icon of an achievement one has earned; everyone's listed by name, cleared with none", async () => {
+    const server = await startServer({ dbPath: tempDb() });
+    try {
+        await api(server, "GET", "/api/me", null, "alice");                        // (signed up)
+        await api(server, "GET", "/api/me", null, "bobby");
+        const id = server.app.db.db.prepare("SELECT id FROM users WHERE username = 'alice'").get().id;
+        assert.equal((await api(server, "PUT", "/api/achievements/flair", { key: "laurels" }, "alice")).status, 403, "not earned");
+        assert.equal((await api(server, "PUT", "/api/achievements/flair", { key: "nonsense" }, "alice")).status, 400);
+        server.app.db.db.prepare("INSERT INTO user_achievements (user_id, key, tier, earned_at) VALUES (?, 'laurels', 1, '2026-12-13')").run(id);
+        const set = await api(server, "PUT", "/api/achievements/flair", { key: "laurels" }, "alice");
+        assert.deepEqual([set.status, set.body], [200, { flair: "🏆" }]);
+        assert.deepEqual((await api(server, "GET", "/api/achievements/flairs", null, "bobby")).body, { alice: "🏆" });
+        assert.deepEqual((await api(server, "PUT", "/api/achievements/flair", { key: null }, "alice")).body, { flair: null });
+        assert.deepEqual((await api(server, "GET", "/api/achievements/flairs", null, "bobby")).body, {});
+    } finally {
+        await server.close();
+    }
+});

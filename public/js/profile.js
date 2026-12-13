@@ -9,6 +9,7 @@ import { longDate } from "/engine/calendar.js";          // calendar.js alone: i
 import { requireUser } from "./auth.js";
 import { countryLabel, gameRow, statsOf } from "./lobbylogic.js";
 import { mountShell, profileTab } from "./shell.js";
+import { loadFlairs, withFlair } from "./flair.js";
 import * as Friends from "./friends.js";
 import { card } from "./achievements.js";
 
@@ -33,7 +34,7 @@ const [me, theirs, mine, board, scenarios] = await Promise.all([requireUser(),
     asked ? fetch(`/api/players/${encodeURIComponent(asked)}`).then(json) : null,
     asked ? null : fetch("/api/games").then((r) => (r.ok ? r.json() : [])).catch(() => []),          // drawn empty, not broken, if the server fails
     asked ? null : fetch("/api/leaderboard").then((r) => (r.ok ? r.json() : [])).catch(() => []),
-    fetch("/api/scenarios").then((r) => r.json())]);
+    fetch("/api/scenarios").then((r) => r.json()), loadFlairs()]);
 mountShell(me);
 const own = !asked || theirs?.body?.username === me.username;
 if (asked && !theirs.ok) {
@@ -47,7 +48,7 @@ const person = asked ? theirs.body : { username: me.username, joined: me.joined 
 const games = asked ? theirs.body.games : mine;
 const row = asked ? theirs.body.row : board.find((r) => r.username === me.username);
 
-$("name").textContent = person.username;
+$("name").textContent = withFlair(person.username);
 document.title = `LorConquest — ${person.username}`;
 if (person.joined) {
     const when = new Date(person.joined.replace(" ", "T") + "Z");
@@ -125,7 +126,7 @@ async function drawAchievements() {
 }
 
 // ---------- Friends ----------
-const personLink = (name) => make("a", { href: `/profile.html?name=${encodeURIComponent(name)}` }, name);
+const personLink = (name) => make("a", { href: `/profile.html?name=${encodeURIComponent(name)}` }, withFlair(name));
 const friendRow = (name, ...rest) => make("div", { class: "row friend-row" }, make("span", { class: "who" }, personLink(name)), ...rest);
 async function drawFriends() {
     try { await Friends.load(); } catch (e) { $("friends-error").textContent = e.message; }

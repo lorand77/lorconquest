@@ -157,8 +157,8 @@ export function attachSockets({ io, rooms, sessions, log, tickMs, achievements =
             if (!msg || typeof msg.cmd !== "object" || msg.cmd === null) return reply(ack, { ok: false, error: "no command" });
             // every command is kept in the game's log as it came: one padded with junk would fill the disk
             if (JSON.stringify(msg.cmd).length > COMMAND_MAX) return reply(ack, { ok: false, error: "that command is too long" });
-            // a town's new name is shown to everyone: the offensive ones are turned away here (the engine checks only its shape)
-            if (msg.cmd.type === "renameSettlement" && offensiveName(msg.cmd.name)) return reply(ack, { ok: false, error: "that name is not allowed" });
+            // a town's or a country's new name is shown to everyone: the offensive ones are turned away here (the engine checks only its shape)
+            if ((msg.cmd.type === "renameSettlement" || msg.cmd.type === "renameCountry") && offensiveName(msg.cmd.name)) return reply(ack, { ok: false, error: "that name is not allowed" });
             const r = await rooms.command(room, seat, msg.cmd);
             reply(ack, { ok: r.ok, error: r.error, events: r.events, ...(r.waiting ? { waiting: r.waiting } : {}) });
         });

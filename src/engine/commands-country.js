@@ -9,7 +9,7 @@
 //   raise { settlement, kind: "soldiers", lots | hundreds, weapon }  hireMercenaries { settlement, lots }
 //   equip { army, from, to, n }  equipCannons { army, n }  (n < 0 returns them)  disband { army, men, cannons, crew }
 //   dismissMercenaries { army, n }  proclaim { region }  adoptReformation {}  adoptCommerce {}  foundColony { settlement }  settleDown {}  relief { event }  sendMission { settlement }  inquisition { settlement }
-//   renameSettlement { settlement, name }
+//   renameSettlement { settlement, name }   renameCountry { name }
 import { CREW_PER_CANNON, WEAPONS, menOf, takeMen } from "./army.js";
 import { YEAR_DAYS, dayOf, longDate } from "./calendar.js";
 import { afford, done, money, ownArmy, positive, refuse, whole } from "./command-util.js";
@@ -159,6 +159,22 @@ export const countryCommands = {
         if (from === cmd.name) return refuse(`it is called ${from} already`);
         s.named = { by: c.code, name: cmd.name, day: st.day };
         return done([{ type: "renamed", day: st.day, country: c.code, settlement: s.id, from, name: cmd.name }]);
+    },
+
+    // one's country given a name of one's choosing (RULES.md §2, Names; TODO.md #106): the name only — its code, its map label and its
+    // rules unchanged — once a year, never another country's; a new state proclaimed later names it as it would anyone
+    renameCountry(game, cmd) {
+        const c = mine(game, cmd), st = game.state;
+        const why = townNameError(cmd.name);
+        if (why) return refuse(why);
+        if (c.named != null && st.day - c.named < YEAR_DAYS) return refuse("a country may be renamed once a year");
+        if (c.name === cmd.name) return refuse(`it is called ${c.name} already`);
+        const taken = Object.values(st.countries).find((o) => o.code !== c.code && o.name.toLowerCase() === cmd.name.toLowerCase());
+        if (taken) return refuse(`${taken.name} is another country's name`);
+        const from = c.name;
+        c.name = cmd.name;
+        c.named = st.day;
+        return done([{ type: "countryRenamed", day: st.day, country: c.code, from, name: cmd.name }]);
     },
 
     // a nomad people settles down (RULES.md §2, Nomads; nomads.js): for good

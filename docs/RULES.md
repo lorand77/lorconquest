@@ -243,8 +243,9 @@ missionaries.
 **Names.** A town goes by the name its holder gives it. A scenario may list the names its holders used (World 1440: Constantinople
 as Istanbul under the Ottomans, Tenochtitlan as Mexico under Castile), and you may give a town of your own any name — 1 to 24
 letters, with spaces, apostrophes, hyphens and full stops — **once a year** a town; everyone sees it. It is the town's name while
-you hold it: taken, it goes by its new holder's name, or its own, and by yours again if you take it back. A name that is offensive
-is refused.
+you hold it: taken, it goes by its new holder's name, or its own, and by yours again if you take it back. You may rename **your
+country** too, by the same rules, **once a year**, and never to another country's name: the name only — its code, the label on the map
+and everything else stay (a new state proclaimed later names it as it would anyone, §2). A name that is offensive is refused.
 
 **A commercial economy** — only where a scenario's *Society* says it may be adopted (World 1440). From **1500**, a country with a
 **market in a quarter of its settlements** (rounded up) may adopt it, once and for good — but not a people without steel (§5,

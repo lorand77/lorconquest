@@ -14,6 +14,7 @@ import { TECH_NAMES, armyEquipment, complianceBlock, countryTab, fleetPanel, mon
 import { diplomacyTab } from "./diplomacy.js";
 import { toast as achievementToast } from "./achievements.js";
 import { formatCountdown, presenceText } from "./lobbylogic.js";
+import { loadFlairs, withFlair } from "./flair.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, props = {}, ...children) => {
@@ -87,6 +88,7 @@ function caughtUp() {
 async function start() {
     // who we are is asked alongside the join, and the scenario's data alongside its map: one round trip each, not five in a row
     const whoAmI = fetch("/api/me").then((r) => r.json());
+    loadFlairs();                                            // (the flairs by people's names, alongside: flair.js)
     const joined = await ask(watching ? "watch" : "join", { gameId });
     // (said over the map, where the player looks — not only in the panel — with the way back to the lobby)
     if (!joined.ok) {
@@ -110,6 +112,7 @@ async function start() {
     let who;
     [who, scenario, map] = await Promise.all([whoAmI, fetch(`/scenario/${joined.scenario}/scenario.json`).then((r) => r.json()),
         createMapView($("map"), `/scenario/${joined.scenario}/map.svg`, onPick, () => select(null))]);
+    await loadFlairs();                                      // (asked for above: in by now, or nearly)
     myUserId = who.id;
     myName = who.username;
     game = new Game(buildMap(scenario), state);
@@ -208,7 +211,7 @@ async function start() {
 }
 
 // the people who rule a country, by name: one, or two and more after a union (RULES.md §10)
-const rulersOf = (code) => seats.filter((s) => s.country === code).map((s) => s.username).join(" & ");
+const rulersOf = (code) => seats.filter((s) => s.country === code).map((s) => withFlair(s.username)).join(" & ");
 
 function onTick(m) {
     // our country made part of another by a union: the page joins again, as the country we now rule with its own person
@@ -704,7 +707,7 @@ function startPeople(joined) {
 
 function chatLine(m, live) {
     const from = seats.find((s) => s.username === m.username)?.country;
-    $("chat-log").append(make("li", {}, make("b", {}, from ? swatch(from) : "", " " + m.username + ": "), m.text));
+    $("chat-log").append(make("li", {}, make("b", {}, from ? swatch(from) : "", " " + withFlair(m.username) + ": "), m.text));
     while ($("chat-log").children.length > 200) $("chat-log").firstChild.remove();
     $("chat-log").scrollTop = $("chat-log").scrollHeight;
     if (live && $("chat").hidden && m.userId !== myUserId) { unread++; renderChatToggle(); }
@@ -713,7 +716,7 @@ function chatLine(m, live) {
 const renderChatToggle = () => { $("chat-toggle").textContent = unread ? "Chat (" + unread + ")" : "Chat"; };
 
 function renderPeople() {
-    $("people").replaceChildren(...seats.filter((s) => s.username !== myName).map((s) => make("span", { class: "person " + s.state, title: presenceText(s.state) }, swatch(s.country), " " + s.username)));
+    $("people").replaceChildren(...seats.filter((s) => s.username !== myName).map((s) => make("span", { class: "person " + s.state, title: presenceText(s.state) }, swatch(s.country), " " + withFlair(s.username))));
 }
 
 function renderSetup() {

@@ -183,6 +183,7 @@ function randomCommand(game, r) {
         case "settleDown": return a;                                                  // (refused on a map without nomads)
         case "sendMission": case "inquisition": return { ...a, settlement: place?.id };   // (refused on a map without missions)
         case "renameSettlement": return { ...a, settlement: place?.id, name: pick(["New Town", "Ünterbürg", "", " X", "a".repeat(30), "St. Anne's", "4"]) };
+        case "renameCountry": return { ...a, name: pick(["New Realm", "Ünterland", "", " X", "a".repeat(30), "St. Anne's", "4"]) };
         case "relief": return { ...a, event: "none" };                                  // (refused on a map without events)
         case "proposePost": return { ...a, with: pick(Object.keys(st.countries)), settlement: place?.id, money: int(0, 300000) };   // (refused on a map without posts)
         case "cancelPost": case "abandonPost": return { ...a, settlement: place?.id };

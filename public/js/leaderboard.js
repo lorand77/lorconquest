@@ -4,6 +4,7 @@
 import { requireUser } from "./auth.js";
 import { DEFAULT_DIR, sortBoard } from "./lobbylogic.js";
 import { mountShell } from "./shell.js";
+import { loadFlairs, withFlair } from "./flair.js";
 import * as Friends from "./friends.js";
 
 const make = (tag, props = {}, ...children) => {
@@ -18,7 +19,7 @@ const make = (tag, props = {}, ...children) => {
 };
 
 const $ = (id) => document.getElementById(id);
-const [me, rows] = await Promise.all([requireUser(), fetch("/api/leaderboard").then((r) => r.json()), Friends.load().catch(() => {})]);
+const [me, rows] = await Promise.all([requireUser(), fetch("/api/leaderboard").then((r) => r.json()), Friends.load().catch(() => {}), loadFlairs()]);
 mountShell(me);
 $("empty").hidden = rows.length > 0;
 $("board").hidden = rows.length === 0;
@@ -35,7 +36,7 @@ function render() {
                 // a name opens that player's profile: their stats and the games of theirs that are over
                 const a = document.createElement("a");
                 a.href = `/profile.html?name=${encodeURIComponent(r.username)}`;
-                a.textContent = r.username;
+                a.textContent = withFlair(r.username);
                 td.append(a);
             } else td.textContent = String(text);
             tr.append(td);

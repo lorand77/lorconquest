@@ -453,3 +453,12 @@ test("History lists another's events to your gain: its crown passing to you whol
     assert.match(text, new RegExp(`1446: A Town\\s+— place ${other.settlements[0]} of ${name}'s becomes yours`));
     assert.match(text, new RegExp(`It comes if ${name}: fewer towns than in 1440 \\(\\d+ of \\d+\\) ✗ \\(no\\)`));
 });
+
+test("the Country tab renames the country: the button, and after a rename the day it may be done again", () => {
+    const fresh = countryTab(setup().ctx);
+    assert.equal(button(fresh, "Rename your country").attrs.disabled, false);
+    const { ctx } = setup((game) => { game.command({ type: "renameCountry", country: "BAV", name: "Bayern" }); });
+    const nodes = countryTab(ctx), text = nodes.map((n) => n.text).join(" | ");
+    assert.equal(button(nodes, "Rename your country").attrs.disabled, true);
+    assert.match(text, /Renamed on 1 January 1440: again from 1 January 1441/);
+});

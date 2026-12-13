@@ -3,6 +3,7 @@
 // Built here so the sections are listed once. Each page reserves the room for it (body.shell, game.css), so nothing moves
 // when it appears; the game and the replay have no shell.
 import { signOut } from "./auth.js";
+import { loadFlairs, withFlair } from "./flair.js";
 
 const ITEMS = [
     { href: "/", icon: "▶", label: "Play" },
@@ -32,6 +33,11 @@ const make = (tag, props = {}, ...children) => {
 export const profileTab = (hash) => (["#games", "#achievements", "#friends"].includes(hash) ? hash : "#stats");
 
 export function mountShell(user) {
+    // one's own name in the top bar, with one's flair once the flairs are in (flair.js)
+    const who = document.createElement("span");
+    who.className = "who";
+    who.textContent = user.username;
+    loadFlairs().then(() => { who.textContent = withFlair(user.username); });
     const path = location.pathname === "/index.html" ? "/" : location.pathname;
     // someone else's profile (profile.html?name=…) is not My Profile: its rail items stay links back to yours
     const name = new URLSearchParams(location.search).get("name");
@@ -56,6 +62,6 @@ export function mountShell(user) {
     rail.append(make("div", { class: "rail-legal" }, make("a", { href: "/terms.html" }, "Terms"), make("a", { href: "/privacy.html" }, "Privacy")));
     const top = make("header", { class: "app-topbar" },
         make("a", { class: "brand", href: "/" }, make("img", { class: "logo", src: "/img/lorconquest.svg", alt: "" }), "LorConquest"),
-        make("div", { class: "userbar" }, make("span", { class: "who" }, user.username), make("button", { onclick: signOut }, "Log out")));
+        make("div", { class: "userbar" }, who, make("button", { onclick: signOut }, "Log out")));
     document.body.prepend(top, rail);
 }

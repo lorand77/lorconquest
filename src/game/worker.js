@@ -69,7 +69,7 @@ function finish(events, ended = null) {
     const why = ended ?? events.find((e) => e.type === "victory")?.why ?? null;
     // the countries that ended under another name, having proclaimed a new state (RULES.md §2) or risen from rebels (§11): kept with the
     // game, for its lists
-    const names = Object.fromEntries(Object.values(game.state.countries).filter((c) => c.formed || c.risen).map((c) => [c.code, c.name]));
+    const names = Object.fromEntries(Object.values(game.state.countries).filter((c) => c.formed || c.risen || c.named != null).map((c) => [c.code, c.name]));
     post({ type: "over", day: game.day, winner: game.state.winner ?? null, why, defeated: !game.state.winner, scores: scores(game.state), hash, names });
     stopping = finished = true;
 }

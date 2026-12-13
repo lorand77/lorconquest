@@ -409,7 +409,7 @@ test("a game keeps how strong its computer players are, and the Empire's members
     }
 });
 
-test("a town's new name: an offensive one is turned away by the server, a fair one reaches the game and everyone's view", async () => {
+test("a town's or a country's new name: an offensive one is turned away by the server, a fair one reaches the game and everyone's view", async () => {
     const server = await startServer({ dbPath: tempDb() });
     try {
         const id = await newGame(server);
@@ -421,6 +421,11 @@ test("a town's new name: an offensive one is turned away by the server, a fair o
         assert.equal(good.ok, true);
         const j = await emitAck(s, "join", { gameId: id });
         assert.deepEqual(j.view.settlements[37].named, { by: "BAV", name: "München", day: 0 });
+        // and a country's (TODO.md #106) alike
+        const rude = await emitAck(s, "command", { cmd: { type: "renameCountry", name: "Shit Land" } });
+        assert.deepEqual([rude.ok, rude.error], [false, "that name is not allowed"]);
+        assert.equal((await emitAck(s, "command", { cmd: { type: "renameCountry", name: "Bayern" } })).ok, true);
+        assert.equal((await emitAck(s, "join", { gameId: id })).view.countries.BAV.name, "Bayern");
     } finally {
         await server.close();
     }
