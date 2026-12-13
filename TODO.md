@@ -14,9 +14,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
 - [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
   and no rival there; to be tried with Hermes — maps, AI, S
-- [ ] #112 A colony's borders: once founded, its hinterland takes the founder's colour, but no border line moves — the map's border
-  edges run only between lands (mapview.js), and a hinterland is a fill over the waste (tools/map.js, hinterlands) with none of its own
-  — screen, maps, S
 - [ ] #113 World 1440's colonies to their historical founders: in computer games Castile founds most sites (Plymouth, New Amsterdam,
   Bahia, Cape Town, even Quebec), the Dutch none, England's land in Siberia. A *For* column in *Colony sites* naming each site's founder
   (Quebec France, Plymouth England, New Amsterdam the Dutch, Bahia Portugal…); any other computer country waits for the site's real year,
@@ -37,7 +34,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
 - [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
-  engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
+  engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario. For the world map: World 1440's own
+  techs, listed in its scenario, the other maps' tree unchanged — so only its games break — rules, M
 
 ## Ideas
 
@@ -61,5 +59,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   6. then Old World: Grand (cut), World (tier 1 only) and Old World (cut)
 - [ ] #44 Music — screen, M
 - [ ] #68 Buildings and traits that differ by country: a country's or a culture's own buildings (a madrasa, a pagoda, a temple of the
-  sun…) and traits (the Ottomans' janissaries, the steppe's horse archers, Venice's arsenal…), given by the scenario — rules, maps, L
+  sun…) and traits (the Ottomans' janissaries, the steppe's horse archers, Venice's arsenal…), given by the scenario. For the world map:
+  World 1440's own, switched on in its SCENARIO.md, the other maps' rules unchanged — rules, maps, L
 

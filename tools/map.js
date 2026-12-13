@@ -1005,6 +1005,8 @@ const LANDS = new Map(), RIVERS = [], DIVIDERS = [];
 // (and a colony site's hinterland, "hinter-<site>": waste on the grid like the rest, drawn on its own — as the waste it lies in until the
 // site is founded, then in the founder's colour: public/js/mapview.js)
 const WASTES = [], WASTE_KIND = new Map(), WASTE_ID = 1e6, isWaste = (id) => id >= WASTE_ID, HINTERS = new Map();
+// (for the edges alone, below: the waste less the hinterlands, and each hinterland under an id of its own, HINTER_ID + its site)
+const PLAIN_WASTES = [], HINTER_ID = 2e6, isHinter = (id) => id >= HINTER_ID;
 for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     const id = attr(m[1], "id"), d = attr(m[1], "d");
     if (d === undefined) continue;
@@ -1019,6 +1021,7 @@ for (const m of base.matchAll(/<path\b([^>]*)>/g)) {
     if (wm) {
         const rings = parseD(d, id)[0].map((ring) => ring.map((p) => [rnd(p[0]), rnd(p[1])]));
         WASTES.push(...rings);
+        PLAIN_WASTES.push(...rings);
         if (wm[1]) {
             if (!WASTE_COLOURS[wm[1]]) err(`map-base.svg: no colour for the waste's kind '${wm[1]}' (${Object.keys(WASTE_COLOURS).join(", ")})`);
             WASTE_KIND.set(wm[1], [...(WASTE_KIND.get(wm[1]) ?? []), ...rings]);
@@ -1067,7 +1070,7 @@ for (const p of PASSES) { p.owner = landAt(p.x, p.y); if (!p.owner) err(`pass ${
 // edges: every side of every land is shared with exactly one neighbour, or is coast, or lies on the frame
 const SEG = new Map(), PK = new Map();
 const pk = (p) => `${p[0]},${p[1]}`;
-for (const [id, rings] of [...LIDS.map((x) => [x, LANDS.get(x)]), ...(WASTES.length ? [[WASTE_ID, WASTES]] : [])]) {
+for (const [id, rings] of [...LIDS.map((x) => [x, LANDS.get(x)]), ...(PLAIN_WASTES.length ? [[WASTE_ID, PLAIN_WASTES]] : []), ...[...HINTERS].map(([s, h]) => [HINTER_ID + s, h.rings])]) {
     for (const r of rings) {
         for (let i = 0; i < r.length; i++) {
             const a = r[i], b = r[(i + 1) % r.length];
@@ -1080,10 +1083,20 @@ for (const [id, rings] of [...LIDS.map((x) => [x, LANDS.get(x)]), ...(WASTES.len
     }
 }
 const PAIR = new Map(), COAST = [], FRAME = [], WASTEDGE = [];       // "a-b" -> segments; segment = [p, q]; a land's edge with the waste
+// a colony site's hinterland's edges (TODO.md #112), for the map alone — not PAIR, which makes neighbours: "a-382" with land a, "382-w"
+// with the rest of the waste, "382-395" with another's. The page draws each as a border where its two ends' holders differ (mapview.js),
+// as between lands: none round an empty site, the founder's all round a colony — and none between its own land and its hinterland
+const HPAIR = new Map(), endOf = (id) => (isHinter(id) ? String(id - HINTER_ID) : id === WASTE_ID ? "w" : String(id));
+const hkey = (x, y) => [x, y].sort((a, b) => (a === "w") - (b === "w") || Number(a) - Number(b)).join("-");
 for (const k of [...SEG.keys()].sort()) {
     const own = SEG.get(k);
     const [p, q] = k.split("|").map((s) => PK.get(s));
     if (own.length > 2) { err(`edge ${k} is shared by more than two lands (${own.map((x) => "land-" + x).join(", ")})`); continue; }
+    if (own.length === 2 && own.some(isHinter)) {
+        const [x, y] = own.map(endOf);
+        if (x !== y) { const k = hkey(x, y); if (!HPAIR.has(k)) HPAIR.set(k, []); HPAIR.get(k).push([p, q]); }
+        continue;
+    }
     if (own.length === 2 && own.some(isWaste)) { if (!own.every(isWaste)) WASTEDGE.push([p, q]); continue; }
     if (own.length === 2) {
         const [a, b] = [...own].sort(num);
@@ -1791,9 +1804,14 @@ for (const id of LIDS) o.push(`  <path id="land-${id}" class="land ${LC[id]}" d=
 o.push("</g>", '<g id="edges">', `  <path id="frame" class="frame" d="${chains(FRAME).map(dLine).join(" ")}"/>`,
     `  <path id="coast" class="coast" d="${chains(COAST).map(dLine).join(" ")}"/>`);
 if (WASTEDGE.length) o.push(`  <path id="waste-edge" class="edge border" d="${chains(WASTEDGE).map(dLine).join(" ")}"/>`);   // where the lands meet nobody's
-for (const k of [...PAIR.keys()].sort(byKey)) {
-    const [a, b] = k.split("-").map(Number);
-    o.push(`  <path id="edge-${k}" class="edge ${LC[a] === LC[b] ? "province" : "border"}" d="${chains(PAIR.get(k)).map(dLine).join(" ")}"/>`);
+// the lands' edges, and the hinterlands' with them (an edge of a land with a site's land and with its hinterland, one path); a
+// hinterland's holder at the start is nobody, as the waste's
+const EDGES = new Map([...PAIR].map(([k, s]) => [k, [...s]]));
+for (const [k, s] of HPAIR) EDGES.set(k, [...(EDGES.get(k) ?? []), ...s]);
+const startOf = (end) => (end === "w" || HINTERS.has(Number(end)) ? "" : LC[Number(end)]);
+for (const k of [...EDGES.keys()].sort((x, y) => byKey(x.replace("w", "1e9"), y.replace("w", "1e9")))) {
+    const [a, b] = k.split("-");
+    o.push(`  <path id="edge-${k}" class="edge ${startOf(a) === startOf(b) ? "province" : "border"}" d="${chains(EDGES.get(k)).map(dLine).join(" ")}"/>`);
 }
 // on a map that wraps round (Across the map's edge), its edge is a divider too: the zones on its right meet other zones on its left, and
 // the screen shows the map side by side with itself (mapview.js), where nothing else would mark the line. Drawn down the right edge

@@ -307,7 +307,7 @@ export async function createMapView(container, svgUrl, onPick, onCancel = () => 
         },
 
         // every land in its owner's fill (mapdraw.js, landFill): a colour, a union's bands, or a subject's colour striped with its overlord's;
-        // borders wherever two neighbouring lands have different owners
+        // borders wherever two neighbouring lands have different owners — a colony site's hinterland among them, by its site's (tools/map.js, HPAIR)
         colourLands(ownerOf, fillOf) {
             for (const land of svg.querySelectorAll("#lands [id^='land-']")) land.style.fill = paint(fillOf(ownerOf(land.id.slice(5))));
             // a colony site's hinterland in its founder's fill once founded, else the waste it lies in (tools/map.js, hinterlands)
