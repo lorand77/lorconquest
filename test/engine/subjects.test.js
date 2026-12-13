@@ -112,6 +112,26 @@ test("a rival never agrees to be your subject, nor anyone to one at 75% of victo
     assert.deepEqual([human.state.countries.CCC.subjectKind, human.state.countries.AAA.warmonger], ["protectorate", 2.5]);
 });
 
+test("where the scenario says so, a subject gained on demand is no neighbour to demand of for its years; a peace reaches through it", async () => {
+    const { demandReach, withinDemandReach } = await import("../../src/engine/index.js");
+    const game = tinyGame(1, (sc) => { sc.demandBridgeYears = 10; }), st = game.state;   // AAA borders CCC by the strait, CCC borders DDD
+    rigRoll(game, 1, true);
+    order(game, cmd("AAA", "demandSubject", { target: "CCC", kind: "vassal" }));
+    assert.equal(st.countries.CCC.overlord, "AAA");
+    assert.match(refused(game, cmd("AAA", "demandSubject", { target: "DDD", kind: "vassal" })), /borders neither you nor your subjects of 10 years/);
+    assert.equal(withinDemandReach(game, "AAA", "DDD"), true, "a peace may still make it one");
+    runTo(game, 10 * 365);
+    assert.equal(demandReach(game, "AAA", "DDD"), true, "ten years on, a neighbour");
+    // a subject by a peace, or from the start, is one at once; and without the scenario's word, any subject
+    const peace = tinyGame(1, (sc) => { sc.demandBridgeYears = 10; });
+    setSubject(peace, "CCC", "AAA", "vassal", []);
+    assert.equal(demandReach(peace, "AAA", "DDD"), true);
+    const plain = tinyGame();
+    rigRoll(plain, 1, true);
+    order(plain, cmd("AAA", "demandSubject", { target: "CCC", kind: "vassal" }));
+    assert.equal(demandReach(plain, "AAA", "DDD"), true);
+});
+
 test("a demand to a computer is rolled once; a refusal is remembered 10 years and cannot be repeated for 5", () => {
     const game = neighbours();                                                  // AAA borders CCC by the road from 2 to 6
     rigRoll(game, 20, false);                                                   // a roll of 20 or more: CCC refuses a vassal (20%)

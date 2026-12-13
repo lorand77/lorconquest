@@ -435,3 +435,21 @@ test("Recruit all and Hire all: every core settlement at once, as many as each h
     await button(shopTab(refusing), "Recruit all").handlers.click();
     assert.equal(tried.length, 1);
 });
+
+test("History lists another's events to your gain: its crown passing to you whole, its towns becoming yours, on its test", () => {
+    const sc = JSON.parse(JSON.stringify(scenario));
+    const by = sc.countries.find((c) => c.code === "BAV"), other = sc.countries.find((c) => c.code !== "BAV" && c.settlements.length >= 2);
+    sc.events = [
+        { id: "crown", name: "A Crown", year: 1445, country: other.code, kind: "inherit", by: "BAV", why: "a marriage" },
+        { id: "town", name: "A Town", year: 1446, country: other.code, kind: "cede", towns: [other.settlements[0]], to: "BAV", test: [{ kind: "fewer" }] }];
+    const game = Game.create(sc, { seed: 2 });
+    const mirror = JSON.parse(JSON.stringify(viewFor(game.state, by.code)));
+    const ctx = { make, swatch: (code) => make("span", {}, code), state: mirror, game: new Game(buildMap(sc), mirror), me: by.code, sel: null,
+        send: async () => ({ ok: true }), redraw: () => {}, name: (key) => `place ${key}` };
+    const text = countryTab(ctx).map((n) => n.text).join(" | ");
+    const name = game.state.countries[other.code].name;
+    assert.match(text, new RegExp(`1445: A Crown\\s+— ${name} passes to you whole`));
+    assert.match(text, new RegExp(`It comes as long as ${name} is still in the game`));
+    assert.match(text, new RegExp(`1446: A Town\\s+— place ${other.settlements[0]} of ${name}'s becomes yours`));
+    assert.match(text, new RegExp(`It comes if ${name}: fewer towns than in 1440 \\(\\d+ of \\d+\\) ✗ \\(no\\)`));
+});

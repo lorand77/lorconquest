@@ -532,7 +532,7 @@ export function scoreNote(key, { victory = "", mine = null, endYear } = {}) {
     if (key === "settlements") return victory;
     if (key === "people") return "their own and their subjects'";
     if (key === "military") return "the strength of their armies";
-    const how = `share of the world now, plus twice the gain since the start, the highest in ${endYear} wins`;
+    const how = `share of the world now, plus the gain since the start, the highest in ${endYear} wins`;
     if (!mine) return how;
     const pct = (x) => `${(x * 100).toFixed(1)}%`;
     return `${how}. Yours: ${mine.standing.toFixed(1)} now, ${mine.start.toFixed(1)} at the start — land ${pct(mine.land)}, people ${pct(mine.people)}, `

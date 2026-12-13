@@ -121,6 +121,21 @@ test("an inheritance passes a country whole to another — never a person's; war
     assert.equal(kept.state.countries.EEE.out, null, "a person's country is never inherited");
 });
 
+test("History lists another's events to your gain: its crown or its towns, with its test — not a person's crown", () => {
+    const evs = [
+        { id: "mohacs", name: "Mohács", year: 1450, country: "EEE", kind: "inherit", by: "DDD" },
+        { id: "dijon", name: "Dijon", year: 1450, country: "BBB", kind: "cede", towns: [5, 7], to: "DDD", test: [{ kind: "fewer" }] },
+        { id: "other", name: "Other", year: 1450, country: "BBB", kind: "cede", towns: [5], to: "AAA" }];
+    const game = tinyGame(1, (sc) => { sc.events = evs; });
+    const ahead = historyFor(game, "DDD");
+    assert.deepEqual(ahead.map((h) => [h.id, h.from, h.relief]), [["mohacs", "EEE", null], ["dijon", "BBB", null]]);
+    assert.deepEqual(ahead[1].towns, [5], "only the towns BBB still holds");
+    assert.deepEqual(ahead[1].test.clauses.map((c) => [c.text, c.met]), [["fewer towns than in 1440 (2 of 2)", false]], "BBB's test, not DDD's");
+    assert.deepEqual(historyFor(game, "EEE").map((h) => [h.id, h.from]), [["mohacs", null]], "the giver's own, as ever");
+    const human = tinyGame(1, (sc) => { sc.events = evs; }, ["EEE"]);
+    assert.deepEqual(historyFor(human, "DDD").map((h) => h.id), ["dijon"], "a person's crown passes to no one");
+});
+
 test("a cession: the named towns the country holds pass to another, core for it, without a war", () => {
     const game = withEvents([{ id: "dijon", name: "Dijon", year: 1441, country: "BBB", kind: "cede", towns: [5, 7], to: "AAA" }]), st = game.state;
     const events = runTo(game, Y(1441) + 1);

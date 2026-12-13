@@ -13,7 +13,7 @@
 // that is less), won as soon as reached; the end year the same.
 //
 // A scenario whose Victory says so (World 1440) is won at the end year by the highest score, not the most settlements: a country's
-// share of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus twice what
+// share of the world's land, people, wealth, research, army and navy, times its wealth per head against the world's, plus what
 // that has gained since the start — so a country that starts huge does not win by holding what it has (RULES.md, Victory, The score).
 // Worked out on the first of every month and kept in the state (state.score), for the standings and the end.
 import { dayOf } from "./calendar.js";

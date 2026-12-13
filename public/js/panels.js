@@ -107,7 +107,7 @@ export function countryTab(ctx) {
         row(ctx,
             make("button", { onclick: act(ctx, () => ({ type: "borrow", chunks: 1 })) }, "Borrow 0.05M"),
             make("button", { onclick: act(ctx, () => ({ type: "repay", chunks: 1 })) }, "Repay 0.05M"),
-            c.loans ? make("button", { class: "danger", onclick: async () => { if (confirm("Default? Every loan is cancelled, no banker will lend for 20 years, and half your mercenaries desert.")) { await ctx.send({ type: "defaultOnLoans" }); ctx.redraw(); } } }, "Default") : "")));
+            c.loans ? make("button", { class: "danger", onclick: async () => { if (confirm(`Default? Every loan is cancelled${ctx.game.map.scenario.defaultSeizes ? ", the bankers seizing your treasury up to what you owe" : ""}, no banker will lend for 20 years, and half your mercenaries desert.`)) { await ctx.send({ type: "defaultOnLoans" }); ctx.redraw(); } } }, "Default") : "")));
 
     // special coring: the regions one of its capitals lies in (a union has one for each member)
     const capitals = capitalsOf(state, me);
@@ -157,12 +157,16 @@ export function countryTab(ctx) {
     const ahead = historyFor(game, me);
     if (ahead.length) {
         const says = { rising: "your people rise", state: "a new state rises in your land", split: "your land breaks apart", inherit: "your crown passes to another",
-            strengthen: "history offers you", war: "history sends you to war", notice: "news" };
-        out.push(section(ctx, "History", make("p", { class: "hint" }, "What history did around now — if your country has come to look like it then. Do well and it passes you by."),
+            cede: "your land passes to another", strengthen: "history offers you", war: "history sends you to war", notice: "news" };
+        // (another's event to your gain: its crown, or its towns, yours — if that country comes to look as it did then)
+        const named = (code) => state.countries[code]?.name ?? code, place = (id) => ctx.name(String(id));
+        const gains = (h) => h.kind === "inherit" ? `${named(h.from)} passes to you whole` : `${h.towns.length ? h.towns.map(place).join(", ") : "nothing it still holds"} of ${named(h.from)}'s ${h.towns.length === 1 ? "becomes" : "become"} yours`;
+        out.push(section(ctx, "History", make("p", { class: "hint" }, "What history did around now — if your country has come to look like it then. Do well and it passes you by. And what another's history would give you."),
             ...ahead.map((h) => make("div", { class: "history-event" },
-                make("p", {}, make("b", {}, `${h.year}: ${h.name}`), ` — ${says[h.kind]}`),
+                make("p", {}, make("b", {}, `${h.year}: ${h.name}`), ` — ${h.from ? gains(h) : says[h.kind]}`),
                 h.why ? make("p", { class: "hint" }, h.why) : "",
-                h.test.clauses.length ? make("p", { class: h.test.met ? "bad" : "" }, `It befalls you if: ${h.test.clauses.map((x) => `${x.text} ${x.met ? "✗ (yes, now)" : "✓ (no)"}`).join("; or ")}. ${h.test.met ? "You are at risk." : "You are safe for now."}`) : make("p", {}, "It comes whatever you do."),
+                h.from ? make("p", {}, h.test.clauses.length ? `It comes if ${named(h.from)}: ${h.test.clauses.map((x) => `${x.text} ${x.met ? "✓ (yes, now)" : "✗ (no)"}`).join("; or ")}.` : `It comes as long as ${named(h.from)} is still in the game.`)
+                : h.test.clauses.length ? make("p", { class: h.test.met ? "bad" : "" }, `It befalls you if: ${h.test.clauses.map((x) => `${x.text} ${x.met ? "✗ (yes, now)" : "✓ (no)"}`).join("; or ")}. ${h.test.met ? "You are at risk." : "You are safe for now."}`) : make("p", {}, "It comes whatever you do."),
                 !["rising", "state", "split"].includes(h.kind) ? "" : !h.relief ? make("p", { class: "hint" }, "It cannot be bought off.")
                     : h.relief.error ? make("p", { class: "hint" }, `Relief: ${h.relief.error}.`)
                     : row(ctx, make("span", { class: "hint" }, `Relief — remitted taxes, grain, gifts to the lords — puts it off 10 years.`),

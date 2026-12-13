@@ -23,7 +23,7 @@
 //   proposeCharter { with, settlement, money }   the port of a post of 25 years made the post owner's, for money (trade.js)
 import { YEAR_DAYS } from "./calendar.js";
 import { done, refuse } from "./command-util.js";
-import { OFFER_DAYS, addAgreement, coalitionError, signCoalition, banWar, defendEmpire, freeSubject, refuseDefence, joinByChoice, callStands, declareWar, demandSubject, withinDemandReach, evictClosed, hreSettlementsOf, integrate, integrateError, makePeace, mayPropose, notePropose, proposeEmpire, removeAgreements, punishBreak,
+import { OFFER_DAYS, addAgreement, coalitionError, signCoalition, banWar, defendEmpire, freeSubject, refuseDefence, joinByChoice, callStands, declareWar, demandSubject, demandReach, withinDemandReach, evictClosed, hreSettlementsOf, integrate, integrateError, makePeace, mayPropose, notePropose, proposeEmpire, removeAgreements, punishBreak,
     setSubject, takeSubject, validateTerms, joinWar, GUARANTEE_DAYS, PACT_DAYS, unionError, unionInto, unite, neverSubject } from "./diplomacy.js";
 import { refuseEmpire } from "./diplomacy-day.js";
 import { banError, candidatesOf, electorsOf, promiseError, proposeReform, reformError } from "./empire.js";
@@ -286,7 +286,7 @@ export const diplomacyCommands = {
         if (neverSubject(game, c)) return refuse(`${c} will be no one's subject`);
         const upgrade = overlordOf(st, c) === cmd.country && st.countries[c].subjectKind === "protectorate" && cmd.kind === "vassal";
         if (overlordOf(st, c) && !upgrade) return refuse(`${c} is already ${overlordOf(st, c) === cmd.country ? "your subject" : "a subject"}`);
-        if (!upgrade && !withinDemandReach(game, cmd.country, c)) return refuse(`${c} borders neither you nor your subjects: a subject is demanded only of a neighbour`);
+        if (!upgrade && !demandReach(game, cmd.country, c)) return refuse(`${c} borders neither you nor your subjects${game.map.scenario.demandBridgeYears ? ` of ${game.map.scenario.demandBridgeYears} years` : ""}: a subject is demanded only of a neighbour`);
         if (wouldCycle(st, c, cmd.country)) return refuse(`${cmd.country} is itself a subject of ${c}'s side: there can be no ring of overlords`);
         const events = [];
         if (isHuman(st, c)) return asking(game, "demand", cmd.country, c, { subject: cmd.kind }, { subject: cmd.kind });

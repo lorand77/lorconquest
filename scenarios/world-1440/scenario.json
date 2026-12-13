@@ -36511,6 +36511,8 @@
  "seaLanes": 6,
  "riseYears": 10,
  "keepVassals": true,
+ "demandBridgeYears": 10,
+ "defaultSeizes": true,
  "victory": {
   "settlements": 188,
   "endYear": 1650,
@@ -37345,8 +37347,18 @@
    "share": 0.15,
    "as": "House of York",
    "band": "the Yorkists",
+   "forPeople": true,
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "weaker",
+     "than": "FRA"
+    }
+   ],
    "noRelief": true,
-   "why": "Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself."
+   "why": "France lost at Castillon (1453), Henry VI mad: Richard of York against the Lancastrians — St Albans (1455), Towton (1461), Bosworth (1485), thirty years of England at war with itself."
   },
   {
    "id": "varna",

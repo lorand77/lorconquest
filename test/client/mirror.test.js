@@ -192,7 +192,7 @@ test("where the end is scored: the standings, the end screen and the note by sco
     assert.deepEqual(end.rows.map((r) => [r.code, r.points]), [["CAS", 9.1], ["MNG", 7.6], ["POR", 2]]);
     assert.equal(victoryNote({ settlements: 188, endYear: 1650, score: true }, null, (c) => c, String), "188 to win; at the start of 1650 the highest score wins");
     const mine = { standing: 3.2, start: 2.1, land: 0.021, people: 0.018, wealth: 0.03, research: 0.009, army: 0.012, navy: 0.04, prosperity: 1.15, points: 5.4 };
-    assert.match(scoreNote("score", { mine, endYear: 1650 }), /^share of the world now, plus twice the gain since the start, the highest in 1650 wins\. Yours: 3\.2 now, 2\.1 at the start — land 2\.1%, .* navy 4\.0%, × 1\.15 for wealth a head$/);
+    assert.match(scoreNote("score", { mine, endYear: 1650 }), /^share of the world now, plus the gain since the start, the highest in 1650 wins\. Yours: 3\.2 now, 2\.1 at the start — land 2\.1%, .* navy 4\.0%, × 1\.15 for wealth a head$/);
     assert.equal(scoreNote("people"), "their own and their subjects'");
     assert.equal(scoreNote("settlements", { victory: "45 to win" }), "45 to win");
     // a game not scored: no points in the standings

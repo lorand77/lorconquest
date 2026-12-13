@@ -691,6 +691,15 @@ const touches = (game, a, b) => bordering(game, a, b) || game.map.scenario.route
     return (x === a && y === b) || (x === b && y === a);
 });
 export const withinDemandReach = (game, demander, target) => touches(game, demander, target) || subjectsOf(game.state, demander).some((s) => touches(game, s, target));
+// …and for a demand, where the scenario says so (World 1440): a subject gained on demand is no neighbour to demand of until it has been one
+// for the years the scenario gives — no chain of yeses across a continent in a day (Ming's, from Hami to Gujarat, on 1 January 1440).
+// A peace still reaches through it.
+export function demandReach(game, demander, target) {
+    const st = game.state, years = game.map.scenario.demandBridgeYears;
+    if (!years) return withinDemandReach(game, demander, target);
+    const settled = (s) => !(st.countries[s].demandedSince > st.day - years * YEAR_DAYS);
+    return touches(game, demander, target) || subjectsOf(st, demander).some((s) => settled(s) && touches(game, s, target));
+}
 
 // a subject agreed to on demand: the world takes note — half what a peace's terms give an attacker (subjectWarmonger): +5 for a
 // vassal, +2.5 for a protectorate or a protectorate made a vassal, or more for a large one (RULES.md §10)
@@ -698,6 +707,7 @@ export function takeSubject(game, target, demander, kind, events) {
     const st = game.state, upgrade = st.countries[target].overlord === demander;
     st.countries[demander].warmonger += subjectWarmonger(game, target, kind === "vassal" && !upgrade ? "vassal" : "protectorate", 10) * 0.5;
     setSubject(game, target, demander, kind, events);
+    if (!upgrade && game.map.scenario.demandBridgeYears) st.countries[target].demandedSince = st.day;     // (demandReach, above)
 }
 
 // ---------- the start of a game ----------

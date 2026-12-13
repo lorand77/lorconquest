@@ -1316,7 +1316,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
 | The Dutch Revolt | 1568 | the holder of 28 | state in 28, 27: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2 | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581. |
-| The Wars of the Roses | 1455 | ENG England | rising in 12: 15% as House of York, band the Yorkists | — | no | Richard of York against the Lancastrian Henry VI: St Albans (1455), Towton (1461), Bosworth (1485) — thirty years of England at war with itself. |
+| The Wars of the Roses | 1455 | ENG England | rising in 12: 15% as House of York, band the Yorkists | for a person: fewer towns or weaker than FRA | no | France lost at Castillon (1453), Henry VI mad: Richard of York against the Lancastrians — St Albans (1455), Towton (1461), Bosworth (1485), thirty years of England at war with itself. |
 | Varna | 1444 | OTT Ottoman Empire | strengthen: 10000 men | — | no | Murad II came back from his abdication to crush the Hungarian crusade at Varna. |
 | Mehmed's great guns | 1453 | OTT Ottoman Empire | strengthen: 20000 men, 200000 money | — | no | Mehmed II's army of 80,000 and Orban's cannon before Constantinople. |
 | The fall of Constantinople | 1453 | OTT Ottoman Empire | war on BYZ | stronger than BYZ | no | The Theodosian walls breached on 29 May 1453: the Roman Empire's end, the Ottomans' capital. |
@@ -1575,6 +1575,13 @@ likelier to rise. Ming's light, fixed land tax stays light under it: the growth 
 
 The computer keeps its vassals here: it integrates none (RULES.md §10, *Integration* — a person still may). Moldavia and Wallachia
 stayed the Sultan's tributaries for centuries, Crimea his vassal, the Empire's princes the Emperor's: in the age, a vassal stayed one.
+
+A subject gained on demand is no neighbour to demand of for 10 years here (RULES.md §10, *Subjects*): a court that has just bowed
+does not bring its neighbours' envoys with it the same season — no chain of yeses from Hami to Gujarat in a day. A peace still
+reaches through it.
+
+A default hands the treasury to the bankers here, up to what is owed (RULES.md §2, *Default*): Philip II's bankers were paid in
+what was left — a king gained by defaulting only what he had already spent on his wars, never a chest borrowed that morning.
 
 Rebels rise as a state after 10 years here, not 5 (RULES.md §11): a country that loses a province to its peasants has a decade to take it
 back — the great risings of the age were put down far more often than they founded states.

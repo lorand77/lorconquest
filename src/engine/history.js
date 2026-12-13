@@ -254,9 +254,16 @@ export function buyRelief(game, code, id, events) {
 
 // what the History section shows `code` (public/js/panels.js): the events to come within 20 years that befall it, each with its test
 // and where it stands, and what relief would cost — [{ id, name, year, kind, why, test, relief: { price, error } | null }]
+// …and another's that would give it something — that country's crown or towns (the Catholic Monarchs: Aragon to Castile) — with `from`,
+// whose event it is and whose the test; a person's crown, never inherited, not among them
 export function historyFor(game, code) {
     const st = game.state, year = yearNow(st);
-    return eventsOf(game).filter((ev) => countryOf(st, ev) === code && pending(st, ev) && dueYear(st, ev) - year <= HISTORY_AHEAD)
-        .map((ev) => ({ id: ev.id, name: ev.name, year: dueYear(st, ev), kind: ev.kind, why: ev.why ?? "", test: testOf(game, ev),
-            relief: ev.noRelief || !THREATS.has(ev.kind) ? null : { price: reliefPrice(game, code, ev), error: reliefError(game, code, ev.id) } }));
+    const gain = (ev) => countryOf(st, ev) !== code && ((ev.kind === "inherit" && ev.by === code && !isHuman(st, countryOf(st, ev))) || (ev.kind === "cede" && ev.to === code));
+    return eventsOf(game).filter((ev) => (countryOf(st, ev) === code || gain(ev)) && pending(st, ev) && dueYear(st, ev) - year <= HISTORY_AHEAD)
+        .map((ev) => {
+            const from = countryOf(st, ev) === code ? null : countryOf(st, ev);
+            return { id: ev.id, name: ev.name, year: dueYear(st, ev), kind: ev.kind, why: ev.why ?? "", test: testOf(game, ev), from,
+                ...(from && ev.kind === "cede" ? { towns: ev.towns.filter((id) => st.settlements[id]?.owner === from) } : {}),
+                relief: from || ev.noRelief || !THREATS.has(ev.kind) ? null : { price: reliefPrice(game, code, ev), error: reliefError(game, code, ev.id) } };
+        });
 }

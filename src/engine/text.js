@@ -72,7 +72,7 @@ export function describeEvent(map, e, state = null) {
         case "plague": return `plague in ${e.country}: ${fmt(e.dead)} dead`;
         case "uprising": return `${e.faith ? `the ${e.faith} faithful rise` : "peasants rise"} against ${e.country} ${e.faith ? "in" : "outside"} ${place(String(e.at))}: ${fmt(e.men)} men${e.joined ? `, joining the rebels already up, ${e.rebels}` : `, ${e.rebels}`}`;
         case "scattered": return `army ${e.army} (${e.owner}) is beaten and scatters home`;
-        case "default": return `${e.country} defaults on ${fmt(e.owed)} of loans`;
+        case "default": return `${e.country} defaults on ${fmt(e.owed)} of loans${e.seized ? `, the bankers seizing ${fmt(e.seized)} of its treasury` : ""}`;
         case "desertion": return `${fmt(e.men)} mercenaries of ${e.country} desert`;
         case "bankruptcy": return `${e.country} goes bankrupt: ${e.buildings} buildings and ${fmt(e.weapons)} weapons sold`;
         case "cored": return `${place(String(e.settlement))} becomes core for ${e.country}`;

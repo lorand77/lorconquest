@@ -246,10 +246,14 @@ export const countryCommands = {
     },
 
     // as Spain did six times: every loan is cancelled, nothing is sold, no banker lends again for 20 years, and half
-    // the mercenaries, paid from those loans, desert at once (RULES.md §2)
+    // the mercenaries, paid from those loans, desert at once (RULES.md §2); where the scenario says so (World 1440) the bankers seize
+    // the treasury first, up to what is owed — only money already spent is gained by defaulting, not money borrowed that day
     defaultOnLoans(game, cmd) {
-        const c = mine(game, cmd), st = game.state, events = [{ type: "default", day: st.day, country: c.code, owed: c.loans }];
+        const c = mine(game, cmd), st = game.state;
         if (c.loans <= 0) return refuse("you owe nothing");
+        const seized = game.map.scenario.defaultSeizes ? Math.min(Math.max(0, c.treasury), c.loans) : 0;
+        const events = [{ type: "default", day: st.day, country: c.code, owed: c.loans, ...(seized ? { seized } : {}) }];
+        c.treasury -= seized;
         c.loans = 0;
         c.noBorrowUntil = st.day + DEFAULT_BAN_DAYS;
         desert(game, c.code, 0.5, events);

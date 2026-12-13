@@ -277,7 +277,8 @@ back under the limit.
 **Default.** While you owe anything you may **default**, as Spain did six times: every loan is
 **cancelled** and nothing is sold, but you **cannot borrow again for 20 years** — and your
 mercenaries, paid from those loans, are not: **half of them desert at once**. A default is not
-breaking an agreement (§10).
+breaking an agreement (§10). A scenario may say a default **hands your treasury to the bankers** first, up to what you owe
+(World 1440): you gain by it only what you have already spent.
 
 **Debt.** You may **not buy anything** that would take your treasury below zero. Debt therefore
 only arises when upkeep and loan interest exceed income. That is allowed — you repay it later.
@@ -994,7 +995,8 @@ A country becomes your subject through a peace treaty, by agreeing to your deman
 only — through the Holy Roman Empire ([SCENARIO.md](../scenarios/mitteleuropa/SCENARIO.md#the-holy-roman-empire)). **A subject is
 made only of a neighbour**, by a peace or on demand — a country that borders you or one of your subjects, by land or across a strait — a sea lane does not count — (a protectorate of
 yours made a vassal aside); a
-realm across the map is made a subject by a peace or not at all. A scenario may begin with some countries already subjects.
+realm across the map is made a subject by a peace or not at all. A scenario may say a subject **gained on demand** is no neighbour to
+demand of for some years (World 1440: 10) — a peace still reaches through it. A scenario may begin with some countries already subjects.
 
 **Breaking free.** A subject breaks free the moment its **military power** (§5) is greater than
 your own — the overlord's forces only, not those of its other subjects. This is not breaking an
@@ -1584,9 +1586,9 @@ Do well and it passes you by; an event with no test always comes. It may be:
 
 An event may befall **whoever holds a town** then, not a named country (the Safavids rise against the holder of Tabriz).
 
-A test may be for **people only** (World 1440's late Ming): a computer's country meets it always — the computer's Ming falls as
+A test may be for **people only** (World 1440's late Ming, the Wars of the Roses): a computer's country meets it always — the computer's Ming falls as
 history's did — and a person's only if they play as badly. **Five years before** its year an event is foretold to you, and the Country tab's *History* lists what the next 20 years hold, with its
-test and where you stand. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
+test and where you stand — and another country's events that would give you its crown or its towns (Aragon's to Castile in 1479), with that country's test. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
 years of the tax of the towns it names (of all your land if it names none) — but never less than **half a year of all your tax** — as much
 again the second time, and **no more than twice**; unless the scenario says it
 **cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A state an event makes is a computer country like any,

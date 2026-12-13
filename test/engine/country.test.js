@@ -109,6 +109,22 @@ test("default: loans cancelled, no loans for 20 years, half the mercenaries dese
     order(game, cmd("borrow", { chunks: 1 }));
 });
 
+test("where the scenario says so, a default hands the treasury to the bankers first, up to what is owed", () => {
+    const game = tinyGame(1, (sc) => { sc.defaultSeizes = true; }), c = AAA(game);
+    c.treasury = 30000;
+    order(game, cmd("borrow", { chunks: 2 }));                                   // 100,000 owed, 130,000 in hand
+    const events = order(game, cmd("defaultOnLoans"));
+    assert.deepEqual([c.loans, c.treasury], [0, 30000], "the morning's loans gained nothing");
+    assert.equal(events.find((e) => e.type === "default").seized, 100000);
+    assert.match(describeEvent(game.map, events.find((e) => e.type === "default"), game.state), /seizing 100,000/);
+    // spent already: what is left goes, the rest of the debt is gone
+    const spent = tinyGame(1, (sc) => { sc.defaultSeizes = true; }), s = AAA(spent);
+    order(spent, cmd("borrow", { chunks: 2 }));
+    s.treasury = 40000;
+    order(spent, cmd("defaultOnLoans"));
+    assert.deepEqual([s.loans, s.treasury], [0, 0]);
+});
+
 test("a company of mercenaries that all desert leaves no empty army behind", () => {
     const game = tinyGame();
     setArmy(game, 2, { pikes: 3 }).mercs = 3;

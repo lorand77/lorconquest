@@ -150,6 +150,12 @@ export function createAchievements({ db, scenarios, io, log }) {
 
     function finish(res) {
         const job = current;
+        // an answer for no job, or not this job's, or not an answer at all: said and left — the current job's own still comes (a
+        // world game was once awarded on such a message, its replay unseen, and the server fell over on the next)
+        if (!job || res?.gameId !== job.gameId || typeof res.ok !== "boolean") {
+            log.warn("achievements.stray_answer", { game: res?.gameId, current: job?.gameId, keys: Object.keys(res ?? {}).join(",") });
+            return;
+        }
         current = null;
         worker?.unref();
         if (stopped) return;
