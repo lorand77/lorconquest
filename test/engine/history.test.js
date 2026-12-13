@@ -211,3 +211,19 @@ test("a test for people only: a computer's country always meets it, a person's o
     runTo(person, Y(1442) + 1);
     assert.ok(person.state.history.fall.fired, "in debt, it befalls them");
 });
+
+test("a new state may take the colonies a named country founded that its holder holds, wherever they lie — no star fort on them", async () => {
+    const { foundColony } = await import("../../src/engine/colony.js");
+    const site = (id, x) => ({ id, name: `Site ${id}`, country: null, type: "site", site: true, pop: 0, port: true, river: false, hre: false, x, y: 100, land: `land-${id}`, seaZone: "north", borders: [], straits: [] });
+    const dutch = { id: "dutch", name: "Dutch Revolt", year: 1441, holderOf: 4, kind: "state", towns: [4], share: 0.25, as: "Dutch Republic", code: "NED", colour: "#f08a30", fortress: true, colonies: ["BBB"] };
+    const game = tinyGame(1, (sc) => { sc.settlements.push(site(9, 900), site(10, 1000), site(11, 1100)); sc.events = [dutch]; }), st = game.state;
+    foundColony(game, "BBB", 9, []);                                             // BBB's, held by BBB: goes
+    foundColony(game, "CCC", 10, []);                                            // CCC's, held by BBB: stays
+    st.settlements[10].owner = "BBB";
+    foundColony(game, "BBB", 11, []);                                            // BBB's, held by CCC: not the revolt's to take
+    st.settlements[11].owner = "CCC";
+    assert.equal(st.settlements[9].founder, "BBB");
+    runTo(game, Y(1441) + 1);
+    assert.deepEqual([4, 9, 10, 11].map((id) => st.settlements[id].owner), ["NED", "NED", "BBB", "CCC"]);
+    assert.deepEqual([st.settlements[4].starFort, st.settlements[9].starFort], [true, false], "the star fort on the towns it names");
+});

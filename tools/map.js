@@ -571,7 +571,9 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
                     else if ((p = /^guarded by ([A-Z]{3})$/.exec(extra))) { ev.guard = p[1]; if (!CN.has(p[1])) err(`${at}: no country ${p[1]}`); }
                     else if ((p = /^(\d+) ships$/.exec(extra))) ev.ships = Number(p[1]);
                     else if ((p = /^navy ×(\d+(?:\.\d+)?)$/.exec(extra))) ev.navy = Number(p[1]);
-                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "walls", "fortress", "truces", "guarded by CODE", "N ships", "navy ×N"`);
+                    // the colonies a country founded that the event's country holds then, wherever they are (the Dutch Revolt: Burgundy's)
+                    else if ((p = /^with the colonies ([A-Z]{3}) founded$/.exec(extra))) { ev.colonies = [...(ev.colonies ?? []), p[1]]; if (!CN.has(p[1])) err(`${at}: no country ${p[1]}`); }
+                    else err(`${at}: '${extra}' is none of a faith, "commerce", "indies", "walls", "fortress", "truces", "guarded by CODE", "N ships", "navy ×N", "with the colonies CODE founded"`);
                 }
                 // (a colony site may be named: it is a town of the new state if founded by then and held by the event's country — history.js)
                 for (const id of ev.towns) if (!S.has(id)) err(`${at}: no town ${id}`);

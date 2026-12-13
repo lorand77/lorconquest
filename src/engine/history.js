@@ -143,11 +143,16 @@ function fire(game, ev, events) {
         const target = ev.target ?? st.settlements[ev.targetHolderOf]?.owner;
         if (target !== code && inGame(st, target) && !atWar(st, code, target) && c.overlord !== target && st.countries[target].overlord !== code) declareWar(game, code, target, events);
     } else if (ev.kind === "state") {
-        const towns = ev.towns.filter((id) => st.settlements[id]?.owner === code);
+        const named = ev.towns.filter((id) => st.settlements[id]?.owner === code);
+        // and the colonies the countries it names founded, held by the event's country now, wherever they lie: a country that rises with
+        // the land that founded them takes them (the Dutch Republic, Burgundy's — RULES.md §11)
+        const colonies = ev.colonies ? Object.values(st.settlements).filter((s) => s.owner === code && s.founded !== undefined && ev.colonies.includes(s.founder) && !named.includes(s.id)).map((s) => s.id) : [];
+        const towns = [...named, ...colonies];
         const made = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
-        // behind walls where the scenario says so — or a star fort over them (the Dutch Republic: the trace italienne and its waters)
-        if (ev.walls || ev.fortress) for (const id of towns) st.settlements[id].walls = true;
-        if (ev.fortress) for (const id of towns) st.settlements[id].starFort = true;
+        // behind walls where the scenario says so — or a star fort over them (the Dutch Republic: the trace italienne and its waters); the
+        // towns it names, not the colonies it takes
+        if (ev.walls || ev.fortress) for (const id of named) st.settlements[id].walls = true;
+        if (ev.fortress) for (const id of named) st.settlements[id].starFort = true;
         // and guaranteed by another country where the scenario says so (the Treaty of Nonsuch: England for the Dutch)
         if (ev.guard && inGame(st, ev.guard) && ev.guard !== code) addAgreement(game, "guarantee", ev.guard, ev.code);
         // and ten years' truce with its neighbours but the country it rose against, where the scenario says so: no opportunist takes it

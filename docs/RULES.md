@@ -1575,6 +1575,7 @@ Do well and it passes you by; an event with no test always comes. It may be:
   band of rebels (as above), which takes the name the scenario gives it if it rises as a state;
 - a **new state** rising in the named towns you hold — a share of each town's people its army — at war with you (the Safavids at Tabriz);
   it may come with a commercial economy (§2), the Indies to sail for (§6), walls or a star fort on its towns, another country's guarantee (§10), ten years' truce with its other neighbours,
+  the colonies a named country founded that you hold, wherever they lie (the Dutch Republic takes Burgundy's: §2, *Colonies*),
   a fleet in its port and a sea power's allowance of ships (the Dutch Republic, behind its star forts and waters and England's guarantee);
 - a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,

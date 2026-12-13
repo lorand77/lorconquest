@@ -20,9 +20,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   30 later — a person free, a founder gone no bar — maps, AI, S
 
 
-- [ ] #109 The Dutch Republic takes the Netherlands' colonies: when it rises (the Dutch Revolt), the colonies founded from Amsterdam's
-  holder's Low Countries — Burgundy's or the Habsburgs' — go with it, as Portugal's empire goes with the Restoration (a list in the
-  event, or the colonies whose founder held Amsterdam) — maps, rules, S
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,

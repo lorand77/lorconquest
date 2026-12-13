@@ -37321,6 +37321,9 @@
    "guard": "ENG",
    "ships": 30,
    "navy": 2,
+   "colonies": [
+    "BUR"
+   ],
    "test": [
     {
      "kind": "debt"
@@ -37333,7 +37336,7 @@
      "faith": "catholic"
     }
    ],
-   "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581."
+   "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581 — with any colony the Burgundian Netherlands founded, the Low Countries' own."
   },
   {
    "id": "the-wars-of-the-roses",

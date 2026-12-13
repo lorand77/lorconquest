@@ -60,8 +60,9 @@ export function foundColony(game, code, id, events) {
     c.colonyDay = st.day;
     killPeople(st, code, COLONY_SETTLERS);
     st.settlements[id] = {
-        // (founded: the day — a colony's mark, for the map's pictures of it: public/js/mapcanvas.js)
-        id: Number(id), owner: code, pop: COLONY_SETTLERS, cores: [code], heldSince: st.day, founded: st.day, siege: null, faith: c.religion ?? null,
+        // (founded: the day — a colony's mark, for the map's pictures of it: public/js/mapcanvas.js; founder: whose it was, whoever holds it
+        // since — the Dutch Revolt takes Burgundy's: history.js)
+        id: Number(id), owner: code, pop: COLONY_SETTLERS, cores: [code], heldSince: st.day, founded: st.day, founder: code, siege: null, faith: c.religion ?? null,
         // (founded with walls: the fort every colony was — Quebec's, Yakutsk's stockade — against the first raid)
         walls: true, library: false, workshop: false, market: false, courthouse: false, university: false, starFort: false,
     };
