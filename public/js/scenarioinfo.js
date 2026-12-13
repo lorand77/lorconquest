@@ -23,9 +23,11 @@ export function scenarioPage(sc, name) {
     const x = sc.scaleX ?? 1, out = [`# ${name}`];
     if (sc.about) out.push(sc.about);
 
-    // what wins
+    // what wins: the settlements, or at the end the most of them — or the highest score, where the end is scored (World 1440); the towns
+    // counted, not the colony sites no one holds yet
+    const towns = sc.settlements.filter((s) => !s.site).length;
     out.push("## Winning",
-        `Hold **${sc.victory.settlements}** of the map's ${sc.settlements.length} settlements — your vassals' count, a protectorate's half — or have the most at the start of **${sc.victory.endYear}**. In a long game, **${longTarget(sc)}**, held for ${LONG_HOLD_DAYS / 365} years${lengthsFor(sc).includes("short") ? `; in a short one, **${shortTarget(sc)}**` : ""}. ${sc.countries.length} countries; if a computer country wins, every person loses.`);
+        `Hold **${sc.victory.settlements}** of the map's ${towns} settlements — your vassals' count, a protectorate's half — or have ${sc.victory.score ? "the highest **score**" : "the most"} at the start of **${sc.victory.endYear}**${sc.victory.score ? ": your share of the world's land, people, wealth, research, army and navy, times your wealth a head, plus what that has gained since the start ([the rules](#rules-10))" : ""}. In a long game, **${longTarget(sc)}**, held for ${LONG_HOLD_DAYS / 365} years${lengthsFor(sc).includes("short") ? `; in a short one, **${shortTarget(sc)}**` : ""}. ${sc.countries.length} countries; if a computer country wins, every person loses.`);
 
     // what x does here
     out.push(`## Scale: x = ${x}`,

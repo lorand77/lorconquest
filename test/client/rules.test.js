@@ -60,7 +60,9 @@ test("the address names a tab and a section or scenario; anything else is Start 
 
 test("a scenario's page: what wins, what its x costs, the start, and faiths and the Empire only where it has them", () => {
     const eu = scenarioPage(scenario("europe-1440"), "Europe 1440"), me = scenarioPage(scenario("mitteleuropa"), "Mitteleuropa");
-    assert.match(eu, /Hold \*\*227\*\* of the map's 445 settlements/);
+    assert.match(eu, /Hold \*\*227\*\* of the map's 445 settlements — your vassals' count, a protectorate's half — or have the most at the start/);
+    // a map whose end is scored says so; its colony sites are not among its settlements
+    assert.match(scenarioPage(scenario("world-1440"), "World 1440"), /Hold \*\*188\*\* of the map's 381 settlements — [^—]*— or have the highest \*\*score\*\* at the start of \*\*1650\*\*: your share/);
     assert.match(eu, /## Scale: x = 3/);
     assert.match(eu, /\| Hand cannons \| Swords \| 4\.5M R \|/);
     assert.match(eu, /Crossing a strait: \*\*30\*\*/);

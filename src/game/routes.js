@@ -34,7 +34,7 @@ export function gameRoutes(rooms, scenarios) {
 
     router.get("/scenarios", (req, res) => {
         res.json([...scenarios.values()].map((s) => ({
-            id: s.id, name: s.name, settlements: s.data.settlements.length, countries: s.data.countries.map((c) => ({ code: c.code, name: c.name, pop: c.pop })), lengths: lengthsFor(s.data),
+            id: s.id, name: s.name, settlements: s.data.settlements.filter((x) => !x.site).length, countries: s.data.countries.map((c) => ({ code: c.code, name: c.name, pop: c.pop })), lengths: lengthsFor(s.data),
         })));
     });
 

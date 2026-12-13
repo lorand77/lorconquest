@@ -12,6 +12,8 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
   its 1650 size (32 towns against 17: Burgundy and the Empire before 1562); the Uzbeks gone before 1500; Bengal and the Deccan
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
+- [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
+  and no rival there; to be tried with Hermes — maps, AI, S
 
 
 - [ ] #106 A player renames their country: a name of their own on their screen and everyone's (the panels, the scoreboard, the events, the

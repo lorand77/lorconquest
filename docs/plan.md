@@ -328,3 +328,17 @@ back to 1440's; the Empire with its seven electors, religions, six wars of 1440,
 Two checks guided it (experiments/README.md, 34): whose land each of the large map's 445 towns lies in, and each country's share of the
 map's people against its share of Europe's. Balanced by experiment: France 7 of 20, England 6, Burgundy 4. Not checked by machine: that
 it plays well in a browser — played by hand.
+
+## After the milestones: World 1440
+
+**Released.** A sixth scenario, the whole world in 1440 (scenarios/world-1440): 381 settlements, 17 colony sites and 183 countries on
+a map that wraps round — Europe as on Europe Compact, the rest drawn by `tools/make-base.js`. Won at the end, 1650, by the highest
+score (RULES.md §10: the share of the world's land, people, wealth, research, army and navy, times wealth a head, plus the gain since
+1440), or at once with 188 settlements. History in it as events of the age, 57, each only if a country has come to look as it did then
+(the late Ming's and the Wars of the Roses' for people only: the computer's always); no wars of choice for Ming, the Mamluks, Joseon,
+Castile till 1474 and France in its wars of religion; the Atlantic trade, the Great Dying, missions and the Inquisition, conquests
+across the ocean by date; 33 regions to proclaim and 22 achievements of its own. Balanced against history (experiments/README.md,
+36–42; `tools/history.js`, six games): Castile and Aragon 46 towns in 1650 as in history, the Qing 48 of its 59, the Ottomans 23 of
+27; France still about twice its 17 and Portugal short (TODO.md #97). Played by hand in a browser as Ming, Castile, England and France:
+a person's chain of vassal demands and a default the day of the loans closed (the scenario's own switches), the play made lighter
+for a map of 600 armies.
