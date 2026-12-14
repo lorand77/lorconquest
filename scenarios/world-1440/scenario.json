@@ -37788,11 +37788,14 @@
     298,
     251
    ],
-   "share": 0.3,
+   "share": 0.4,
    "as": "Portugal",
    "code": "PRT",
    "colour": "#9fd29a",
    "indies": true,
+   "walls": true,
+   "truces": true,
+   "guard": "ENG",
    "ships": 20,
    "test": [
     {
@@ -37801,7 +37804,7 @@
      "of": "POR"
     }
    ],
-   "why": "With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him."
+   "why": "With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him; it held out 28 years — Montijo (1644), Montes Claros (1665) — with England's help from 1661."
   },
   {
    "id": "the-onin-war",
@@ -38387,7 +38390,7 @@
     "kind": "pact",
     "a": "CAS",
     "b": "POR",
-    "yearsLeft": 35
+    "yearsLeft": 140
    },
    {
     "kind": "pact",

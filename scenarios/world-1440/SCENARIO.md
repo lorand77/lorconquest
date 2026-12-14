@@ -1034,7 +1034,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Non-aggression pact, 20 years left | ENG England – SCO Scotland | The truce of 1438, renewed through the 1450s: no war of note till Roxburgh (1460). |
 | Non-aggression pact, 3 years left | CAS Castile – GRA Granada | The truce of 1439. |
 | Non-aggression pact, 23 years left | OTT Ottoman Empire – VEN Venice | The peace of 1430 after Thessalonica fell, renewed until the long war of 1463. |
-| Non-aggression pact, 35 years left | CAS Castile – POR Portugal | The Treaty of Medina del Campo (1431), the peace that held until the War of the Castilian Succession (1475). |
+| Non-aggression pact, 140 years left | CAS Castile – POR Portugal | The Treaty of Medina del Campo (1431), renewed at Alcáçovas (1479) after the War of the Castilian Succession, which moved no border, and at Tordesillas (1494): no war between the two crowns until the Union of 1580. |
 | Non-aggression pact, 10 years left | FRA France – BUR Burgundy | The Peace of Arras (1435): Philip the Good left the English for Charles VII, and kept out of the war that followed. |
 | Non-aggression pact, 30 years left | OTT Ottoman Empire – MAM Mamluk Sultanate | Cairo and the Porte at peace until the war of 1485: the Mamluks sent envoys to Murad, and Mehmed II their congratulations on Constantinople. |
 | Non-aggression pact, 3 years left | OTT Ottoman Empire – KAR Karaman | The peace of 1437; Karaman attacked again in 1443. |
@@ -1346,7 +1346,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
 | The Iberian Union | 1580 | POR Portugal | inherited by CAS | weaker than CAS | no | Sebastian fell at Alcácer Quibir (1578) without an heir; Philip II claimed the crown, and Alba's army made it good in 1580. |
 | The Union of the Crowns | 1603 | SCO Scotland | inherited by ENG | — | no | Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns. |
-| The Restoration of Portugal | 1640 | the holder of 41 | state in 41, 42, 366, 387, 388, 389, 394, 395, 319, 264, 267, 283, 243, 115, 114, 298, 251: 30% as Portugal (PRT, #9fd29a), indies, 20 ships | CAS holds POR's towns | yes | With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him. |
+| The Restoration of Portugal | 1640 | the holder of 41 | state in 41, 42, 366, 387, 388, 389, 394, 395, 319, 264, 267, 283, 243, 115, 114, 298, 251: 40% as Portugal (PRT, #9fd29a), indies, walls, truces, guarded by ENG, 20 ships | CAS holds POR's towns | yes | With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him; it held out 28 years — Montijo (1644), Montes Claros (1665) — with England's help from 1661. |
 | The Ōnin War | 1467 | JPN Ashikaga Japan | split: 212, 213 as Uesugi (UES, #9db4d6); 215, 216 as Date (DTE, #c9b0e0) | — | no | Hosokawa and Yamana fought over the shogun's succession in Kyoto for ten years; the great lords went their own way — the Sengoku. |
 
 ### Revenue
