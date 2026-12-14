@@ -15663,6 +15663,10 @@
    ],
    "straits": [],
    "siteFrom": 1578,
+   "siteFor": [
+    "FRA"
+   ],
+   "siteFounded": 1608,
    "fur": 30000
   },
   {
@@ -15694,6 +15698,10 @@
    ],
    "straits": [],
    "siteFrom": 1575,
+   "siteFor": [
+    "FRA"
+   ],
+   "siteFounded": 1605,
    "fur": 10000
   },
   {
@@ -15725,7 +15733,11 @@
     385
    ],
    "straits": [],
-   "siteFrom": 1590
+   "siteFrom": 1590,
+   "siteFor": [
+    "ENG"
+   ],
+   "siteFounded": 1620
   },
   {
    "id": 385,
@@ -15758,6 +15770,10 @@
    ],
    "straits": [],
    "siteFrom": 1594,
+   "siteFor": [
+    "NED"
+   ],
+   "siteFounded": 1624,
    "fur": 20000
   },
   {
@@ -15789,7 +15805,11 @@
     375
    ],
    "straits": [],
-   "siteFrom": 1535
+   "siteFrom": 1535,
+   "siteFor": [
+    "CAS"
+   ],
+   "siteFounded": 1565
   },
   {
    "id": 387,
@@ -15821,6 +15841,11 @@
    ],
    "straits": [],
    "siteFrom": 1519,
+   "siteFor": [
+    "POR",
+    "PRT"
+   ],
+   "siteFounded": 1549,
    "crop": "sugar",
    "cropMoney": 50000,
    "cropFrom": 1550
@@ -15854,6 +15879,11 @@
    ],
    "straits": [],
    "siteFrom": 1507,
+   "siteFor": [
+    "POR",
+    "PRT"
+   ],
+   "siteFounded": 1537,
    "crop": "sugar",
    "cropMoney": 60000,
    "cropFrom": 1540
@@ -15891,6 +15921,11 @@
    ],
    "straits": [],
    "siteFrom": 1502,
+   "siteFor": [
+    "POR",
+    "PRT"
+   ],
+   "siteFounded": 1532,
    "crop": "sugar",
    "cropMoney": 20000,
    "cropFrom": 1533
@@ -15923,7 +15958,11 @@
     367
    ],
    "straits": [],
-   "siteFrom": 1506
+   "siteFrom": 1506,
+   "siteFor": [
+    "CAS"
+   ],
+   "siteFounded": 1536
   },
   {
    "id": 391,
@@ -15956,7 +15995,11 @@
     320
    ],
    "straits": [],
-   "siteFrom": 1622
+   "siteFrom": 1622,
+   "siteFor": [
+    "NED"
+   ],
+   "siteFounded": 1652
   },
   {
    "id": 392,
@@ -15984,7 +16027,11 @@
    "seaZone": "indian-ocean",
    "borders": [],
    "straits": [],
-   "siteFrom": 1613
+   "siteFrom": 1613,
+   "siteFor": [
+    "FRA"
+   ],
+   "siteFounded": 1643
   },
   {
    "id": 393,
@@ -16015,6 +16062,10 @@
    ],
    "straits": [],
    "siteFrom": 1617,
+   "siteFor": [
+    "MOS"
+   ],
+   "siteFounded": 1647,
    "fur": 10000
   },
   {
@@ -16046,7 +16097,12 @@
     323
    ],
    "straits": [],
-   "siteFrom": 1546
+   "siteFrom": 1546,
+   "siteFor": [
+    "POR",
+    "PRT"
+   ],
+   "siteFounded": 1576
   },
   {
    "id": 395,
@@ -16080,7 +16136,12 @@
     319
    ],
    "straits": [],
-   "siteFrom": 1477
+   "siteFrom": 1477,
+   "siteFor": [
+    "POR",
+    "PRT"
+   ],
+   "siteFounded": 1507
   },
   {
    "id": 396,
@@ -16112,6 +16173,10 @@
    ],
    "straits": [],
    "siteFrom": 1574,
+   "siteFor": [
+    "MOS"
+   ],
+   "siteFounded": 1604,
    "fur": 30000
   },
   {
@@ -16145,6 +16210,10 @@
    ],
    "straits": [],
    "siteFrom": 1571,
+   "siteFor": [
+    "MOS"
+   ],
+   "siteFounded": 1601,
    "fur": 50000
   },
   {
@@ -16178,6 +16247,10 @@
    ],
    "straits": [],
    "siteFrom": 1602,
+   "siteFor": [
+    "MOS"
+   ],
+   "siteFounded": 1632,
    "fur": 50000
   }
  ],

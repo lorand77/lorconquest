@@ -377,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {}, CONTENT_FROM = {}, OVERSEAS_FROM = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {}, CONTENT_FROM = {}, OVERSEAS_FROM = {}, SITE_FOR = [];
 // "A voyage by sea lane reaches **N zones**" in the prose: the map's own reach of a voyage (RULES.md §8, Sea lanes), else 3
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 // "Rebels rise as a state after N years" in the prose: the years rebels must hold land to become a country (RULES.md §11), else 5
@@ -467,12 +467,17 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         if (!(money > 0)) { err(`Spices line ${r._line}: a yearly sum, in whole numbers, not '${r.Money}'`); continue; }
         TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), spice: money, spiceKind: kind || "spices" });
     }
-    // "### Colony sites" (Site, Not before, Founded, Why): the year from which each colony site may be founded (RULES.md §2, Colonies)
+    // "### Colony sites" (Site, Not before, Founded, For, Why): the year from which each colony site may be founded (RULES.md §2, Colonies);
+    // and where For names who founded it in history — countries of 1440 or of its events (checked below) — the year they did, till which
+    // the computer of any other country leaves it to them (src/ai/util.js, keptFor)
     for (const r of sub("Colony sites")) {
         const id = Number(/^\d+/.exec(r.Site ?? "")?.[0]), from = Number(r["Not before"]);
         if (!S.has(id) || !S.get(id).site) { err(`Colony sites line ${r._line}: '${r.Site}' is no colony site`); continue; }
         if (!Number.isInteger(from)) { err(`Colony sites line ${r._line}: Not before must be a year, not '${r["Not before"]}'`); continue; }
-        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), siteFrom: from });
+        const codes = [...(r.For ?? "").matchAll(/\b([A-Z]{3})\b/g)].map((m) => m[1]), founded = Number(r.Founded);
+        if (codes.length && !Number.isInteger(founded)) { err(`Colony sites line ${r._line}: Founded must be a year, not '${r.Founded}'`); continue; }
+        if (codes.length) SITE_FOR.push({ line: r._line, codes });
+        TREASURE.set(id, { ...(TREASURE.get(id) ?? {}), siteFrom: from, ...(codes.length ? { siteFor: codes, siteFounded: founded } : {}) });
     }
     // "### Cores" (Settlement, Cores, Held since, Why): a settlement whose cores at the start are not only its owner's — a conquest not
     // yet made core (Rouen, England's since 1419, France's core alone), or one core for two (RULES.md §2, Conquest); and since when its
@@ -615,6 +620,8 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
             EVENTS.push(ev);
         }
     }
+    // (a colony site's founders, For: a country of 1440's or one an event makes — the Dutch Republic, the restored Portugal)
+    for (const x of SITE_FOR) for (const c of x.codes) if (!CN.has(c) && !EVENTS.some((e) => e.code === c)) err(`Colony sites line ${x.line}: no country ${c}`);
     // "### The Inquisition" (Country, From, Why): the countries that may set the Inquisition on a town of theirs of another faith, from the
     // year given (RULES.md §2, Converting; src/engine/missions.js)
     for (const r of sub("The Inquisition")) {

@@ -32,7 +32,7 @@ import { economyOf, fleetPower, mayEnter, shipCount, shipsIn, withinDemandReach 
 import { maySail, seaDepth } from "../engine/map.js";
 import { farOk } from "../engine/naval.js";
 import { fleetsHome } from "./forces.js";
-import { postWanted, seaBanned, siteWanted, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
+import { ownSite, postWanted, seaBanned, siteWanted, spiceFirst, spicePortsFor, threatsOf } from "./util.js";
 import { colonyPrice } from "../engine/colony.js";
 import { postPrice } from "../engine/trade.js";
 
@@ -280,9 +280,11 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     }
 
     // a trading post: the ships it needs in the port's zone (trade.js, postShipsError), the strongest free fleet big enough sent there
-    // — or, wanting none, the colony site it goes to found (util.js, siteWanted): the same fleet, the same way
-    const post = postWanted(game, code), site = !post || postPrice(game, post.holder, code, post.id) > c.treasury ? siteWanted(game, code) : null;
-    const want = post && postPrice(game, post.holder, code, post.id) <= c.treasury ? post : site && colonyPrice(st, code) <= c.treasury ? site : null;
+    // — or, wanting none, the colony site it goes to found (util.js, siteWanted): the same fleet, the same way. A site of its own in history
+    // (util.js, ownSite) before any post, and the fleet there before the money is: it waits for it
+    const own = siteWanted(game, code), first = own && ownSite(game, code, own.id) ? own : null;
+    const post = first ? null : postWanted(game, code), site = first ?? (!post || postPrice(game, post.holder, code, post.id) > c.treasury ? own : null);
+    const want = first ?? (post && postPrice(game, post.holder, code, post.id) <= c.treasury ? post : site && colonyPrice(st, code) <= c.treasury ? site : null);
     if (want) {
         const zone = game.map.nodes.get(String(want.id)).zone, need = game.map.scenario.straitShips;
         const there = mine.filter((f) => f.zone === zone && !f.moving);

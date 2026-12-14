@@ -2,7 +2,7 @@
 // in the site's sea zone, money and settlers; then a town of the founder's at once.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Game, canEnter, ownerOf } from "../../src/engine/index.js";
+import { Game, canEnter, dayOf, ownerOf } from "../../src/engine/index.js";
 import { COLONY_PRICE, colonyError } from "../../src/engine/colony.js";
 import { longTarget } from "../../src/engine/victory.js";
 import { giveFleet, order, refused, tinyScenario } from "../helpers/tiny.js";
@@ -114,4 +114,43 @@ test("a site the scenario dates may not be founded before its year, by anyone; t
     st.day = 10 * 365;
     assert.equal(colonyError(game, "AAA", 9), null);
     assert.equal(landSiteWanted(game, "AAA"), null, "a coast by land only from a colony: none here");
+});
+
+test("a site history gave others (For): the computer of anyone else leaves it to them till their year, unless none of them is left", async () => {
+    const { keptFor, landSiteWanted, ownSite } = await import("../../src/ai/util.js");
+    const make = (forCodes) => {
+        const sc = tinyScenario();
+        sc.settlements.push({ id: 9, name: "Nine", country: null, type: "site", site: true, pop: 0, port: false, river: false, hre: false,
+            x: 900, y: 200, land: "land-9", seaZone: null, borders: [2], straits: [], siteFor: forCodes, siteFounded: 1450 });
+        sc.routes.push({ id: "route-2-9", from: 2, to: 9, type: "land", length: 0, crossesRiver: false, seaZone: null, points: [], pass: null, years: 1, legs: null });
+        return Game.create(sc);
+    };
+    const game = make(["BBB"]), st = game.state;
+    assert.equal(keptFor(game, "AAA", 9), true, "BBB's till 1450");
+    assert.equal(keptFor(game, "BBB", 9), false, "never kept from its own");
+    assert.deepEqual([ownSite(game, "BBB", 9), ownSite(game, "AAA", 9)], [true, false], "its own: saved for, before any post (diplomacy.js, navy.js)");
+    assert.equal(landSiteWanted(game, "AAA"), null, "so AAA's computer does not go for it");
+    st.day = dayOf(1450);
+    assert.deepEqual(landSiteWanted(game, "AAA"), { id: 9 }, "from 1450, anyone's");
+    // a founder not in the game (the Dutch Republic not risen, or out): no bar
+    const gone = make(["NED"]);
+    assert.equal(keptFor(gone, "AAA", 9), false);
+    const out = make(["BBB"]);
+    out.state.countries.BBB.out = 0;
+    assert.equal(keptFor(out, "AAA", 9), false);
+});
+
+test("the computer goes for a site of its own in history before any other, however near (F4)", async () => {
+    const { landSiteWanted } = await import("../../src/ai/util.js");
+    const sc = tinyScenario();
+    // two sites inland on roads from Two (AAA's): 9, no one's in history, and 10, AAA's
+    for (const [id, forCodes] of [[9, null], [10, ["AAA"]]]) {
+        sc.settlements.push({ id, name: `Site ${id}`, country: null, type: "site", site: true, pop: 0, port: false, river: false, hre: false,
+            x: 100 * id, y: 200, land: `land-${id}`, seaZone: null, borders: [2], straits: [], ...(forCodes ? { siteFor: forCodes, siteFounded: 1450 } : {}) });
+        sc.routes.push({ id: `route-2-${id}`, from: 2, to: id, type: "land", length: 0, crossesRiver: false, seaZone: null, points: [], pass: null, years: 1, legs: null });
+    }
+    const game = Game.create(sc);
+    assert.deepEqual(landSiteWanted(game, "AAA"), { id: 10 }, "its own first, not the lower id");
+    game.state.settlements[10] = { id: 10, owner: "AAA", pop: 2000, cores: ["AAA"], heldSince: 0, founded: 0, founder: "AAA", siege: null, walls: true };
+    assert.deepEqual(landSiteWanted(game, "AAA"), { id: 9 }, "its own founded, the other next");
 });

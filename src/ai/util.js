@@ -469,6 +469,19 @@ export function postWanted(game, code) {
     return null;
 }
 
+// a colony site history gave others (SCENARIO.md, Colony sites: For): the computer of any other country leaves it to them till the year
+// they founded it — unless none of them is in the game (the Dutch Republic not risen, Portugal Castile's); a person is free
+export function keptFor(game, code, id) {
+    const f = game.map.siteFor?.get(id), st = game.state;
+    if (!f || f.codes.includes(code) || st.day >= dayOf(f.year)) return false;
+    return f.codes.some((c) => st.countries[c] && (st.countries[c].out ?? null) === null);
+}
+
+// …and a site history gave this country: its own, which it saves for as for the Indies and sends its fleet to before any trading post
+// (diplomacy.js, navy.js) — Portugal's Brazil and Angola, the Dutch Republic's New Amsterdam, which they had never found the money or the
+// ships for, Castile first everywhere
+export const ownSite = (game, code, id) => Boolean(game.map.siteFor?.get(id)?.codes.includes(code));
+
 // the colony site a country that sails for the Indies goes to found (RULES.md §2, Colonies; colony.js): once it may go after the
 // spice ports (spicePortsFor's dates and carracks), the empty site nearest its ports and posts by sea — { id } or null
 export function siteWanted(game, code) {
@@ -484,10 +497,11 @@ export function siteWanted(game, code) {
     const zoneOf = (id) => map.nodes.get(String(id)).zone;
     const home = new Set([...settlementsOf(st, code).filter((s) => map.nodes.get(String(s.id)).port).map((s) => zoneOf(s.id)), ...postsOf(st, code).map(zoneOf)]);
     if (!home.size) return null;
-    // the sea zones by their distance from ours, then the nearest open site, the lowest id of equals
+    // the sea zones by their distance from ours, then the nearest open site, the lowest id of equals — a site of its own in history (ownSite)
+    // before any other, however near: England to Plymouth, not to France's Quebec on the way
     const dist = new Map([...home].map((z) => [z, 0])), queue = [...home];
     while (queue.length) { const z = queue.shift(); for (const n of [...(map.sea.next.get(z) ?? [])].sort()) if (!dist.has(n)) { dist.set(n, dist.get(z) + 1); queue.push(n); } }
-    const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id)) && !(st.day < dayOf(map.siteFrom?.get(id) ?? 0))).sort((a, b) => dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
+    const open = [...map.sites].filter((id) => !st.settlements[id] && dist.has(zoneOf(id)) && !(st.day < dayOf(map.siteFrom?.get(id) ?? 0)) && !keptFor(game, code, id)).sort((a, b) => ownSite(game, code, b) - ownSite(game, code, a) || dist.get(zoneOf(a)) - dist.get(zoneOf(b)) || a - b);
     return open.length ? { id: open[0] } : null;
 }
 
@@ -511,7 +525,9 @@ export function landSiteWanted(game, code) {
     for (const r of game.map.scenario.routes) {
         if (r.type !== "land") continue;
         const id = game.map.sites.has(r.to) && landFounder(game, code, r.to, r.from) ? r.to : game.map.sites.has(r.from) && landFounder(game, code, r.from, r.to) ? r.from : null;
-        if (id !== null && !st.settlements[id] && !(st.day < dayOf(game.map.siteFrom?.get(id) ?? 0)) && (best === null || id < best)) best = id;
+        // (its own in history first, then the lowest id)
+        const better = (x) => best === null || ownSite(game, code, x) - ownSite(game, code, best) || x < best;
+        if (id !== null && !st.settlements[id] && !(st.day < dayOf(game.map.siteFrom?.get(id) ?? 0)) && !keptFor(game, code, id) && better(id) > 0) best = id;
     }
     return best === null ? null : { id: best };
 }

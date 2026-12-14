@@ -14,10 +14,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
 - [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
   and no rival there; to be tried with Hermes — maps, AI, S
-- [ ] #113 World 1440's colonies to their historical founders: in computer games Castile founds most sites (Plymouth, New Amsterdam,
-  Bahia, Cape Town, even Quebec), the Dutch none, England's land in Siberia. A *For* column in *Colony sites* naming each site's founder
-  (Quebec France, Plymouth England, New Amsterdam the Dutch, Bahia Portugal…); any other computer country waits for the site's real year,
-  30 later — a person free, a founder gone no bar — maps, AI, S
 
 
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,

@@ -1155,26 +1155,29 @@ St Lawrence and the Hudson.
 
 When each colony site (*Colony sites*, below; RULES.md §2, *Colonies*) may be founded: **30 years before** it was in history — room for
 a player ahead of their time, but no fort on the Lena while Moscow still pays the Horde. Before then a site is empty for everyone.
+**For**: who founded it in history (Portugal's restored crown, PRT, with it). Till the year they did, the computer of any other country
+leaves it to them — unless none of them is in the game; a person is free. Without it Castile, first to sea and richest, took nearly
+every site, Plymouth and New Amsterdam among them.
 
-| Site | Not before | Founded | Why |
-|---|---|---|---|
-| 382 Quebec | 1578 | 1608 | Champlain's habitation. |
-| 383 Port Royal | 1575 | 1605 | De Mons and Champlain, Acadia's first. |
-| 384 Plymouth | 1590 | 1620 | The Mayflower's pilgrims. |
-| 385 New Amsterdam | 1594 | 1624 | The West India Company's first settlers. |
-| 386 St Augustine | 1535 | 1565 | Menéndez de Avilés, against the French of Fort Caroline. |
-| 387 Bahia | 1519 | 1549 | Tomé de Sousa, Brazil's first capital. |
-| 388 Recife | 1507 | 1537 | The port of Olinda, Pernambuco's sugar. |
-| 389 São Vicente | 1502 | 1532 | Martim Afonso de Sousa, Brazil's first town. |
-| 390 Buenos Aires | 1506 | 1536 | Pedro de Mendoza; founded again in 1580. |
-| 391 Cape Town | 1622 | 1652 | Van Riebeeck's refreshment station for the VOC — two years after the game's end, but open from 1622. |
-| 392 Fort Dauphin | 1613 | 1643 | The French East India Company on Madagascar. |
-| 393 Okhotsk | 1617 | 1647 | Moskvitin's men from Yakutsk reached the Pacific in 1639. |
-| 394 Luanda | 1546 | 1576 | Paulo Dias de Novais, Angola's first. |
-| 395 Mozambique Island | 1477 | 1507 | The Portuguese fort on the way to India. |
-| 396 Tomsk | 1574 | 1604 | The fort on the Tom, at the Tatar prince Toyan's asking. |
-| 397 Mangazeya | 1571 | 1601 | The fur town on the Taz. |
-| 398 Yakutsk | 1602 | 1632 | Beketov's stockade on the Lena. |
+| Site | Not before | Founded | For | Why |
+|---|---|---|---|---|
+| 382 Quebec | 1578 | 1608 | FRA France | Champlain's habitation. |
+| 383 Port Royal | 1575 | 1605 | FRA France | De Mons and Champlain, Acadia's first. |
+| 384 Plymouth | 1590 | 1620 | ENG England | The Mayflower's pilgrims. |
+| 385 New Amsterdam | 1594 | 1624 | NED Dutch Republic | The West India Company's first settlers. |
+| 386 St Augustine | 1535 | 1565 | CAS Castile | Menéndez de Avilés, against the French of Fort Caroline. |
+| 387 Bahia | 1519 | 1549 | POR PRT Portugal | Tomé de Sousa, Brazil's first capital. |
+| 388 Recife | 1507 | 1537 | POR PRT Portugal | The port of Olinda, Pernambuco's sugar. |
+| 389 São Vicente | 1502 | 1532 | POR PRT Portugal | Martim Afonso de Sousa, Brazil's first town. |
+| 390 Buenos Aires | 1506 | 1536 | CAS Castile | Pedro de Mendoza; founded again in 1580. |
+| 391 Cape Town | 1622 | 1652 | NED Dutch Republic | Van Riebeeck's refreshment station for the VOC — two years after the game's end, but open from 1622. |
+| 392 Fort Dauphin | 1613 | 1643 | FRA France | The French East India Company on Madagascar. |
+| 393 Okhotsk | 1617 | 1647 | MOS Muscovy | Moskvitin's men from Yakutsk reached the Pacific in 1639. |
+| 394 Luanda | 1546 | 1576 | POR PRT Portugal | Paulo Dias de Novais, Angola's first. |
+| 395 Mozambique Island | 1477 | 1507 | POR PRT Portugal | The Portuguese fort on the way to India. |
+| 396 Tomsk | 1574 | 1604 | MOS Muscovy | The fort on the Tom, at the Tatar prince Toyan's asking. |
+| 397 Mangazeya | 1571 | 1601 | MOS Muscovy | The fur town on the Taz. |
+| 398 Yakutsk | 1602 | 1632 | MOS Muscovy | Beketov's stockade on the Lena. |
 
 ### Plantations
 
