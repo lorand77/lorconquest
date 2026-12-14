@@ -154,3 +154,17 @@ test("the computer goes for a site of its own in history before any other, howev
     game.state.settlements[10] = { id: 10, owner: "AAA", pop: 2000, cores: ["AAA"], heldSince: 0, founded: 0, founder: "AAA", siege: null, walls: true };
     assert.deepEqual(landSiteWanted(game, "AAA"), { id: 9 }, "its own founded, the other next");
 });
+
+test("across the line of Tordesillas a site stays its founders' for as long as one of them is in the game, not only till their year", async () => {
+    const { keptFor } = await import("../../src/ai/util.js");
+    const sc = tinyScenario();
+    sc.settlements.push({ id: 9, name: "Nine", country: null, type: "site", site: true, pop: 0, port: false, river: false, hre: false,
+        x: 900, y: 200, land: "land-9", seaZone: null, borders: [2], straits: [], siteFor: ["BBB"], siteFounded: 1450 });
+    sc.tordesillas = [["AAA"], ["BBB"]];
+    const game = Game.create(sc), st = game.state;
+    st.day = dayOf(1500);
+    assert.equal(keptFor(game, "AAA", 9), true, "AAA, across the line: long after 1450");
+    assert.equal(keptFor(game, "CCC", 9), false, "CCC, no side of it: free from 1450");
+    st.countries.BBB.out = 0;
+    assert.equal(keptFor(game, "AAA", 9), false, "its founders gone: free");
+});

@@ -473,8 +473,12 @@ export function postWanted(game, code) {
 // they founded it — unless none of them is in the game (the Dutch Republic not risen, Portugal Castile's); a person is free
 export function keptFor(game, code, id) {
     const f = game.map.siteFor?.get(id), st = game.state;
-    if (!f || f.codes.includes(code) || st.day >= dayOf(f.year)) return false;
-    return f.codes.some((c) => st.countries[c] && (st.countries[c].out ?? null) === null);
+    if (!f || f.codes.includes(code)) return false;
+    if (!f.codes.some((c) => st.countries[c] && (st.countries[c].out ?? null) === null)) return false;
+    // across the line of Tordesillas (SCENARIO.md): for as long as they are in the game, not only till their year
+    const sides = game.map.scenario.tordesillas;
+    if (sides?.some((side, i) => side.includes(code) && f.codes.some((c) => sides[1 - i].includes(c)))) return true;
+    return st.day < dayOf(f.year);
 }
 
 // …and a site history gave this country: its own, which it saves for as for the Indies and sends its fleet to before any trading post

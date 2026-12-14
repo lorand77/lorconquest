@@ -36584,6 +36584,16 @@
  "seaLanes": 6,
  "riseYears": 10,
  "keepVassals": true,
+ "tordesillas": [
+  [
+   "CAS",
+   "ARA"
+  ],
+  [
+   "POR",
+   "PRT"
+  ]
+ ],
  "demandBridgeYears": 10,
  "defaultSeizes": true,
  "victory": {

@@ -1159,6 +1159,10 @@ a player ahead of their time, but no fort on the Lena while Moscow still pays th
 leaves it to them — unless none of them is in the game; a person is free. Without it Castile, first to sea and richest, took nearly
 every site, Plymouth and New Amsterdam among them.
 
+**Tordesillas:** CAS, ARA — POR, PRT. The treaty of 1494 drew a line down the Atlantic, and Zaragoza (1529) another across the Pacific:
+the computers of either side leave the other's sites to it for as long as any of them is in the game, not only till their year — Castile
+never took Brazil, nor Portugal the Plata.
+
 | Site | Not before | Founded | For | Why |
 |---|---|---|---|---|
 | 382 Quebec | 1578 | 1608 | FRA France | Champlain's habitation. |
