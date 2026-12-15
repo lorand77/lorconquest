@@ -47,15 +47,16 @@ export function countryTab(ctx) {
     // a name of one's own for the country (RULES.md §2, Names; TODO.md #106): once a year; the engine checks the shape, the server the
     // decency
     const soon = c.named != null && day - c.named < 365;
-    out.push(row(ctx, make("span", { class: "hint" }, soon ? `Renamed on ${longDate(c.named)}: again from ${longDate(c.named + 365)}.` : "Your country's name, as everyone sees it — its code and its map label stay."),
-        make("button", { disabled: soon, onclick: async () => {
-            const typed = prompt(`A new name for ${c.name} (at most ${NAME_MAX} characters; everyone sees it, once a year):`, c.name);
-            if (typed == null) return;
-            const name = typed.trim().replace(/\s+/g, " "), why = townNameError(name);
-            if (why) { alert(`Not that name: ${why}.`); return; }
-            await ctx.send({ type: "renameCountry", name });
-            ctx.redraw();
-        } }, "Rename your country…")));
+    // (typed in the panel, not a dialog of the browser's: one that blocks a page's dialogs would swallow the order unseen)
+    const typed = make("input", { type: "text", maxlength: NAME_MAX, value: c.name, disabled: soon, "aria-label": "Your country's new name" });
+    const said = make("p", { class: "hint" }, soon ? `Renamed on ${longDate(c.named)}: again from ${longDate(c.named + 365)}.` : "Your country's name, as everyone sees it — its code and its map label stay. Once a year.");
+    out.push(row(ctx, typed, make("button", { disabled: soon, onclick: async () => {
+        const name = String(typed.value ?? "").trim().replace(/\s+/g, " "), why = name === c.name ? `it is called ${c.name} already` : townNameError(name);
+        if (why) { said.textContent = `Not that name: ${why}.`; return; }
+        const r = await ctx.send({ type: "renameCountry", name });
+        if (r?.ok) ctx.redraw();
+        else said.textContent = `Not that name: ${r?.error ?? "refused"}.`;
+    } }, "Rename your country")), said);
 
     const taxLabel = make("b", {}, c.tax.toFixed(1));
     const tax = make("input", { type: "range", min: 20, max: 30, step: 1, value: Math.round(c.tax * 10) });

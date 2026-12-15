@@ -462,3 +462,17 @@ test("the Country tab renames the country: the button, and after a rename the da
     assert.equal(button(nodes, "Rename your country").attrs.disabled, true);
     assert.match(text, /Renamed on 1 January 1440: again from 1 January 1441/);
 });
+
+test("the country's new name is typed in the panel, not a dialog: sent as typed; a bad one said under it, nothing sent", async () => {
+    const { ctx, sent } = setup();
+    const nodes = countryTab(ctx), field = find(nodes, (e) => e.tag === "input" && e.attrs["aria-label"] === "Your country's new name")[0];
+    assert.ok(field, "a field to type it in");
+    field.value = "  Grand   Duchy ";
+    await button(nodes, "Rename your country").handlers.click();
+    assert.deepEqual(sent.filter((c) => c.type === "renameCountry"), [{ type: "renameCountry", name: "Grand Duchy" }]);
+    const again = countryTab(ctx), bad = find(again, (e) => e.tag === "input" && e.attrs["aria-label"] === "Your country's new name")[0];
+    bad.value = "Realm 4";
+    await button(again, "Rename your country").handlers.click();
+    assert.equal(sent.filter((c) => c.type === "renameCountry").length, 1, "nothing more sent");
+    assert.match(again.map((n) => n.text).join(" | "), /Not that name: letters, spaces/);
+});
