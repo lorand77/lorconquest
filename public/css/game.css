@@ -241,6 +241,9 @@ body.replay .side > .status { order: -1; }                 /* then the date, the
 .ach-card { display: flex; gap: 10px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; min-width: 0; }
 .ach-card.locked { opacity: 0.45; filter: grayscale(0.6); }
 .ach-card.maxed { border-color: #b8901f; }
+.ach-card.worn { outline: 2px solid var(--gold); outline-offset: 1px; }                    /* the one worn as flair (achievements.js) */
+.ach-wear { margin-top: 4px; font-size: 12px; }
+.flair-icon { margin-left: 0.25em; cursor: help; }                                       /* the flair after a name (flair.js) */
 .ach-icon { font-size: 26px; line-height: 1; width: 32px; text-align: center; flex: none; padding-top: 2px; }
 .ach-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; }
 .ach-name { font-weight: bold; color: var(--text-strong); }

@@ -29,6 +29,22 @@ export function createAchievements({ db, scenarios, io, log }) {
     const queue = [];
     let current = null, worker = null, waiters = [], stopped = false;
 
+    // ---------- flairs (TODO.md #107, as LorChess has them) ----------
+    // users.flair holds an achievement's key, never its emoji: only an earned one may be set, and the icon follows the catalogue. A page
+    // is sent { icon, title } by username — the title its name and what its tier took, "Laurels: Win a game." — so it needs no catalogue.
+    // The flairs first stored as emoji are put right here: each icon is one achievement's (pages.test.js holds them apart)
+    const flairView = (key, tier) => { const a = all.get(key); return a && tier ? { icon: a.icon, title: `${a.name}: ${describe(a, tier)}` } : null; };
+    for (const r of db.q.storedFlairs.all()) if (!all.has(r.flair)) db.q.setFlair.run([...all.values()].find((a) => a.icon === r.flair)?.key ?? null, r.id);
+    const flairs = () => Object.fromEntries(db.q.flairs.all().map((r) => [r.username, flairView(r.flair, r.tier)]).filter(([, v]) => v));
+    // set one's flair, or clear it with null: null, or why not
+    function setFlair(userId, key) {
+        if (key === null) { db.q.setFlair.run(null, userId); return null; }
+        if (typeof key !== "string" || !all.has(key)) return "no such achievement";
+        if (!db.q.heldAchievement.get(userId, key)) return "you have not earned it";
+        db.q.setFlair.run(key, userId);
+        return null;
+    }
+
     // ---------- the queue ----------
 
     function gameEnded(gameId) {
@@ -265,8 +281,8 @@ export function createAchievements({ db, scenarios, io, log }) {
             ...[...scenarios.values()].map((s) => ({ key: `scenario:${s.id}`, title: s.name, items: own.filter((a) => a.group === `scenario:${s.id}`).map(item) })),
         ].filter((x) => x.items.length);
         // one taken out of the catalogue since (a region a scenario no longer has) is neither shown nor counted
-        return { groups, earned: [...got.keys()].filter((k) => all.has(k)).length, total: all.size };
+        return { groups, earned: [...got.keys()].filter((k) => all.has(k)).length, total: all.size, flair: db.q.flairOf.get(userId)?.flair ?? null };
     }
 
-    return { gameEnded, start, idle, stop, listFor, progress };
+    return { gameEnded, start, idle, stop, listFor, progress, flairs, setFlair, flairView };
 }

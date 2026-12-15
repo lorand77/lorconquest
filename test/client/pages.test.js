@@ -155,6 +155,16 @@ test("an achievement's card: greyed while locked, how far along the next tier, g
     const won = card(make, { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, max: 1, desc: "Win a game.", tiers: null, earnedAt: "2026-10-26 12:00:00", gameId: 7 });
     assert.equal(won.props.class, "ach-card maxed");
     assert.match(text(won), /Earned 26 October 2026 · replay/);
+    // on one's own profile: "Use as flair" on an earned card, the one worn outlined and taken off with a click (TODO.md #107)
+    const used = [], wear = (worn) => ({ worn, use: (k) => used.push(k) });
+    const find = (n, f) => (typeof n === "string" ? null : f(n) ? n : n.children.map((c) => find(c, f)).find(Boolean) ?? null);
+    const offer = card(make, { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, max: 1, desc: "Win a game.", tiers: null, earnedAt: null, gameId: null }, wear(false));
+    find(offer, (n) => n.tag === "button" && text(n) === "Use as flair").props.onclick();
+    const worn = card(make, { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, max: 1, desc: "Win a game.", tiers: null, earnedAt: null, gameId: null }, wear(true));
+    assert.equal(worn.props.class, "ach-card maxed worn");
+    find(worn, (n) => n.tag === "button").props.onclick();
+    assert.deepEqual(used, ["laurels", null]);
+    assert.equal(find(card(make, { key: "x", name: "X", icon: "❌", tier: 0, max: 1, desc: "", tiers: null, earnedAt: null, gameId: null }, wear(false)), (n) => n.tag === "button"), null, "not on a locked one");
 });
 
 test("every page's make() leaves out an attribute given as undefined, null or false: disabled=\"undefined\" would still disable", () => {

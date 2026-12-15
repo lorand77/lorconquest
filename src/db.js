@@ -136,7 +136,7 @@ export function openDb(file) {
     // how a game ended: the fingerprint of its final state (src/engine/hash.js), and each seat's standing (src/game/results.js)
     addColumnIfMissing("games", "result_hash", "TEXT");
     addColumnIfMissing("games", "final_names", "TEXT");                             // JSON { code: name }: countries renamed by a new state
-    // the flair by one's name (TODO.md #107; achievements/routes.js): the icon of an achievement one has earned, or none
+    // the flair by one's name (TODO.md #107; achievements/service.js): the key of an achievement one has earned — never its emoji — or none
     addColumnIfMissing("users", "flair", "TEXT");
     addColumnIfMissing("game_seats", "place", "INTEGER");
     addColumnIfMissing("game_seats", "settlements", "REAL");
@@ -192,10 +192,14 @@ export function openDb(file) {
             ORDER BY f.status = 'accepted' DESC, u.username COLLATE NOCASE`),
         deleteSessionsOf: db.prepare("DELETE FROM sessions WHERE user_id = ?"),
         scrubUser: db.prepare("UPDATE users SET username = 'deleted-' || id, password_hash = '', flair = NULL WHERE id = ?"),
-        // the flairs (TODO.md #107): one's own, set or cleared; everyone's shown, by username — not a deleted or deactivated account's
+        // the flairs (TODO.md #107): one's own, set or cleared; everyone's shown, by username, with the tier earned — only while the
+        // achievement is held, and not a deleted or deactivated account's; and every one stored, for the boot to put right (service.js)
         setFlair: db.prepare("UPDATE users SET flair = ? WHERE id = ?"),
         flairOf: db.prepare("SELECT flair FROM users WHERE id = ?"),
-        flairs: db.prepare("SELECT username, flair FROM users WHERE flair IS NOT NULL AND username NOT LIKE 'deleted-%' AND deactivated_at IS NULL"),
+        flairs: db.prepare(`SELECT u.username, u.flair, a.tier FROM users u JOIN user_achievements a ON a.user_id = u.id AND a.key = u.flair
+            WHERE u.flair IS NOT NULL AND u.username NOT LIKE 'deleted-%' AND u.deactivated_at IS NULL`),
+        storedFlairs: db.prepare("SELECT id, flair FROM users WHERE flair IS NOT NULL"),
+        heldAchievement: db.prepare("SELECT tier FROM user_achievements WHERE user_id = ? AND key = ?"),
         deletionSummary: db.prepare(`SELECT
                 (SELECT COUNT(*) FROM game_seats s JOIN games g ON g.id = s.game_id WHERE s.user_id = ?1 AND g.status IN ('finished', 'abandoned', 'outdated')) AS games,
                 (SELECT COUNT(*) FROM games WHERE status = 'lobby' AND host_id = ?1) AS tables,

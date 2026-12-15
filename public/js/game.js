@@ -14,7 +14,7 @@ import { TECH_NAMES, armyEquipment, complianceBlock, countryTab, fleetPanel, mon
 import { diplomacyTab } from "./diplomacy.js";
 import { toast as achievementToast } from "./achievements.js";
 import { formatCountdown, presenceText } from "./lobbylogic.js";
-import { loadFlairs, withFlair } from "./flair.js";
+import { flairBadge, loadFlairs, withFlair } from "./flair.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, props = {}, ...children) => {
@@ -707,7 +707,7 @@ function startPeople(joined) {
 
 function chatLine(m, live) {
     const from = seats.find((s) => s.username === m.username)?.country;
-    $("chat-log").append(make("li", {}, make("b", {}, from ? swatch(from) : "", " " + withFlair(m.username) + ": "), m.text));
+    $("chat-log").append(make("li", {}, make("b", {}, from ? swatch(from) : "", " " + m.username, flairBadge(m.username), ": "), m.text));
     while ($("chat-log").children.length > 200) $("chat-log").firstChild.remove();
     $("chat-log").scrollTop = $("chat-log").scrollHeight;
     if (live && $("chat").hidden && m.userId !== myUserId) { unread++; renderChatToggle(); }
@@ -716,7 +716,7 @@ function chatLine(m, live) {
 const renderChatToggle = () => { $("chat-toggle").textContent = unread ? "Chat (" + unread + ")" : "Chat"; };
 
 function renderPeople() {
-    $("people").replaceChildren(...seats.filter((s) => s.username !== myName).map((s) => make("span", { class: "person " + s.state, title: presenceText(s.state) }, swatch(s.country), " " + withFlair(s.username))));
+    $("people").replaceChildren(...seats.filter((s) => s.username !== myName).map((s) => make("span", { class: "person " + s.state, title: presenceText(s.state) }, swatch(s.country), " " + s.username, flairBadge(s.username))));
 }
 
 function renderSetup() {

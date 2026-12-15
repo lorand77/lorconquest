@@ -17,14 +17,17 @@ const dateOf = (s) => {
 };
 
 // one achievement: greyed while locked, gold-edged at its top tier, with when and the game that earned it
-export function card(make, item) {
+// `wear`, on one's own profile: { worn, use(key | null) } — "Use as flair" on an earned card, the one worn outlined (TODO.md #107)
+export function card(make, item, wear = null) {
     const pips = item.tiers ? [make("div", { class: "ach-tiers" }, ...item.tiers.map((n, i) => make("span", { class: `ach-pip${i < item.tier ? " on" : ""}` })),
         make("span", { class: "ach-tier-label" }, tierLine(item)))] : [];
     const meta = item.earnedAt ? [make("div", { class: "ach-meta" }, `Earned ${dateOf(item.earnedAt)}`,
         ...(item.gameId ? [" · ", make("a", { href: `/replay.html?id=${item.gameId}` }, "replay")] : []))] : [];
-    const cls = `ach-card${item.tier ? "" : " locked"}${item.tier && item.tier >= item.max ? " maxed" : ""}`;
+    const worn = Boolean(wear?.worn) && Boolean(item.tier);
+    const wearing = wear && item.tier ? [make("button", { class: "link ach-wear", onclick: () => wear.use(worn ? null : item.key) }, worn ? "Worn as flair — take off" : "Use as flair")] : [];
+    const cls = `ach-card${item.tier ? "" : " locked"}${item.tier && item.tier >= item.max ? " maxed" : ""}${worn ? " worn" : ""}`;
     return make("div", { class: cls }, make("div", { class: "ach-icon" }, item.icon),
-        make("div", { class: "ach-body" }, make("div", { class: "ach-name" }, item.name), make("div", { class: "ach-desc" }, item.desc), ...pips, ...meta));
+        make("div", { class: "ach-body" }, make("div", { class: "ach-name" }, item.name), make("div", { class: "ach-desc" }, item.desc), ...pips, ...meta, ...wearing));
 }
 
 // "Achievement unlocked" (or upgraded, when a lower tier was held), one after another, each a link to the profile's tab

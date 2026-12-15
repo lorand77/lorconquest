@@ -6,7 +6,7 @@
 import { longDate } from "/engine/calendar.js";          // calendar.js alone: index.js would bring the whole engine
 import { requireUser } from "./auth.js";
 import { mountShell } from "./shell.js";
-import { loadFlairs, withFlair } from "./flair.js";
+import { flairBadge, loadFlairs, withFlair } from "./flair.js";
 import * as Friends from "./friends.js";
 import { toast as achievementToast } from "./achievements.js";
 import { AI_LEVEL_CHOICE, countryLabel, scenarioLabel, formatCountdown, gameLine, tableActions } from "./lobbylogic.js";
@@ -130,7 +130,7 @@ socket.on("online", (list) => drawOnline((online = list)));
 function drawOnline(list) {
     $("online-count").textContent = `(${list.length})`;
     $("online").replaceChildren(...list.map((p) => make("li", {},
-        make("a", { href: `/profile.html?name=${encodeURIComponent(p.username)}`, title: `${p.username}'s profile` }, withFlair(p.username)),
+        make("a", { href: `/profile.html?name=${encodeURIComponent(p.username)}`, title: `${p.username}'s profile` }, p.username), flairBadge(p.username),
         p.playing ? make("span", { class: "tag" }, "playing") : "",
         p.username === me.username ? make("span", { class: "tag you" }, "you") : "",
         Friends.relation(Friends.current(), p.username).kind === "friend" ? make("span", { class: "tag friend", title: "a friend of yours" }, "★") : "")));

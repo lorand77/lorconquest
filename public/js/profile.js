@@ -9,7 +9,7 @@ import { longDate } from "/engine/calendar.js";          // calendar.js alone: i
 import { requireUser } from "./auth.js";
 import { countryLabel, gameRow, statsOf } from "./lobbylogic.js";
 import { mountShell, profileTab } from "./shell.js";
-import { loadFlairs, withFlair } from "./flair.js";
+import { flairBadge, loadFlairs } from "./flair.js";
 import * as Friends from "./friends.js";
 import { card } from "./achievements.js";
 
@@ -48,7 +48,7 @@ const person = asked ? theirs.body : { username: me.username, joined: me.joined 
 const games = asked ? theirs.body.games : mine;
 const row = asked ? theirs.body.row : board.find((r) => r.username === me.username);
 
-$("name").textContent = withFlair(person.username);
+$("name").replaceChildren(person.username, flairBadge(person.username));
 document.title = `LorConquest — ${person.username}`;
 if (person.joined) {
     const when = new Date(person.joined.replace(" ", "T") + "Z");
@@ -119,15 +119,22 @@ async function drawAchievements() {
     const r = await fetch(own ? "/api/achievements" : `/api/achievements/user/${encodeURIComponent(person.username)}`).catch(() => null);
     if (!r?.ok) { $("ach-summary").textContent = "Couldn't load the achievements."; achievementsDrawn = false; return; }
     const data = await r.json();
-    $("ach-summary").textContent = `${data.earned} of ${data.total} unlocked. Achievements are awarded when a game is finished, by playing it over: it may take a minute.`;
-    $("ach-content").replaceChildren(...data.groups.map((g) => make("section", { class: "ach-group" },
+    $("ach-summary").textContent = `${data.earned} of ${data.total} unlocked. Achievements are awarded when a game is finished, by playing it over: it may take a minute.${own ? " Wear one's icon after your name: Use as flair." : ""}`;
+    // one's own: "Use as flair" on each earned card (achievements.js, card), drawn again as it changes
+    let flair = data.flair;
+    const use = async (key) => {
+        const res = await fetch("/api/achievements/flair", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }) });
+        if (res.ok) { flair = (await res.json()).key; draw(); }
+    };
+    const draw = () => $("ach-content").replaceChildren(...data.groups.map((g) => make("section", { class: "ach-group" },
         make("h3", {}, `${g.title} `, make("span", { class: "count" }, `${g.items.filter((a) => a.tier).length}/${g.items.length}`)),
-        make("div", { class: "ach-grid" }, ...g.items.map((a) => card(make, a))))));
+        make("div", { class: "ach-grid" }, ...g.items.map((a) => card(make, a, own ? { worn: a.key === flair, use } : null))))));
+    draw();
 }
 
 // ---------- Friends ----------
-const personLink = (name) => make("a", { href: `/profile.html?name=${encodeURIComponent(name)}` }, withFlair(name));
-const friendRow = (name, ...rest) => make("div", { class: "row friend-row" }, make("span", { class: "who" }, personLink(name)), ...rest);
+const personLink = (name) => make("a", { href: `/profile.html?name=${encodeURIComponent(name)}` }, name);
+const friendRow = (name, ...rest) => make("div", { class: "row friend-row" }, make("span", { class: "who" }, personLink(name), flairBadge(name)), ...rest);
 async function drawFriends() {
     try { await Friends.load(); } catch (e) { $("friends-error").textContent = e.message; }
     if (!own) {

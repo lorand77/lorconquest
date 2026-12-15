@@ -38,21 +38,21 @@ $("notice-reset").addEventListener("click", () => { resetNotices(); drawNotices(
 window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.notices") drawNotices(); });
 drawNotices();
 
-// the flair: none, or the icon of an achievement one has earned (src/achievements/routes.js) — one choice for each icon, the first
-// achievement that has it naming it
-const [list, flairs] = await Promise.all([fetch("/api/achievements").then((r) => r.json()), fetch("/api/achievements/flairs").then((r) => r.json())]);
-let flair = flairs[me.username] ?? null;
-const earned = [...new Map(list.groups.flatMap((g) => g.items).filter((a) => a.tier > 0).map((a) => [a.icon, a])).values()];
+// the flair: none, or the icon of an achievement one has earned (src/achievements/service.js) — the profile's Achievements tab
+// offers it too, on each earned card
+const list = await fetch("/api/achievements").then((r) => r.json());
+let flair = list.flair;                                   // the key of the one worn, or null
+const earned = list.groups.flatMap((g) => g.items).filter((a) => a.tier > 0);
 async function pickFlair(key) {
     const r = await fetch("/api/achievements/flair", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }) });
     const body = await r.json().catch(() => ({}));
-    if (r.ok) flair = body.flair;
-    $("flair-note").textContent = r.ok ? (flair ? `${me.username} ${flair} — from your next page.` : "No flair.") : (body.error ?? "Not saved.");
+    if (r.ok) flair = body.key;
+    $("flair-note").textContent = r.ok ? (body.flair ? `${me.username} ${body.flair.icon} — from your next page.` : "No flair.") : (body.error ?? "Not saved.");
     drawFlair();
 }
 function drawFlair() {
     const choice = (label, key, on, title) => make("label", { class: "choice", title }, make("input", { type: "radio", name: "flair", checked: on, onchange: () => pickFlair(key) }), label);
-    $("flair-choice").replaceChildren(choice("None", null, !flair, "no flair"), ...earned.map((a) => choice(a.icon, a.key, flair === a.icon, a.name)));
+    $("flair-choice").replaceChildren(choice("None", null, !flair, "no flair"), ...earned.map((a) => choice(a.icon, a.key, flair === a.key, `${a.name}: ${a.desc}`)));
     if (!earned.length) $("flair-note").textContent = "Earn an achievement to choose its icon.";
 }
 drawFlair();

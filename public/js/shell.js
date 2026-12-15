@@ -3,7 +3,7 @@
 // Built here so the sections are listed once. Each page reserves the room for it (body.shell, game.css), so nothing moves
 // when it appears; the game and the replay have no shell.
 import { signOut } from "./auth.js";
-import { loadFlairs, withFlair } from "./flair.js";
+import { flairBadge, loadFlairs } from "./flair.js";
 
 const ITEMS = [
     { href: "/", icon: "▶", label: "Play" },
@@ -37,7 +37,7 @@ export function mountShell(user) {
     const who = document.createElement("span");
     who.className = "who";
     who.textContent = user.username;
-    loadFlairs().then(() => { who.textContent = withFlair(user.username); });
+    loadFlairs().then(() => who.append(flairBadge(user.username)));
     const path = location.pathname === "/index.html" ? "/" : location.pathname;
     // someone else's profile (profile.html?name=…) is not My Profile: its rail items stay links back to yours
     const name = new URLSearchParams(location.search).get("name");

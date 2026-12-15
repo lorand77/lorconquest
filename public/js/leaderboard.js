@@ -4,7 +4,7 @@
 import { requireUser } from "./auth.js";
 import { DEFAULT_DIR, sortBoard } from "./lobbylogic.js";
 import { mountShell } from "./shell.js";
-import { loadFlairs, withFlair } from "./flair.js";
+import { flairBadge, loadFlairs } from "./flair.js";
 import * as Friends from "./friends.js";
 
 const make = (tag, props = {}, ...children) => {
@@ -36,8 +36,8 @@ function render() {
                 // a name opens that player's profile: their stats and the games of theirs that are over
                 const a = document.createElement("a");
                 a.href = `/profile.html?name=${encodeURIComponent(r.username)}`;
-                a.textContent = withFlair(r.username);
-                td.append(a);
+                a.textContent = r.username;
+                td.append(a, flairBadge(r.username));
             } else td.textContent = String(text);
             tr.append(td);
         }
