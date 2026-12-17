@@ -36594,6 +36594,9 @@
    "PRT"
   ]
  ],
+ "noDemandsUntil": {
+  "FRA": 1550
+ },
  "demandBridgeYears": 10,
  "defaultSeizes": true,
  "victory": {

@@ -1276,6 +1276,16 @@ defence, as for Joseon in 1592), besieges and storms only its own cores — and 
 | CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 | FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
 
+
+### No demands
+
+A country whose computer asks no neighbour to become its subject before the year given — it may still make one in a peace (RULES.md
+§10, *Subjects*). A person is free.
+
+| Countries | Until | Why |
+|---|---|---|
+| FRA France | 1550 | France took its own back and fought the Italian Wars by conquest and alliance: Savoy, the Swiss and the Rhine's electors were its allies and pensioners, never its vassals — the League of the Rhine came only in 1658. |
+
 ### Events
 
 What history did on a date — if the game has come to look like it then (RULES.md §11, *History*). An event's country may be the

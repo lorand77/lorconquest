@@ -14,7 +14,7 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
 import { neverSubject } from "../engine/diplomacy.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { content, dice, enemiesOf, farLand, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { barred, content, demandsYet, dice, enemiesOf, farLand, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { colonyError, colonyPrice } from "../engine/colony.js";
 import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
@@ -80,8 +80,8 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
             const theirs = postsOf(st, foe).filter((id) => !seizeError(game, code, foe, id)).sort((a, b) => game.map.spice.has(b) - game.map.spice.has(a) || a - b);
             for (const id of theirs.slice(0, 1)) { const tried = { ...terms, seize: [id] }; if (ok(tried)) terms.seize = tried.seize; }
         }
-        // the loser as our subject, if we are twice its size and minded to rule
-        if (fl.aggression > 0.4 && sizeOf(st, code) >= 2 * sizeOf(st, foe)) {
+        // the loser as our subject, if we are twice its size and minded to rule — not one whose capital is out of our reach (util.js, barred)
+        if (fl.aggression > 0.4 && sizeOf(st, code) >= 2 * sizeOf(st, foe) && !barred(game, code, st.countries[foe].capital)) {
             const kind = ["vassal", "protectorate"].find((k) => ok({ ...terms, makeSubject: k }));
             if (kind) terms.makeSubject = kind;
         }
@@ -400,7 +400,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // Asked only where a yes is likely, for a refusal is a grudge for 10 years
     // — by an aggressive country, or a diplomat whatever its mood; not on a think that has just begun a war (not yet in the state)
     const declaring = out.some((o) => o.type === "declareWar" || o.type === "breakAgreement");
-    if (!foes.length && !declaring && (fl.aggression > 0.4 || fl.character === "diplomat") && r() < 0.3) {
+    if (!foes.length && !declaring && (fl.aggression > 0.4 || fl.character === "diplomat") && demandsYet(game, code) && r() < 0.3) {
         const mine = subjectsOf(st, code);
         const weak = (n) => sizeOf(st, code) >= 2 * sizeOf(st, n) && militaryPowerOf(st, code) >= 2.5 * militaryPowerOf(st, n);
         const likely = (n, k) => subjectChance(game, n, code, k).chance >= 35 && mayAsk(n, `demand-${k}`);

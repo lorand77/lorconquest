@@ -1020,3 +1020,14 @@ test("a crossing short of ships: never ordered (a move refused at once was asked
     // untold, it wants nothing there: Six and Three are both its own, no enemy's
     assert.equal(navyOrders(game, "AAA", { budget: 4000000 }).some((o) => o.type === "buyShips" || (o.type === "sail" && o.zone === "north")), false);
 });
+
+test("No demands and Out of reach: no subject asked of a neighbour before the year; towns out of reach never wanted, nor their holder as a subject", async () => {
+    const { barred, demandsYet, mayWant } = await import("../../src/ai/util.js");
+    const game = tinyGame(1, (sc) => { sc.noDemandsUntil = { AAA: 1450 }; sc.outOfReach = { AAA: [4] }; }), st = game.state;
+    assert.equal(demandsYet(game, "AAA"), false, "before 1450");
+    assert.equal(demandsYet(game, "BBB"), true, "anyone else");
+    st.day = dayOf(1450);
+    assert.equal(demandsYet(game, "AAA"), true, "from 1450");
+    // Four, BBB's capital: never wanted by AAA's computer — and Five is
+    assert.deepEqual([barred(game, "AAA", 4), mayWant(game, "AAA", st.settlements[4]), mayWant(game, "AAA", st.settlements[5]), mayWant(game, "CCC", st.settlements[4])], [true, false, true, true]);
+});

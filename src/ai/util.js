@@ -517,8 +517,12 @@ export function siteWanted(game, code) {
 export const content = (game, code) => (game.map.scenario.content ?? []).includes(code)
     && (game.map.scenario.contentFrom?.[code] == null || game.state.day >= dayOf(game.map.scenario.contentFrom[code]))
     && (game.map.scenario.contentUntil?.[code] == null || game.state.day < dayOf(game.map.scenario.contentUntil[code]));
-// …and may it want this town: its own core, or any town for everyone else
-export const mayWant = (game, code, s) => !content(game, code) || s.cores.includes(code);
+// …and may it want this town: its own core, or any town for everyone else — never one its scenario puts out of its reach (SCENARIO.md,
+// Out of reach: France's computer and the British Isles)
+export const barred = (game, code, id) => game.map.scenario.outOfReach?.[code]?.includes(Number(id)) ?? false;
+export const mayWant = (game, code, s) => (!content(game, code) || s.cores.includes(code)) && !barred(game, code, s.id);
+// may its computer ask a neighbour to become its subject yet (SCENARIO.md, No demands: France before 1550)
+export const demandsYet = (game, code) => !(game.state.day < dayOf(game.map.scenario.noDemandsUntil?.[code] ?? 0));
 
 // a colony site on a road from a settlement of its own — for a coastal site, a colony of its own (colony.js, landFounder): founded by land, no fleet — Siberia's river forts
 // from Chimgi-Tura on. Any country with steel may want one, not only those that sail for the Indies; the lowest id, { id } or null
