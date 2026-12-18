@@ -36595,7 +36595,9 @@
   ]
  ],
  "noDemandsUntil": {
-  "FRA": 1550
+  "FRA": 1550,
+  "POL": 1650,
+  "LIT": 1650
  },
  "demandBridgeYears": 10,
  "defaultSeizes": true,
@@ -36702,14 +36704,17 @@
  },
  "content": [
   "CAS",
+  "ETH",
   "FRA",
   "JOS",
   "MAM",
-  "MNG"
+  "MNG",
+  "VIJ"
  ],
  "contentUntil": {
   "CAS": 1474,
-  "FRA": 1598
+  "FRA": 1598,
+  "VIJ": 1509
  },
  "contentFrom": {
   "FRA": 1562
@@ -37083,6 +37088,7 @@
      "colour": "#9a7fc0"
     }
    ],
+   "forPeople": true,
    "test": [
     {
      "kind": "fewer"
@@ -37838,6 +37844,127 @@
    ],
    "noRelief": true,
    "why": "Hosokawa and Yamana fought over the shogun's succession in Kyoto for ten years; the great lords went their own way — the Sengoku."
+  },
+  {
+   "id": "sunni-ali",
+   "name": "Sunni Ali",
+   "year": 1464,
+   "country": "SON",
+   "kind": "strengthen",
+   "men": 4000,
+   "money": 50000,
+   "cores": [
+    328,
+    330
+   ],
+   "noRelief": true,
+   "why": "Sunni Ali, at the head of the Songhai cavalry and the Niger fleet, made Gao's little kingdom an empire."
+  },
+  {
+   "id": "sunni-ali-at-gao",
+   "name": "Sunni Ali at Gao",
+   "year": 1464,
+   "holderOf": 327,
+   "kind": "state",
+   "towns": [
+    327
+   ],
+   "share": 0.4,
+   "as": "Songhai",
+   "code": "SNG",
+   "colour": "#d8a868",
+   "test": [
+    {
+     "kind": "lost",
+     "who": "SON",
+     "town": 327
+    }
+   ],
+   "noRelief": true,
+   "why": "Wherever Gao's masters had been, the Sunni dynasty rose there again: Songhai's horsemen were the Sahel's strongest."
+  },
+  {
+   "id": "timbuktu",
+   "name": "Timbuktu",
+   "year": 1468,
+   "country": "SON",
+   "kind": "war",
+   "targetHolderOf": 328,
+   "noRelief": true,
+   "why": "Sunni Ali drove the Tuareg out of Timbuktu in 1468."
+  },
+  {
+   "id": "djenne",
+   "name": "Djenné",
+   "year": 1473,
+   "country": "SON",
+   "kind": "war",
+   "targetHolderOf": 330,
+   "noRelief": true,
+   "why": "Djenné fell to Sunni Ali in 1473, after a siege of seven years, the story goes."
+  },
+  {
+   "id": "the-nayaks",
+   "name": "The Nayaks",
+   "year": 1565,
+   "country": "VIJ",
+   "kind": "split",
+   "groups": [
+    {
+     "towns": [
+      292
+     ],
+     "name": "Madurai Nayaks",
+     "code": "MDN",
+     "colour": "#e0a0a8"
+    },
+    {
+     "towns": [
+      266
+     ],
+     "name": "Thanjavur Nayaks",
+     "code": "TNJ",
+     "colour": "#c890b8"
+    },
+    {
+     "towns": [
+      293
+     ],
+     "name": "Mysore",
+     "code": "MYS",
+     "colour": "#b8a0d8"
+    }
+   ],
+   "forPeople": true,
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "war",
+     "with": "BIJ"
+    },
+    {
+     "kind": "war",
+     "with": "GLK"
+    },
+    {
+     "kind": "war",
+     "with": "AHM"
+    }
+   ],
+   "noRelief": true,
+   "why": "After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way."
+  },
+  {
+   "id": "akbar-in-bengal",
+   "name": "Akbar in Bengal",
+   "year": 1574,
+   "country": "MUG",
+   "kind": "war",
+   "targetHolderOf": 274,
+   "noRelief": true,
+   "why": "Akbar's generals beat Daud Khan Karrani at Tukaroi (1575) and Rajmahal (1576): Bengal a Mughal province."
   }
  ],
  "inquisition": {

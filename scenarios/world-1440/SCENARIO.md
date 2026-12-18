@@ -1275,6 +1275,8 @@ defence, as for Joseon in 1592), besieges and storms only its own cores — and 
 | JOS Joseon | | | Sejong's campaigns against the Jurchens (1433, 1437) pushed the border to the Yalu and the Tumen and stopped there: after them Joseon fought only to defend itself — against Japan (1592) and the Manchus (1627, 1636). |
 | CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 | FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
+| VIJ Vijayanagara | | 1509 | After Deva Raya II (1446) the Sangama kings lost their grip: the Gajapatis took the east coast, the nobles the throne (Saluva, 1485; Tuluva, 1505). Vijayanagara struck out again only under Krishnadevaraya — Orissa (1513–19), Raichur (1520). |
+| ETH Ethiopia | | | The Solomonic emperors held the highlands and did not come down from them: Zara Yaqob beat Adal at Gomit (1445) and went home; Adal's jihad (1529–43) and the Oromo migrations after it kept Ethiopia on the defensive. |
 
 
 ### No demands
@@ -1285,6 +1287,7 @@ A country whose computer asks no neighbour to become its subject before the year
 | Countries | Until | Why |
 |---|---|---|
 | FRA France | 1550 | France took its own back and fought the Italian Wars by conquest and alliance: Savoy, the Swiss and the Rhine's electors were its allies and pensioners, never its vassals — the League of the Rhine came only in 1658. |
+| POL Poland, LIT Lithuania | 1650 | The Jagiellons grew by union and marriage, not by vassals: Prussia (1466, 1525), Moldavia and Courland (1561) were fiefs taken in war or given by treaty. Bohemia and Hungary had Jagiellon kings (1471, 1490) by election, never as Poland's subjects. |
 
 ### Events
 
@@ -1313,7 +1316,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA | for a person: JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
 | The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
 | The Qing take the south | 1645 | MNG Ming | cede 142–154, 158–179, 181–203 to JIA | for a person: MNG lost 142 | no | Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out. |
-| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
+| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | for a person: fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
 | The Crimean Khanate | 1441 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a) | — | no | Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help. |
 | Astrakhan breaks away | 1466 | GHO Great Horde | split: 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mahmud bin Küchük made Astrakhan a khanate of its own in the 1460s. |
@@ -1358,6 +1361,12 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Union of the Crowns | 1603 | SCO Scotland | inherited by ENG | — | no | Elizabeth died childless: James VI of Scotland became James I of England, one king for both crowns. |
 | The Restoration of Portugal | 1640 | the holder of 41 | state in 41, 42, 366, 387, 388, 389, 394, 395, 319, 264, 267, 283, 243, 115, 114, 298, 251: 40% as Portugal (PRT, #9fd29a), indies, walls, truces, guarded by ENG, 20 ships | CAS holds POR's towns | no | With Catalonia in revolt and Spain's armies tied down, the nobles of Lisbon acclaimed John IV of Braganza; Brazil, Angola, Mozambique and the Estado da Índia went with him; it held out 28 years — Montijo (1644), Montes Claros (1665) — with England's help from 1661. Not to be bought off: Catalonia had risen the same year, and Spain had no more to give. |
 | The Ōnin War | 1467 | JPN Ashikaga Japan | split: 212, 213 as Uesugi (UES, #9db4d6); 215, 216 as Date (DTE, #c9b0e0) | — | no | Hosokawa and Yamana fought over the shogun's succession in Kyoto for ten years; the great lords went their own way — the Sengoku. |
+| Sunni Ali | 1464 | SON Songhai | strengthen: 4000 men, 50000 money, cores 328, 330 | — | no | Sunni Ali, at the head of the Songhai cavalry and the Niger fleet, made Gao's little kingdom an empire. |
+| Sunni Ali at Gao | 1464 | the holder of 327 | state in 327: 40% as Songhai (SNG, #d8a868) | SON lost 327 | no | Wherever Gao's masters had been, the Sunni dynasty rose there again: Songhai's horsemen were the Sahel's strongest. |
+| Timbuktu | 1468 | SON Songhai | war on the holder of 328 | — | no | Sunni Ali drove the Tuareg out of Timbuktu in 1468. |
+| Djenné | 1473 | SON Songhai | war on the holder of 330 | — | no | Djenné fell to Sunni Ali in 1473, after a siege of seven years, the story goes. |
+| The Nayaks | 1565 | VIJ Vijayanagara | split: 292 as Madurai Nayaks (MDN, #e0a0a8); 266 as Thanjavur Nayaks (TNJ, #c890b8); 293 as Mysore (MYS, #b8a0d8) | for a person: fewer towns or at war with BIJ or at war with GLK or at war with AHM | no | After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way. |
+| Akbar in Bengal | 1574 | MUG Mughal Empire | war on the holder of 274 | — | no | Akbar's generals beat Daud Khan Karrani at Tukaroi (1575) and Rajmahal (1576): Bengal a Mughal province. |
 
 ### Revenue
 
@@ -2156,7 +2165,7 @@ A row may join several of 1440's countries that became one (Castile and Aragon a
 | DEN, NOR | 1, 2, 5, 6, 56 | 1, 2, 5, 6, 56 | 1, 2, 5, 6, 56 | Denmark-Norway. |
 | VEN | 45–47 | 45–47 | 45–47 | Venice, the terraferma and Crete. |
 | MRC | 99, 100 | 99, 100 | 99, 100, 328 | Morocco; Timbuktu (1591). |
-| SON | 327, 328, 330 | 326–328, 330, 336 | — | Songhai, from Sunni Ali to Tondibi (1591). |
+| SON, SNG | 327, 328, 330 | 326–328, 330, 336 | — | Songhai, from Sunni Ali to Tondibi (1591). |
 | ETH | 310–312 | 310–312 | 310–312 | Ethiopia, which outlasted Adal's jihad. |
 | KON | 322 | 322 | 322 | Kongo. |
 | DVT | 223–226 | 223–226 | 223–227 | Đại Việt and Champa's north (1471), and Panduranga under the Nguyễn. |

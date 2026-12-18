@@ -1165,3 +1165,146 @@ the Irish Sea, five zones off, and they piled up on the way (held there, too, by
 off at most, and a voyage keeps only the ten it needs. And an army turning back from a march it would lose (war.js, turnBacks) went
 to its staging town whether or not it had a way there — an Ottoman army on the steppe, refused 80 times: now the first of the friendly
 town it came from, the staging town and the way it came that it can reach. A whole world game: 10 moves refused.
+
+## 43. World 1440 against history, after France's *No demands* (2026-12-17, TODO.md #97)
+
+`node tools/history.js --scenario world-1440 --games 6 --jobs 3` (seeds 1–6, about 20 minutes), after France's computer was
+stopped asking for subjects before 1550 (SCENARIO.md, *No demands*) and peace terms made to spare a loser whose capital is out of
+reach (util.js, `barred`; no *Out of reach* table yet, so it spares none). Towns held, own and subjects'; the mean, the range, and
+history in brackets:
+
+| | 1500 | 1550 | 1650 |
+|---|---|---|---|
+| France | 19.3, 5–34 (14) | 27.0, 5–51 (14) | 40.2, 2–108 (17) |
+| England | 5.7 (4) | 8.7 (4) | 15.5, 0–28 (5) |
+| Castile-Aragon | 15.0 (13) | 23.2 (44) | 42.2 (46) |
+| Portugal | 3.0 (2) | 11.2 (14) | 8.8 (10) |
+| Muscovy | 5.3, 0–11 (11) | 4.3, 0–11 (11) | 6.2, 0–14 (18) |
+| Poland-Lithuania | 15.5 (8) | 19.0 (7) | 26.5, 0–57 (8) |
+| Ottomans | 16.5 (13) | 18.0, 0–39 (29) | 19.2, 0–49 (27) |
+| Ming / Qing | 62.3 / 1 (62 / 1) | 61.3 / 1 (62 / 1) | 30.2 / 44.0 (4 / 59) |
+| Vijayanagara | 30.5 (9) | 41.0 (10) | 46.3 (0) |
+| Bengal | 10.2 (5) | 12.8 (5) | 14.5 (0) |
+| Bahmanis | 2.2 (8) | — | — |
+| Uzbeks | 1.3 (3) | 2.3 (3) | 1.5 (3) |
+| Ethiopia | 9.2 (3) | 7.2 (3) | 7.7 (3) |
+| Aztecs, Inca | 7.7, 6.0 (4, 11) | 7.2, 3.3 (0, 0) | 7.7, 2.8 (0, 0) |
+| Songhai | 0.3 (3) | 0.2 (5) | — |
+
+Winners: France 2, Castile 2, the Qing 1, Poland 1. France in each game, 1500 / 1550 / 1650: 34/51/108, 21/21/42, 22/47/44,
+22/27/31, 12/11/14, 5/5/2.
+
+- **France is still twice its size, and by peace, not demands.** In game 1 it holds 108 towns in 1650, 36 of them its own: the rest
+  are subjects, and it had 34 by 1500, before *No demands* ends. They come from peace terms (ai/diplomacy.js, `peaceTerms`: a loser
+  half its size as a vassal), which *No demands* does not touch. Experiment 38's 51.5 in 1650 is now 40.2: the noise is as big.
+- **Ming falls now**: the Qing at 44 (11–67) of history's 59 and a winner once; Ming keeps 30 of its 4.
+- **Portugal is near history** (11.2 of 14 in 1550); the Uzbeks no longer die out (Shaybani Khan in four games), though short.
+- **Muscovy is far short**, and Novgorod gathers Russia instead in two games (NOV Russia 15–16 towns at the end).
+- **The Deccan**: Vijayanagara takes the Bahmanis' land (2.2 of 8 in 1500); Talikota fired in no game, the sultans gone by 1565.
+- **Poland-Lithuania, England, Ethiopia over**; the Aztecs and the Inca still stand in 1650; Songhai is gone at once.
+
+What could fix each, for TODO.md #97 — none of it tried yet:
+
+1. **France, the subjects of peace terms.**
+   - *a.* Fill the *Out of reach* table `barred` already reads: the Empire's towns west of the Rhine until France took them (the
+     Three Bishoprics 1552, Alsace 1648), and the British Isles. Its computer neither wants those towns nor makes their holders its
+     subjects. Narrow: only the towns named.
+   - *b.* *No demands* also for peace: no subject made in a peace before the year. A line in peaceTerms; France takes the towns
+     instead of the country, and holding them costs it (unrest, cores).
+   - *c.* A cap for every computer: no subject in a peace while its subjects already hold as many towns as it does. General, so it
+     needs a `tools/strength.js` run and the other maps' games besides.
+   - The likely start: *b* alone, measured; *a* for the towns it then still eats.
+2. **England.** The same table, the other way: France's towns out of England's reach after Castillon (1453), Calais until 1558.
+3. **Muscovy against Novgorod.**
+   - *a.* Events: Shelon (1471), Muscovy's war on Novgorod; Tver (1485).
+   - *b.* Novgorod *No wars of choice* until 1478, so it does not gather the Russian lands itself.
+   - *c.* Muscovy's cores on the Russian principalities (Tver, Ryazan, Pskov), so it takes them for good.
+4. **Poland-Lithuania.** First a probe of where its towns come from (`--detail`, tools/losses.js): the Teutonic Order, Hungary,
+   Bohemia or Muscovy's lands. Then a pact or *No wars of choice* where history was quiet; it is already over in 1500, long
+   before Lublin (1569).
+5. **The Deccan.**
+   - *a.* Talikota against whoever holds Vijayanagara's capital, with Bijapur, Golconda and Ahmadnagar raised if they are gone (as
+     the Safavids rise against whoever holds Tabriz).
+   - *b.* A pact between Vijayanagara and the Bahmanis after the Bahmani split (1490), for the sultanates to live to 1565.
+   - *c.* Bengal: an event for the Mughals or Sher Shah taking it (1538, 1576).
+6. **The rest.**
+   - Ethiopia: *No wars of choice* (the Adal war, 1529–43, was Adal's).
+   - The Aztecs and the Inca standing in 1650: why the conquistadors stop is #111's question too.
+   - Songhai: a pact with Mali or a stronger start (Sonni Ali's conquests, 1464–92).
+
+## 44. World 1440 against history: Poland, the Deccan, Ethiopia, Songhai (2026-12-18, TODO.md #97)
+
+Three probe games (seeds 1–3: every town taken, subject made, war and peace of the countries watched) after experiment 43, then
+the changes below, then `node tools/history.js --games 6 --jobs 3`, then three more probe games for the Ottomans, the Mamluks and
+China.
+
+What the first probe showed:
+
+- **Poland-Lithuania grew by subjects it asked for**: Saxony, Brandenburg, Silesia, Austria, Hungary, Crimea, Livonia, once the
+  Ottomans — 34 of its 38 subjects in three games were asked for (`diplomacyOrders`: Poland is a diplomat), four were made in a peace.
+- **Muscovy** declared war on Novgorod in its first two to four years in all three games — at war with Kazan from the start, and
+  with Tver — and lost: Moscow itself fell in 1444 (seed 2) and 1472 (seed 3), and Novgorod gathered Russia instead. History's
+  Muscovy was in its civil war until 1453 and first marched on Novgorod in 1456.
+- **Ethiopia** took Adal's Dakkar in the first months (the war it starts with), then marched on Ajuran, Malindi, Mombasa and Kitara.
+- **Songhai**, one town of 10,000, fell to the Mossi, Timbuktu or Mali (1454, 1474, 1517) before or soon after Sunni Ali's time.
+- **Vijayanagara** took the Bahmanis' land (6–16 towns), Gujarat's, Malacca's by sea; Bengal grew north-east (Nepal, Kamata, Ahom).
+
+What was changed (SCENARIO.md):
+
+- *No demands*: Poland and Lithuania, to 1650.
+- *No wars of choice*: Ethiopia; Vijayanagara until 1509 (Krishnadevaraya).
+- *Events*: Sunni Ali (1464: 4,000 men, Timbuktu and Djenné its cores), Songhai rising again at Gao if it has lost it (SNG), his
+  wars on Timbuktu (1468) and Djenné (1473); the Nayaks (1565: Madurai, Thanjavur and Mysore split from Vijayanagara — a
+  computer's always); Akbar's war on Bengal (1574).
+
+Six games, the mean, experiment 43's in brackets, then history:
+
+| | 1500 | 1550 | 1650 | History |
+|---|---|---|---|---|
+| Poland-Lithuania | 6.2 (15.5) | 5.3 (19.0) | 7.0 (26.5) | 8 / 7 / 8 |
+| Ethiopia | 3.0 (9.2) | 2.2 (7.2) | 1.3 (7.7) | 3 / 3 / 3 |
+| Songhai | 3.5 (0.3) | 4.0 (0.2) | 4.5 (0) | 3 / 5 / 0 |
+| Vijayanagara | 7.0 (30.5) | 13.0 (41.0) | 15.7 (46.3) | 9 / 10 / 0 |
+| Bahmanis | 13.3 (2.2) | 11.2 (2.2) | 2.7 (0.7) | 8 / 0 / 0 |
+| Bengal | 7.5 (10.2) | 10.2 (12.8) | 12.5 (14.5) | 5 / 5 / 0 |
+| Muscovy (unchanged) | 9.8 (5.3) | 11.3 (4.3) | 15.8 (6.2) | 11 / 11 / 18 |
+| France (unchanged) | 11.5 (19.3) | 14.8 (27.0) | 21.5 (40.2) | 14 / 14 / 17 |
+| Ottomans | 14.2 (16.5) | 13.3 (18.0) | 15.2 (19.2) | 13 / 29 / 27 |
+| Mamluks | 5.0 (4.8) | 4.7 (5.5) | 4.0 (5.5) | 6 / 0 / 0 |
+| Ming / Qing | 62.2 / 1 | 62.0 / 1 | 7.2 / 50.2 (30.2 / 44.0) | 4 / 59 in 1650 |
+
+Winners: Castile 3, England 1, France 1, Portugal 1. The events: Sunni Ali in six games, Songhai risen at Gao in two; the Nayaks
+in five; Akbar in Bengal in one (the Mughals seldom last to 1574); Selim against the Mamluks in three; Talikota in two.
+
+- **Poland-Lithuania and Ethiopia are near history**; Songhai lives. Muscovy and France, unchanged, came out nearer too: the noise
+  of six games is as big as most of what is measured here.
+- **The Bahmani split fired in no game**: its test is "fewer towns or debt or weaker than VIJ", and with Vijayanagara held back the
+  Bahmanis were none of those — whole and over (13.3 of 8 in 1500), and Talikota's sultanates never there. Made a computer's always
+  ("for a person: …") after the run: not yet measured.
+- **The Ottomans broke in games 1–3** (3, 1 and 0 towns in 1500). The second probe: they took Buda, Belgrade, Lwów and Kiev in
+  the 1440s, lost them, and from the 1460s Venice — and once Florence — stormed Edirne, Salonica, Sofia, Skopje and Constantinople
+  while the Ottomans fought Karaman, the Qara Qoyunlu, Hungary and the Mamluks (whose pact ends in 1470); Karaman took Bursa,
+  Ankara and Smyrna. Venice is over everywhere (6.8 of 3).
+- **The Mamluks live on where the Ottomans broke**: *Selim against the Mamluks* needs the Ottomans stronger than them, so it fired
+  only in games 4–6; there the Mamluks fell to 1 town twice and kept 6 once.
+- **Ming falls in four games of six** (0–1 towns in 1650). Where it does not, the cession is why: *The Qing take the south* (1645)
+  hands over the towns Ming holds that day, and the Shun rebels held a dozen then; Ming stormed 18 back from them by 1649 (seed 1:
+  17 towns of its own, 28 with its subjects). In seed 3 Shun rose as a state and kept 31.
+
+What could fix each, none of it tried yet:
+
+1. **The Ottomans.**
+   - *a.* The Venice pact longer: the 1430 peace held to 1463, and the long war that followed was the Ottomans' to win (Negroponte,
+     Scutari). Or Venice's computer *No wars of choice* on land beyond its own cores.
+   - *b.* *No wars of choice* for the Ottomans until Mehmed II (1451): Murad II's wars were for what he had (Varna, Kosovo 1448).
+   - *c.* A probe of the Ottoman armies in the 1460s: where they were when Venice took Edirne.
+2. **The Mamluks.** *Selim against the Mamluks* for whoever holds Constantinople or Bursa, not the Ottomans by name; or a test
+   that does not need the Ottomans stronger.
+3. **China.**
+   - *a.* An event for the Qing against the Southern Ming (1646: the Qing at war with Ming), as history's did until 1662.
+   - *b.* *The Qing take the south* also in the years after 1645, for the towns Ming wins back — an engine change (an event fires
+     once).
+   - *c.* Shun: *The Qing against Shun* is a war on Beijing's holder; a cession of Shun's towns to the Qing where Shun holds Beijing.
+4. **Muscovy.** *No wars of choice* until 1453 — the civil war — then Shelon (1471) as an event if it has not taken Novgorod.
+5. **Bengal and the Mughals.** Akbar's war needs the Mughals alive in 1574; they rarely are. Panipat (1526) and the Mughals' survival
+   first, or Bengal's cession to whoever holds Delhi.
