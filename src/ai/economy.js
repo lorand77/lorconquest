@@ -2,7 +2,7 @@
 // slider and what to research, the law, loans and which buildings to buy. It keeps a reserve of a third of a year's money,
 // taxes lightly in peace and harder in war, and spends what is above the reserve on the buildings that pay. A country in
 // distress — in the red and losing money, as one that borrowed in a war and then lost its land is — taxes as much as it may,
-// sends home the soldiers its law no longer allows (forces.js), and after a year of it defaults on its loans, which the
+// sends home soldiers its law no longer allows, enough to stop the loss (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
 import { BUILDING_PRICE, LAWS, LOAN_CHUNK, settlementsOf, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed,
@@ -182,7 +182,14 @@ export function economyOrders(game, code, fl, ctx) {
     // (five years after the last change); down from those two as soon as the danger passes and the rules allow (a year), from the
     // milder ones after a year of peace, so a war that comes back does not find it locked low for five years
     // (no Feudal levy under a commercial economy: a Standing army at the least)
-    const wanted = lawFor(game, code, e, enemies), law = lawAllowed(c, wanted) ? wanted : "standing";
+    // — and for a war its scenario's events will declare within the year (util.js, foretold), as if it were on already: short of the two
+    // harshest, whose unrest only a war for its life is worth
+    let wanted = lawFor(game, code, e, enemies);
+    if (ctx.foretold?.target && ctx.foretold.gather) {
+        const ready = lawFor(game, code, e, [...new Set([...enemies, ctx.foretold.target])]), capped = LAWS[ready].unrest ? "militarized" : ready;
+        if (LAWS[capped].army > LAWS[wanted].army) wanted = capped;
+    }
+    const law = lawAllowed(c, wanted) ? wanted : "standing";
     if (law !== c.law && st.day >= lawChangeDay(c, law)) {
         const down = LAWS[law].army < LAWS[c.law ?? "feudal"].army, harsh = LAWS[c.law ?? "feudal"].unrest > 0;
         if (!down || harsh || (!atWarNow && st.day - peaceSince(st, code) >= YEAR_DAYS)) cmd("setLaw", { law });

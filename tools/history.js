@@ -13,6 +13,7 @@ import path from "node:path";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { Game, dayOf } from "../src/engine/index.js";
 import { createAI } from "../src/ai/index.js";
+import { jobsOf } from "./jobs.js";
 
 const root = path.join(import.meta.dirname, "..");
 const YEARS = [1500, 1550, 1650], SHORT = 0.5, OVER = 1.5;
@@ -83,7 +84,7 @@ function play({ scenarioName, seed }) {
 // run as a command (not imported: its table reader is tested on its own)
 if (isMainThread && process.argv[1] === import.meta.filename) {
     const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt; };
-    const scenarioName = arg("scenario", "world-1440"), games = Number(arg("games", 6)), first = Number(arg("seed", 1)), jobs = Number(arg("jobs", 3));
+    const scenarioName = arg("scenario", "world-1440"), games = Number(arg("games", 6)), first = Number(arg("seed", 1)), jobs = jobsOf(arg("jobs"), 3);
     const rows = historyOf(fs.readFileSync(path.join(root, "scenarios", scenarioName, "SCENARIO.md"), "utf8"));
     if (!rows.length) { console.error(`${scenarioName}: no "## In history" table in its SCENARIO.md`); process.exit(1); }
     const seeds = Array.from({ length: games }, (_, i) => first + i), results = [];

@@ -276,7 +276,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   barrel for a last stand (its capital besieged or lost, or half its cores gone, against 2.5 times its strength) — those two only
   if two years of their cost are covered by its treasury and loan room; up when the rules allow, down from those two as soon as
   the danger passes and the rules allow (a year), from the milder ones after a year of peace; loans only in war, repaid when fat. **In distress** — in the red *and* losing money, as a
-  country is that borrowed in a war and then lost its land — it sends home the soldiers above its law's cap and, after a
+  country is that borrowed in a war and then lost its land — it sends home soldiers above its law's cap — as many as stop the loss and pay the debt within the year, not all of them — and, after a
   year in debt, defaults on its loans (the rule that allows it once in 20 years), rather than sit in debt until interest eats it; courthouses, then libraries, workshops,
   markets and walls from the surplus.
 - **Forces:** soldiers up to the law (most of it in peace, all of it at war or under threat), the last of it by the hundred
@@ -290,7 +290,9 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
 - **War:** every settlement keeps a garrison — at war sized to the threat (`garrisonNeed`: the enemy forces within 60 days no
   stronger than it behind its walls — a storm a coin flip at best for them, none from a computer player; 1.5% of its people with none near; the usual floor if even all it has could not hold it), else 4% of
   its people where an enemy could come from and 1.5% inland; the
-  armed men over that split off, gather at a staging settlement beside the front and merge into one host. The
+  armed men over that split off, gather at a staging settlement beside the front — a core town beside an enemy, else a town of its
+  own beside a real one (a foothold overseas: Castile's Peru against the Inca), else where its scenario's events foretell it a war
+  or men (below), else the capital — and merge into one host. The
   host marches on the settlement with the best value for its days — by storm if it outmatches the garrison
   ×1.2 (×1.8 behind walls) by a margin, else by siege — or on an enemy army it is much stronger than, or to the
   relief of a besieged settlement of its own (or an ally's our enemy besieges, a little after its own) — an enemy town an ally
@@ -335,7 +337,8 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   computer's choice only, as the sea ban is.
   **No wars of choice** (SCENARIO.md: Ming after Tumu; Castile till 1474, France 1562–1598, its *From* and *Until*): the computer declares no war but on a country holding one of its core towns
   (`diplomacy.js`, `bestTarget`), joins no protectorate's attack, besieges and storms only its own cores, and marches neither to nor by way of an enemy town that is not — the march would stop there and take it, by siege or empty; a host standing at one goes home (`war.js`; the Ming chased the Later Jin home to Jianzhou and ended them), and asks in a peace
-  for those and money (`peaceTerms`) — `util.js`, `content` and `mayWant`.
+  for those and money (`peaceTerms`) — `util.js`, `content` and `mayWant`. A war its scenario's events declared is not of its choice: in
+  that one it takes any of the enemy's towns, as anyone would (`eventWar`: the Inca, held back till 1463 from wars of their own).
   An army counts as a garrison only in a settlement of its own country: one at a pass or before an enemy town is a host,
   given orders like any (`util.js`, `garrisons`).
 - **The rest of what a player can do** (the same modules): a region it can proclaim it proclaims; in peace and free of loans it
@@ -351,6 +354,20 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   fleets in one place (not while a strait is short of ships), splits off what a strait needs from a big fleet, and only
   against a stronger enemy fleet where it holds a port builds and researches warships better than cogs (`navy.js`,
   `navalNeed`).
+- **Readying for what its scenario foretells:** a war a scenario's event will declare for it, or men one will raise for it (`util.js`,
+  `foretold`), it readies for as for a war of its own. Two years before the war's year it makes peace with everyone else but a foe of a war its events
+  declared, which is not ended for the next (a plain peace
+  as soon as it is even, terms as soon as it is losing, no waiting for more when winning), plans no war of its own and seeks no pact
+  with the target; from a year before, it raises soldiers to the full law, puts the law up as against an enemy already (short of the
+  two harshest, whose unrest only a war for its life is worth), buys cannons, readies the straits and the landing for the target as
+  for an enemy (the ships there, carracks bought for the ocean: no blockade before the war), and musters its hosts — where the event's
+  men are to be raised (Selim's army at Aleppo, the Qing's banners at Shanhaiguan), else at its town nearest the target's land that
+  its armies can reach; in the last 90 days it hires mercenaries, who come in a month. Men foretold with no war, at peace, only move
+  what hosts it has to where they are to be raised. A front at war comes first: the staging settlement stays beside it. Nothing is
+  readied once the event's year has come: one whose test failed on 1 January may still fire in its window, unreadied. And it makes
+  none of the countries its events will declare war on its subject, by a demand or in a peace, before they do (`util.js`,
+  `eventTargets`): an event declares no war on a subject, and the Inca's protectorates over the Charka and the Chincha kept
+  Pachacuti's conquests from coming.
 - **Settlements count:** victory counts settlements, not people, so the computer values each settlement in itself — a border
   settlement weighs its people plus a town's worth (`diplomacy.js`, `TOWN_WORTH`) in choosing whom to fight, a target 10 points
   above its people in choosing where to march — takes the smallest towns first in a peace (the same price buys more), and gives
@@ -384,7 +401,10 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   on a war footing (`src/ai/util.js`, `threatsOf`) — otherwise the peasants of a fallen country, at war with everyone,
   would keep every country taxing for war, and heavy taxes raise more peasants.
 - **Diplomacy:** peace is asked for when a war has run its course — dictating terms (settlements next to its land,
-  its own cores first) when far ahead and the war gains something, a white peace after two years of stalemate,
+  its own cores first) when far ahead and the war gains something, a white peace after two years of stalemate (ten for a
+  war it began across the ocean, an inland empire of the far side's land too: the Aztecs, the Inca),
+  a war its scenario's events declared fought three years before it offers any peace unless it is losing (`util.js`, `eventWar`:
+  one town taken and peace made was how the Mamluks outlived Selim),
   money and then settlements to buy it when losing; the computer asks only what the other side's formula (the
   engine's pure `peaceAnswer`, `agreementAnswer`, `subjectChance`) would accept, since the same proposal may be
   made once in 5 years. Wars are *planned*: a neighbour it outmatches, with nothing binding them, gets a 40-day

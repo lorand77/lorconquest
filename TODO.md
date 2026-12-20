@@ -12,6 +12,10 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
   its 1650 size (32 towns against 17: Burgundy and the Empire before 1562); the Uzbeks gone before 1500; Bengal and the Deccan
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
+- [ ] #114 World 1440: does the world grow about as fast as the real one did? In two AI games the median town went from 10,000 in 1440
+  to about 27,000 in 1568 (×2.7), the largest to 110–130,000 (Brussels 60–90,000), where the world's people grew perhaps ×1.3–1.4 from
+  1440 to 1650 (some 350–400 million to 500–550). Measure it over whole games — the world, each region and the great powers, against
+  history's figures — and tune growth (or its caps) if it is far off; tools/history.js could report it — maps, rules, M
 - [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
   and no rival there; to be tried with Hermes — maps, AI, S
 

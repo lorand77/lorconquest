@@ -36,11 +36,15 @@ export function forceOrders(game, code, fl, ctx) {
     const foes = threatsOf(st, code), atWarNow = foes.length > 0;
     const cmd = (type, rest) => out.push({ type, country: code, ...rest });
 
-    // distress: in the red and losing money, the soldiers above what the law allows go home (their weapons to the reserve),
-    // biggest armies first and the least useful men first, never the mercenaries (they are dismissed, not disbanded)
+    // distress: in the red and losing money, soldiers above what the law allows go home (their weapons to the reserve) — as many
+    // as stop the loss and pay the debt back within the year, a fifth more for good measure, each saving his upkeep and paying tax
+    // again; never more than those above the law — biggest armies first and the least useful men first, never the mercenaries (they
+    // are dismissed, not disbanded). (All above the law at once sent an empire's army home for a few months' deficit: the Ottomans
+    // after 1465, 26,000 men of 29,000 for $18,000 a year)
     const cap = armyCapOf(st, code), have = armySoldiersOf(st, code);
     if (c.treasury < 0 && e.moneyPerYear < 0 && have > cap) {
-        let over = Math.floor(have - cap);
+        const need = Math.ceil(1.2 * (-e.moneyPerYear - c.treasury) / (SOLDIER_UPKEEP + (c.tax ?? 2)));
+        let over = Math.min(Math.floor(have - cap), need);
         for (const a of ownArmies(st, code).sort((x, y) => menOf(y) - menOf(x) || x.id - y.id)) {
             if (over < 1) break;
             if (a.retreating) continue;                    // a retreating army takes no orders
@@ -62,8 +66,9 @@ export function forceOrders(game, code, fl, ctx) {
     // the stronger on paper (military power counts pikes ×1.2, muskets ×2: RULES.md §5), which is what neighbours and subjects weigh
     const musketsOnly = c.techs.includes("muskets") && ctx.budget > 3 * 0.3 * e.settlementMoney;
 
-    // soldiers
-    const wantShare = atWarNow || threatRatio(game, code) > 1 ? 1 : 0.6 + 0.2 * fl.aggression;
+    // soldiers (all the law allows for a war its scenario's events will declare within the year too: util.js, foretold)
+    const readying = Boolean(ctx.foretold?.target && ctx.foretold.gather);
+    const wantShare = atWarNow || readying || threatRatio(game, code) > 1 ? 1 : 0.6 + 0.2 * fl.aggression;
     let lots = Math.floor((wantShare * cap - have) / 1000);
     lots = Math.max(0, Math.min(lots, 3, Math.floor(e.civilians / 1000)));
     const affords = (n) => e.moneyPerYear - n * SOLDIER_UPKEEP >= (atWarNow ? -0.2 : 0) * e.settlementMoney;
@@ -168,12 +173,12 @@ export function forceOrders(game, code, fl, ctx) {
         cmd("equip", { army: j.army, from: j.from, to: j.to, n });
     }
 
-    // cannons, in a war with a real country: 100 × x once its law allows 2,000 soldiers, a hundred more for every 4,000, up to
+    // cannons, in a war with a real country (or one foretold within the year): 100 × x once its law allows 2,000 soldiers, a hundred more for every 4,000, up to
     // three hundreds — each
     // hundred shortens a siege by a fifth and takes 0.3 off the walls in a storm (RULES.md §6). Bought into the reserve a
     // hundred at a time; the main host takes them on (war.js, siege guns).
     // (only once it has them: a people without them — the Aztecs, the Inca — learns them first, RULES.md §5, Arms)
-    if (c.techs.includes("cannons") && foes.some((f) => !st.countries[f].rebel)) {
+    if (c.techs.includes("cannons") && (readying || foes.some((f) => !st.countries[f].rebel))) {
         const lots = Math.max(1, Math.round(game.map.x)), step = 100 * lots, want = cap < 2000 ? 0 : step * Math.min(3, Math.max(1, Math.floor(cap / 4000)));
         const held = c.reserve.cannons + ownArmies(st, code).reduce((n, a) => n + a.cannons, 0);
         const price = CANNON_PRICE * lots;
@@ -185,17 +190,19 @@ export function forceOrders(game, code, fl, ctx) {
 
     // mercenaries — they come on top of the army cap — in a war, as many as the money allows: more when it is going badly, and
     // all of them sent home in peace. A war being prepared (ctx.plan: declared some 40 days on) counts as one already, against
-    // its target: they come in a month, so those hired now are there for its first battles, and are not sent home meanwhile
-    const preparing = Boolean(ctx.plan && st.countries[ctx.plan.target]);
+    // its target: they come in a month, so those hired now are there for its first battles, and are not sent home meanwhile — and so
+    // does a war its scenario's events will declare, in its last months (util.js, foretold: MERCENARY_LEAD)
+    const plan = ctx.plan ?? (ctx.foretold?.hire ? { target: ctx.foretold.target } : null);
+    const preparing = Boolean(plan && st.countries[plan.target]);
     const mine = Math.max(1, militaryPowerOf(st, code));
-    const strongest = Math.max(0, ...foes.filter((f) => !st.countries[f].rebel).map((f) => militaryPowerOf(st, f)), ...(preparing ? [militaryPowerOf(st, ctx.plan.target)] : []));
+    const strongest = Math.max(0, ...foes.filter((f) => !st.countries[f].rebel).map((f) => militaryPowerOf(st, f)), ...(preparing ? [militaryPowerOf(st, plan.target)] : []));
     const hired = mercenariesOf(st, code) + c.hires.reduce((n, h) => n + h.n, 0);
     const mercCap = mercenaryCapOf(game, code);                   // the army cap — and the Emperor's share of the members'
     // (no company serves a people without steel: RULES.md §5, Arms)
     if ((atWarNow || preparing) && hired + 1000 <= mercCap && e.moneyPerYear > 2 * MERCENARY_UPKEEP * 1000 && !lackedArms(st, code).includes("steel")) {              // 1000 more cost 15 a year each: income must cover it twice over
         const rich = ctx.budget >= 3 * MERCENARY_PRICE, badly = strongest > 1.2 * mine && ctx.budget >= MERCENARY_PRICE;
         // preparing, where the war will be: a core town of ours on the target's border, the largest; else the staging settlement
-        const border = preparing ? ownSettlements(st, code).filter((s) => s.cores.includes(code) && game.map.adj.get(String(s.id)).some((e) => st.settlements[game.map.nodes.get(e.to)?.land]?.owner === ctx.plan.target))
+        const border = preparing ? ownSettlements(st, code).filter((s) => s.cores.includes(code) && game.map.adj.get(String(s.id)).some((e) => st.settlements[game.map.nodes.get(e.to)?.land]?.owner === plan.target))
             .sort((a, b) => b.pop - a.pop || a.id - b.id)[0] : null;
         const site = border ?? stagingSettlement(game, code);
         if ((rich || badly) && site && site.cores.includes(code)) {

@@ -519,7 +519,7 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
     // "### Events" (Event, Year, Country, Happens, If, Relief, Why): what history did on a date, if the game looks like it then (RULES.md
     // §11, History; src/engine/history.js). Happens: "rising in 147, 199: 25% as Shun, band Li Zicheng's rebels" · "strengthen: 8000 men,
     // 100000 money, cores 164, renamed Later Jin" · "war on MNG" or "war on the holder of 269" · "state in 116, 120: 25% as Safavid Persia
-    // (SAF, #2f877f), Shia" · "split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as …" · "inherited by AUS" · "cede 26 to FRA" (or "… for good": its own core goes) ·
+    // (SAF, #2f877f), Shia" · "split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as …[, truces][, for good]" · "inherited by AUS" · "cede 26 to FRA" (or "… for good": its own core goes) ·
     // "notice". Country:
     // a code, or "the holder of 116". If: clauses joined by "or" — "fewer towns", "debt", "JIA holds its towns", "OTT holds HUN's towns",
     // "weaker than OTT", "stronger than MAM" — or "—" for always. Relief: "yes" or "no" (it cannot be bought off)
@@ -585,8 +585,10 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
                 }
                 // (a colony site may be named: it is a town of the new state if founded by then and held by the event's country — history.js)
                 for (const id of ev.towns) if (!S.has(id)) err(`${at}: no town ${id}`);
-            } else if ((m = /^split: (.+)$/.exec(what))) {
+            } else if ((m = /^split: (.+?)((?:, (?:truces|for good))*)$/.exec(what))) {
                 ev.kind = "split";
+                if (m[2].includes("truces")) ev.truces = true;       // ten years' truce for each with its neighbours, the country it split from too
+                if (m[2].includes("for good")) ev.forGood = true;    // the country's claim given up: no core left for a war to take them back
                 ev.groups = m[1].split(";").map((g) => { const p = /^\s*([\d,\s–-]+?) as (.+)$/.exec(g); if (!p) { err(`${at}: '${g}' is not like "287, 262 as Golconda Sultanate (GLK, #7fa0c8)"`); return null; } const s = stateOf(p[2], at); return s ? { towns: idList(p[1]), ...s } : null; }).filter(Boolean);
                 for (const id of ev.groups.flatMap((g) => g.towns)) if (!S.has(id) || S.get(id).site) err(`${at}: no town ${id}`);
             } else if ((m = /^cede ([\d,\s–-]+?) to ([A-Z]{2,4})( for good)?$/.exec(what))) {
@@ -676,7 +678,7 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         for (const c of codes) { CONTENT.add(c); if (until) CONTENT_UNTIL[c] = until; if (from) CONTENT_FROM[c] = from; }
     }
     // "### No demands" (Countries, Until, Why): a computer that asks no neighbour to become its subject before the year (src/ai/util.js,
-    // demandsYet); "### Out of reach" (Country, Towns, Why): towns a computer never wants (util.js, barred) — World 1440's France
+    // demandsYet); "### Out of reach" (Country, Towns, Why): towns a computer never wants (util.js, barred) — World 1440's Spain and Amsterdam
     for (const r of sub("No demands")) {
         const codes = codesIn(r.Countries ?? ""), until = Number((r.Until ?? "").trim());
         if (!codes.length || !(until >= 1440 && until <= 1700)) { err(`No demands line ${r._line}: countries and a year`); continue; }
@@ -849,14 +851,16 @@ if (doc.some((l) => /^## Characters\s*$/.test(l))) {
     }
     const warlike = WARLIKE.reduce((t, ch) => t + count(ch), 0);
     if (warlike > 0.3 * n) err(`Characters: ${warlike} of ${n} countries are ${WARLIKE.join(" or ")}; no more than 30%`);
-    // the rivalries: two countries each, by code, once each pair
+    // the rivalries: two countries each, by code, once each pair — a country of the scenario or one its events make (Castile and the
+    // Dutch Republic)
     const at = doc.findIndex((l, i) => i > s && i <= e && l.trim() === "### Rivalries");
     if (at >= 0) {
         let i = at + 1;
         while (i <= e && !doc[i].startsWith("|")) i++;
         const seen = new Set();
+        const made = new Set(EVENTS.flatMap((ev) => [ev.code, ...(ev.groups ?? []).map((g) => g.code)]).filter(Boolean));
         for (let j = i + 2; j <= e && doc[j].startsWith("|"); j++) {
-            const codes = [...new Set([...cells(doc[j])[0].matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c)))];
+            const codes = [...new Set([...cells(doc[j])[0].matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]).filter((c) => CN.has(c) || made.has(c)))];
             if (codes.length !== 2) { err(`Rivalries line ${j + 1}: needs two countries, by code`); continue; }
             const key = [...codes].sort().join("|");
             if (seen.has(key)) err(`Rivalries line ${j + 1}: ${codes.join(" and ")} are listed twice`);

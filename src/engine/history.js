@@ -11,7 +11,8 @@
 //   state      a new country rises in the named towns the country holds — a share of each town's people its army — at war with it
 //              (the Safavids at Tabriz, Babur at Kabul); perhaps with a commercial economy, the Indies to sail for, a fleet and a sea
 //              power's allowance of ships (the Dutch Republic)
-//   split      groups of the country's towns become new countries of their own, at peace with it (the Bahmani sultanate in five)
+//   split      groups of the country's towns become new countries of their own, at peace with it (the Bahmani sultanate in five) —
+//              perhaps with ten years' truce with their neighbours, it among them, and perhaps for good: its claim on them given up
 //   inherit    the country passes whole to another, as a union does — never a person's country (Hungary after Mohács)
 //   cede       the named towns it holds pass to another country, core for it, without a war (Dijon to France in 1482)
 //   notice     nothing happens but the news
@@ -30,6 +31,7 @@ import { militaryPowerOf, neighboursOf } from "./opinion.js";
 import { RELIGION_NAMES } from "./religion.js";
 import { armiesAt, atWar, makeCountry, newFleet, warKey } from "./state.js";
 import { commerceAllowed } from "./commerce.js";
+import { agreementsBetween } from "./relations.js";
 
 const isHuman = (st, c) => st.humans.includes(c);
 
@@ -184,7 +186,14 @@ function fire(game, ev, events) {
             const towns = g.towns.filter((id) => st.settlements[id]?.owner === code);
             if (!towns.length || st.countries[g.code]) continue;
             newState(game, { code: g.code, name: g.name, colour: g.colour, religion: c.religion ?? null, towns, parent: code });
+            if (ev.forGood) for (const id of towns) st.settlements[id].cores = st.settlements[id].cores.filter((x) => x !== code);   // (its claim given up)
             events.push({ type: "risen", day: st.day, country: g.code, of: code, name: g.name, capital: towns[0], settlements: towns.length });
+        }
+        // and ten years' truce for each with its neighbours, the country it split from among them, where the scenario says so: not taken
+        // back nor taken over at once (the Deccan sultanates)
+        if (ev.truces) for (const g of ev.groups) {
+            if (!inGame(st, g.code)) continue;
+            for (const n of neighboursOf(game, g.code)) if (inGame(st, n) && !atWar(st, g.code, n) && !agreementsBetween(st, g.code, n).some((x) => x.kind === "truce")) addAgreement(game, "truce", g.code, n, TRUCE_YEARS * YEAR_DAYS);
         }
     } else if (ev.kind === "cede") {
         for (const id of ev.towns) {

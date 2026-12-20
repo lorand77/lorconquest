@@ -10,6 +10,7 @@ import { contested, farOk, fleetPower, mayEnter, oceanOpen, straitClear } from "
 import { YEAR_DAYS, isIndies, armiesOf, armyList, atWar, canEnter, dayOf, fleetsOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
 import { landFounder } from "../engine/colony.js";
+import { countryOf, dueYear, eventsOf, pending } from "../engine/history.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
 import { CHARACTERS, NOISE } from "./characters.js";
 import { LATE_FROM } from "./levels.js";
@@ -274,13 +275,99 @@ export function garrisons(st, code) {
     return out;
 }
 
-// the core settlement a country raises men in: the one beside an enemy with the most people, else its capital
+// the settlement a country gathers its hosts in: the core one beside an enemy with the most people, else a town of its own beside
+// one (a foothold overseas), else where its scenario's events foretell it a war or men (foretold), else its capital
 export function stagingSettlement(game, code) {
     const st = game.state, c = st.countries[code];
     const core = ownSettlements(st, code).filter((s) => s.cores.includes(code));
     const front = core.filter((s) => nextToEnemy(game, code, String(s.id))).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
+    // else a foothold of ours next to a real enemy — a town won overseas, not yet a core (Castile's Peru against the Inca): its armies
+    // gather there, not at home across the ocean from every foe (peasants alone make no front)
+    // (only with a real enemy, and only the towns not core: those were looked at above — at peace, as a country mostly is, nothing)
+    const real = !front && enemiesOf(st, code).some((e) => !st.countries[e].rebel);
+    const foothold = !real ? null : ownSettlements(st, code).filter((s) => !s.cores.includes(code) && neighboursOfPlace(game, String(s.id)).some((k) => {
+        const o = st.settlements[game.map.nodes.get(k).land]?.owner;
+        return Boolean(o) && o !== code && !st.countries[o].rebel && atWar(st, code, o);
+    })).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
     const capital = st.settlements[c.capital]?.owner === code ? st.settlements[c.capital] : null;
-    return front ?? capital ?? core.sort((a, b) => b.pop - a.pop || a.id - b.id)[0] ?? null;
+    const coming = !front && !foothold ? foretold(game, code)?.at : null;
+    return front ?? foothold ?? (coming != null ? st.settlements[coming] : null) ?? capital ?? core.sort((a, b) => b.pop - a.pop || a.id - b.id)[0] ?? null;
+}
+
+// What the scenario's events foretell a country (SCENARIO.md, Events; engine history.js), for its computer to ready itself: a war they
+// will declare for it, and men they will raise for it. From PEACE_YEARS before the war's year it makes peace elsewhere and plans no war
+// of its own (diplomacy.js); from GATHER_YEARS it raises its soldiers in full, puts its law up (economy.js), buys cannons (forces.js) and
+// the ships for the crossing (navy.js), and musters its hosts (war.js) at the town the men are to be raised in (Selim's army at Aleppo,
+// the Qing's banners at Shanhaiguan), else at its town nearest the target (nearestTo); in the last MERCENARY_LEAD days it hires
+// mercenaries, who come in a month. Men foretold alone, with no war, only move where it gathers what hosts it has. Only before the
+// event's year: one whose test failed on 1 January may still fire within its window, but nothing more is readied for it.
+// { target, days, gather, hire, at } — target null for men alone, `at` a settlement's id or null; null when nothing is foretold.
+export const PEACE_YEARS = 2, GATHER_YEARS = 1, MERCENARY_LEAD = 90;
+export function foretold(game, code) { return memo("foretold", code, () => foretoldNow(game, code)); }
+function foretoldNow(game, code) {
+    const st = game.state, c = st.countries[code];
+    let war = null, men = null;
+    for (const ev of eventsOf(game)) {
+        if (ev.kind !== "war" && !(ev.kind === "strengthen" && ev.men > 0)) continue;
+        if (countryOf(st, ev) !== code || !pending(st, ev)) continue;
+        const days = dayOf(dueYear(st, ev)) - st.day;
+        if (days <= 0 || days > (ev.kind === "war" ? PEACE_YEARS : GATHER_YEARS) * YEAR_DAYS) continue;
+        if (ev.kind === "strengthen") {
+            // raised in the town the event names if the country holds it, else in its capital (history.js, fire)
+            const at = ev.at != null && st.settlements[ev.at]?.owner === code ? ev.at : c.capital;
+            if (st.settlements[at]?.owner === code && (!men || days < men.days)) men = { at, days };
+            continue;
+        }
+        // (one the event would not declare: on itself, on a country out of the game, one at war with it already, an overlord or a subject)
+        const target = ev.target ?? st.settlements[ev.targetHolderOf]?.owner ?? null, t = st.countries[target];
+        if (!t || target === code || t.out != null || t.rebel || atWar(st, code, target) || c.overlord === target || t.overlord === code) continue;
+        if (!war || days < war.days) war = { target, days };
+    }
+    if (!war && !men) return null;
+    const gather = war ? war.days <= GATHER_YEARS * YEAR_DAYS : true;
+    const at = men?.at ?? (war && gather ? nearestTo(game, code, war.target) : null);
+    return { target: war?.target ?? null, days: war?.days ?? men.days, gather, hire: Boolean(war) && war.days <= MERCENARY_LEAD, at };
+}
+
+// the countries the scenario's events will declare war on for `code`, those still to come (SCENARIO.md, Events): its computer makes none
+// of them its subject meanwhile, by a demand or in a peace (diplomacy.js) — an event declares no war on a subject (history.js), and the
+// Inca's protectorates over the Charka and the Chincha in 1445 would have kept Pachacuti's conquests from ever coming
+export function eventTargets(game, code) {
+    const st = game.state;
+    return new Set(eventsOf(game).filter((ev) => ev.kind === "war" && countryOf(st, ev) === code && pending(st, ev))
+        .map((ev) => ev.target ?? st.settlements[ev.targetHolderOf]?.owner).filter((t) => t && t !== code));
+}
+
+// was the war between `code` and `foe` declared by `code` through one of the scenario's events (SCENARIO.md, Events: kind "war")
+// — begun on the very day such an event of its fired, on that foe or on whoever held the event's town
+export function eventWar(game, code, foe) {
+    const st = game.state, info = st.warInfo[[code, foe].sort().join("|")];
+    if (!info || info.attacker !== code) return false;
+    return eventsOf(game).some((ev) => ev.kind === "war" && st.history?.[ev.id]?.fired === info.start && (ev.country ?? code) === code && (ev.target ?? foe) === foe);
+}
+
+// the id of the country's town nearest a target's land — by land and by sea, who may enter where aside — of those its armies can reach
+// from its capital as things stand (reachFrom: the far side of an ocean only once its ships are there); its capital if none is nearer
+function nearestTo(game, code, target) {
+    const st = game.state, c = st.countries[code];
+    const home = st.settlements[c.capital]?.owner === code ? st.settlements[c.capital] : ownSettlements(st, code).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
+    if (!home) return null;
+    const reach = reachFrom(game, code, String(home.id));
+    // Dijkstra from every town of the target's at once: the first of ours it settles is the nearest
+    const dist = new Map(), done = new Set(), heap = new Heap();
+    for (const s of ownSettlements(st, target)) { dist.set(String(s.id), 0); heap.push(0, String(s.id)); }
+    while (heap.size) {
+        const [d, k] = heap.pop();
+        if (done.has(k) || d !== dist.get(k)) continue;
+        done.add(k);
+        const n = game.map.nodes.get(k), s = n?.kind === "settlement" ? st.settlements[n.id] : null;
+        if (s?.owner === code && reach.has(k)) return s.id;
+        for (const e of stepsOf(game.map, k, true)) {
+            const nd = d + e.days;
+            if (!done.has(e.to) && nd < (dist.get(e.to) ?? Infinity)) { dist.set(e.to, nd); heap.push(nd, e.to); }
+        }
+    }
+    return home.id;
 }
 
 // the days from a place to every place a country's armies may reach from it, in one sweep (Dijkstra over the legs, and the sea
@@ -517,11 +604,12 @@ export function siteWanted(game, code) {
 export const content = (game, code) => (game.map.scenario.content ?? []).includes(code)
     && (game.map.scenario.contentFrom?.[code] == null || game.state.day >= dayOf(game.map.scenario.contentFrom[code]))
     && (game.map.scenario.contentUntil?.[code] == null || game.state.day < dayOf(game.map.scenario.contentUntil[code]));
-// …and may it want this town: its own core, or any town for everyone else — never one its scenario puts out of its reach (SCENARIO.md,
-// Out of reach: France's computer and the British Isles)
+// …and may it want this town: its own core, or any town for everyone else — and any town of an enemy its scenario's events made it
+// declare war on, the war being the scenario's, not its choice (the Inca's conquests, before their own begin) — never one its
+// scenario puts out of its reach (SCENARIO.md, Out of reach: World 1440's Spain and Amsterdam, Lisbon after the Restoration)
 export const barred = (game, code, id) => game.map.scenario.outOfReach?.[code]?.includes(Number(id)) ?? false;
-export const mayWant = (game, code, s) => (!content(game, code) || s.cores.includes(code)) && !barred(game, code, s.id);
-// may its computer ask a neighbour to become its subject yet (SCENARIO.md, No demands: France before 1550)
+export const mayWant = (game, code, s) => (!content(game, code) || s.cores.includes(code) || eventWar(game, code, s.owner)) && !barred(game, code, s.id);
+// may its computer ask a neighbour to become its subject yet (SCENARIO.md, No demands: France before 1550, the Jagiellons)
 export const demandsYet = (game, code) => !(game.state.day < dayOf(game.map.scenario.noDemandsUntil?.[code] ?? 0));
 
 // a colony site on a road from a settlement of its own — for a coastal site, a colony of its own (colony.js, landFounder): founded by land, no fleet — Siberia's river forts

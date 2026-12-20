@@ -1308,3 +1308,75 @@ What could fix each, none of it tried yet:
 4. **Muscovy.** *No wars of choice* until 1453 — the civil war — then Shelon (1471) as an event if it has not taken Novgorod.
 5. **Bengal and the Mughals.** Akbar's war needs the Mughals alive in 1574; they rarely are. Panipat (1526) and the Mughals' survival
    first, or Bengal's cession to whoever holds Delhi.
+
+## 45. World 1440 against history: the Ottomans, the Mamluks, China, the Americas, the Dutch (2026-12-18, TODO.md #97)
+
+Experiment 44's options 1–4 and more, each tried in probe games (seeds 1–6, `tools/history.js`'s seeds, every town taken, war and
+peace of the countries watched), then `node tools/history.js --games 6 --jobs 3` three times as the changes came in.
+
+What the probes showed and what was changed (SCENARIO.md):
+
+- **The Ottomans** broke when Venice stormed the Balkans: *No wars of choice* for the Ottomans until 1451 and for Venice always.
+  They held in every game since (12–15 towns in 1500 in the probes, not 0–3).
+- **The Mamluks** were beaten, never finished: most of the Ottomans' wars on them ran two years and ended in an empty peace (the
+  computer's even peace, src/ai/diplomacy.js); a winning peace leaves the loser a town — Cairo, where their army sat; and each later
+  Ottoman war let them storm back their cores. *Selim against the Mamluks* now for Constantinople's holder; *Ridaniya* (1517): the
+  Mamluks inherited by the Ottomans if they hold a Mamluk town or are at war with them.
+- **China**: a Qing war on the Southern Ming (1646) at first gave Ming back twenty towns — the ceded towns were still its cores, and
+  empty. *The Qing take the north* and *the south* now cede **for good**: Ming's claim goes with them.
+- **Muscovy**: *No wars of choice* until 1453; *Shelon* (1471), a war on Novgorod's holder.
+- **The Bahmanis** split now (a computer's always), but the rump at Bidar ate Vijayanagara: *No wars of choice* for it from 1490.
+- **The Americas**: Castile's computer declared war across the ocean everywhere (Taíno, Chimor, Calicut, Ming) and took almost
+  nothing — it lands only with no enemy in reach by land (src/ai/navy.js, landingZones), and its wars ran out in empty peaces. The
+  native states are inherited by Castile, each region's on its date, if a native state ("Traditional") holds the town then and no
+  person plays it: Tenochtitlan and Tlaxcala 1521 … Cajamarca 1533 … Yucatán and Zacatecas 1546; Cortés (1519) and Pizarro (1532)
+  declare war, for a person playing the Aztecs or the Inca.
+- **The Dutch Republic** rose and Castile stormed Amsterdam within two years. A new table, *Out of reach*: Amsterdam for Castile's,
+  Aragon's and Austria's computers; Lisbon and Porto for Castile's and Aragon's (Portugal's Restoration, retaken in months before).
+  Castile rival of the Dutch Republic and of the restored Portugal, which had offered itself as Castile's protectorate (a loser
+  offers that only to a country not its rival) — tools/map.js takes a country an event makes in *Rivalries* now.
+- **The Safavids** rose in one game of six (the holder of Tabriz had to be losing): now a computer's always, with truces and 15,000
+  Qizilbash. Still gone within a year or ten in the probes — Fars, the Timurids, the Qara Qoyunlu take Tabriz.
+
+The last run, the mean of six games, the run before the Americas and the Dutch (with Ridaniya, the cessions for good) in brackets,
+then history:
+
+| | 1500 | 1550 | 1650 | History |
+|---|---|---|---|---|
+| Ottomans | 22.8 (22.7) | 35.0 (28.0) | 42.5 (29.5) | 13 / 29 / 27 |
+| Mamluks | 5.8 (6.0) | 1.3 (2.7) | 1.2 (3.5) | 6 / 0 / 0 |
+| Castile+Aragon | 12.2 (12.3) | 40.2 (21.3) | 59.2 (36.2) | 13 / 44 / 46 |
+| Aztecs / Inca | 6.0 / 4.3 | 1.3 / 1.0 (5.3 / 3.0) | 1.3 / 1.0 | 4 / 11, then 0 |
+| Portugal | 3.3 (2.3) | 11.0 (7.2) | 11.0 (6.7) | 2 / 14 / 10 |
+| Dutch Republic | | | 2.3 (2.5) | — / — / 5 |
+| Ming / Qing | 52.3 / 1 | 53.2 / 1 | 0.3 / 55.7 (18.3 / 40.2) | 4 / 59 in 1650 |
+| Bahmanis | 8.8 (9.2) | 3.0 (7.2) | 0.7 (4.8) | 8 / 0 / 0 |
+| Vijayanagara | 6.3 (6.7) | 18.0 (13.5) | 21.5 (14.8) | 9 / 10 / 0 |
+| Muscovy | 10.3 | 11.7 | 14.5 | 11 / 11 / 18 |
+| Venice | 2.2 | 1.7 | 1.5 | 3 / 3 / 3 |
+| England | 4.8 | 8.2 | 12.3 | 4 / 4 / 5 |
+| France | 16.8 | 16.0 | 29.7 | 14 / 14 / 17 |
+
+Winners: Castile 3, the Qing 2, France 1. The events: Ridaniya, Tenochtitlan, Cajamarca, the Dutch Revolt and the Restoration in five
+games of six — not in game 2, where Aragon took Castile in the 1470s and the Ottomans did not beat the Mamluks.
+
+- **Near history now**: the Mamluks, Ming and the Qing, the Americas (in 1550), Portugal, the Bahmanis; the Dutch Republic lives in
+  four games of five (6, 5, 2, 1 towns).
+- **Over**: the Ottomans after 1550 (the Mamluks' towns theirs, and nothing takes them back), Castile in 1650 (95 with its subjects
+  in game 6; it won three games), Vijayanagara (nothing ends it: Talikota fires, the sultanates lose), England and France.
+- **Game 2** keeps the old faults where Castile is gone: the Aztecs and the Inca live. **Game 5** is Ming's peasants of 1442 again:
+  a regional uprising in the south stormed some 25 towns in a year, and the Peasant Republic of Guangzhou had 58 in 1650.
+
+What could fix each, none of it tried yet:
+
+1. **The Safavids**: the conquests of Iran as events — Fars (1503), Baghdad (1508), Herat (1510) — and walls at Tabriz; or more men.
+2. **Vijayanagara**: Talikota (1565) a cession of Vijayanagara itself to the sultans' holder, or the Nayaks taking more.
+3. **Castile after 1600**: the Dutch and Portugal free it of some; *No wars of choice* across the ocean from 1600, or the Treaty of
+   Westphalia's peace as an event.
+4. **The Americas without Castile**: the same events for Aragon (or whoever holds Toledo), after Castile's in the table.
+5. **The Mughals** (a town at Kabul, rarely more) and **Crimea** (its one town lost within years): strengthen events at Panipat and
+   under Akbar; an event that makes a country another's subject (Crimea the Ottomans', 1475) — an engine change.
+6. **Ming's 1442 uprising**: why the south's garrisons are too thin, and whether a regional uprising should be able to take a score
+   of towns at once.
+7. **The computer across the ocean** (src/ai/navy.js): landing with a land front at home, and fewer wars it cannot reach — work on
+   the computer players, not the scenario.

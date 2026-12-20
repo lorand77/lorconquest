@@ -128,6 +128,10 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     const st = game.state, zones = game.map.zones, out = [], keep = new Set();
     const cmd = (type, rest) => out.push({ type, country: code, ...rest });
     const foes = realFoes(st, code);
+    // and a war its scenario's events will declare within the year (util.js, foretold): the straits and the landing readied for its
+    // target as for an enemy's — the ships there, carracks bought for the ocean — before it is declared (nothing more: no blockade)
+    const t = ctx.foretold?.gather ? ctx.foretold.target : null;
+    const aims = t && !foes.includes(t) ? [...foes, t] : foes;
     let mine = Object.values(st.fleets).filter((f) => f.owner === code).sort((a, b) => a.id - b.id);
     const ownPort = (z) => (zones.get(z)?.ports ?? []).filter((p) => st.settlements[p]?.owner === code).sort((a, b) => a - b)[0];
     const e = economyOf(game, code), c = st.countries[code];
@@ -139,11 +143,11 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
     // straits: those between our land and an enemy's, and the ships they need
     const need = game.map.scenario.straitShips;
     const owner = (id) => st.settlements[id]?.owner;
-    const straitZones = new Set(!foes.length ? [] : (game.map.scenario.routes ?? []).filter((r) => r.type === "strait" && r.seaZone
-        && ((owner(r.from) === code && foes.includes(owner(r.to))) || (owner(r.to) === code && foes.includes(owner(r.from)))))
+    const straitZones = new Set(!aims.length ? [] : (game.map.scenario.routes ?? []).filter((r) => r.type === "strait" && r.seaZone
+        && ((owner(r.from) === code && aims.includes(owner(r.to))) || (owner(r.to) === code && aims.includes(owner(r.from)))))
         .map((r) => r.seaZone).concat(ctx.crossings ?? []));
-    const land = foes.length ? landingZones(game, code, foes) : { zones: [], deep: false };
-    const wanted = !foes.length ? [] : [...new Set([...straitZones, ...(land.deep ? [] : land.zones)])].sort();
+    const land = aims.length ? landingZones(game, code, aims) : { zones: [], deep: false };
+    const wanted = !aims.length ? [] : [...new Set([...straitZones, ...(land.deep ? [] : land.zones)])].sort();
     const mayF = (f) => (z) => mayEnter(game, code, z, f);           // a fleet with cogs keeps off the open ocean
     const short = wanted.some((z) => shipsIn(st, code, z) < need);
 
@@ -166,7 +170,7 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
         let held = 0;
         for (const f of mine) if (f.zone === z && !f.moving && held < game.map.scenario.straitShips) { keep.add(f.id); held += shipCount(f); }
     }
-    if (!foes.length) return [...out, ...fleetsHome(game, code, keep)];
+    if (!aims.length) return [...out, ...fleetsHome(game, code, keep)];
 
     // what may fall on a fleet sent to zone z: the enemy's ships in it and in the zones next to it, one hop away — a squadron is not sent
     // where it would be beaten alone (Aragon's tens off Messina and Sardinia, Genoa's forty upon each in turn)

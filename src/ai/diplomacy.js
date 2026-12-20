@@ -14,7 +14,7 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
 import { neverSubject } from "../engine/diplomacy.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { barred, content, demandsYet, dice, enemiesOf, farLand, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { barred, content, demandsYet, dice, enemiesOf, eventTargets, eventWar, farLand, foretold, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { colonyError, colonyPrice } from "../engine/colony.js";
 import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
@@ -48,8 +48,13 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
     // a spice port of the foe's that our fleet blockades pays us while the war lasts (RULES.md §6, Spices): no peace of ours while it
     // does, unless the war is going badly
     if (score > -20 && [...game.map.spice.keys()].some((id) => st.settlements[id].owner === foe && spiceTaker(game, id) === code)) return null;
-    // a front-runner winning a war fights on for three years before it offers terms: there is more to take
-    if (score >= 20 && fl.racing && age < 3 * YEAR_DAYS) return null;
+    // a front-runner winning a war fights on for three years before it offers terms: there is more to take — and so does one fighting a
+    // war its scenario's events declared (util.js, eventWar: Selim against the Mamluks, Cortés), which is history's to win, not a raid:
+    // one town taken and peace made, the rest left standing, was how the Mamluks outlived Selim
+    // (`fl.elsewhere`: a war its scenario's events will declare on another is coming — util.js, foretold — and this one is to be ended:
+    // no waiting for more, a plain peace as soon as it is even, terms offered as soon as it is losing)
+    const declared = eventWar(game, code, foe);
+    if (score >= 20 && (fl.racing || declared) && !fl.elsewhere && age < 3 * YEAR_DAYS) return null;
     if (score >= 20) {
         // far ahead: ask for what it will give, our cores and what lies next to us first
         const own = new Set(ownSettlements(st, code).map((s) => String(s.id)));
@@ -80,21 +85,23 @@ function peaceTerms(game, code, foe, cash = game.state.countries[code].treasury,
             const theirs = postsOf(st, foe).filter((id) => !seizeError(game, code, foe, id)).sort((a, b) => game.map.spice.has(b) - game.map.spice.has(a) || a - b);
             for (const id of theirs.slice(0, 1)) { const tried = { ...terms, seize: [id] }; if (ok(tried)) terms.seize = tried.seize; }
         }
-        // the loser as our subject, if we are twice its size and minded to rule — not one whose capital is out of our reach (util.js, barred)
-        if (fl.aggression > 0.4 && sizeOf(st, code) >= 2 * sizeOf(st, foe) && !barred(game, code, st.countries[foe].capital)) {
+        // the loser as our subject, if we are twice its size and minded to rule — not one whose capital is out of our reach (util.js, barred),
+        // nor one our scenario's events will make war on (util.js, eventTargets)
+        if (fl.aggression > 0.4 && sizeOf(st, code) >= 2 * sizeOf(st, foe) && !barred(game, code, st.countries[foe].capital) && !eventTargets(game, code).has(foe)) {
             const kind = ["vassal", "protectorate"].find((k) => ok({ ...terms, makeSubject: k }));
             if (kind) terms.makeSubject = kind;
         }
         // a siege of ours that is about to pay off is worth waiting for; money alone is not worth a war that is being won
         const closing = ownSettlements(st, foe).some((s) => s.siege?.by === code && s.siege.end - st.day <= 200);
-        if (closing || (!terms.take.length && !terms.makeSubject && !terms.posts?.length && !terms.seize?.length)) return age >= 2 * YEAR_DAYS && !closing ? terms : null;
+        if (closing || (!terms.take.length && !terms.makeSubject && !terms.posts?.length && !terms.seize?.length)) return (age >= 2 * YEAR_DAYS || fl.elsewhere) && !closing ? terms : null;
         return terms;
     }
-    // even: a plain peace after two years — at once for a first holding its lead in the endgame; a war it began across the open
-    // ocean (overseasOf) only after ten, the crossing itself taking years
-    const across = info.attacker === code && overseasOf(game, code).includes(foe);
-    if (score >= 0) return age >= (fl.defending ? 0 : (across ? 10 : 2) * YEAR_DAYS) ? { take: [], give: [], money: 0 } : null;
-    if (age < YEAR_DAYS || (mine > 0.7 * theirs && age < 3 * YEAR_DAYS)) return null;
+    // even: a plain peace after two years — at once for a first holding its lead in the endgame; a war its scenario's events declared
+    // after three; a war it began across the open ocean (overseasOf, or an inland empire of the far side's land: farSideOf — the Aztecs,
+    // the Inca) only after ten, the crossing itself taking years
+    const across = info.attacker === code && (overseasOf(game, code).includes(foe) || farSideOf(game, code).has(foe));
+    if (score >= 0) return age >= (fl.defending || fl.elsewhere ? 0 : (across ? 10 : declared ? 3 : 2) * YEAR_DAYS) ? { take: [], give: [], money: 0 } : null;
+    if (!fl.elsewhere && (age < YEAR_DAYS || (mine > 0.7 * theirs && age < 3 * YEAR_DAYS))) return null;
     // losing: money first, then the settlements it can best spare
     const terms = { take: [], give: [], money: 0, makeSubject: null, becomeSubject: null, release: [] };
     const offer = Math.floor(Math.max(0, cash) * 0.5 / 1000) * 1000;
@@ -260,12 +267,16 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     const ask = (type, to, what, rest) => { asked.set(`${code}>${to}>${what}`, day); cmd(type, rest); };
     if (isVassal(st, code)) return { orders: out, prepare: false };
     const foes = realFoes(st, code), rivals = rivalsOf(game, code);
+    // a war its scenario's events will declare within PEACE_YEARS (util.js, foretold): peace with everyone else, no war of its own
+    // planned, no pact with its target
+    const coming = foretold(game, code)?.target ?? null;
 
     // peace — one offer a think: the terms are worked out from the state as it is, and a first peace signed at once changes it
     // (the land, the money and the wars it ends) for any other
     for (const foe of foes) {
         if (isVassal(st, foe) || !mayAsk(foe, "peace")) continue;
-        const terms = peaceTerms(game, code, foe, cash, fl);
+        // (never one its events declared: a war history made is not ended for the next it makes — the Aztecs' and the Inca's, years apart)
+        const terms = peaceTerms(game, code, foe, cash, coming && coming !== foe && !eventWar(game, code, foe) ? { ...fl, elsewhere: true } : fl);
         if (!terms) continue;
         ask("proposePeace", foe, "peace", { with: foe, terms });
         break;
@@ -301,7 +312,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // war: choose a target, prepare for 40 days, declare if it is still a good idea
     const plan = plans.get(code);
     const limit = fl.aggression > 0.8 ? 2 : 1;
-    const calm = foes.length < limit && c.treasury > 0 && (c.warmonger ?? 0) < 12 + 30 * fl.aggression;
+    // (none of its own while one its scenario's events will declare is coming)
+    const calm = !coming && foes.length < limit && c.treasury > 0 && (c.warmonger ?? 0) < 12 + 30 * fl.aggression;
     if (plan) {
         const target = st.countries[plan.target], { ours, theirs } = sideOf(game, code, plan.target);
         const odds = fl.defending ? 2.5 : (plan.target === leaderFor(game, code, fl) ? 1.0 - 0.3 * fl.aggression : 1.3 - 0.4 * fl.aggression) * spur(game, code, plan.target, fl).odds;
@@ -339,7 +351,7 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // have it, a war on anyone brought in a dozen (experiments/README.md, 6): a defensive alliance only when the country
     // feels threatened, only with a neighbour about as strong as itself or stronger, and no alliance of either kind once
     // it, or the other, has ALLIANCE_CAP of them.
-    const planned = plans.get(code)?.target;
+    const planned = plans.get(code)?.target ?? coming;
     const mine = militaryPowerOf(st, code), threatened = need(game, code) > 15;
     const roomFor = (c) => alliesOf(st, c).length < ALLIANCE_CAP;
     const neighbours = neighboursOf(game, code).filter((n) => n !== planned && !isVassal(st, n) && !foes.includes(n) && !enemiesOf(st, code).includes(n));
@@ -407,8 +419,9 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         const upgrade = mine.find((n) => st.countries[n].subjectKind === "protectorate" && weak(n) && likely(n, "vassal"));
         if (upgrade) ask("demandSubject", upgrade, "demand-vassal", { target: upgrade, kind: "vassal" });
         else if (mine.length < subjectCap(game, code, fl)) {
+            const marked = eventTargets(game, code);                 // (not one its scenario's events will make war on: util.js, eventTargets)
             for (const n of neighbours) {
-                if (overlordOf(st, n) || neverSubject(game, n) || !weak(n)) continue;
+                if (overlordOf(st, n) || neverSubject(game, n) || marked.has(n) || !weak(n)) continue;
                 const kind = ["vassal", "protectorate"].find((k) => likely(n, k));
                 if (kind) { ask("demandSubject", n, `demand-${kind}`, { target: n, kind }); break; }
             }

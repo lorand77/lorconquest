@@ -28,6 +28,7 @@ import { Game, armyList, formatDate, isRebel, scores } from "../src/engine/index
 import { createAI } from "../src/ai/index.js";
 import { warLine, warSampler, warSummary } from "./warstats.js";
 import { lossSampler, lossSummary } from "./losses.js";
+import { jobsOf } from "./jobs.js";
 
 const root = path.join(import.meta.dirname, "..");
 
@@ -119,7 +120,7 @@ const loadScenario = (name, without = []) => {
 if (isMainThread) {
     const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt; };
     if (import.meta.filename === process.argv[1]) {
-        const games = Number(arg("games", 8)), years = Number(arg("years", 210)), seed0 = Number(arg("seed", 1)), jobs = Number(arg("jobs", 1));
+        const games = Number(arg("games", 8)), years = Number(arg("years", 210)), seed0 = Number(arg("seed", 1)), jobs = jobsOf(arg("jobs"), 1);
         const scenarioName = arg("scenario", "mitteleuropa"), quiet = process.argv.includes("--quiet");
         const slow = Number(arg("slow", 0)), level = arg("level", "normal"), empireLevel = arg("empire-level", null), detail = process.argv.includes("--detail"), byEra = process.argv.includes("--by-era");
         const without = process.argv.flatMap((a, i) => (process.argv[i - 1] === "--without" ? [a] : []));

@@ -35972,6 +35972,14 @@
   ],
   [
    "CAS",
+   "PRT"
+  ],
+  [
+   "CAS",
+   "NED"
+  ],
+  [
+   "CAS",
    "GRA"
   ],
   [
@@ -36596,8 +36604,24 @@
  ],
  "noDemandsUntil": {
   "FRA": 1550,
+  "BAH": 1565,
   "POL": 1650,
   "LIT": 1650
+ },
+ "outOfReach": {
+  "CAS": [
+   28,
+   41,
+   42
+  ],
+  "ARA": [
+   28,
+   41,
+   42
+  ],
+  "AUS": [
+   28
+  ]
  },
  "demandBridgeYears": 10,
  "defaultSeizes": true,
@@ -36703,21 +36727,30 @@
   ]
  },
  "content": [
+  "BAH",
   "CAS",
   "ETH",
   "FRA",
+  "INC",
   "JOS",
   "MAM",
   "MNG",
+  "MOS",
+  "OTT",
+  "VEN",
   "VIJ"
  ],
  "contentUntil": {
+  "INC": 1463,
   "CAS": 1474,
   "FRA": 1598,
-  "VIJ": 1509
+  "VIJ": 1509,
+  "OTT": 1451,
+  "MOS": 1453
  },
  "contentFrom": {
-  "FRA": 1562
+  "FRA": 1562,
+  "BAH": 1490
  },
  "events": [
   {
@@ -36942,6 +36975,7 @@
     199
    ],
    "to": "JIA",
+   "forGood": true,
    "forPeople": true,
    "test": [
     {
@@ -37041,6 +37075,7 @@
     203
    ],
    "to": "JIA",
+   "forGood": true,
    "forPeople": true,
    "test": [
     {
@@ -37053,11 +37088,40 @@
    "why": "Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out."
   },
   {
+   "id": "the-qing-against-the-southern-ming",
+   "name": "The Qing against the Southern Ming",
+   "year": 1646,
+   "country": "JIA",
+   "kind": "war",
+   "target": "MNG",
+   "test": [
+    {
+     "kind": "lost",
+     "who": "MNG",
+     "town": 142
+    }
+   ],
+   "noRelief": true,
+   "why": "The Qing pursued the Ming pretenders south for sixteen years: the Longwu emperor caught in 1646, the Yongli emperor driven into Burma and strangled at Kunming in 1662."
+  },
+  {
+   "id": "shelon",
+   "name": "Shelon",
+   "year": 1471,
+   "country": "MOS",
+   "kind": "war",
+   "targetHolderOf": 96,
+   "noRelief": true,
+   "why": "Ivan III's army beat Novgorod's on the Shelon in 1471, when the republic looked to Lithuania; he annexed it in 1478."
+  },
+  {
    "id": "the-bahmani-split",
    "name": "The Bahmani split",
    "year": 1490,
    "country": "BAH",
    "kind": "split",
+   "truces": true,
+   "forGood": true,
    "groups": [
     {
      "towns": [
@@ -37119,6 +37183,8 @@
    "code": "SAF",
    "colour": "#2f877f",
    "faith": "shia",
+   "truces": true,
+   "forPeople": true,
    "test": [
     {
      "kind": "fewer"
@@ -37128,6 +37194,18 @@
     }
    ],
    "why": "Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran."
+  },
+  {
+   "id": "the-qizilbash",
+   "name": "The Qizilbash",
+   "year": 1501,
+   "country": "SAF",
+   "kind": "strengthen",
+   "men": 15000,
+   "at": 116,
+   "money": 100000,
+   "noRelief": true,
+   "why": "The Turkmen tribes of the Safaviyya order, who fought for Ismail as for a saint: seven thousand of them broke the Aq Qoyunlu's thirty thousand at Sharur (1501)."
   },
   {
    "id": "the-crimean-khanate",
@@ -37205,10 +37283,21 @@
    "why": "Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan."
   },
   {
+   "id": "selim-s-army",
+   "name": "Selim's army",
+   "year": 1516,
+   "country": "OTT",
+   "kind": "strengthen",
+   "men": 30000,
+   "at": 108,
+   "noRelief": true,
+   "why": "Selim brought sixty thousand men, the Janissaries' muskets and a train of cannon to Marj Dabiq: the army that had beaten the Safavids at Chaldiran (1514), marched south. Raised at Aleppo if the Ottomans hold it, else at their capital."
+  },
+  {
    "id": "selim-against-the-mamluks",
    "name": "Selim against the Mamluks",
    "year": 1516,
-   "country": "OTT",
+   "holderOf": 84,
    "kind": "war",
    "target": "MAM",
    "test": [
@@ -37218,7 +37307,7 @@
     }
    ],
    "noRelief": true,
-   "why": "Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year."
+   "why": "Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year — Constantinople's master against Cairo's, whoever holds it."
   },
   {
    "id": "panipat",
@@ -37418,17 +37507,23 @@
    ],
    "test": [
     {
-     "kind": "debt"
-    },
-    {
-     "kind": "fewer"
-    },
-    {
      "kind": "faith",
      "faith": "catholic"
     }
    ],
    "why": "Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581 — with any colony the Burgundian Netherlands founded, the Low Countries' own."
+  },
+  {
+   "id": "the-sea-beggars",
+   "name": "The Sea Beggars",
+   "year": 1572,
+   "country": "NED",
+   "kind": "strengthen",
+   "men": 10000,
+   "at": 28,
+   "money": 150000,
+   "noRelief": true,
+   "why": "The Beggars of the sea took Brill on 1 April 1572 and Holland and Zeeland rose; William of Orange came back with German mercenaries, paid with the towns' money and English loans. Raised at Amsterdam if the Republic holds it, else at its capital."
   },
   {
    "id": "the-wars-of-the-roses",
@@ -37602,7 +37697,7 @@
    "year": 1445,
    "country": "INC",
    "kind": "strengthen",
-   "men": 4000,
+   "men": 12000,
    "money": 100000,
    "noRelief": true,
    "why": "Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes."
@@ -37640,6 +37735,16 @@
    "why": "The rich traders of the coast, bound to Cusco by the 1460s."
   },
   {
+   "id": "topa-inca-s-army",
+   "name": "Topa Inca's army",
+   "year": 1463,
+   "country": "INC",
+   "kind": "strengthen",
+   "men": 8000,
+   "noRelief": true,
+   "why": "The levies of every conquered province, fed from the storehouses along the roads: Topa Inca took some 30,000 men north against Chimor and Quito."
+  },
+  {
    "id": "topa-inca-against-chimor",
    "name": "Topa Inca against Chimor",
    "year": 1463,
@@ -37672,6 +37777,16 @@
    "why": "Topa Inca's conquest of the southern Ecuadorian highlands; the Cañari never forgave it."
   },
   {
+   "id": "huayna-capac-s-army",
+   "name": "Huayna Capac's army",
+   "year": 1480,
+   "country": "INC",
+   "kind": "strengthen",
+   "men": 6000,
+   "noRelief": true,
+   "why": "The mitmaq colonists and the standing garrisons of the north, the army Huayna Capac led for thirty years on the Ecuadorian frontier."
+  },
+  {
    "id": "quito",
    "name": "Quito",
    "year": 1480,
@@ -37702,6 +37817,144 @@
    ],
    "noRelief": true,
    "why": "Topa Inca's march south, into the Diaguita valleys and on to the Maule."
+  },
+  {
+   "id": "veracruz",
+   "name": "Veracruz",
+   "year": 1519,
+   "country": "CAS",
+   "kind": "war",
+   "targetHolderOf": 340,
+   "noRelief": true,
+   "why": "Cortés founded Villa Rica de la Vera Cruz on the Totonac coast and won Cempoala's lord to his side: the one port of the Aztecs' world, his way in. Mexico has no other harbour on this map — a landing needs a port, and the Aztecs had none."
+  },
+  {
+   "id": "cortes",
+   "name": "Cortés",
+   "year": 1519,
+   "country": "CAS",
+   "kind": "war",
+   "target": "AZT",
+   "noRelief": true,
+   "why": "Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans."
+  },
+  {
+   "id": "the-tlaxcaltecs",
+   "name": "The Tlaxcaltecs",
+   "year": 1519,
+   "country": "TLX",
+   "kind": "war",
+   "target": "AZT",
+   "noRelief": true,
+   "why": "Tlaxcala, never conquered by the Triple Alliance, fought Cortés for a fortnight and then joined him: tens of thousands of Tlaxcaltecs marched on Tenochtitlan, and Tlaxcala kept its privileges under Spain for three centuries."
+  },
+  {
+   "id": "cortes-s-allies",
+   "name": "Cortés's allies",
+   "year": 1519,
+   "country": "AZT",
+   "kind": "state",
+   "towns": [
+    342,
+    341,
+    346
+   ],
+   "share": 0.3,
+   "as": "Tlaxcaltec League",
+   "code": "TXL",
+   "colour": "#c89a5a",
+   "truces": true,
+   "guard": "CAS",
+   "test": [
+    {
+     "kind": "war",
+     "with": "CAS"
+    }
+   ],
+   "noRelief": true,
+   "why": "The peoples the Mexica had conquered or fought their flower wars on — Tlaxcala, Huexotzinco, the Totonacs, the Zapotecs — rose with Cortés: the fall of Tenochtitlan was their war as much as his. Only where the Aztecs hold those towns, once Castile is at war with them."
+  },
+  {
+   "id": "cortes-s-army",
+   "name": "Cortés's army",
+   "year": 1520,
+   "country": "CAS",
+   "kind": "strengthen",
+   "men": 8000,
+   "at": 340,
+   "test": [
+    {
+     "kind": "holds",
+     "by": "CAS",
+     "of": "TOT"
+    }
+   ],
+   "noRelief": true,
+   "why": "Narváez's men, sent to arrest Cortés, joined him instead (1520); with the reinforcements from Cuba and the brigantines built for the lake, Cortés came back to Tenochtitlan in 1521. Raised at Cempoala, once Castile holds it."
+  },
+  {
+   "id": "atahualpa",
+   "name": "Atahualpa",
+   "year": 1529,
+   "country": "INC",
+   "kind": "state",
+   "towns": [
+    362,
+    363
+   ],
+   "share": 0.3,
+   "as": "Atahualpa's Quito",
+   "code": "ATA",
+   "colour": "#7fae6a",
+   "forPeople": true,
+   "test": [
+    {
+     "kind": "fewer"
+    },
+    {
+     "kind": "debt"
+    }
+   ],
+   "noRelief": true,
+   "why": "Huayna Capac died of smallpox about 1527; his sons fought five years for the empire, Huáscar from Cusco and Atahualpa from Quito, with the northern armies. Pizarro landed as Atahualpa won. Only where the Inca hold the north."
+  },
+  {
+   "id": "tumbes",
+   "name": "Tumbes",
+   "year": 1532,
+   "country": "CAS",
+   "kind": "war",
+   "targetHolderOf": 360,
+   "noRelief": true,
+   "why": "Pizarro's landing place, the port of the Chimú coast: the Inca had no harbour of their own, and on this map a landing needs a port."
+  },
+  {
+   "id": "pizarro",
+   "name": "Pizarro",
+   "year": 1532,
+   "country": "CAS",
+   "kind": "war",
+   "target": "INC",
+   "noRelief": true,
+   "why": "Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa."
+  },
+  {
+   "id": "pizarro-s-army",
+   "name": "Pizarro's army",
+   "year": 1533,
+   "country": "CAS",
+   "kind": "strengthen",
+   "men": 6000,
+   "at": 360,
+   "test": [
+    {
+     "kind": "holds",
+     "by": "CAS",
+     "of": "CHM"
+    }
+   ],
+   "noRelief": true,
+   "why": "Almagro's men and the reinforcements from Panama and Nicaragua, and the Inca's own enemies — the Cañari, the Chachapoya, Huáscar's party: Cusco fell in 1533. Raised at Tumbes, once Castile holds it."
   },
   {
    "id": "the-granada-war",

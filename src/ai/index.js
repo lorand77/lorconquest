@@ -14,7 +14,7 @@ import { economyOrders } from "./economy.js";
 import { forceOrders, tidyOrders } from "./forces.js";
 import { navyOrders } from "./navy.js";
 import { levelOf } from "./levels.js";
-import { crossingOf, marchVoyageZones, voyageZonesOf, endgame, flavorOf, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
+import { crossingOf, marchVoyageZones, voyageZonesOf, endgame, flavorOf, foretold, lateAggression, looksOn, racing, reserveOf, standings, thinksOn, threatsOf } from "./util.js";
 import { scores } from "../engine/index.js";
 
 // the first by settlements, ahead of the second by less than a quarter: it holds what it has in the endgame; a bigger lead it
@@ -26,6 +26,14 @@ function holdsSmallLead(game, code) {
     return table[code].settlements < 1.25 * second;
 }
 import { lastSorties, warOrders } from "./war.js";
+
+// how the war layer readies for what the events foretell (util.js, foretold): a war within the year as one it plans — its hosts mustered
+// and gathered; men alone, at peace and planning nothing, only the hosts it has gathered where they will be raised
+function readies(coming, prepare, atWarNow) {
+    if (prepare || (coming?.target && coming.gather)) return { prepare: true, muster: true };
+    if (coming?.at != null && !coming.target && !atWarNow) return { prepare: true, muster: false };
+    return { prepare: false, muster: true };
+}
 
 // what, from a day's events, a country should look at again at once
 function touched(game, events) {
@@ -84,8 +92,10 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         const fl = endgame(game) && holdsSmallLead(game, code) ? { ...base, aggression: Math.max(0, base.aggression - 0.3), defending: true }
             : racing(game, code) ? { ...base, aggression: Math.min(1, base.aggression + 0.3), racing: true } : base;
         const atWarNow = threatsOf(st, code).length > 0;
-        // `plan`: the war it is preparing, if any (diplomacy.js) — its forces arm for it before it is declared
-        const ctx = { budget: c.treasury - (atWarNow ? 0.1 : 1) * reserveOf(e), asked: memory.asked, plan: memory.plans.get(code) ?? null, market }, start = ctx.budget;
+        // `plan`: the war it is preparing, if any (diplomacy.js) — its forces arm for it before it is declared; `foretold`: a war or men its
+        // scenario's events foretell it (util.js), which every layer readies for
+        const coming = foretold(game, code);
+        const ctx = { budget: c.treasury - (atWarNow ? 0.1 : 1) * reserveOf(e), asked: memory.asked, plan: memory.plans.get(code) ?? null, foretold: coming, market }, start = ctx.budget;
         ctx.start = start;                                 // what was there to spend, so the economy knows what is left (the bank)
         const out = [...lap("offers", () => answerOffers(game, code)), ...lap("forces", () => forceOrders(game, code, fl, ctx)), ...lap("economy", () => economyOrders(game, code, fl, ctx))];
         // money offered for peace is what the treasury will hold once this think's spending is applied before it
@@ -98,7 +108,8 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         const hires = out.filter((o) => o.type === "hireMercenaries"), hired = hires.reduce((n, o) => n + o.lots * 1000, 0);
         const hiredAt = new Map();
         for (const o of hires) hiredAt.set(o.settlement, (hiredAt.get(o.settlement) ?? 0) + o.lots * 1000);
-        const war = lap("war", () => warOrders(game, code, fl, { prepare, thinned, cash, hired, hiredAt, market }));
+        // (a foretold war musters as a planned one; men foretold alone move what hosts there are where they will be raised, mustering none)
+        const war = lap("war", () => warOrders(game, code, fl, { ...readies(coming, prepare, atWarNow), thinned, cash, hired, hiredAt, market }));
         // a move that cannot set out, its crossing short of ships: the navy sends them there (navy.js), and the move waits for them
         // (ordersNow drops it till then: util.js, crossingOf)
         ctx.crossings = [...new Set(war.map((o) => crossingOf(game, o)).filter((e) => e?.why === "too few ships").map((e) => e.zone))].sort();
@@ -142,7 +153,7 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
                 if (thinksOn(code, st.day, game.map.scenario)) { why = "think"; give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : think(game, code)); }
                 else if (wake.has(code) || followUp.has(code) || (looksOn(code, st.day, game.map.scenario) && threatsOf(st, code).length)) {
                     why = wake.has(code) ? "woken" : followUp.has(code) ? "follow-up" : "look";
-                    give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : lap("war", () => warOrders(game, code, flavor(game, code), { muster: false, prepare: memory.plans.has(code), market })));
+                    give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : lap("war", () => warOrders(game, code, flavor(game, code), { muster: false, prepare: memory.plans.has(code) || readies(foretold(game, code), false, true).prepare, market })));
                 }
                 // every day, whether it thinks or not: a besieged town of its about to fall makes a last sortie (war.js, lastSorties)
                 const last = [];

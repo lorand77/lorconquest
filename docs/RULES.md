@@ -1577,7 +1577,9 @@ Do well and it passes you by; an event with no test always comes. It may be:
   it may come with a commercial economy (§2), the Indies to sail for (§6), walls or a star fort on its towns, another country's guarantee (§10), ten years' truce with its other neighbours,
   the colonies a named country founded that you hold, wherever they lie (the Dutch Republic takes Burgundy's: §2, *Colonies*),
   a fleet in its port and a sea power's allowance of ships (the Dutch Republic, behind its star forts and waters and England's guarantee);
-- a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five);
+- a **split**: groups of your towns become new countries of their own, at peace with you (the Bahmani sultanate in five); it may come with
+  ten years' truce for each with its neighbours, you among them, and **for good**: the towns no longer core for you (the Deccan
+  sultanates, never won back by Bidar);
 - an **inheritance**: your country passes whole to another, as a union does — never a person's country (Hungary after Mohács,
   Aragon to Castile in 1479);
 - a **cession**: named towns you hold pass to another country, core for it, without a war (Dijon to France in 1482) — and **for good**

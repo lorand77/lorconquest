@@ -30,6 +30,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { jobsOf } from "./jobs.js";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { Game, fingerprint, scores } from "../src/engine/index.js";
 
@@ -186,7 +187,7 @@ if (isMainThread && import.meta.filename === process.argv[1]) {
     const countries = arg("countries", COUNTRIES.join(",")).split(",");
     for (const c of countries) if (!scenario.countries.some((x) => x.code === c)) throw new Error(`no country ${c} in ${scenarioName}`);
     const base = aiAt(arg("baseline", "HEAD")), cand = aiAt(arg("candidate", "working"));
-    const jobs = Number(arg("jobs", os.availableParallelism())), label = arg("label", salt ? "aa" : "run");
+    const jobs = jobsOf(arg("jobs")), label = arg("label", salt ? "aa" : "run");
     // for each seed the control game, then a game for each test country — less those its partial file has played already
     const all = seeds.flatMap((seed) => [null, ...countries].map((country) => ({ seed, country })));
     const settings = { scenario: scenarioName, years, seeds, countries, salt, candidate: cand.label, baseline: base.label, ...(level !== "normal" ? { level } : {}), ...(empireLevel ? { empireLevel } : {}) };

@@ -1266,17 +1266,22 @@ rebels, not its tributaries. Its computer never declares war on these, nor joins
 
 The Ming after Tumu (1449): the treasure fleets burnt, the court turned inward, the Great Wall rebuilt rather than the steppe
 conquered. Its computer declares no war but on a country holding one of its own core towns, joins no ally's attack (only its
-defence, as for Joseon in 1592), besieges and storms only its own cores — and marches by no other town of its enemy's — and in a peace asks for those and money, not land.
+defence, as for Joseon in 1592), besieges and storms only its own cores — and marches by no other town of its enemy's — and in a peace asks for those and money, not land. In a war its events declare it fights as anyone does.
 
 | Countries | From | Until | Why |
 |---|---|---|---|
 | MNG Ming | | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
 | MAM Mamluk Sultanate | | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
 | JOS Joseon | | | Sejong's campaigns against the Jurchens (1433, 1437) pushed the border to the Yalu and the Tumen and stopped there: after them Joseon fought only to defend itself — against Japan (1592) and the Manchus (1627, 1636). |
+| INC Inca | | 1463 | Pachacuti's and Topa Inca's conquests were campaigns, one people at a time, each prepared — the Charka, the Chincha, Chimor when its time came: no war on the coast before the army for it. |
 | CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 | FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
 | VIJ Vijayanagara | | 1509 | After Deva Raya II (1446) the Sangama kings lost their grip: the Gajapatis took the east coast, the nobles the throne (Saluva, 1485; Tuluva, 1505). Vijayanagara struck out again only under Krishnadevaraya — Orissa (1513–19), Raichur (1520). |
 | ETH Ethiopia | | | The Solomonic emperors held the highlands and did not come down from them: Zara Yaqob beat Adal at Gomit (1445) and went home; Adal's jihad (1529–43) and the Oromo migrations after it kept Ethiopia on the defensive. |
+| OTT Ottoman Empire | | 1451 | Murad II fought for what he had: Varna (1444) and Kosovo (1448) turned back the crusades, and he abdicated once in between. The conquests began with Mehmed II — Constantinople (1453), Serbia, the Morea, Trebizond, Bosnia. |
+| VEN Venice | | | The Serenissima fought for its trade and its terraferma, and seldom won land by it: against the Ottomans it lost Negroponte (1470), Scutari (1479), Cyprus (1571) and Crete at last (1669), and the League of Cambrai (1509) nearly took the terraferma too. |
+| BAH Bahmani Sultanate | 1490 | | After the governors made themselves sultans the Bahmanis kept only Bidar, ruled by their ministers, the Barid Shahis, who took the throne in 1527. |
+| MOS Muscovy | | 1453 | Vasily II's civil war with his cousins: blinded by Dmitry Shemyaka in 1446, Moscow his again only in 1447, Shemyaka dead in Novgorod in 1453. Muscovy marched on Novgorod first in 1456. |
 
 
 ### No demands
@@ -1287,7 +1292,21 @@ A country whose computer asks no neighbour to become its subject before the year
 | Countries | Until | Why |
 |---|---|---|
 | FRA France | 1550 | France took its own back and fought the Italian Wars by conquest and alliance: Savoy, the Swiss and the Rhine's electors were its allies and pensioners, never its vassals — the League of the Rhine came only in 1658. |
+| BAH Bahmani Sultanate | 1565 | The Bahmani sultans at Bidar were the shadows of their own governors after 1490: Ahmadnagar, Bijapur and Golconda were nobody's vassals, rivals until they joined against Vijayanagara at Talikota (1565). |
 | POL Poland, LIT Lithuania | 1650 | The Jagiellons grew by union and marriage, not by vassals: Prussia (1466, 1525), Moldavia and Courland (1561) were fiefs taken in war or given by treaty. Bohemia and Hungary had Jagiellon kings (1471, 1490) by election, never as Poland's subjects. |
+
+### Out of reach
+
+Towns a country's computer never wants: it does not besiege or storm them, march by them, or ask for them in a peace. A person is
+free.
+
+| Country | Towns | Why |
+|---|---|---|
+| CAS Castile | 28 Amsterdam | The Eighty Years' War: Alba, Requesens and Parma took the south back, never Holland and Zeeland behind their rivers and dykes — Spain owned the Republic free at Münster (1648). |
+| ARA Aragon | 28 Amsterdam | The same crown's armies. |
+| AUS Austria | 28 Amsterdam | The Habsburgs of Vienna never fought for the Dutch provinces their Spanish cousins had lost. |
+| CAS Castile | 41 Lisbon, 42 Porto | Castile took Portugal by inheritance (1580), never by war: Toro (1476) ended the last attempt, and after the Restoration of 1640 twenty-eight years of war never brought a Spanish army to Lisbon — Montijo, Elvas, Ameixial, Montes Claros. |
+| ARA Aragon | 41 Lisbon, 42 Porto | The same crown's armies. |
 
 ### Events
 
@@ -1313,16 +1332,20 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The fall of Beijing | 1644 | MNG Ming | rising in 142, 159, 160, 193: 50% as Shun, band Li Zicheng's rebels | for a person: fewer towns or debt or JIA holds its towns | no | Li Zicheng's Shun took Beijing; the Chongzhen emperor hanged himself on Coal Hill, and Wu Sangui let the Qing through Shanhaiguan. |
 | Wu Sangui opens Shanhaiguan | 1644 | MNG Ming | cede 196 to JIA | MNG lost 142 | no | The general holding the pass against the Manchus let them through to avenge the emperor on Li Zicheng. |
 | The Qing through Shanhaiguan | 1644 | JIA Jianzhou Jurchens | strengthen: 40000 men at 196, cores 142, 146, 147, 159–161, 163, 171, 183, 193–196, 199, renamed Qing | MNG lost 142 | no | Wu Sangui opened Shanhaiguan to Dorgon's banners; the Qing took Beijing from Li Zicheng and proclaimed the Shunzhi emperor there. |
-| The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA | for a person: JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
+| The Qing take the north | 1644 | MNG Ming | cede 142, 146, 147, 159, 160, 161, 163, 171, 183, 193, 194, 195, 196, 199 to JIA for good | for a person: JIA holds its towns or MNG lost 142 | no | Beijing lost, the north went over to the Qing: Wu Sangui's army and the northern gentry, glad of order. |
 | The Qing against Shun | 1644 | JIA Jianzhou Jurchens | war on the holder of 142 | MNG lost 142 | no | The Qing and Wu Sangui routed Li Zicheng at Shanhaiguan and chased him from Beijing to his death in 1645. |
-| The Qing take the south | 1645 | MNG Ming | cede 142–154, 158–179, 181–203 to JIA | for a person: MNG lost 142 | no | Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out. |
-| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0) | for a person: fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
-| The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia | fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
+| The Qing take the south | 1645 | MNG Ming | cede 142–154, 158–179, 181–203 to JIA for good | for a person: MNG lost 142 | no | Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out. |
+| The Qing against the Southern Ming | 1646 | JIA Jianzhou Jurchens | war on MNG | MNG lost 142 | no | The Qing pursued the Ming pretenders south for sixteen years: the Longwu emperor caught in 1646, the Yongli emperor driven into Burma and strangled at Kunming in 1662. |
+| Shelon | 1471 | MOS Muscovy | war on the holder of 96 | — | no | Ivan III's army beat Novgorod's on the Shelon in 1471, when the republic looked to Lithuania; he annexed it in 1478. |
+| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0), truces, for good | for a person: fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
+| The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia, truces | for a person: fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
+| The Qizilbash | 1501 | SAF Safavid Persia | strengthen: 15000 men at 116, 100000 money | — | no | The Turkmen tribes of the Safaviyya order, who fought for Ismail as for a saint: seven thousand of them broke the Aq Qoyunlu's thirty thousand at Sharur (1501). |
 | The Crimean Khanate | 1441 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a) | — | no | Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help. |
 | Astrakhan breaks away | 1466 | GHO Great Horde | split: 133 as Astrakhan Khanate (AST, #b0a080) | fewer towns or debt or weaker than MOS | yes | Mahmud bin Küchük made Astrakhan a khanate of its own in the 1460s. |
 | The sack of Sarai | 1502 | CRI Crimean Khanate | war on GHO | — | no | Mengli Giray of Crimea, Ivan III's ally, sacked Sarai in 1502: the Great Horde was no more. |
 | Babur at Kabul | 1504 | the holder of 127 | state in 127: 30% as Mughal Empire (MUG, #649e5e) | — | no | Driven out of Fergana and Samarkand by the Uzbeks, Babur took Kabul with a few thousand men and looked to Hindustan. |
-| Selim against the Mamluks | 1516 | OTT Ottoman Empire | war on MAM | stronger than MAM | no | Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year. |
+| Selim's army | 1516 | OTT Ottoman Empire | strengthen: 30000 men at 108 | — | no | Selim brought sixty thousand men, the Janissaries' muskets and a train of cannon to Marj Dabiq: the army that had beaten the Safavids at Chaldiran (1514), marched south. Raised at Aleppo if the Ottomans hold it, else at their capital. |
+| Selim against the Mamluks | 1516 | the holder of 84 | war on MAM | stronger than MAM | no | Marj Dabiq (1516) and Ridaniya (1517): Syria, Egypt and the holy cities the Ottomans' in a year — Constantinople's master against Cairo's, whoever holds it. |
 | Panipat | 1526 | MUG Mughal Empire | war on the holder of 269 | — | no | Babur's guns and twelve thousand men against Ibrahim Lodi's hundred thousand: the Mughal Empire begun. |
 | Mohács | 1526 | HUN Hungary | inherited by AUS | OTT holds its towns | no | Louis II drowned fleeing Suleiman's army; the crown of St Stephen went to Ferdinand of Habsburg. |
 | The Bohemian crown | 1526 | BOH Bohemia | inherited by AUS | OTT holds HUN's towns | no | Louis II was king of Bohemia too: the estates elected Ferdinand, and the lands of the Bohemian crown were the Habsburgs' for good. |
@@ -1335,7 +1358,8 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Burgundian succession | 1482 | BUR Burgundy | inherited by AUS | weaker than FRA or fewer towns | no | Mary of Burgundy, married to Maximilian of Habsburg, died in 1482: the Low Countries went to their son. |
 | Brittany to France | 1491 | BRI Brittany | inherited by FRA | weaker than FRA | no | Beaten at Saint-Aubin-du-Cormier (1488), Anne of Brittany married Charles VIII; the duchy was joined to the crown for good in 1532. |
 | Charles V's abdication | 1556 | AUS Austria | cede 27, 28 to CAS | CAS holds ARA's towns | no | Charles V gave Spain and the Netherlands to his son Philip II, Austria to his brother Ferdinand — where Castile and Aragon are one. |
-| The Dutch Revolt | 1568 | the holder of 28 | state in 28, 27: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2, with the colonies BUR founded | debt or fewer towns or Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581 — with any colony the Burgundian Netherlands founded, the Low Countries' own. |
+| The Dutch Revolt | 1568 | the holder of 28 | state in 28, 27: 40% as Dutch Republic (NED, #f08a30), Protestant, commerce, indies, fortress, truces, guarded by ENG, 30 ships, navy ×2, with the colonies BUR founded | Catholic | yes | Alba's Council of Troubles, the tenth penny and Spain's bankruptcies (1557, 1560, 1575): William of Orange's revolt, the Dutch Republic of 1581 — with any colony the Burgundian Netherlands founded, the Low Countries' own. |
+| The Sea Beggars | 1572 | NED Dutch Republic | strengthen: 10000 men at 28, 150000 money | — | no | The Beggars of the sea took Brill on 1 April 1572 and Holland and Zeeland rose; William of Orange came back with German mercenaries, paid with the towns' money and English loans. Raised at Amsterdam if the Republic holds it, else at its capital. |
 | The Wars of the Roses | 1455 | ENG England | rising in 12: 15% as House of York, band the Yorkists | for a person: fewer towns or weaker than FRA | no | France lost at Castillon (1453), Henry VI mad: Richard of York against the Lancastrians — St Albans (1455), Towton (1461), Bosworth (1485), thirty years of England at war with itself. |
 | Varna | 1444 | OTT Ottoman Empire | strengthen: 10000 men | — | no | Murad II came back from his abdication to crush the Hungarian crusade at Varna. |
 | Mehmed's great guns | 1453 | OTT Ottoman Empire | strengthen: 20000 men, 200000 money | — | no | Mehmed II's army of 80,000 and Orban's cannon before Constantinople. |
@@ -1347,13 +1371,24 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Chinantla | 1463 | AZT Triple Alliance | war on TCH | stronger than TCH | no | The lowlands of the Chinantec and Mazatec, conquered under Moctezuma I and Axayacatl. |
 | Ahuitzotl | 1486 | AZT Triple Alliance | strengthen: 1500 men | — | no | The greatest conqueror of the Mexica, from the Gulf to Soconusco. |
 | Ahuitzotl against the Zapotecs | 1487 | AZT Triple Alliance | war on ZAP | stronger than ZAP | no | The wars of Oaxaca, which ended with Zapotec tribute and a marriage. |
-| Pachacuti's reforms | 1445 | INC Inca | strengthen: 4000 men, 100000 money | — | no | Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes. |
+| Pachacuti's reforms | 1445 | INC Inca | strengthen: 12000 men, 100000 money | — | no | Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes. |
 | The Charka | 1450 | INC Inca | war on CRC | stronger than CRC | no | The highlands of Charcas, south of the Titicaca. |
 | The Chincha | 1458 | INC Inca | war on CHI | stronger than CHI | no | The rich traders of the coast, bound to Cusco by the 1460s. |
+| Topa Inca's army | 1463 | INC Inca | strengthen: 8000 men | — | no | The levies of every conquered province, fed from the storehouses along the roads: Topa Inca took some 30,000 men north against Chimor and Quito. |
 | Topa Inca against Chimor | 1463 | INC Inca | war on CHM | stronger than CHM | no | The coastal kingdom of Chan Chan, conquered about 1470 when the Inca cut its canals. |
 | The Cañari | 1470 | INC Inca | war on CNR | stronger than CNR | no | Topa Inca's conquest of the southern Ecuadorian highlands; the Cañari never forgave it. |
+| Huayna Capac's army | 1480 | INC Inca | strengthen: 6000 men | — | no | The mitmaq colonists and the standing garrisons of the north, the army Huayna Capac led for thirty years on the Ecuadorian frontier. |
 | Quito | 1480 | INC Inca | war on QTO | stronger than QTO | no | Topa Inca and Huayna Capac took the north, Quito their second capital. |
 | The Diaguita | 1485 | INC Inca | war on DIA | stronger than DIA | no | Topa Inca's march south, into the Diaguita valleys and on to the Maule. |
+| Veracruz | 1519 | CAS Castile | war on the holder of 340 | — | no | Cortés founded Villa Rica de la Vera Cruz on the Totonac coast and won Cempoala's lord to his side: the one port of the Aztecs' world, his way in. Mexico has no other harbour on this map — a landing needs a port, and the Aztecs had none. |
+| Cortés | 1519 | CAS Castile | war on AZT | — | no | Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans. |
+| The Tlaxcaltecs | 1519 | TLX Tlaxcala | war on AZT | — | no | Tlaxcala, never conquered by the Triple Alliance, fought Cortés for a fortnight and then joined him: tens of thousands of Tlaxcaltecs marched on Tenochtitlan, and Tlaxcala kept its privileges under Spain for three centuries. |
+| Cortés's allies | 1519 | AZT Triple Alliance | state in 342, 341, 346: 30% as Tlaxcaltec League (TXL, #c89a5a), truces, guarded by CAS | at war with CAS | no | The peoples the Mexica had conquered or fought their flower wars on — Tlaxcala, Huexotzinco, the Totonacs, the Zapotecs — rose with Cortés: the fall of Tenochtitlan was their war as much as his. Only where the Aztecs hold those towns, once Castile is at war with them. |
+| Cortés's army | 1520 | CAS Castile | strengthen: 8000 men at 340 | CAS holds TOT's towns | no | Narváez's men, sent to arrest Cortés, joined him instead (1520); with the reinforcements from Cuba and the brigantines built for the lake, Cortés came back to Tenochtitlan in 1521. Raised at Cempoala, once Castile holds it. |
+| Atahualpa | 1529 | INC Inca | state in 362, 363: 30% as Atahualpa's Quito (ATA, #7fae6a) | for a person: fewer towns or debt | no | Huayna Capac died of smallpox about 1527; his sons fought five years for the empire, Huáscar from Cusco and Atahualpa from Quito, with the northern armies. Pizarro landed as Atahualpa won. Only where the Inca hold the north. |
+| Tumbes | 1532 | CAS Castile | war on the holder of 360 | — | no | Pizarro's landing place, the port of the Chimú coast: the Inca had no harbour of their own, and on this map a landing needs a port. |
+| Pizarro | 1532 | CAS Castile | war on INC | — | no | Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa. |
+| Pizarro's army | 1533 | CAS Castile | strengthen: 6000 men at 360 | CAS holds CHM's towns | no | Almagro's men and the reinforcements from Panama and Nicaragua, and the Inca's own enemies — the Cañari, the Chachapoya, Huáscar's party: Cusco fell in 1533. Raised at Tumbes, once Castile holds it. |
 | The Granada War | 1482 | CAS Castile | war on GRA | stronger than GRA | no | Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492. |
 | Shaybani Khan | 1500 | UZB Uzbek Khanate | strengthen: 8000 men, 100000 money | — | no | Muhammad Shaybani led the Uzbeks south: Bukhara (1499), Samarkand (1500), Herat (1507) — the Timurids' Transoxiana theirs. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
@@ -2018,6 +2053,8 @@ country never agrees to become its rival's subject on demand (RULES.md §10). Th
 | ENG England – SCO Scotland | The wars of Scottish independence, and every border raid since. |
 | FRA France – BUR Burgundy | Valois cousins: reconciled at Arras in 1435, at war again under Charles the Bold. |
 | CAS Castile – POR Portugal | Aljubarrota (1385), and every succession since. |
+| CAS Castile – PRT Portugal | The Restoration War (1640–68): Montijo, the Lines of Elvas, Ameixial, Montes Claros — twenty-eight years until Spain owned Portugal free. |
+| CAS Castile – NED Dutch Republic | The Eighty Years' War (1568–1648). |
 | CAS Castile – GRA Granada | The Reconquista. |
 | ARA Aragon – NAP Naples | Alfonso V and René of Anjou, for Naples. |
 | ARA Aragon – GEN Genoa | For the western Mediterranean, Corsica and Sardinia. |
