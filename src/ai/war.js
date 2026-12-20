@@ -191,7 +191,7 @@ function hostsOf(game, code) {
 // `defend`: a caretaker's war — only the armies it has, only within its own and its friends' land: to relieve a besieged
 // settlement or meet an enemy army that has come in. It musters, merges, gathers and attacks nothing.
 // `cash` and `hired`: the treasury once this think's other orders are paid, and the mercenaries they hire (index.js, think)
-export function warOrders(game, code, fl, { muster = true, prepare = false, defend = false, thinned = new Set(), cash = null, hired = 0, hiredAt = new Map(), market = null } = {}) {
+export function warOrders(game, code, fl, { muster = true, prepare = false, toward = null, defend = false, thinned = new Set(), cash = null, hired = 0, hiredAt = new Map(), market = null } = {}) {
     const st = game.state, out = [], foes = new Set(enemiesOf(st, code));
     sorties(game, code, out);
     if (!defend) turnBacks(game, code, fl, out);               // marches against odds that have turned hopeless
@@ -209,7 +209,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, defe
     const peasantsNear = Object.values(st.settlements).some((s) => foes.has(s.owner) && isRebel(st, s.owner) && game.map.adj.get(String(s.id)).some((e) => own.has(e.to)));
     if (!threatsOf(st, code).length && !prepare && !peasantsNear) return out;
 
-    const base = stagingSettlement(game, code), baseKey = base ? String(base.id) : null;
+    const base = stagingSettlement(game, code, toward), baseKey = base ? String(base.id) : null;       // (toward: the war it plans, index.js)
     const enemyArmies = armyList(st).filter((a) => foes.has(a.owner));
     const field = enemyArmies.filter((a) => inTheOpen(st, a));
     // each field army's place and power, worked out once for every host's reckoning below (the state stands still while it thinks)

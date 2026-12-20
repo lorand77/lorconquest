@@ -108,8 +108,9 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         const hires = out.filter((o) => o.type === "hireMercenaries"), hired = hires.reduce((n, o) => n + o.lots * 1000, 0);
         const hiredAt = new Map();
         for (const o of hires) hiredAt.set(o.settlement, (hiredAt.get(o.settlement) ?? 0) + o.lots * 1000);
-        // (a foretold war musters as a planned one; men foretold alone move what hosts there are where they will be raised, mustering none)
-        const war = lap("war", () => warOrders(game, code, fl, { ...readies(coming, prepare, atWarNow), thinned, cash, hired, hiredAt, market }));
+        // (a foretold war musters as a planned one; men foretold alone move what hosts there are where they will be raised, mustering none;
+        // a planned war's hosts gather at its town nearest the target: util.js, stagingSettlement)
+        const war = lap("war", () => warOrders(game, code, fl, { ...readies(coming, prepare, atWarNow), toward: memory.plans.get(code)?.target ?? null, thinned, cash, hired, hiredAt, market }));
         // a move that cannot set out, its crossing short of ships: the navy sends them there (navy.js), and the move waits for them
         // (ordersNow drops it till then: util.js, crossingOf)
         ctx.crossings = [...new Set(war.map((o) => crossingOf(game, o)).filter((e) => e?.why === "too few ships").map((e) => e.zone))].sort();
@@ -153,7 +154,7 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
                 if (thinksOn(code, st.day, game.map.scenario)) { why = "think"; give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : think(game, code)); }
                 else if (wake.has(code) || followUp.has(code) || (looksOn(code, st.day, game.map.scenario) && threatsOf(st, code).length)) {
                     why = wake.has(code) ? "woken" : followUp.has(code) ? "follow-up" : "look";
-                    give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : lap("war", () => warOrders(game, code, flavor(game, code), { muster: false, prepare: memory.plans.has(code) || readies(foretold(game, code), false, true).prepare, market })));
+                    give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : lap("war", () => warOrders(game, code, flavor(game, code), { muster: false, prepare: memory.plans.has(code) || readies(foretold(game, code), false, true).prepare, toward: memory.plans.get(code)?.target ?? null, market })));
                 }
                 // every day, whether it thinks or not: a besieged town of its about to fall makes a last sortie (war.js, lastSorties)
                 const last = [];

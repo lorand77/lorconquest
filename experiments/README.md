@@ -1314,14 +1314,15 @@ What could fix each, none of it tried yet:
 Experiment 44's options 1–4 and more, each tried in probe games (seeds 1–6, `tools/history.js`'s seeds, every town taken, war and
 peace of the countries watched), then `node tools/history.js --games 6 --jobs 3` three times as the changes came in.
 
-What the probes showed and what was changed (SCENARIO.md):
+What the probes showed and what was changed (SCENARIO.md). *Withdrawn since (experiment 46): Ridaniya and the native states inherited
+by Castile — towns handed over free, which no event of the scenario does now; wars and armies instead.*
 
 - **The Ottomans** broke when Venice stormed the Balkans: *No wars of choice* for the Ottomans until 1451 and for Venice always.
   They held in every game since (12–15 towns in 1500 in the probes, not 0–3).
 - **The Mamluks** were beaten, never finished: most of the Ottomans' wars on them ran two years and ended in an empty peace (the
   computer's even peace, src/ai/diplomacy.js); a winning peace leaves the loser a town — Cairo, where their army sat; and each later
   Ottoman war let them storm back their cores. *Selim against the Mamluks* now for Constantinople's holder; *Ridaniya* (1517): the
-  Mamluks inherited by the Ottomans if they hold a Mamluk town or are at war with them.
+  Mamluks inherited by the Ottomans if they hold a Mamluk town or are at war with them (withdrawn: 46).
 - **China**: a Qing war on the Southern Ming (1646) at first gave Ming back twenty towns — the ceded towns were still its cores, and
   empty. *The Qing take the north* and *the south* now cede **for good**: Ming's claim goes with them.
 - **Muscovy**: *No wars of choice* until 1453; *Shelon* (1471), a war on Novgorod's holder.
@@ -1330,7 +1331,7 @@ What the probes showed and what was changed (SCENARIO.md):
   nothing — it lands only with no enemy in reach by land (src/ai/navy.js, landingZones), and its wars ran out in empty peaces. The
   native states are inherited by Castile, each region's on its date, if a native state ("Traditional") holds the town then and no
   person plays it: Tenochtitlan and Tlaxcala 1521 … Cajamarca 1533 … Yucatán and Zacatecas 1546; Cortés (1519) and Pizarro (1532)
-  declare war, for a person playing the Aztecs or the Inca.
+  declare war, for a person playing the Aztecs or the Inca. (Withdrawn: 46.)
 - **The Dutch Republic** rose and Castile stormed Amsterdam within two years. A new table, *Out of reach*: Amsterdam for Castile's,
   Aragon's and Austria's computers; Lisbon and Porto for Castile's and Aragon's (Portugal's Restoration, retaken in months before).
   Castile rival of the Dutch Republic and of the restored Portugal, which had offered itself as Castile's protectorate (a loser

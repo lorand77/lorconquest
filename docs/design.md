@@ -284,15 +284,17 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   swords and old guns (hand cannons, arquebuses: the worst first) replaced with the best gun when rich, the pikes kept — till it is
   rich and has muskets: then muskets alone, raised with them, the unarmed armed with them, and an army's pikes all made muskets at
   once when the money is there for every one (some only would leave it under a third: RULES.md §5); mercenaries — which
-  stand on top of the army cap — hired in a war as money allows, and already while a war is being prepared (on the
+  stand on top of the army cap — hired in a war as money allows, and already while a war is being prepared, once its hosts have gathered (on the
   target's border: they come in a month, in time for its first battles), and sent home in peace; sharpshooters at the
   passes facing others; and what is left of a hoard buys people, so money is used and not piled up.
 - **War:** every settlement keeps a garrison — at war sized to the threat (`garrisonNeed`: the enemy forces within 60 days no
   stronger than it behind its walls — a storm a coin flip at best for them, none from a computer player; 1.5% of its people with none near; the usual floor if even all it has could not hold it), else 4% of
   its people where an enemy could come from and 1.5% inland; the
   armed men over that split off, gather at a staging settlement beside the front — a core town beside an enemy, else a town of its
-  own beside a real one (a foothold overseas: Castile's Peru against the Inca), else where its scenario's events foretell it a war
-  or men (below), else the capital — and merge into one host. The
+  own beside a real one (a foothold overseas: Castile's Peru against the Inca), else for a war it plans its town nearest the
+  target, else where its scenario's events foretell it a war or men (below), else the capital — and merge into one host. A planned
+  war is declared only once three quarters of the men in the field have gathered there (`util.js`, `gathered`), a year at most,
+  else the plan is dropped: declared after 40 days wherever the host was, the Ottomans began wars on Hungary with theirs at Aleppo. The
   host marches on the settlement with the best value for its days — by storm if it outmatches the garrison
   ×1.2 (×1.8 behind walls) by a margin, else by siege — or on an enemy army it is much stronger than, or to the
   relief of a besieged settlement of its own (or an ally's our enemy besieges, a little after its own) — an enemy town an ally
@@ -375,7 +377,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
 - **Racing for the win:** a front-runner — 60% of the settlements to win, or one of the two ahead in the last 30 years before
   the end year (`util.js`, `racing`) — plays as if 0.3 more aggressive (wars sooner, two at once if warlike, fewer pacts, more
   warmonger borne) and asks up to 9 towns in a peace, not 6; it looks for its next war at every think and declares without the
-  40 days of preparing, and winning a war it fights on three years before it offers terms.
+  40 days of preparing (but not before its hosts have gathered), and winning a war it fights on three years before it offers terms.
 - **Restless after a long peace, zealous against another faith:** a country at peace grows restless from its tenth year without a
   war to its fortieth (`util.js`, `restlessOf`, worked out from the game's memory of each pair's last war): it looks for a war
   up to 0.07 more often a think and takes it at up to a quarter worse odds — so the long peaces of a settled map end. On a map

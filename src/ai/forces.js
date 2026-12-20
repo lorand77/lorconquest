@@ -9,7 +9,7 @@
 import { menOf } from "../engine/army.js";
 import { CANNON_PRICE, MERCENARY_PRICE, MERCENARY_UPKEEP, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SOLDIER_UPKEEP, WEAPON_PRICE } from "../engine/costs.js";
 import { armiesAt, armyCapOf, armySoldiersOf, economyOf, hireRoom, mercenariesOf, mercenaryCapOf, militaryPowerOf, peopleRoom, trainingRoom, lackedArms } from "../engine/index.js";
-import { exposed, garrisons, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
+import { exposed, garrisons, gathered, inland, ownArmies, ownSettlements, stagingSettlement, threatsOf } from "./util.js";
 import { routeFor } from "../engine/index.js";
 import { threatRatio } from "./economy.js";
 
@@ -189,10 +189,11 @@ export function forceOrders(game, code, fl, ctx) {
     }
 
     // mercenaries — they come on top of the army cap — in a war, as many as the money allows: more when it is going badly, and
-    // all of them sent home in peace. A war being prepared (ctx.plan: declared some 40 days on) counts as one already, against
-    // its target: they come in a month, so those hired now are there for its first battles, and are not sent home meanwhile — and so
-    // does a war its scenario's events will declare, in its last months (util.js, foretold: MERCENARY_LEAD)
-    const plan = ctx.plan ?? (ctx.foretold?.hire ? { target: ctx.foretold.target } : null);
+    // all of them sent home in peace. A war being prepared (ctx.plan) counts as one already, against its target, once its hosts have
+    // gathered (util.js, gathered: it is declared then): they come in a month, so those hired now are there for its first battles, and
+    // are not sent home meanwhile — not paid through the months its hosts march to where they gather — and so does a war its
+    // scenario's events will declare, in its last months (util.js, foretold: MERCENARY_LEAD)
+    const plan = (ctx.plan && gathered(game, code, ctx.plan.target) ? ctx.plan : null) ?? (ctx.foretold?.hire ? { target: ctx.foretold.target } : null);
     const preparing = Boolean(plan && st.countries[plan.target]);
     const mine = Math.max(1, militaryPowerOf(st, code));
     const strongest = Math.max(0, ...foes.filter((f) => !st.countries[f].rebel).map((f) => militaryPowerOf(st, f)), ...(preparing ? [militaryPowerOf(st, plan.target)] : []));

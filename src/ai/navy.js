@@ -197,7 +197,8 @@ export function navyOrders(game, code, ctx = { budget: 0 }) {
             const ships = {};
             let left = lack;
             for (const k of SHIPS) { const n = Math.min(left, big.ships[k]); if (n > 0) { ships[k] = n; left -= n; } }
-            if (holds(shipsPower(ships))) { cmd("splitFleet", { fleet: big.id, ships }); keep.add(big.id); continue; }
+            // (not all of it: a fleet of just what it needs is not split but goes whole, below — the engine refuses the whole fleet split off)
+            if (lack < shipCount(big) && holds(shipsPower(ships))) { cmd("splitFleet", { fleet: big.id, ships }); keep.add(big.id); continue; }
             if (holds(fleetPower(big)) && (!big.port || putOut(big))) { cmd("sail", { fleet: big.id, zone: hop(zones, big.zone, z, mayF(big)) }); keep.add(big.id); continue; }
             keep.add(big.id);
             continue;

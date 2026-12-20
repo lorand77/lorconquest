@@ -14,7 +14,7 @@ import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, borderi
 import { neverSubject } from "../engine/diplomacy.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
-import { barred, content, demandsYet, dice, enemiesOf, eventTargets, eventWar, farLand, foretold, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
+import { barred, content, demandsYet, dice, enemiesOf, eventTargets, eventWar, farLand, foretold, gathered, hash, landSiteWanted, mayWant, leaderFor, navyPowerOf, oceanPorts, ownSite, postWanted, siteWanted, spiceFirst, spicePortsFor, overseasZones, ownSettlements, sailsForIndies, reachFrom, restlessOf, rivalsOf, stagingSettlement, thinksOn } from "./util.js";
 import { oceanOpen, spiceTaker } from "../engine/naval.js";
 import { colonyError, colonyPrice } from "../engine/colony.js";
 import { charterError, charterPrice, postError, postPrice, postShipsError, postsAllowed, postsOf, seizeError } from "../engine/trade.js";
@@ -309,7 +309,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         break;
     }
 
-    // war: choose a target, prepare for 40 days, declare if it is still a good idea
+    // war: choose a target, prepare for 40 days — and till its hosts have gathered at its town nearest the target (util.js, gathered), a
+    // year at most, else the plan is dropped — declare if it is still a good idea
     const plan = plans.get(code);
     const limit = fl.aggression > 0.8 ? 2 : 1;
     // (none of its own while one its scenario's events will declare is coming)
@@ -320,9 +321,9 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
         // and nothing binds us to it now: it may have signed a pact or an alliance with us while we mustered (the engine answers
         // for the computer), and declaring through it would end every alliance we have
         const valid = calm && target && target.out === null && !enemiesOf(st, code).includes(plan.target) && !bound(game, code, plan.target) && ours >= odds * Math.max(theirs, 1);
-        if (!valid) plans.delete(code);
-        // a front-runner declares at once: no 40 days of preparing
-        else if (day - plan.since >= (fl.racing ? 0 : 40)) { plans.delete(code); cmd("declareWar", { target: plan.target }); }
+        if (!valid || day - plan.since > YEAR_DAYS) plans.delete(code);
+        // a front-runner declares at once: no 40 days of preparing — but it too waits for its hosts
+        else if (day - plan.since >= (fl.racing ? 0 : 40) && gathered(game, code, plan.target)) { plans.delete(code); cmd("declareWar", { target: plan.target }); }
     } else if (calm && (fl.racing || r() < 0.03 + 0.1 * fl.aggression + 0.07 * restlessOf(game, code))) {           // a front-runner looks for its next war at every think; a restless one more often
         const t = bestTarget(game, code, fl);
         if (t) plans.set(code, { target: t.target, since: day });

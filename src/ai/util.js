@@ -276,8 +276,9 @@ export function garrisons(st, code) {
 }
 
 // the settlement a country gathers its hosts in: the core one beside an enemy with the most people, else a town of its own beside
-// one (a foothold overseas), else where its scenario's events foretell it a war or men (foretold), else its capital
-export function stagingSettlement(game, code) {
+// one (a foothold overseas), else for a war it plans (`toward`, its target: diplomacy.js) its town nearest the target, else where its
+// scenario's events foretell it a war or men (foretold), else its capital
+export function stagingSettlement(game, code, toward = null) {
     const st = game.state, c = st.countries[code];
     const core = ownSettlements(st, code).filter((s) => s.cores.includes(code));
     const front = core.filter((s) => nextToEnemy(game, code, String(s.id))).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
@@ -290,8 +291,25 @@ export function stagingSettlement(game, code) {
         return Boolean(o) && o !== code && !st.countries[o].rebel && atWar(st, code, o);
     })).sort((a, b) => b.pop - a.pop || a.id - b.id)[0];
     const capital = st.settlements[c.capital]?.owner === code ? st.settlements[c.capital] : null;
-    const coming = !front && !foothold ? foretold(game, code)?.at : null;
+    const coming = front || foothold ? null : toward && st.countries[toward] ? memo("nearestTo", `${code}>${toward}`, () => nearestTo(game, code, toward)) : foretold(game, code)?.at;
     return front ?? foothold ?? (coming != null ? st.settlements[coming] : null) ?? capital ?? core.sort((a, b) => b.pop - a.pop || a.id - b.id)[0] ?? null;
+}
+
+// has the country gathered for the war it plans on `target` (diplomacy.js declares it only then): its armies that keep no town of
+// their own — those on the march and in the field — three quarters of them where it gathers (stagingSettlement), by their men, with
+// whatever keeps that town; nothing to wait for if none is away. (Declared after 40 days wherever its host was, the Ottomans began
+// their wars on Hungary and Poland with it at Aleppo, a year's march off, and lost the Balkans meanwhile)
+export function gathered(game, code, target) {
+    const st = game.state, base = stagingSettlement(game, code, target);
+    if (!base) return true;
+    const key = String(base.id), keep = new Set([...garrisons(st, code).values()].map((a) => a.id));
+    let there = 0, away = 0;
+    for (const a of ownArmies(st, code)) {
+        const n = Object.values(a.men).reduce((x, y) => x + y, 0);
+        if (a.at === key) there += n;
+        else if (!keep.has(a.id)) away += n;
+    }
+    return away <= 0.25 * (there + away);
 }
 
 // What the scenario's events foretell a country (SCENARIO.md, Events; engine history.js), for its computer to ready itself: a war they
