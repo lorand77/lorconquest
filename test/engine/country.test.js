@@ -7,7 +7,8 @@ import { describeEvent, economyOf, longDate } from "../../src/engine/index.js";
 import { random } from "../../src/engine/random.js";
 import { yearly } from "../../src/engine/events.js";
 import { tinyGame, setArmy, runTo, order, refused } from "../helpers/tiny.js";
-import { CAPITAL_SOLDIERS } from "../../src/engine/costs.js";
+import { CAPITAL_SOLDIERS, PEOPLE_FLOOR } from "../../src/engine/costs.js";
+import { killPeople } from "../../src/engine/state.js";
 
 const cmd = (type, rest = {}) => ({ type, country: "AAA", ...rest });
 const AAA = (game) => game.state.countries.AAA;
@@ -184,6 +185,30 @@ test("buying people spreads them over the settlements by their pop", () => {
     const pops = [1, 2, 3].map((id) => game.state.settlements[id].pop);
     assert.deepEqual(pops, [20500, 10250, 10250]);
     assert.equal(AAA(game).treasury, 5000000 - 50000);
+});
+
+test("people lost come from the settlements by their pop, none below 1,000; what none can give is not taken", () => {
+    const game = tinyGame(), st = game.state, pops = () => [1, 2, 3].map((id) => st.settlements[id].pop);
+    killPeople(st, "AAA", 4000);
+    assert.deepEqual(pops(), [18000, 9000, 9000]);                                  // by pop, as ever, far from the floor
+    for (const n of [NaN, undefined, 0, -5]) killPeople(st, "AAA", n);              // not a number, or none: nothing
+    assert.deepEqual(pops(), [18000, 9000, 9000]);
+    st.settlements[3].pop = PEOPLE_FLOOR + 100;
+    killPeople(st, "AAA", 7000);                                                    // Three gives its 100; the rest go to One and Two
+    const [one, two, three] = pops();
+    assert.equal(three, PEOPLE_FLOOR);
+    assert.ok(Math.abs(one + two - (27000 - 6900)) < 1e-6);
+    assert.ok(Math.abs((18000 - one) / (9000 - two) - 2) < 1e-9);
+    killPeople(st, "AAA", 1e6);                                                     // more than they have: each keeps its thousand
+    assert.deepEqual(pops(), [PEOPLE_FLOOR, PEOPLE_FLOOR, PEOPLE_FLOOR]);
+});
+
+test("buying people where the only settlements with room have none shares them evenly", () => {
+    const game = tinyGame(), st = game.state;
+    rich(game);
+    [st.settlements[1].pop, st.settlements[2].pop, st.settlements[3].pop] = [40000, 20000, 0];   // One and Two full, Three empty
+    order(game, cmd("buyPeople", { lots: 1 }));
+    assert.equal(st.settlements[3].pop, 1000);
 });
 
 test("buying people brings a town to 20,000 at most and a city to 40,000: what one cannot take goes to the rest", () => {

@@ -4,13 +4,13 @@
 
 import { memoTable } from "./memo.js";
 import { emptyMen } from "./army.js";
-import { MERCENARY_SHARE, START_TECHS } from "./costs.js";
+import { MERCENARY_SHARE, PEOPLE_FLOOR, START_TECHS } from "./costs.js";
 import { seedRandom } from "./random.js";
 import { friendly, grantsAccess } from "./relations.js";
 import { dayOf } from "./calendar.js";
 
 // bump when the same commands on the same seed would play out differently, or replays of older games break
-export const RULES_VERSION = 97;
+export const RULES_VERSION = 98;
 // bump when the shape of the state changes
 export const FORMAT = 27;
 
@@ -235,12 +235,19 @@ export const isIndies = (game, code) => game.map.indies.has(code) || Boolean(gam
 export const isFriend = (state, a, b) => friendly(state, a, b);
 
 // casualties cost population, spread over the country's settlements by their pop (RULES.md §2). Rebels are people
-// of the country they rose against.
+// of the country they rose against. No settlement goes below PEOPLE_FLOOR: in rounds, each above it its share by pop, down to the floor
+// at most, what it could not give shared again among the rest; what none can give is not taken. (Not a number, or none: nothing.)
 export function killPeople(state, country, n) {
-    if (n <= 0) return;
+    if (!(n > 0)) return;
     country = state.countries[country]?.of ?? country;
-    const owned = Object.values(state.settlements).filter((s) => s.owner === country);
-    const total = owned.reduce((t, s) => t + s.pop, 0);
-    if (total <= 0) return;
-    for (const s of owned) s.pop = Math.max(0, s.pop - n * s.pop / total);
+    let left = n;
+    for (let open = Object.values(state.settlements).filter((s) => s.owner === country && s.pop > PEOPLE_FLOOR); left > 1e-6 && open.length;
+        open = open.filter((s) => s.pop > PEOPLE_FLOOR + 1e-9)) {
+        const total = open.reduce((t, s) => t + s.pop, 0), share = left;
+        for (const s of open) {
+            const take = Math.min(share * s.pop / total, s.pop - PEOPLE_FLOOR);
+            s.pop -= take;
+            left -= take;
+        }
+    }
 }

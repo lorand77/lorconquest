@@ -15,6 +15,9 @@ export const SPICE_EUROPE = 2;
 // the most people a settlement may be brought to by buying them (RULES.md §3): twice a town's or a city's people of the start; growth
 // goes on past it
 export const PEOPLE_CEILING = { town: 20000, city: 40000 };
+// the fewest people a settlement is brought down to by the dead of wars, crews and settlers (RULES.md §2, killPeople): never an empty town,
+// which no growth would ever fill again — the dead past it are not taken from anyone
+export const PEOPLE_FLOOR = 1000;
 export const MERCENARY_PRICE = 50000;        // per 1000
 export const SHIP_PRICE = { cogs: 100000, carracks: 200000, galleons: 330000, menOfWar: 500000 };   // per 10
 export const SHIP_POWER = { cogs: 1, carracks: 3, galleons: 5, menOfWar: 8 };

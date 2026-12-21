@@ -347,9 +347,10 @@ export const countryCommands = {
         // in rounds: each settlement with room its share by pop, up to its ceiling; what is left over shared again among the rest
         let left = cmd.lots * 1000;
         for (let open = owned.filter((s) => s.pop < peopleCeiling(game, s.id)); left > 1e-6 && open.length; open = open.filter((s) => s.pop < peopleCeiling(game, s.id) - 1e-9)) {
+            // (by pop; evenly where the open settlements have no people at all, or 0/0 would make every share not a number)
             const sum = open.reduce((n, s) => n + s.pop, 0), share = left;
             for (const s of open) {
-                const add = Math.min(share * s.pop / sum, peopleCeiling(game, s.id) - s.pop);
+                const add = Math.min(sum > 0 ? share * s.pop / sum : share / open.length, peopleCeiling(game, s.id) - s.pop);
                 s.pop += add;
                 left -= add;
             }

@@ -121,7 +121,9 @@ supply (§8) or by disease in a siege (§6). Each lost cannon also kills its **1
 ship sunk at sea kills its **50 crew**. Sharpshooters count too — each one killed when its post
 is stormed or its pass is lost (§8) is one person lost. The loss is spread across all settlements
 you own **in proportion to their population**, so a 20K city loses twice as many people as a 10K
-town. Lost people come back
+town. No settlement falls below **1,000 people** this way (nor by the settlers a colony takes, §2 *Colonies*): what one cannot give
+goes to the rest the same way, and what none can give is not taken — a country bled white keeps its towns' last thousand each, and a
+town is never left empty for good. Lost people come back
 only through growth or **Buy people** — which brings a town to 20,000 people at most and a city to 40,000, twice their people of the
 start (§3): bought people go to your settlements in proportion to their people, none past its ceiling, what one cannot take to the
 rest; a purchase they have no room for is refused. Growth (§2) goes on past it.
