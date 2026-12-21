@@ -6,9 +6,9 @@
 // and R keep their fractions inside the engine.
 
 import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
-import { learnt, researchIdle } from "./arms.js";
+import { learnt, researchIdle, startOf as dyingSince } from "./arms.js";
 import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
-    HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
+    DYING_FIRST_YEARS, DYING_YEARS, HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
 import { blockaded, blockaders, crewAtSea, spiceTaker } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
 import { armiesOf, armyList, atWar, capitalsOf, isIndies, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
@@ -25,8 +25,10 @@ const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const realCountries = (state) => Object.keys(state.countries).sort().filter((c) => !isRebel(state, c));
 
 export const ownedBy = (state, code) => settlementsOf(state, code);
-// the most people buying may bring a settlement to (RULES.md §3: PEOPLE_CEILING), by its kind on the map
-export const peopleCeiling = (game, id) => PEOPLE_CEILING[game.map.scenario.settlements.find((s) => s.id === Number(id))?.type] ?? PEOPLE_CEILING.town;
+// the most people buying may bring a settlement to (RULES.md §3: PEOPLE_CEILING), by its kind on the map — and no further than its
+// growth may (growthCeiling), where the scenario sets a ceiling on that
+export const peopleCeiling = (game, id) => Math.min(growthCeiling(game, id) ?? Infinity,
+    PEOPLE_CEILING[game.map.scenario.settlements.find((s) => s.id === Number(id))?.type] ?? PEOPLE_CEILING.town);
 // how many people a country may still buy: what its settlements lack of their ceilings
 export const peopleRoom = (game, code) => ownedBy(game.state, code).reduce((n, s) => n + Math.max(0, peopleCeiling(game, s.id) - s.pop), 0);
 export const popOf = (state, code) => sum(ownedBy(state, code), (s) => s.pop);
@@ -270,15 +272,39 @@ function bankrupt(game, code, events) {
     events.push({ type: "bankruptcy", day: st.day, country: code, buildings: sold.buildings, weapons: sold.weapons });
 }
 
+// where a scenario sets a ceiling on growth (SCENARIO.md, Growth: World 1440), the people a town grows to at most — its people of
+// the start times the multiple for an inland town or for one on a river or the coast; a colony's own number where the scenario gives
+// one (else a grown colony's, COLONY_GROWN, times the multiple); and, where it says so, a town of a people without immunity once
+// their epidemic has begun (RULES.md §11, The Great Dying): what the epidemic's thirty years leave of its people of the start, the
+// land not filled again within the game. Null where the scenario sets none: growth without end, as on Mitteleuropa
+export function growthCeiling(game, id) {
+    const g = game.map.scenario.growthCeiling;
+    if (!g) return null;
+    if (g.colony && game.state.settlements[id]?.founded !== undefined) return g.colony;
+    const n = game.map.nodes.get(String(id)), start = startPeople(game).get(Number(id)) ?? 0, struck = game.map.noImmunity.get(Number(id));
+    if (g.dying && struck && dyingSince(game.state, struck.region) !== undefined)
+        return start * (1 - struck.first) ** DYING_FIRST_YEARS * (1 - struck.then) ** (DYING_YEARS - DYING_FIRST_YEARS);
+    return Math.max(start, COLONY_GROWN) * (n.river || n.port ? g.water : g.inland);
+}
+// each town's people of the start, by id: the map's, built once for it (static data, not the state)
+const STARTS = new WeakMap();
+function startPeople(game) {
+    if (!STARTS.has(game.map)) STARTS.set(game.map, new Map(game.map.scenario.settlements.map((s) => [s.id, s.pop ?? 0])));
+    return STARTS.get(game.map);
+}
+
 // the monthly step, at the start of every month (day 1 of each; RULES.md §1, §2)
 export function monthly(game, events) {
     const st = game.state, x = game.map.x;
     // population grows 1% a year, 0.5% more on a river or the coast — by the owner's law, halved under Mass levy, none under
-    // Scrape the barrel (RULES.md §9); a young colony (colony.js: founded) 3% while under 10,000, the settlers who keep coming
+    // Scrape the barrel (RULES.md §9); a young colony (colony.js: founded) 3% while under 10,000, the settlers who keep coming.
+    // Where the scenario sets a ceiling (growthCeiling) the rate falls as the people near it — by the share of it still empty — and
+    // stops there: a land filling up, as before the plough and the potato
     for (const s of Object.values(st.settlements)) {
         const n = game.map.nodes.get(String(s.id)), law = LAWS[st.countries[s.owner]?.law ?? "feudal"] ?? LAWS.feudal;
         const rate = s.founded !== undefined && s.pop < COLONY_GROWN ? COLONY_GROWTH : 0.01 + (n.river || n.port ? 0.005 : 0);
-        s.pop *= 1 + rate * law.growth / 12;
+        const cap = growthCeiling(game, s.id), room = cap === null ? 1 : Math.max(0, 1 - s.pop / cap);
+        s.pop *= 1 + rate * law.growth * room / 12;
     }
     mercenariesMonth(game);
     for (const code of realCountries(st)) {

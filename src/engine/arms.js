@@ -80,7 +80,7 @@ function regionOf(game, code) {
 }
 // the day a region's epidemic began, or undefined. (A game saved with one date for the whole hemisphere — a number — reads it as
 // every region's.)
-const startOf = (st, region) => (typeof st.dying === "number" ? st.dying : st.dying?.[region.name]);
+export const startOf = (st, region) => (typeof st.dying === "number" ? st.dying : st.dying?.[region.name]);
 function begin(st, region, day) {
     if (typeof st.dying === "number") return;                         // (the old one date: every region begun already)
     (st.dying ??= {})[region.name] = day;

@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { armyCapOf, economyOf, navyCapOf } from "../../src/engine/index.js";
+import { growthCeiling, peopleCeiling } from "../../src/engine/economy.js";
 import { CAPITAL_SOLDIERS, CORING_DAYS } from "../../src/engine/costs.js";
 import { tinyGame, setArmy, runTo, order, refused } from "../helpers/tiny.js";
 
@@ -121,6 +122,37 @@ test("people grow 1% a year, half a percent more on a river or the coast", () =>
     close(game.state.settlements[2].pop, 10000 * (1 + 0.01 / 12));        // inland
     close(game.state.settlements[1].pop, 20000 * (1 + 0.015 / 12));       // a river and a port
     close(game.state.settlements[4].pop, 20000 * (1 + 0.015 / 12));       // a port
+});
+
+test("a scenario's ceiling on growth: the rate falls by the share of it still empty, and stops there; none set, none at all", () => {
+    const game = tinyGame(1, (sc) => { sc.growthCeiling = { inland: 2, water: 2.5 }; });
+    assert.equal(growthCeiling(game, 2), 20000);                          // inland, 10,000 at the start
+    assert.equal(growthCeiling(game, 1), 50000);                          // a river and a port, 20,000
+    game.state.settlements[2].pop = 15000;                                 // a quarter of the way short of 20,000
+    game.state.settlements[3].pop = 25000;                                 // past its ceiling (bought): it stays, without growing
+    runTo(game, 31);
+    close(game.state.settlements[2].pop, 15000 * (1 + 0.01 * 0.25 / 12));
+    assert.equal(game.state.settlements[3].pop, 25000);
+    close(game.state.settlements[1].pop, 20000 * (1 + 0.015 * (1 - 20000 / 50000) / 12));
+    assert.equal(growthCeiling(tinyGame(), 2), null);                      // no table: growth without end, as before
+});
+
+test("a scenario's ceiling for colonies and for the towns the Great Dying strikes; buying fills a town no further than its growth may", () => {
+    const game = tinyGame(1, (sc) => {
+        sc.growthCeiling = { inland: 2, water: 2.5, colony: 5000, dying: true };
+        sc.dying = [{ name: "the west", peoples: ["BBB"], first: 0.15, then: 0.03, from: [] }];
+    });
+    const st = game.state;
+    assert.equal(growthCeiling(game, 5), 20000);                          // BBB's town, before its epidemic
+    st.dying = { "the west": 0 };                                          // begun: what its thirty years leave of 10,000
+    close(growthCeiling(game, 5), 10000 * 0.85 ** 2 * 0.97 ** 28);
+    assert.equal(growthCeiling(game, 2), 20000);                          // AAA's people are not struck
+    st.settlements[3].founded = 0;                                         // a colony: its own number
+    assert.equal(growthCeiling(game, 3), 5000);
+    assert.equal(peopleCeiling(game, 3), 5000);                            // and buying stops there
+    assert.equal(peopleCeiling(game, 2), 20000);                           // a town's 20,000 the lower of the two
+    close(peopleCeiling(game, 5), 10000 * 0.85 ** 2 * 0.97 ** 28);
+    assert.equal(peopleCeiling(tinyGame(), 3), 20000);                    // no table: the kind's alone
 });
 
 test("research: the target unlocks when R covers its cost, which is taken from R; a tech needs its parent", () => {

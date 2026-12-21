@@ -1417,6 +1417,22 @@ capital's own money are paid in full.
 |---|---|---|
 | MNG Ming | 0.6 | The land tax was light and fixed by the founder, and collected in kind; much of it was spent where it was raised and never reached Beijing — the Ming state was poor for its size (Ray Huang). |
 
+
+### Growth
+
+How far a town's people grow (RULES.md §2, *Pop growth*): at the usual rate while there is room, slowing as they near the ceiling —
+a multiple of the town's people of 1440, a colony's own number, what the epidemics leave of the Americas' — and stopping there. Buying
+people brings a town no further than that either. A land filled up before the
+plough, the potato and the city's trade could feed more: the world's people grew perhaps half again in these two centuries, Europe's
+two thirds, India's and Japan's about double (*People in history*). Without it every town grew 1–1.5% a year for 210 years, the world
+some three times as much as it did.
+
+| Towns | Ceiling | Why |
+|---|---|---|
+| Inland | 2.5 | The farmland of the age: Europe's villages full again by the 1580s, China's by about 1600. |
+| On a river or the coast | 3 | The towns trade fed — London eightfold, Amsterdam tenfold, Seville and Lisbon with the Indies — by people who came, not born there. |
+| Colonies | 5,000 people | The colonies of the age were small: New England some 23,000 souls in 1650, New Netherland 4,000, New France under 1,000, the Siberian forts a few hundred; Portuguese Brazil the largest, with perhaps 70,000 settlers and more enslaved Africans. Bigger here than history (a game person is about a hundred), so that a colony still pays for its founding. |
+| Struck by the Great Dying | what the epidemic leaves | Mexico's people fell from perhaps 15–25 million to under 2 million by 1620, the Andes' by as much; they grew again only in the next century. Once a region's epidemic has begun its towns grow back no further than what its thirty years leave of their people of 1440 (*No immunity*) — about a third for Mexico and the Andes. |
 ### Nomads
 
 The peoples of the herds (RULES.md §2, *Nomads*): three quarters of the tax, half again as many men under any law until arquebuses

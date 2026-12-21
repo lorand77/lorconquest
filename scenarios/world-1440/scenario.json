@@ -38631,6 +38631,12 @@
   "JIA",
   "NED"
  ],
+ "growthCeiling": {
+  "inland": 2.5,
+  "water": 3,
+  "colony": 5000,
+  "dying": true
+ },
  "missions": true,
  "indiesFirst": {
   "countries": {

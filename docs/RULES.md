@@ -109,6 +109,11 @@ above (men in training, cannon crew, ship crew at sea and sharpshooters too) is 
 death (below) takes them out of the population.
 
 **Pop growth:** +1% per year, **+0.5%** more if on a river or coast — halved under Mass levy, none under Scrape the barrel (§9).
+A scenario may set a **ceiling** (World 1440): a multiple of each town's people of the start — one for inland towns, a higher one for
+those on a river or coast — near which growth slows, by the share of it still empty, and at which it stops (a colony's start counts as
+10,000, or colonies have a number of their own). It may also hold the towns of the peoples without immunity, once their epidemic has
+begun (§11, *The Great Dying*), to what its thirty years leave of their people of the start. Buying people brings a town no further
+than its ceiling; people brought past it otherwise stay, and just do not grow.
 
 **Casualties cost population.** Every soldier who dies is removed from your population, not
 just from the army — whether killed in battle, by sharpshooters, in a lost storm, by lack of

@@ -12,10 +12,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 - [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
   its 1650 size (32 towns against 17: Burgundy and the Empire before 1562); the Uzbeks gone before 1500; Bengal and the Deccan
   sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
-- [ ] #114 World 1440: does the world grow about as fast as the real one did? It grew some three times too fast — the world ×2.3 by
-  1550 where history's grew ×1.3, the median town 10,000 to 45,000 by 1650 (tools/history.js, *People in history*); natural growth,
-  not people bought (4% of it). Next: a ceiling for World 1440 alone (growth slowing to a stop at twice a town's people of
-  1440, 2.5 times on a river or the coast), measured with tools/history.js; Mitteleuropa to keep growth without end — maps, rules, S
+- [ ] #114 World 1440: does the world grow about as fast as the real one did? It grew some three times too fast (×2.3 by 1550,
+  history ×1.3) — natural growth, not people bought (4% of it). Now a ceiling (SCENARIO.md, *Growth*: 2.5 times a town's people of
+  1440, 3 on a river or the coast; colonies 5,000; the Americas' towns no more than the epidemics leave): the world ×1.48 by 1650
+  against history's ×1.45, Europe, China, Africa and the Middle East near history, the Americas' native towns at a quarter. Left:
+  India and Korea–Japan grow too little (×1.3 against ×2), their wars eating it. Mitteleuropa keeps growth without end, by
+  choice — maps, rules, S
 - [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
   and no rival there; to be tried with Hermes — maps, AI, S
 

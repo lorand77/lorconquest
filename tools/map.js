@@ -377,7 +377,7 @@ const REGIONAL_UPRISINGS = /Uprisings rise by region/.test(PROSE);
 // soon as it may (RULES.md §2, A commercial economy; src/ai/economy.js)
 // "### Treasure" (Settlement, Treasure, Silver, From, Why): a town's gold, taken once by force from its lords of the start, and a silver
 // mine's yield a year from the year it opened (RULES.md §6, Treasure)
-const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {}, CONTENT_FROM = {}, OVERSEAS_FROM = {}, SITE_FOR = [], NO_DEMANDS = {}, OUT_OF_REACH = {};
+const START = { wars: [], agreements: [] }, WALLS = new Set(), FLEETS = new Map(), UNIVERSITIES = new Set(), OCEAN = new Set(), TREASURE = new Map(), REVENUE = new Map(), ARMS = new Map(), DYING = [], INDIES = new Set(), EDGE = [], COMMERCE_LEANS = new Set(), SEA_BANS = {}, INDIES_FIRST = {}, NOMADS = new Set(), TRIBUTARIES = {}, CONTENT = new Set(), EVENTS = [], INQUISITION = {}, NAMES = {}, ATLANTIC = [], TOLERANT = new Set(), NEVER_SUBJECT = new Set(), CONTENT_UNTIL = {}, CONTENT_FROM = {}, OVERSEAS_FROM = {}, SITE_FOR = [], NO_DEMANDS = {}, OUT_OF_REACH = {}, GROWTH_CEILING = {};
 // "A voyage by sea lane reaches **N zones**" in the prose: the map's own reach of a voyage (RULES.md §8, Sea lanes), else 3
 const SEA_LANES = Number(/A voyage by sea lane reaches (\d+) zones/.exec(PROSE)?.[1]) || null;
 // "Rebels rise as a state after N years" in the prose: the years rebels must hold land to become a country (RULES.md §11), else 5
@@ -780,6 +780,28 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         if (REVENUE.has(code)) err(`Revenue line ${r._line}: ${code} is listed twice`);
         REVENUE.set(code, share);
     }
+    // "### Growth" (Towns, Ceiling, Why): how far a town's people grow, as a multiple of its people of the start — one row for inland
+    // towns, one for those on a river or the coast — and, if the scenario says, colonies' own number of people ("5,000 people") and the
+    // towns the Great Dying strikes ("what the epidemic leaves") (RULES.md §2, Pop growth; economy.js, growthCeiling): World 1440's
+    for (const r of sub("Growth")) {
+        const towns = (r.Towns ?? "").trim().toLowerCase(), ceiling = (r.Ceiling ?? "").trim();
+        if (towns.startsWith("colon")) {
+            const n = Number(ceiling.replace(/ people$/, "").replace(/,/g, ""));
+            if (!(n >= 1000 && n <= 100000)) err(`Growth line ${r._line}: colonies' ceiling is a number of people, not '${r.Ceiling}'`);
+            else GROWTH_CEILING.colony = n;
+            continue;
+        }
+        if (towns.startsWith("struck")) {
+            if (ceiling !== "what the epidemic leaves") err(`Growth line ${r._line}: the struck towns' ceiling is "what the epidemic leaves"`);
+            else GROWTH_CEILING.dying = true;
+            continue;
+        }
+        const key = towns.startsWith("inland") ? "inland" : towns.startsWith("on a river") ? "water" : null, times = Number(ceiling);
+        if (!key) { err(`Growth line ${r._line}: the towns are "Inland", "On a river or the coast", "Colonies" or "Struck by the Great Dying", not '${r.Towns}'`); continue; }
+        if (!(times > 1 && times <= 20)) { err(`Growth line ${r._line}: the ceiling is a multiple over 1, not '${r.Ceiling}'`); continue; }
+        GROWTH_CEILING[key] = times;
+    }
+    if (Object.keys(GROWTH_CEILING).length && !(GROWTH_CEILING.inland && GROWTH_CEILING.water)) err(`Growth: both rows, inland and on a river or the coast`);
     // "### Gunpowder" (Countries, Why) under Research: the countries that may research arquebuses and muskets on their own; every other
     // learns each once a contact of its has it (RULES.md §4; research.js, gunClosed)
     for (const r of sub("Gunpowder")) {
@@ -2280,7 +2302,7 @@ const json = {
     rivalries: RIVALRIES,
     achievements: ACHIEVEMENTS,
     ...(EDGE.length ? { wrap: true } : {}),
-    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), ...(RISE_YEARS ? { riseYears: RISE_YEARS } : {}), ...(KEEP_VASSALS ? { keepVassals: true } : {}), ...(TORDESILLAS ? { tordesillas: TORDESILLAS } : {}), ...(Object.keys(NO_DEMANDS).length ? { noDemandsUntil: NO_DEMANDS } : {}), ...(Object.keys(OUT_OF_REACH).length ? { outOfReach: OUT_OF_REACH } : {}), ...(DEMAND_BRIDGE_YEARS ? { demandBridgeYears: DEMAND_BRIDGE_YEARS } : {}), ...(DEFAULT_SEIZES ? { defaultSeizes: true } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(Object.keys(CONTENT_UNTIL).length ? { contentUntil: CONTENT_UNTIL } : {}), ...(Object.keys(CONTENT_FROM).length ? { contentFrom: CONTENT_FROM } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}),
+    ...(SEA_LANES ? { seaLanes: SEA_LANES } : {}), ...(RISE_YEARS ? { riseYears: RISE_YEARS } : {}), ...(KEEP_VASSALS ? { keepVassals: true } : {}), ...(TORDESILLAS ? { tordesillas: TORDESILLAS } : {}), ...(Object.keys(NO_DEMANDS).length ? { noDemandsUntil: NO_DEMANDS } : {}), ...(Object.keys(OUT_OF_REACH).length ? { outOfReach: OUT_OF_REACH } : {}), ...(DEMAND_BRIDGE_YEARS ? { demandBridgeYears: DEMAND_BRIDGE_YEARS } : {}), ...(DEFAULT_SEIZES ? { defaultSeizes: true } : {}), victory: VICTORY, ...(Object.keys(RESEARCH).length ? { research: RESEARCH } : {}), ...(COMMERCE ? { commerce: { leans: [...COMMERCE_LEANS].sort() } } : {}), ...(TRADE_POSTS ? { tradePosts: true } : {}), ...(REGIONAL_UPRISINGS ? { regionalUprisings: true } : {}), ...(Object.keys(SEA_BANS).length ? { seaBans: SEA_BANS } : {}), ...(Object.keys(TRIBUTARIES).length ? { tributaries: TRIBUTARIES } : {}), ...(CONTENT.size ? { content: [...CONTENT].sort() } : {}), ...(Object.keys(CONTENT_UNTIL).length ? { contentUntil: CONTENT_UNTIL } : {}), ...(Object.keys(CONTENT_FROM).length ? { contentFrom: CONTENT_FROM } : {}), ...(EVENTS.length ? { events: EVENTS } : {}), ...(Object.keys(INQUISITION).length ? { inquisition: INQUISITION } : {}), ...(Object.keys(NAMES).length ? { names: NAMES } : {}), ...(ATLANTIC.length ? { atlantic: ATLANTIC.sort((a, b) => a - b) } : {}), ...(TOLERANT.size ? { tolerant: [...TOLERANT].sort() } : {}), ...(NEVER_SUBJECT.size ? { neverSubject: [...NEVER_SUBJECT].sort() } : {}), ...(GROWTH_CEILING.inland ? { growthCeiling: GROWTH_CEILING } : {}),
     // "Missionaries may be sent" (RULES.md §2, Converting): missions, and traditional towns converting by themselves
     ...(/Missionaries may be sent/.test(PROSE) ? { missions: true } : {}), ...(INDIES_FIRST.countries ? { indiesFirst: INDIES_FIRST } : {}), ...(OVERSEAS_FROM.countries ? { overseasFrom: OVERSEAS_FROM } : {}), empire: EMPIRE, start: START, ...(DYING.length ? { dying: DYING.map((g) => ({ ...g, peoples: [...g.peoples].sort() })) } : {}),
     seaZones: ZONES.map((z) => ({ id: z.id, name: z.name, label: { x: z.x, y: z.y }, ports: zonePorts(z), straits: zoneStraits(z), next: zoneNext(z).map((x) => x.id), lanes: LANES.get(z.name),
