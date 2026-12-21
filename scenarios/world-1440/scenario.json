@@ -36621,6 +36621,40 @@
   ],
   "AUS": [
    28
+  ],
+  "POR": [
+   339,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   360,
+   361,
+   362,
+   363,
+   364,
+   365,
+   367,
+   368,
+   369,
+   386,
+   390
   ]
  },
  "demandBridgeYears": 10,
@@ -36749,6 +36783,7 @@
   "MOS": 1453
  },
  "contentFrom": {
+  "INC": 1442,
   "FRA": 1562,
   "BAH": 1490
  },
@@ -37125,7 +37160,27 @@
    "groups": [
     {
      "towns": [
-      286
+      286,
+      284,
+      258,
+      259,
+      260,
+      280,
+      281,
+      282,
+      283,
+      307,
+      300,
+      301,
+      302,
+      256,
+      257,
+      255,
+      269,
+      270,
+      271,
+      254,
+      273
      ],
      "name": "Ahmadnagar Sultanate",
      "code": "AHM",
@@ -37134,7 +37189,13 @@
     {
      "towns": [
       287,
-      262
+      262,
+      278,
+      279,
+      291,
+      265,
+      266,
+      292
      ],
      "name": "Golconda Sultanate",
      "code": "GLK",
@@ -37145,7 +37206,15 @@
       261,
       263,
       264,
-      288
+      288,
+      289,
+      290,
+      293,
+      294,
+      295,
+      296,
+      267,
+      297
      ],
      "name": "Bijapur Sultanate",
      "code": "BIJ",
@@ -37166,7 +37235,7 @@
     }
    ],
    "noRelief": true,
-   "why": "After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow."
+   "why": "After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. Each sultanate takes the Bahmanis' conquests on its side too — Khandesh, Malwa, Gujarat and anything farther north to Ahmadnagar, the east coast and the Tamil south to Golconda, Vijayanagara's west and Malabar to Bijapur: what the governors held, they kept."
   },
   {
    "id": "the-safavids",
@@ -37381,6 +37450,39 @@
    "target": "VIJ",
    "noRelief": true,
    "why": "The Nizam Shahis of Ahmadnagar in the league of 1564."
+  },
+  {
+   "id": "the-league-s-armies-bijapur",
+   "name": "The league's armies: Bijapur",
+   "year": 1565,
+   "country": "BIJ",
+   "kind": "strengthen",
+   "men": 10000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "The four sultans brought perhaps eighty thousand foot and thirty thousand horse to the Krishna; Ali Adil Shah's Bijapur the most."
+  },
+  {
+   "id": "the-league-s-armies-golconda",
+   "name": "The league's armies: Golconda",
+   "year": 1565,
+   "country": "GLK",
+   "kind": "strengthen",
+   "men": 10000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "Ibrahim Qutb Shah's army, its guns among the heaviest of the day."
+  },
+  {
+   "id": "the-league-s-armies-ahmadnagar",
+   "name": "The league's armies: Ahmadnagar",
+   "year": 1565,
+   "country": "AHM",
+   "kind": "strengthen",
+   "men": 10000,
+   "money": 100000,
+   "noRelief": true,
+   "why": "Hussain Nizam Shah's, whose guns opened the battle."
   },
   {
    "id": "the-catholic-monarchs",
@@ -37694,13 +37796,13 @@
   {
    "id": "pachacuti-s-reforms",
    "name": "Pachacuti's reforms",
-   "year": 1445,
+   "year": 1441,
    "country": "INC",
    "kind": "strengthen",
    "men": 12000,
-   "money": 100000,
+   "money": 250000,
    "noRelief": true,
-   "why": "Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes."
+   "why": "Pachacuti, Sapa Inca from 1438, rebuilt Cusco, made the roads and the storehouses — the army's pay was their grain and cloth — and the Inca's army the largest of the Andes, in time for the Collao."
   },
   {
    "id": "the-charka",
@@ -37741,6 +37843,7 @@
    "country": "INC",
    "kind": "strengthen",
    "men": 8000,
+   "money": 150000,
    "noRelief": true,
    "why": "The levies of every conquered province, fed from the storehouses along the roads: Topa Inca took some 30,000 men north against Chimor and Quito."
   },
@@ -37783,6 +37886,7 @@
    "country": "INC",
    "kind": "strengthen",
    "men": 6000,
+   "money": 150000,
    "noRelief": true,
    "why": "The mitmaq colonists and the standing garrisons of the north, the army Huayna Capac led for thirty years on the Ecuadorian frontier."
   },
@@ -37835,8 +37939,9 @@
    "country": "CAS",
    "kind": "war",
    "target": "AZT",
+   "toEnd": true,
    "noRelief": true,
-   "why": "Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans."
+   "why": "Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans. No peace was made with the Mexica: the war ended with Tenochtitlan's fall and Cuauhtémoc a prisoner (1521)."
   },
   {
    "id": "the-tlaxcaltecs",
@@ -37935,8 +38040,9 @@
    "country": "CAS",
    "kind": "war",
    "target": "INC",
+   "toEnd": true,
    "noRelief": true,
-   "why": "Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa."
+   "why": "Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa. No peace either: Atahualpa's ransom bought him nothing, and the war went on to Vilcabamba's fall and Túpac Amaru's execution (1572)."
   },
   {
    "id": "pizarro-s-army",
@@ -37944,7 +38050,7 @@
    "year": 1533,
    "country": "CAS",
    "kind": "strengthen",
-   "men": 6000,
+   "men": 8000,
    "at": 360,
    "test": [
     {
@@ -38165,7 +38271,9 @@
    "groups": [
     {
      "towns": [
-      292
+      292,
+      297,
+      267
      ],
      "name": "Madurai Nayaks",
      "code": "MDN",
@@ -38173,7 +38281,8 @@
     },
     {
      "towns": [
-      266
+      266,
+      265
      ],
      "name": "Thanjavur Nayaks",
      "code": "TNJ",
@@ -38181,7 +38290,10 @@
     },
     {
      "towns": [
-      293
+      293,
+      294,
+      295,
+      296
      ],
      "name": "Mysore",
      "code": "MYS",
@@ -38207,7 +38319,7 @@
     }
    ],
    "noRelief": true,
-   "why": "After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way."
+   "why": "After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way — and the Keladi Nayaks with the western coast, here Mysore's. The kings kept the Raichur country and the old capital's land, till Bijapur and Golconda took it in the 1640s."
   },
   {
    "id": "akbar-in-bengal",
@@ -38511,6 +38623,12 @@
   "OTT"
  ],
  "neverSubject": [
+  "AHM",
+  "AZT",
+  "BIJ",
+  "GLK",
+  "INC",
+  "JIA",
   "NED"
  ],
  "missions": true,
@@ -38640,15 +38758,6 @@
     ],
     "defenders": [
      "MLW"
-    ]
-   },
-   {
-    "name": "Vijayanagara–Bahmani wars",
-    "attackers": [
-     "VIJ"
-    ],
-    "defenders": [
-     "BAH"
     ]
    },
    {
@@ -38787,6 +38896,12 @@
     "a": "OTT",
     "b": "MAM",
     "yearsLeft": 30
+   },
+   {
+    "kind": "pact",
+    "a": "VIJ",
+    "b": "BAH",
+    "yearsLeft": 3
    },
    {
     "kind": "pact",

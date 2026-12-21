@@ -558,11 +558,12 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
                     else if ((p = /^renamed (.+)$/.exec(part.trim()))) ev.rename = p[1].trim();
                     else err(`${at}: '${part}' is none of "N men", "N money", "cores …", "renamed …"`);
                 }
-            } else if ((m = /^war on the holder of (\d+)$/.exec(what))) {
-                Object.assign(ev, { kind: "war", targetHolderOf: Number(m[1]) });
+            } else if ((m = /^war on the holder of (\d+)(, to the end)?$/.exec(what))) {
+                Object.assign(ev, { kind: "war", targetHolderOf: Number(m[1]), ...(m[2] ? { toEnd: true } : {}) });
                 if (!S.has(ev.targetHolderOf)) err(`${at}: no town ${m[1]}`);
-            } else if ((m = /^war on ([A-Z]{2,4})$/.exec(what))) {
-                Object.assign(ev, { kind: "war", target: m[1] });
+            } else if ((m = /^war on ([A-Z]{2,4})(, to the end)?$/.exec(what))) {
+                // "to the end": the declarer's computer makes no peace in it (RULES.md §11, History — Cortés, Pizarro)
+                Object.assign(ev, { kind: "war", target: m[1], ...(m[2] ? { toEnd: true } : {}) });
                 if (!known(m[1])) err(`${at}: no country ${m[1]}`);
             } else if ((m = /^state in ([\d,\s–-]+): (\d+)% as (.+?\))((?:, [^,]+)*)$/.exec(what))) {
                 // after the name: a faith, and what else it has — "commerce", "indies", "30 ships", "navy ×2"
@@ -636,10 +637,10 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         INQUISITION[code] = from;
     }
     // "### Never subjects" (Country, Why): countries that never become another's subject, by demand or peace (src/engine/diplomacy.js,
-    // neverSubject) — a country of the scenario or one its events make
+    // neverSubject) — a country of the scenario or one its events make (a new state, or one of a split's)
     for (const r of sub("Never subjects")) {
         const code = /\b([A-Z]{3})\b/.exec(r.Country ?? "")?.[1];
-        if (!code || !(CN.has(code) || EVENTS.some((e) => e.code === code))) { err(`Never subjects line ${r._line}: no country`); continue; }
+        if (!code || !(CN.has(code) || EVENTS.some((e) => e.code === code || e.groups?.some((g) => g.code === code)))) { err(`Never subjects line ${r._line}: no country`); continue; }
         NEVER_SUBJECT.add(code);
     }
     // "### Tolerance" (Country, Why): the countries whose people of another faith rise half as often (src/engine/religion.js, faithUnrest)

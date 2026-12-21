@@ -10,7 +10,7 @@
 // that turned every war between rivals into one between alliances (experiments/, 5). They are the AI's preferences, not
 // rules: a rival's proposal is still answered by the engine's formula, like anyone's.
 import { NEAR_VICTORY, YEAR_DAYS, victoryOf, agreementAnswer, areRivals, bordering, need, hasAgreement, hreSettlementsOf, isVassal, mayPropose, militaryPowerOf, neighboursOf, overlordOf,
-    peaceAnswer, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
+    peaceAnswer, toTheEnd, scores, sizeOf, subjectChance, subjectsOf, validateTerms, warJoiners, warScore } from "../engine/index.js";
 import { neverSubject } from "../engine/diplomacy.js";
 import { agreementsBetween, alliesOf, friendly } from "../engine/relations.js";
 import { warKey } from "../engine/state.js";
@@ -274,7 +274,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // peace — one offer a think: the terms are worked out from the state as it is, and a first peace signed at once changes it
     // (the land, the money and the wars it ends) for any other
     for (const foe of foes) {
-        if (isVassal(st, foe) || !mayAsk(foe, "peace")) continue;
+        // (and none at all in a war either side's events declared to the end: Cortés's, Pizarro's — the declarer's computer makes no peace)
+        if (isVassal(st, foe) || !mayAsk(foe, "peace") || toTheEnd(game, code, foe) || (toTheEnd(game, foe, code) && !st.humans.includes(foe))) continue;
         // (never one its events declared: a war history made is not ended for the next it makes — the Aztecs' and the Inca's, years apart)
         const terms = peaceTerms(game, code, foe, cash, coming && coming !== foe && !eventWar(game, code, foe) ? { ...fl, elsewhere: true } : fl);
         if (!terms) continue;

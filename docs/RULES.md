@@ -1586,7 +1586,8 @@ Do well and it passes you by; an event with no test always comes. It may be:
   if the scenario says so: no longer core for you either, so no war for them back but as for any other town (Liaodong to the Later Jin);
 - a **strengthening**: an army at your capital — or at a named town, if you hold it (the Qing at Shanhaiguan) — money, cores on
   named towns, perhaps a new name;
-- a **war** you declare, as declaring does; or only the news.
+- a **war** you declare, as declaring does — **to the end** if the scenario says so: then your computer makes no peace in it, however it
+  goes, and asks none (World 1440's Cortés and Pizarro); a person is free; or only the news.
 
 An event may befall **whoever holds a town** then, not a named country (the Safavids rise against the holder of Tabriz).
 

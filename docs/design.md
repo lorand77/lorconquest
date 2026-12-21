@@ -407,6 +407,8 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   war it began across the ocean, an inland empire of the far side's land too: the Aztecs, the Inca),
   a war its scenario's events declared fought three years before it offers any peace unless it is losing (`util.js`, `eventWar`:
   one town taken and peace made was how the Mamluks outlived Selim),
+  and one its events declared *to the end* never ended by it, nor offered peace by the foe's computer (`peaceAnswer`
+  refuses it there, `toTheEnd`: Cortés's and Pizarro's wars, which no ransom bought off),
   money and then settlements to buy it when losing; the computer asks only what the other side's formula (the
   engine's pure `peaceAnswer`, `agreementAnswer`, `subjectChance`) would accept, since the same proposal may be
   made once in 5 years. Wars are *planned*: a neighbour it outmatches, with nothing binding them, gets a 40-day

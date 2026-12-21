@@ -179,10 +179,21 @@ export function landOf(game, proposer, holder, terms) {
     return { gain: people(terms.take) - people(terms.give), won: w ? (w.taken[proposer] ?? 0) - (w.taken[holder] ?? 0) : 0 };
 }
 
-// does the computer country `holder` accept `proposer`'s peace? `land`: refused for asking more land than was won
+// a war `a` declared on `b` through one of the scenario's events "to the end" (SCENARIO.md, Events: Cortés, Pizarro) — begun on the
+// very day such an event of a's fired: a's computer makes no peace in it (RULES.md §11, History), however it goes
+export function toTheEnd(game, a, b) {
+    const st = game.state, info = st.warInfo[warKey(a, b)];
+    if (!info || info.attacker !== a) return false;
+    return (game.map.scenario.events ?? []).some((ev) => ev.toEnd && ev.kind === "war" && st.history?.[ev.id]?.fired === info.start
+        && (ev.country ?? a) === a && (ev.target ?? b) === b);
+}
+
+// does the computer country `holder` accept `proposer`'s peace? `land`: refused for asking more land than was won; `end`: refused
+// in a war `holder`'s events declared to the end
 export function peaceAnswer(game, holder, proposer, terms) {
     const score = warScore(game, proposer, holder), { gain, won } = landOf(game, proposer, holder, terms);
     let cost = peaceCost(game, proposer, holder, terms);
+    if (toTheEnd(game, holder, proposer)) return { accept: false, score, cost, end: true };
     if (gain > 0 && gain > Math.max(0, won)) return { accept: false, score, cost, land: { gain, won: Math.max(0, won) } };
     // what the holder would be given beyond the land it has won counts for nothing: back onto the price it went off
     const w = game.state.warInfo[warKey(proposer, holder)];

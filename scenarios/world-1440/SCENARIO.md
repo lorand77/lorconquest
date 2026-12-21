@@ -1010,7 +1010,6 @@ listed — a military alliance only calls an ally into wars declared from now on
 | **Kazan's war on Moscow** (since 1439) | KAZ Khanate of Kazan | MOS Muscovy | Ulugh Muhammad, who had founded the khanate of Kazan, besieged Moscow in 1439; in 1445 he took Vasily II prisoner at Suzdal. |
 | **Luchuan–Pingmian campaigns** (since 1436) | MNG Ming | MMO Möng Mao | Si Renfa of Möng Mao rose against Ming; three campaigns of a hundred thousand men each, 1441–49, and the Shan never quite beaten. |
 | **Mewar–Malwa war** (since 1437) | MEW Mewar | MLW Malwa | Rana Kumbha beat Mahmud Khalji and raised a tower of victory at Chittor; Malwa came back again and again. |
-| **Vijayanagara–Bahmani wars** (since 1350) | VIJ Vijayanagara | BAH Bahmani Sultanate | A century of wars for the Raichur Doab; Deva Raya II struck again in 1443. |
 | **Ethiopia–Adal wars** (since 1415) | ETH Ethiopia | ADA Adal | Zara Yaqob against the sultans of Adal; he beat them at Gomit in 1445. |
 | **Mexica wars** (1440) | AZT Triple Alliance | TLX Tlaxcala | Moctezuma I came to the throne in 1440; Tlaxcala, ringed by the Triple Alliance, held out to the end — the flower wars. |
 | **Inca conquest of the Collao** (c. 1440) | INC Inca | COA Colla | Pachacuti, having beaten the Chanka at Cusco in 1438, turned south on the Colla of Lake Titicaca. |
@@ -1037,6 +1036,7 @@ listed — a military alliance only calls an ally into wars declared from now on
 | Non-aggression pact, 140 years left | CAS Castile – POR Portugal | The Treaty of Medina del Campo (1431), renewed at Alcáçovas (1479) after the War of the Castilian Succession, which moved no border, and at Tordesillas (1494): no war between the two crowns until the Union of 1580. |
 | Non-aggression pact, 10 years left | FRA France – BUR Burgundy | The Peace of Arras (1435): Philip the Good left the English for Charles VII, and kept out of the war that followed. |
 | Non-aggression pact, 30 years left | OTT Ottoman Empire – MAM Mamluk Sultanate | Cairo and the Porte at peace until the war of 1485: the Mamluks sent envoys to Murad, and Mehmed II their congratulations on Constantinople. |
+| Non-aggression pact, 3 years left | VIJ Vijayanagara – BAH Bahmani Sultanate | A century of wars for the Raichur Doab, between two of them: Deva Raya II struck again in 1443. (Begun at war, the Bahmanis took the Konkan and the south's coast within a year and Vijayanagara's south rose.) |
 | Non-aggression pact, 3 years left | OTT Ottoman Empire – KAR Karaman | The peace of 1437; Karaman attacked again in 1443. |
 | Defensive alliance | MNG Ming – JOS Joseon | Joseon, the most loyal of the tributaries; Ming armies came to its aid against Japan in 1592. |
 | Non-aggression pact, 10 years left | MNG Ming – JPN Ashikaga Japan | The Ashikaga shoguns accepted the title of King of Japan from the Ming, for the tally trade. |
@@ -1273,7 +1273,7 @@ defence, as for Joseon in 1592), besieges and storms only its own cores — and 
 | MNG Ming | | | After Yongle's campaigns and the loss of Vietnam (1427) the Ming fought to hold, not to win: Tumu (1449) ended its marches on the steppe, and its wars after were defence, rebellion and Korea. |
 | MAM Mamluk Sultanate | | | The Mamluk sultans held Egypt and Syria with a slave-soldier elite that no longer marched far: they fought to keep, not to win, until Selim came. |
 | JOS Joseon | | | Sejong's campaigns against the Jurchens (1433, 1437) pushed the border to the Yalu and the Tumen and stopped there: after them Joseon fought only to defend itself — against Japan (1592) and the Manchus (1627, 1636). |
-| INC Inca | | 1463 | Pachacuti's and Topa Inca's conquests were campaigns, one people at a time, each prepared — the Charka, the Chincha, Chimor when its time came: no war on the coast before the army for it. |
+| INC Inca | 1442 | 1463 | Pachacuti's and Topa Inca's conquests were campaigns, one people at a time, each prepared — the Charka, the Chincha, Chimor when its time came: no war on the coast before the army for it. (From 1442: the Collao, the war the game begins with, is theirs to win.) |
 | CAS Castile | | 1474 | Juan II and Álvaro de Luna, then Henry IV "the Impotent": forty years of the grandees' wars at home. Castile turned outward only with Isabella — Granada (1482–92), the Indies, Naples. |
 | FRA France | 1562 | 1598 | The Wars of Religion: eight civil wars between Catholics and Huguenots, the Saint Bartholomew's Day massacre (1572), three kings dead — France fought itself, not its neighbours, until the Edict of Nantes. |
 | VIJ Vijayanagara | | 1509 | After Deva Raya II (1446) the Sangama kings lost their grip: the Gajapatis took the east coast, the nobles the throne (Saluva, 1485; Tuluva, 1505). Vijayanagara struck out again only under Krishnadevaraya — Orissa (1513–19), Raichur (1520). |
@@ -1307,6 +1307,7 @@ free.
 | AUS Austria | 28 Amsterdam | The Habsburgs of Vienna never fought for the Dutch provinces their Spanish cousins had lost. |
 | CAS Castile | 41 Lisbon, 42 Porto | Castile took Portugal by inheritance (1580), never by war: Toro (1476) ended the last attempt, and after the Restoration of 1640 twenty-eight years of war never brought a Spanish army to Lisbon — Montijo, Elvas, Ameixial, Montes Claros. |
 | ARA Aragon | 41 Lisbon, 42 Porto | The same crown's armies. |
+| POR Portugal | 339 Tenochtitlan, 340 Cempoala, 341 Tochtepec, 342 Tlaxcala, 343 Tzintzuntzan, 344 Zacatecas, 345 Tututepec, 346 Zaachila, 347 Tamuín, 348 Mayapan, 349 Q'umarkaj, 350 Nojpetén, 351 Cuzcatlán, 352 Bacatá, 353 Hunza, 354 Cusco, 355 Vilcashuamán, 356 Hatuncolla, 357 Potosí, 358 Chan Chan, 359 Lambayeque, 360 Tumbes, 361 Chincha, 362 Quito, 363 Guapondelig, 364 Copiapó, 365 Arauco, 367 Lambaré, 368 Jaragua, 369 Maisí, 386 St Augustine, 390 Buenos Aires | Tordesillas (1494): the line a hundred leagues west of the Cape Verdes gave Castile the Indies but Brazil, and Portugal kept to its side of it in the Americas — Colonia do Sacramento (1680) came after this game. |
 
 ### Events
 
@@ -1317,7 +1318,8 @@ it: **fewer towns** than it began with, in **debt**, a named country **holding**
 country — so a country doing well escapes it ("—": it always happens). A rising raises a share of each named town's people, less the
 country's own soldiers standing there, as one band, which takes the name given when it rises as a state. A new state may come with a
 commercial economy, the Indies to sail for, a fleet and a sea power's allowance of ships (the Dutch Republic). A test's clause may
-also be a faith: the Dutch rose against any Catholic master of Amsterdam. Five years before, the
+also be a faith: the Dutch rose against any Catholic master of Amsterdam. A war declared **to the end** (Cortés's, Pizarro's) is one
+the declarer's computer makes no peace in, however it goes. Five years before, the
 country is told; a country a rising threatens may buy relief and put it off ten years, twice at most, for two years of the towns' tax but
 never less than half a year of all its own — unless **Relief** says no: Ming's peasants cannot be bought.
 
@@ -1337,7 +1339,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Qing take the south | 1645 | MNG Ming | cede 142–154, 158–179, 181–203 to JIA for good | for a person: MNG lost 142 | no | Nanjing (1645), Hangzhou, Fuzhou (1646), Guangzhou (1647): the Southern Ming pretenders fell one by one, until only Guangxi, Guizhou and Yunnan held out. |
 | The Qing against the Southern Ming | 1646 | JIA Jianzhou Jurchens | war on MNG | MNG lost 142 | no | The Qing pursued the Ming pretenders south for sixteen years: the Longwu emperor caught in 1646, the Yongli emperor driven into Burma and strangled at Kunming in 1662. |
 | Shelon | 1471 | MOS Muscovy | war on the holder of 96 | — | no | Ivan III's army beat Novgorod's on the Shelon in 1471, when the republic looked to Lithuania; he annexed it in 1478. |
-| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288 as Bijapur Sultanate (BIJ, #9a7fc0), truces, for good | for a person: fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. |
+| The Bahmani split | 1490 | BAH Bahmani Sultanate | split: 286, 284, 258, 259, 260, 280, 281, 282, 283, 307, 300, 301, 302, 256, 257, 255, 269, 270, 271, 254, 273 as Ahmadnagar Sultanate (AHM, #a8b860); 287, 262, 278, 279, 291, 265, 266, 292 as Golconda Sultanate (GLK, #7fa0c8); 261, 263, 264, 288, 289, 290, 293, 294, 295, 296, 267, 297 as Bijapur Sultanate (BIJ, #9a7fc0), truces, for good | for a person: fewer towns or debt or weaker than VIJ | no | After Mahmud Gawan's execution (1481) the governors made themselves sultans: Ahmadnagar (1490), Bijapur (1490), Golconda (1518); Bidar kept the Bahmani shadow. Each sultanate takes the Bahmanis' conquests on its side too — Khandesh, Malwa, Gujarat and anything farther north to Ahmadnagar, the east coast and the Tamil south to Golconda, Vijayanagara's west and Malabar to Bijapur: what the governors held, they kept. |
 | The Safavids | 1501 | the holder of 116 | state in 116, 120: 25% as Safavid Persia (SAF, #2f877f), Shia, truces | for a person: fewer towns or debt | yes | Ismail, fourteen, at the head of the Qizilbash: Shirvan in 1500, Tabriz in 1501, Shia Islam the faith of Iran. |
 | The Qizilbash | 1501 | SAF Safavid Persia | strengthen: 15000 men at 116, 100000 money | — | no | The Turkmen tribes of the Safaviyya order, who fought for Ismail as for a saint: seven thousand of them broke the Aq Qoyunlu's thirty thousand at Sharur (1501). |
 | The Crimean Khanate | 1441 | GHO Great Horde | split: 98 as Crimean Khanate (CRI, #c4a46a) | — | no | Hacı Giray made Crimea a khanate of its own in 1441, recognised by 1449, with Lithuania's help. |
@@ -1352,6 +1354,9 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Talikota: Bijapur | 1565 | BIJ Bijapur Sultanate | war on VIJ | — | no | The Deccan sultans, rivals until then, joined against Rama Raya and sacked Vijayanagara. |
 | Talikota: Golconda | 1565 | GLK Golconda Sultanate | war on VIJ | — | no | The Qutb Shahis of Golconda in the league of 1564. |
 | Talikota: Ahmadnagar | 1565 | AHM Ahmadnagar Sultanate | war on VIJ | — | no | The Nizam Shahis of Ahmadnagar in the league of 1564. |
+| The league's armies: Bijapur | 1565 | BIJ Bijapur Sultanate | strengthen: 10000 men, 100000 money | — | no | The four sultans brought perhaps eighty thousand foot and thirty thousand horse to the Krishna; Ali Adil Shah's Bijapur the most. |
+| The league's armies: Golconda | 1565 | GLK Golconda Sultanate | strengthen: 10000 men, 100000 money | — | no | Ibrahim Qutb Shah's army, its guns among the heaviest of the day. |
+| The league's armies: Ahmadnagar | 1565 | AHM Ahmadnagar Sultanate | strengthen: 10000 men, 100000 money | — | no | Hussain Nizam Shah's, whose guns opened the battle. |
 | The Catholic Monarchs | 1479 | ARA Aragon | inherited by CAS | — | no | Ferdinand king of Aragon, married to Isabella of Castile since 1469: two crowns under one couple, Spain in all but name. |
 | Provence to the crown | 1481 | ANJ Anjou | inherited by FRA | — | no | René of Anjou died in 1480 and his nephew Charles in 1481: Provence and Anjou passed to Louis XI. |
 | The Burgundian succession: Dijon | 1482 | BUR Burgundy | cede 26 to FRA | weaker than FRA or fewer towns | no | Charles the Bold fell at Nancy (1477), and Louis XI took the duchy of Burgundy itself. |
@@ -1371,24 +1376,24 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | The Chinantla | 1463 | AZT Triple Alliance | war on TCH | stronger than TCH | no | The lowlands of the Chinantec and Mazatec, conquered under Moctezuma I and Axayacatl. |
 | Ahuitzotl | 1486 | AZT Triple Alliance | strengthen: 1500 men | — | no | The greatest conqueror of the Mexica, from the Gulf to Soconusco. |
 | Ahuitzotl against the Zapotecs | 1487 | AZT Triple Alliance | war on ZAP | stronger than ZAP | no | The wars of Oaxaca, which ended with Zapotec tribute and a marriage. |
-| Pachacuti's reforms | 1445 | INC Inca | strengthen: 12000 men, 100000 money | — | no | Pachacuti rebuilt Cusco, made the roads and the storehouses, and the Inca's army the largest of the Andes. |
+| Pachacuti's reforms | 1441 | INC Inca | strengthen: 12000 men, 250000 money | — | no | Pachacuti, Sapa Inca from 1438, rebuilt Cusco, made the roads and the storehouses — the army's pay was their grain and cloth — and the Inca's army the largest of the Andes, in time for the Collao. |
 | The Charka | 1450 | INC Inca | war on CRC | stronger than CRC | no | The highlands of Charcas, south of the Titicaca. |
 | The Chincha | 1458 | INC Inca | war on CHI | stronger than CHI | no | The rich traders of the coast, bound to Cusco by the 1460s. |
-| Topa Inca's army | 1463 | INC Inca | strengthen: 8000 men | — | no | The levies of every conquered province, fed from the storehouses along the roads: Topa Inca took some 30,000 men north against Chimor and Quito. |
+| Topa Inca's army | 1463 | INC Inca | strengthen: 8000 men, 150000 money | — | no | The levies of every conquered province, fed from the storehouses along the roads: Topa Inca took some 30,000 men north against Chimor and Quito. |
 | Topa Inca against Chimor | 1463 | INC Inca | war on CHM | stronger than CHM | no | The coastal kingdom of Chan Chan, conquered about 1470 when the Inca cut its canals. |
 | The Cañari | 1470 | INC Inca | war on CNR | stronger than CNR | no | Topa Inca's conquest of the southern Ecuadorian highlands; the Cañari never forgave it. |
-| Huayna Capac's army | 1480 | INC Inca | strengthen: 6000 men | — | no | The mitmaq colonists and the standing garrisons of the north, the army Huayna Capac led for thirty years on the Ecuadorian frontier. |
+| Huayna Capac's army | 1480 | INC Inca | strengthen: 6000 men, 150000 money | — | no | The mitmaq colonists and the standing garrisons of the north, the army Huayna Capac led for thirty years on the Ecuadorian frontier. |
 | Quito | 1480 | INC Inca | war on QTO | stronger than QTO | no | Topa Inca and Huayna Capac took the north, Quito their second capital. |
 | The Diaguita | 1485 | INC Inca | war on DIA | stronger than DIA | no | Topa Inca's march south, into the Diaguita valleys and on to the Maule. |
 | Veracruz | 1519 | CAS Castile | war on the holder of 340 | — | no | Cortés founded Villa Rica de la Vera Cruz on the Totonac coast and won Cempoala's lord to his side: the one port of the Aztecs' world, his way in. Mexico has no other harbour on this map — a landing needs a port, and the Aztecs had none. |
-| Cortés | 1519 | CAS Castile | war on AZT | — | no | Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans. |
+| Cortés | 1519 | CAS Castile | war on AZT, to the end | — | no | Cortés landed at Veracruz with five hundred men, burnt his ships and marched inland with the Totonacs and the Tlaxcalans. No peace was made with the Mexica: the war ended with Tenochtitlan's fall and Cuauhtémoc a prisoner (1521). |
 | The Tlaxcaltecs | 1519 | TLX Tlaxcala | war on AZT | — | no | Tlaxcala, never conquered by the Triple Alliance, fought Cortés for a fortnight and then joined him: tens of thousands of Tlaxcaltecs marched on Tenochtitlan, and Tlaxcala kept its privileges under Spain for three centuries. |
 | Cortés's allies | 1519 | AZT Triple Alliance | state in 342, 341, 346: 30% as Tlaxcaltec League (TXL, #c89a5a), truces, guarded by CAS | at war with CAS | no | The peoples the Mexica had conquered or fought their flower wars on — Tlaxcala, Huexotzinco, the Totonacs, the Zapotecs — rose with Cortés: the fall of Tenochtitlan was their war as much as his. Only where the Aztecs hold those towns, once Castile is at war with them. |
 | Cortés's army | 1520 | CAS Castile | strengthen: 8000 men at 340 | CAS holds TOT's towns | no | Narváez's men, sent to arrest Cortés, joined him instead (1520); with the reinforcements from Cuba and the brigantines built for the lake, Cortés came back to Tenochtitlan in 1521. Raised at Cempoala, once Castile holds it. |
 | Atahualpa | 1529 | INC Inca | state in 362, 363: 30% as Atahualpa's Quito (ATA, #7fae6a) | for a person: fewer towns or debt | no | Huayna Capac died of smallpox about 1527; his sons fought five years for the empire, Huáscar from Cusco and Atahualpa from Quito, with the northern armies. Pizarro landed as Atahualpa won. Only where the Inca hold the north. |
 | Tumbes | 1532 | CAS Castile | war on the holder of 360 | — | no | Pizarro's landing place, the port of the Chimú coast: the Inca had no harbour of their own, and on this map a landing needs a port. |
-| Pizarro | 1532 | CAS Castile | war on INC | — | no | Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa. |
-| Pizarro's army | 1533 | CAS Castile | strengthen: 6000 men at 360 | CAS holds CHM's towns | no | Almagro's men and the reinforcements from Panama and Nicaragua, and the Inca's own enemies — the Cañari, the Chachapoya, Huáscar's party: Cusco fell in 1533. Raised at Tumbes, once Castile holds it. |
+| Pizarro | 1532 | CAS Castile | war on INC, to the end | — | no | Pizarro landed at Tumbes with 168 men, in the Inca's civil war between Huáscar and Atahualpa. No peace either: Atahualpa's ransom bought him nothing, and the war went on to Vilcabamba's fall and Túpac Amaru's execution (1572). |
+| Pizarro's army | 1533 | CAS Castile | strengthen: 8000 men at 360 | CAS holds CHM's towns | no | Almagro's men and the reinforcements from Panama and Nicaragua, and the Inca's own enemies — the Cañari, the Chachapoya, Huáscar's party: Cusco fell in 1533. Raised at Tumbes, once Castile holds it. |
 | The Granada War | 1482 | CAS Castile | war on GRA | stronger than GRA | no | Ferdinand and Isabella's ten years' war for the last Muslim kingdom of Spain: Granada fell on 2 January 1492. |
 | Shaybani Khan | 1500 | UZB Uzbek Khanate | strengthen: 8000 men, 100000 money | — | no | Muhammad Shaybani led the Uzbeks south: Bukhara (1499), Samarkand (1500), Herat (1507) — the Timurids' Transoxiana theirs. |
 | The Union of Lublin | 1569 | LIT Lithuania | inherited by POL | weaker than MOS | no | Pressed by Muscovy in the Livonian War, Lithuania's lords joined Poland in one Commonwealth. |
@@ -1400,7 +1405,7 @@ never less than half a year of all its own — unless **Relief** says no: Ming's
 | Sunni Ali at Gao | 1464 | the holder of 327 | state in 327: 40% as Songhai (SNG, #d8a868) | SON lost 327 | no | Wherever Gao's masters had been, the Sunni dynasty rose there again: Songhai's horsemen were the Sahel's strongest. |
 | Timbuktu | 1468 | SON Songhai | war on the holder of 328 | — | no | Sunni Ali drove the Tuareg out of Timbuktu in 1468. |
 | Djenné | 1473 | SON Songhai | war on the holder of 330 | — | no | Djenné fell to Sunni Ali in 1473, after a siege of seven years, the story goes. |
-| The Nayaks | 1565 | VIJ Vijayanagara | split: 292 as Madurai Nayaks (MDN, #e0a0a8); 266 as Thanjavur Nayaks (TNJ, #c890b8); 293 as Mysore (MYS, #b8a0d8) | for a person: fewer towns or at war with BIJ or at war with GLK or at war with AHM | no | After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way. |
+| The Nayaks | 1565 | VIJ Vijayanagara | split: 292, 297, 267 as Madurai Nayaks (MDN, #e0a0a8); 266, 265 as Thanjavur Nayaks (TNJ, #c890b8); 293, 294, 295, 296 as Mysore (MYS, #b8a0d8) | for a person: fewer towns or at war with BIJ or at war with GLK or at war with AHM | no | After Talikota the Aravidu kings ruled from Penukonda and Chandragiri; the Nayaks of Madurai and Thanjavur and the Wodeyars of Mysore went their own way — and the Keladi Nayaks with the western coast, here Mysore's. The kings kept the Raichur country and the old capital's land, till Bijapur and Golconda took it in the 1640s. |
 | Akbar in Bengal | 1574 | MUG Mughal Empire | war on the holder of 274 | — | no | Akbar's generals beat Daud Khan Karrani at Tukaroi (1575) and Rajmahal (1576): Bengal a Mughal province. |
 
 ### Revenue
@@ -1783,6 +1788,12 @@ Countries that became no one's subject, whatever was demanded or offered in a pe
 
 | Country | Why |
 |---|---|
+| AZT Triple Alliance | The Mexica made others pay tribute and paid none: their empire ended with Tenochtitlan's fall, not as anyone's vassal. |
+| INC Inca | Tawantinsuyu acknowledged no overlord; Manco Inca, crowned by Pizarro as a puppet, rose against him (1536) and held out at Vilcabamba. |
+| AHM Ahmadnagar Sultanate | The Deccan sultans were nobody's vassals until the Mughals came — rivals among themselves, they joined against Vijayanagara at Talikota (1565). |
+| BIJ Bijapur Sultanate | The Adil Shahis: the same. |
+| GLK Golconda Sultanate | The Qutb Shahis: the same. |
+| JIA Jianzhou Jurchens | Nurhaci's Later Jin (1616) and Hong Taiji's Qing made war on the Ming and took tribute from Joseon, and never again bowed to Beijing: no peace with the Ming was ever signed. |
 | NED Dutch Republic | The Republic fought eighty years for its freedom from Spain, and offered its sovereignty to Anjou and Elizabeth only to be refused or let down: it was no one's vassal. |
 
 ### Tolerance
@@ -2211,3 +2222,23 @@ A row may join several of 1440's countries that became one (Castile and Aragon a
 | AZT | 339–341, 347 | — | — | The Triple Alliance and its tributaries, Cortés's in 1521. |
 | INC | 354–364 | — | — | Tawantinsuyu, Pizarro's from 1532. |
 | NED | — | — | 28, 243, 376, 385, 388 | The Dutch Republic (1581), made by an event (*Events*, the Dutch Revolt): Amsterdam, Malacca (1641), Banda (1621), New Amsterdam (1624) and Recife (1630–54). |
+
+## People in history
+
+*How many people lived in each part of the map, in millions, for `node tools/history.js` to set the games' growth beside (TODO.md
+#114). Rough figures, mostly after McEvedy and Jones (1978), between their dates by straight lines; the Americas' after the
+middle of the estimates for 1500. The game's towns start at 10,000 or 20,000 whatever the land behind them: only the growth since
+1440 compares, not the numbers. Not rules: nothing in the game reads it.*
+
+| Region | Towns | 1440 | 1500 | 1550 | 1600 | 1650 | Why |
+|---|---|---|---|---|---|---|---|
+| World | all | 375 | 425 | 480 | 545 | 545 | The plague's losses made good by 1500; the seventeenth century's wars, famines and the Ming's fall stopped the growth. |
+| Europe | 1–86, 93–98, 377–381 | 63 | 81 | 92 | 100 | 105 | Recovery from the Black Death, then the long sixteenth century; the Thirty Years' War cost Germany a third. |
+| The Middle East and North Africa | 87–92, 99–128 | 28 | 30 | 33 | 37 | 38 | Anatolia, Persia, Egypt and the Maghreb: slow growth under the Ottomans and Safavids. |
+| The steppe and Siberia | 129–141, 393, 396–398 | 7 | 7 | 8 | 8 | 9 | Herders and the oasis towns, few and slow to grow. |
+| China | 142–203, 209 | 88 | 110 | 135 | 160 | 140 | The Ming's long peace doubled its people; famine, rebellion and the Qing conquest took perhaps a sixth by 1650. |
+| Korea and Japan | 204–208, 210–222 | 15 | 18 | 21 | 26 | 31 | Japan grew through the Warring States and fastest under the Tokugawa peace; Korea lost heavily to the Imjin War (1592–98). |
+| Southeast Asia | 223–251, 376 | 17 | 19 | 21 | 23 | 24 | Rice kingdoms and trading ports, growing slowly. |
+| India | 252–308 | 82 | 95 | 120 | 145 | 160 | Steady growth, faster under the Mughals' peace from Akbar on. |
+| Africa south of the Sahara | 309–338, 391, 392, 394, 395 | 70 | 78 | 85 | 95 | 98 | Slow growth, the Atlantic slave trade only beginning to bite by 1650. |
+| The Americas | 339–375, 382–390 | 40 | 42 | 20 | 12 | 10 | The Great Dying: smallpox, measles and war took perhaps three in four within a century of 1519. |

@@ -1381,3 +1381,131 @@ What could fix each, none of it tried yet:
    of towns at once.
 7. **The computer across the ocean** (src/ai/navy.js): landing with a land front at home, and fewer wars it cannot reach — work on
    the computer players, not the scenario.
+
+## 46. World 1440 against history: no free towns; the computer readies for foretold wars; the Ottomans' collapses (2026-12-20, TODO.md #97)
+
+Experiment 45's handovers withdrawn — Ridaniya and the native states inherited by Castile gave towns free — and wars and armies put
+in their place; then probes (replays of `tools/history.js`'s seeds: every war, peace, capture, rising, command and army of
+the countries watched) and three runs of `node tools/history.js --games 6`: **51** after the events, **52** after the fixes the probes
+found, **53** with a planned war waiting for its hosts.
+
+What was changed:
+
+- **Readying for what the scenario foretells** (src/ai/util.js, `foretold`): two years before an event's war the computer makes peace
+  elsewhere and plans no war of its own; one year before it raises all its law allows, puts the law up, buys cannons and the ships for
+  the crossing, and gathers its hosts at its town nearest the target (or where the event raises men); hires mercenaries in the last
+  90 days. A war its events declared it fights three years before offering peace, and its target is never made its subject meanwhile.
+- **The Americas and the Mamluks by war, not by gift**: *Veracruz*, *Tumbes* (wars on the ports' holders: a landing needs a port),
+  *Cortés's army* and *Pizarro's army* (8,000 and 6,000 men, once Castile holds the coast), *the Tlaxcaltecs* (Tlaxcala at war on the
+  Aztecs) and *Cortés's allies* (the Tlaxcaltec League risen from the Aztecs at war with Castile), *Atahualpa* (Quito's half of the
+  empire, 1529); *Selim's army* (30,000 men at Aleppo, 1516) before *Selim against the Mamluks*.
+- **The Dutch**: *the Dutch Revolt* for any Catholic holder of Amsterdam; *the Sea Beggars* (1572, 10,000 men and 150,000). Amsterdam's
+  people were checked against the world's: 30–45,000 in 1568, at the 57th–86th percentile — none added.
+- **The Bahmani split** with ten years' truce among the new sultanates and their neighbours, and **for good** (a new kind: the split
+  towns no longer Bidar's cores — the probes showed Bidar taking every one back when the truces ended); Bidar demands no subjects
+  before 1565.
+- **The Inca**: Pachacuti's reforms 12,000 men (not 4,000), *Topa Inca's army* (1463, 8,000), *Huayna Capac's army* (1480, 6,000);
+  *No wars of choice* till 1463 — their own war on Chimor in 1458 started their fall — and a war the events declare lets such a country
+  take any town (src/ai/util.js, `mayWant`).
+- **A debt sends home only what stops the loss** (src/ai/forces.js): every Ottoman collapse probed ended the same way — 26,000 men of
+  29,000 sent home over $18,000 a year (1466), 28,500 after a lost war (1527), 41,000 for a debt of $939 (1529): all above the law's
+  cap at once. Now as many as end the loss and pay the debt within the year, a fifth more.
+- **A planned war waits for its hosts** (src/ai/diplomacy.js, util.js `gathered`): declared after 40 days wherever they stood, the
+  Ottomans began wars on Hungary and Poland with their host at Aleppo, a year's march off, and lost Belgrade, Skopje, Salonica and
+  Sofia to armies of 2–8,000 meanwhile. Now the hosts gather at the town nearest the target and the war is declared once three
+  quarters of the field army is there (a year at most). On Mitteleuropa, one country on it against unchanged rivals: **+5.9 towns
+  [+2.3, +9.5]**, 28 wins to 12 (strength/2026-12-20-gather.json); no extra thinking over whole games.
+
+The mean of six games each — history last:
+
+| | 51: 1500 / 1550 / 1650 | 52 | 53 | History |
+|---|---|---|---|---|
+| Ottomans | 13.3 / 16.7 / 23.0 | 18.2 / 23.5 / 27.7 | 19.7 / 37.2 / 39.3 | 13 / 29 / 27 |
+| Castile+Aragon | 18.5 / 35.3 / 51.7 | 17.3 / 32.7 / 55.2 | 15.3 / 35.3 / 56.2 | 13 / 44 / 46 |
+| Inca | 0.8 / 0 / 0 | 4.0 / 1.5 / 1.5 | 10.0 / 5.5 / 5.0 | 11 / 0 / 0 |
+| Aztecs | 5.7 / 2.7 / 2.7 | 3.0 / 0.7 / 0.7 | 3.0 / 0.7 / 0.3 | 4 / 0 / 0 |
+| Bahmanis | 9.5 / 10.5 / 11.8 | 13.2 / 10.7 / 8.5 | 9.3 / 4.5 / 3.3 | 8 / 0 / 0 |
+| Mamluks | 5.8 / 3.7 / 2.8 | 5.2 / 1.5 / 1.8 | 6.5 / 1.8 / 2.2 | 6 / 0 / 0 |
+| Ming (1650) | 21.8 | 41.3 | 30.3 | 4 |
+| England | 9.2 / 13.8 / 21.0 | 10.5 / 14.8 / 15.8 | 7.3 / 8.8 / 20.2 | 4 / 4 / 5 |
+| Dutch Republic (1650) | 2.7 | 0.8 | 2.8 | 5 |
+
+Winners: 51 Castile 4, the Qing 1, Ming 1; 52 Castile 2, the Qing 2, Ming 1, the Peasant Republic of Hangzhou 1; 53 Castile 3, the
+Ottomans 1, Ming 1, France 1.
+
+- **The Ottomans** collapse in one game of six now (two before), and are over history after 1550 in run 53 (80 towns in game 4).
+- **The Inca** live to Pizarro in five games of six — and then too often outlive him (5.5 towns in 1550). Probes of run 52 found why
+  they died before: the opening war on the Colla went badly (Vilcashuamán lost, or Collao a protectorate, not conquered), and an army
+  of 12–15,000 on one or two towns emptied the treasury in five to eight years; then the army went home and Cusco fell to 1–2,000.
+- **The Bahmanis'** size came from the war they begin the game in: Mangalore, Goa and Honavar stormed in months, Penukonda and
+  Chandragiri in the peace, Vijayanagara's south risen at once, then Calicut, Rajahmundry and Jaunpur — 14–18 towns by 1450.
+- **Hangzhou** (run 52, game 4): on 1 January 1442 seventeen towns of Ming's south-west rose at once while its 62,000 men were in
+  Yunnan; the peasants stormed Nanjing, Hefei, Xi'an and the rest with 1,500–3,000 against garrisons of 40–500 and held 61 towns by
+  1450. Ming's hosts never came; in debt, it sent them home.
+
+What could fix each, none of it tried yet:
+
+1. **Hosts that let small armies storm thin garrisons** (src/ai/war.js) — the Ottomans' Balkans and Ming's peasants alike: a host that
+   can reach a threatened town in time turns back for it, and garrisons thicken where enemy armies are near.
+2. **The Inca**: Pachacuti's reforms in 1441 (he reigned from 1438), so the Colla war is won; money with each army event.
+3. **The Bahmanis**: the game begun with them and Vijayanagara at truce till 1443, when Deva Raya II struck again.
+4. **The Ottomans after 1550** and **the Inca after Pizarro**: to be seen again after 1–3.
+
+## 47. World 1440 against history: the Inca's early army, the Deccan at truce, conquests to the end (2026-12-21, TODO.md #97)
+
+Experiment 46's fixes 2 and 3 tried, then probes of run 54's games (`tools/history.js`'s seeds replayed: every war, peace, capture
+and event of the Americas and the Deccan), then their fixes: two runs of `node tools/history.js --games 6 --jobs 4`, **54** and **55**.
+
+Run 54, after 46's fixes 2 and 3:
+
+- **The Inca**: *Pachacuti's reforms* in 1441 (not 1445), 12,000 men and 250,000 money; *Topa Inca's army* and *Huayna Capac's
+  army* with 150,000 money each; their *No wars of choice* from 1442, so the war on the Colla the game begins with may take the
+  Colla's towns.
+- **The Deccan**: the game begun with Vijayanagara and the Bahmanis at a pact till 1443, not at war.
+
+What the probes of run 54 found:
+
+- **Every Aztec and Inca survival was a peace.** The Aztecs offered to become Castile's protectorate (1520) and were taken; Castile
+  took a plain peace from them (1521); the Aztecs became Zacatecas's vassal in the middle of Castile's war; the Inca, with $12
+  million saved, paid Castile $1.5 million (1533).
+- **Portugal held Tumbes** in two games of four (stormed from Chimor in 1506 with 11,500 men), so *Tumbes* was Castile's war on
+  Portugal: Castile lost Seville, Valladolid and Burgos and made peace with everyone, the Inca among them.
+- **The Bahmanis kept their conquests**: the split took the six towns it named; in game 6 they had 21 towns in 1489, Vijayanagara's
+  south among them, and kept 15.
+
+Run 55, after their fixes:
+
+- **To the end** (a new word for an event's war: src/engine/opinion.js, `toTheEnd`; RULES.md §11): the declarer's computer makes no
+  peace in it and accepts none, whatever it is offered; a person is free. *Cortés* and *Pizarro* are wars to the end.
+- **Never subjects**: the Aztecs and the Inca.
+- **Out of reach**: Portugal's computer leaves the Spanish Indies alone — Mexico, Central America, the Andes, the Caribbean,
+  Florida and Buenos Aires (Tordesillas, 1494; its colony sites were already kept apart).
+- *Pizarro's army* 8,000 men (not 6,000).
+- **The Bahmani split** names their likely conquests too, each to the nearest sultanate — Khandesh, Malwa and Gujarat to Ahmadnagar,
+  the east coast and the Tamil south to Golconda, Vijayanagara's west and Malabar to Bijapur; Bidar alone stays theirs.
+
+The mean of six games each (range) — history last:
+
+| | 54: 1500 / 1550 / 1650 | 55 | History |
+|---|---|---|---|
+| Aztecs | 6.3 / 3.5 / 3.7 | 6.2 / **0 / 0** (every game) | 4 / 0 / 0 |
+| Inca | 14.5 / 10.5 / 8.8 | 14.3 / **0.3 / 0.2** (0–2, 0–1) | 11 / 0 / 0 |
+| Bahmanis | 4.8 / 4.3 / 4.0 | 3.8 / 3.5 / 2.8 (1–11, 0–11, 0–7) | 8 / 0 / 0 |
+| Vijayanagara | 13.0 / 14.2 / 14.5 | 13.0 / 19.0 / 20.3 (14–37) | 9 / 10 / 0 |
+| Ottomans | 11.5 / 17.0 / 19.3 | 11.8 / 19.3 / 22.2 (0 in one game) | 13 / 29 / 27 |
+| Castile+Aragon | 16.7 / 32.0 / 49.0 | 16.5 / 40.0 / 61.7 | 13 / 44 / 46 |
+| Hungary | 10.5 / 13.2 / 15.2 | 10.3 / 6.8 / 7.5 | 4 / 0 / 0 |
+| England | 8.5 / 12.8 / 20.2 | 6.5 / 8.0 / 12.8 | 4 / 4 / 5 |
+| Ming (1650, its subjects too) | 48.8 | 62.5 | 4 |
+
+Winners: 54 Castile 3, France 2, England 1; 55 Castile 3, France 2, Austria 1.
+
+- **The Aztecs and the Inca are gone** by 1550 in every game but one, where the Inca keep one town to 1650.
+- **The Bahmanis** are down to Bidar (0–3 towns) in four games; in two they still hold 7 and 11. ("Short" in 1500 by the table,
+  whose 8 is the whole sultanate before the split; the game splits it in 1490.)
+- **Vijayanagara** now outgrows history after 1550: no longer bled by the Bahmanis at the start, it survives the three Talikota wars.
+- **Ming's 62–77 towns in 1650** count its subjects: by then the Qing hold 48–59 towns and Ming itself 14–19 at most, so the Qing
+  are most likely counted as Ming's subject (to be seen in a probe).
+
+**The people** (TODO.md #114): `tools/history.js` now also sets the growth of the world's people and each region's since 1440
+beside history's estimates (SCENARIO.md, *People in history*), with the world's median and largest town. Not yet run.
