@@ -29,7 +29,7 @@ import { settle } from "./fighting.js";
 import { joinArmy } from "./forces.js";
 import { militaryPowerOf, neighboursOf } from "./opinion.js";
 import { RELIGION_NAMES } from "./religion.js";
-import { armiesAt, atWar, makeCountry, newFleet, warKey } from "./state.js";
+import { armiesAt, armyList, atWar, handOver, makeCountry, newFleet, warKey } from "./state.js";
 import { commerceAllowed } from "./commerce.js";
 import { agreementsBetween } from "./relations.js";
 
@@ -96,15 +96,65 @@ export function historyYear(game, events) {
         if (ev.kind === "state" && st.countries[ev.code]) continue;                  // (made already: an event once only)
         if (ev.kind === "inherit" && (isHuman(st, code) || !inGame(st, ev.by))) continue;
         if (ev.kind === "cede" && (!inGame(st, ev.to) || ev.to === code)) continue;
-        record(st, ev.id).fired = st.day;
-        fire(game, ev, events);
+        const rec = record(st, ev.id);
+        rec.fired = st.day;
+        const made = fire(game, ev, events);
+        // a person who said they would lead it, still ruling the country it befalls, takes what it made (RULES.md §11, Leading a revolt)
+        if (rec.leader === code && isHuman(st, code)) lead(game, code, ledBy(st, ev, made, rec.group), events);
     }
+}
+
+// ---------- leading what an event makes (RULES.md §11, Leading a revolt) ----------
+// the kinds that make a country a person may lead: a rising's rebels, a new state, one of a split's countries
+const LEADABLE = new Set(["rising", "state", "split"]);
+// what of an event's making a person takes: the state, the split's group they chose, the rising's rebels
+const ledBy = (st, ev, made, group) => (ev.kind === "state" ? ev.code : ev.kind === "split" ? (made.includes(group) ? group : null) : made[0] ?? null);
+// the seat moves only to something that stands: a country with land or men (a rising none rose in leaves them where they were)
+function lead(game, from, to, events) {
+    const st = game.state;
+    if (!to || !st.countries[to] || st.countries[to].out != null) return;
+    if (!Object.values(st.settlements).some((s) => s.owner === to) && !armyList(st).some((a) => a.owner === to)) return;
+    handOver(st, from, to, events);
+}
+
+// why `code` may not lead event `id` (for a split, its group `group`) — stage it now if its year has come, or be signed up to lead it
+// when it comes — or null. Only a person, for an event that befalls their own country and makes one, still to come, with towns of its
+// still theirs; never a union's rulers (their peasants are no one person's to lead). Its test need not be met: staging it is the point
+export function leadEventError(game, code, id, group) {
+    const st = game.state, ev = eventsOf(game).find((e) => e.id === id);
+    if (!ev) return `no event ${id}`;
+    if (!isHuman(st, code)) return "only a person leads what history raises";
+    if (countryOf(st, ev) !== code) return `${ev.name} does not befall your country`;
+    if (!LEADABLE.has(ev.kind)) return `${ev.name} makes no country to lead`;
+    if (!pending(st, ev)) return `${ev.name} is past`;
+    if (st.memory.unions?.includes(code)) return "a union's rulers cannot leave it for its rebels";
+    if (ev.kind === "state" && st.countries[ev.code]) return `${ev.as} has risen already`;
+    if (ev.kind === "split" && !ev.groups.some((g) => g.code === group)) return `say which of ${ev.groups.map((g) => g.name).join(", ")} you would lead`;
+    const towns = ev.kind === "split" ? ev.groups.find((g) => g.code === group).towns : ev.towns;
+    if (towns && !towns.some((tid) => st.settlements[tid]?.owner === code)) return `you hold none of the towns where ${ev.name} would happen`;
+    return null;
+}
+// staged now if its year has come — fired as on 1 January, whatever its test — and the person takes what it made; else signed up for it
+// (`cancel`: no longer)
+export function leadEvent(game, code, id, group, events, cancel = false) {
+    const st = game.state, ev = eventsOf(game).find((e) => e.id === id), rec = record(st, ev.id);
+    if (cancel) { delete rec.leader; delete rec.group; return; }
+    if (yearNow(st) < dueYear(st, ev)) {
+        rec.leader = code;
+        if (ev.kind === "split") rec.group = group; else delete rec.group;
+        events.push({ type: "leading", day: st.day, country: code, event: ev.id, name: ev.name, year: dueYear(st, ev) });
+        return;
+    }
+    rec.fired = st.day;
+    const made = fire(game, ev, events);
+    lead(game, code, ledBy(st, ev, made, group), events);
 }
 
 const TRUCE_YEARS = 10;
 
+// what it made, for a person to lead (above): [the rising's rebels], [the new state], [the split's countries]; [] otherwise
 function fire(game, ev, events) {
-    const st = game.state, code = countryOf(st, ev), c = st.countries[code];
+    const st = game.state, code = countryOf(st, ev), c = st.countries[code], made = [];
     ev = { ...ev, country: code };
     events.push({ type: "history", day: st.day, country: code, event: ev.id, name: ev.name, kind: ev.kind });
     if (ev.kind === "rising") {
@@ -117,6 +167,7 @@ function fire(game, ev, events) {
             st.wars.push(warKey(rebel, ev.country));
             st.wars.sort();
         }
+        made.push(rebel);
         for (const id of ev.towns) {
             const s = st.settlements[id];
             if (s?.owner !== ev.country) continue;
@@ -150,7 +201,8 @@ function fire(game, ev, events) {
         // the land that founded them takes them (the Dutch Republic, Burgundy's — RULES.md §11)
         const colonies = ev.colonies ? Object.values(st.settlements).filter((s) => s.owner === code && s.founded !== undefined && ev.colonies.includes(s.founder) && !named.includes(s.id)).map((s) => s.id) : [];
         const towns = [...named, ...colonies];
-        const made = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
+        const state = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
+        made.push(ev.code);
         // behind walls where the scenario says so — or a star fort over them (the Dutch Republic: the trace italienne and its waters); the
         // towns it names, not the colonies it takes
         if (ev.walls || ev.fortress) for (const id of named) st.settlements[id].walls = true;
@@ -165,17 +217,17 @@ function fire(game, ev, events) {
             const n = Math.round(ev.share * st.settlements[id].pop);
             if (n < 1) continue;
             const men = emptyMen();
-            men[meleeOf(made)] = n;
+            men[meleeOf(state)] = n;
             joinArmy(st, ev.code, String(id), { men });
         }
         // what the scenario gives it besides (the Dutch Republic): a commercial economy at once, the Indies to sail for, a fleet in its
         // first port of the best ships its knowledge builds, and a sea power's allowance of ships (×navy, as the Fleets table gives)
-        if (ev.commerce && commerceAllowed(game)) Object.assign(made, { commerce: st.day, law: "standing", lawDay: st.day });
-        if (ev.indies) made.indies = true;
-        if (ev.navy) made.navy = ev.navy;
+        if (ev.commerce && commerceAllowed(game)) Object.assign(state, { commerce: st.day, law: "standing", lawDay: st.day });
+        if (ev.indies) state.indies = true;
+        if (ev.navy) state.navy = ev.navy;
         const port = towns.find((id) => game.map.nodes.get(String(id))?.port);
         if (ev.ships && port !== undefined) {
-            const kind = ["galleons", "carracks", "cogs"].find((k) => k === "cogs" || made.techs.includes(k));
+            const kind = ["galleons", "carracks", "cogs"].find((k) => k === "cogs" || state.techs.includes(k));
             newFleet(st, ev.code, { [kind]: ev.ships }, port, game.map.nodes.get(String(port)).zone);
         }
         openWar(game, ev.code, code, ev.code);
@@ -186,6 +238,7 @@ function fire(game, ev, events) {
             const towns = g.towns.filter((id) => st.settlements[id]?.owner === code);
             if (!towns.length || st.countries[g.code]) continue;
             newState(game, { code: g.code, name: g.name, colour: g.colour, religion: c.religion ?? null, towns, parent: code });
+            made.push(g.code);
             if (ev.forGood) for (const id of towns) st.settlements[id].cores = st.settlements[id].cores.filter((x) => x !== code);   // (its claim given up)
             events.push({ type: "risen", day: st.day, country: g.code, of: code, name: g.name, capital: towns[0], settlements: towns.length });
         }
@@ -212,6 +265,7 @@ function fire(game, ev, events) {
         events.push({ type: "integrated", day: st.day, country: ev.by, subject: code, settlements: n });
     }
     evictClosed(game, events);
+    return made;
 }
 
 // a new country made by an event (state, split): its towns, core for it, taken from `parent`, the parent's knowledge, a treasury as a
@@ -278,6 +332,11 @@ export function historyFor(game, code) {
             const from = countryOf(st, ev) === code ? null : countryOf(st, ev);
             return { id: ev.id, name: ev.name, year: dueYear(st, ev), kind: ev.kind, why: ev.why ?? "", test: testOf(game, ev), from,
                 ...(from && ev.kind === "cede" ? { towns: ev.towns.filter((id) => st.settlements[id]?.owner === from) } : {}),
-                relief: from || ev.noRelief || !THREATS.has(ev.kind) ? null : { price: reliefPrice(game, code, ev), error: reliefError(game, code, ev.id) } };
+                relief: from || ev.noRelief || !THREATS.has(ev.kind) ? null : { price: reliefPrice(game, code, ev), error: reliefError(game, code, ev.id) },
+                // whether its person may lead what it makes (RULES.md §11, Leading a revolt): staged now once its year has come, or when it
+                // comes; whether they said they would, and for a split, each of its countries
+                lead: from || !LEADABLE.has(ev.kind) ? null : { now: year >= dueYear(st, ev), signed: st.history?.[ev.id]?.leader === code, group: st.history?.[ev.id]?.group ?? null,
+                    as: ev.kind === "state" ? ev.as : ev.kind === "rising" ? ev.as ?? ev.band ?? null : null,
+                    choices: (ev.kind === "split" ? ev.groups : [{ code: null, name: null }]).map((g) => ({ group: g.code, name: g.name, error: leadEventError(game, code, ev.id, g.code ?? undefined) })) } };
         });
 }

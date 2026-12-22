@@ -77,7 +77,7 @@ function nextTech(game, code) {
 export function economyOrders(game, code, fl, ctx) {
     const st = game.state, c = st.countries[code], e = economyOf(game, code), out = [];
     const noBankers = lackedArms(st, code).includes("steel");          // (RULES.md §2, Loans: none for a people without steel)
-    const enemies = threatsOf(st, code), atWarNow = enemies.length > 0, reserve = reserveOf(e);
+    const enemies = threatsOf(st, code, game), atWarNow = enemies.length > 0, reserve = reserveOf(e);
     const cmd = (type, rest = {}) => out.push({ type, country: code, ...rest });
 
     // a capital lost — the first, or in a union one of the joined countries' — the largest city held becomes the new one, or the

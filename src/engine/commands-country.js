@@ -24,7 +24,8 @@ import { coringDays, reformationError } from "./religion.js";
 import { commerceError, lawAllowed } from "./commerce.js";
 import { colonyError, foundColony } from "./colony.js";
 import { settleDown, settleError } from "./nomads.js";
-import { buyRelief, reliefError } from "./history.js";
+import { buyRelief, leadEvent, leadEventError, reliefError } from "./history.js";
+import { leadUprising, leadUprisingError } from "./lead.js";
 import { inquisition, inquisitionError, missionError, sendMission } from "./missions.js";
 import { settlementName, townNameError } from "./text.js";
 import { gunClosed, librariesByShare, techFrom } from "./research.js";
@@ -127,6 +128,42 @@ export const countryCommands = {
         if (why) return refuse(why);
         const events = [];
         buyRelief(game, c.code, cmd.event, events);
+        return done(events);
+    },
+
+    // a revolt staged and led (RULES.md §11, Leading a revolt; lead.js): the person's seat passes to their peasants' band
+    leadUprising(game, cmd) {
+        const c = mine(game, cmd), why = leadUprisingError(game, c.code);
+        if (why) return refuse(why);
+        const events = [];
+        leadUprising(game, c.code, events);
+        return done(events);
+    },
+
+    // what a person's peasants rise as when they hold out (RULES.md §11, Leading a revolt; events.js, riseAsState): a Peasant Republic
+    // like any (`world` false, as they begin), or the Peasant Republic of the World — at war with every country for good
+    riseAs(game, cmd) {
+        const c = mine(game, cmd);
+        if (!c.rebel || !game.state.humans.includes(c.code)) return refuse("only peasants a person leads choose what they rise as");
+        if (typeof cmd.world !== "boolean") return refuse("say whether they rise as the Peasant Republic of the World (world: true or false)");
+        if (cmd.world) c.riseWorld = true;
+        else delete c.riseWorld;
+        return done();
+    },
+
+    // what an event of one's country makes, led (history.js, leadEvent): staged now once its year has come, else when it comes; for a
+    // split, `group` — which of its countries; `cancel`, no longer signed up
+    leadEvent(game, cmd) {
+        const c = mine(game, cmd);
+        if (cmd.cancel) {
+            if (game.state.history?.[cmd.event]?.leader !== c.code) return refuse("you are not set to lead it");
+            leadEvent(game, c.code, cmd.event, null, [], true);
+            return done();
+        }
+        const why = leadEventError(game, c.code, cmd.event, cmd.group);
+        if (why) return refuse(why);
+        const events = [];
+        leadEvent(game, c.code, cmd.event, cmd.group, events);
         return done(events);
     },
 

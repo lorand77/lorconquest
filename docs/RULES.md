@@ -110,8 +110,8 @@ death (below) takes them out of the population.
 
 **Pop growth:** +1% per year, **+0.5%** more if on a river or coast — halved under Mass levy, none under Scrape the barrel (§9).
 A scenario may set a **ceiling** (World 1440): a multiple of each town's people of the start — one for inland towns, a higher one for
-those on a river or coast — near which growth slows, by the share of it still empty, and at which it stops (a colony's start counts as
-10,000, or colonies have a number of their own). It may also hold the towns of the peoples without immunity, once their epidemic has
+those on a river or coast, or a region's own for all its towns (World 1440: India, Korea and Japan) — near which growth slows, by the
+share of it still empty, and at which it stops (a colony's start counts as 10,000, or colonies have a number of their own). It may also hold the towns of the peoples without immunity, once their epidemic has
 begun (§11, *The Great Dying*), to what its thirty years leave of their people of the start. Buying people brings a town no further
 than its ceiling; people brought past it otherwise stay, and just do not grow.
 
@@ -1562,6 +1562,18 @@ die to the last man (§5): after the battle's losses, its **survivors scatter ho
 your civilians again. The uprising is crushed when it has no army left; any settlement it still
 holds is then undefended and yours to walk back into (§6).
 
+**Leading a revolt.** A person may leave their country for its peasants: while the chance of an uprising this year — tax, law, faith
+and all, at today's tax — is above **0%**, the Country tab's **Stage a peasant revolt** raises them at once, as the year's roll would
+(joining a band of theirs already up), and the person leads that band. The country they left is the **computer's** from then on, for
+good; a union's rulers may not leave it. A led band takes its person's orders — its armies' alone: march, besiege, storm (a town, or a
+pass's post), sally out, split and merge; no money, no laws, no envoys, no peace — and no longer marches by itself; it recruits, grows,
+is fought and **rises as a state** as any rebels do, and the person rules that state as any country — or, if they chose it before
+(the rebels' Country tab), as **the Peasant Republic of the World**: at war with **every country** in the game, now and any that rises
+later, **for good** — it treats with no one and no one with it: no peace, no treaty, no ally, no subject — and **every town it takes is
+its core** at once. These wars are nobody's declaration (no warmonger score, no allies called). It wins as any country does. Crushed — no men and no settlement
+— the band is no more and its person is **out of the game**. The same may be done with what a scenario's event makes (*History*,
+below).
+
 **The Great Dying.** A scenario may name peoples **without immunity** to the Old World's diseases (its SCENARIO.md, *No
 immunity*), **region by region**, and for each region the share of its people it loses a year — one for the **first two years**, one
 after — and the regions its epidemic spreads from, with how many years it takes to arrive. A region's epidemic begins the first time
@@ -1604,5 +1616,10 @@ test and where you stand — and another country's events that would give you it
 years of the tax of the towns it names (of all your land if it names none) — but never less than **half a year of all your tax** — as much
 again the second time, and **no more than twice**; unless the scenario says it
 **cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A state an event makes is a computer country like any,
-its code and colour on the map the scenario's.
+its code and colour on the map the scenario's — unless a person leads it. **Leading what an event makes** (a rising's rebels, a new
+state, one of a split's countries; the Dutch Republic, the Safavids, the Later Jin): a person whose own country it befalls may, from the
+*History* list, **stage it now and lead it** once its year has come — it happens at once, **whatever its test**, if they still hold any of
+the towns it names — or, before its year, sign up to **lead it when it comes**, which they may take back until then. When it happens they
+leave their country for good, the computer's from then on, and play what it made; a rising none rose in (its towns' garrisons as large
+as its share) leaves them where they were. A union's rulers may not.
 

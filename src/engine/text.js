@@ -76,6 +76,9 @@ export function describeEvent(map, e, state = null) {
         case "desertion": return `${fmt(e.men)} mercenaries of ${e.country} desert`;
         case "bankruptcy": return `${e.country} goes bankrupt: ${e.buildings} buildings and ${fmt(e.weapons)} weapons sold`;
         case "cored": return `${place(String(e.settlement))} becomes core for ${e.country}`;
+        case "worldWar": return `${e.country}, the Peasant Republic of the World, is at war with ${e.against.length === 1 ? e.against[0] : `${e.against.length} countries`} — for good`;
+        case "led": return `${e.from}'s ruler leaves the crown to lead ${e.country}`;
+        case "leading": return `${e.country}'s ruler will lead what ${e.name} makes, when it comes in ${e.year}`;
         case "risen": return `the rebels ${e.country} rise as a state: ${e.name}, with ${e.settlements} settlement${e.settlements === 1 ? "" : "s"}, its capital ${place(String(e.capital))}${e.war ? `, at war with ${e.of}` : ""}`;
         case "proclaimed": return `${e.country} proclaims ${e.region}: ${e.settlements} settlements become core${e.becomes ? `; ${e.was} is now ${e.becomes}` : ""}${e.hereditary ? "; the imperial crown is hereditary" : ""}`;
         case "capital": return `${e.country} names ${place(String(e.settlement))} its capital`;
@@ -173,6 +176,8 @@ export function eventCountries(e) {
         case "uprising": return [e.country, e.rebels];
         case "holding": case "holdBroken": return [e.country];
         case "risen": return [e.country, e.of];
+        case "led": return [e.country, e.from];
+        case "worldWar": return [e.country, ...e.against];
         case "joins": case "offer": case "lapsed": case "answer": case "refused": return [e.country, e.enemy ?? e.from];
         case "peace": case "ended": return [e.country, e.with];
         case "agreement": case "expired": return [e.a, e.b];

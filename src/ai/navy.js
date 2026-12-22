@@ -53,14 +53,14 @@ function hop(zones, from, to, may = () => true) {
     return null;
 }
 
-const realFoes = (st, code) => threatsOf(st, code).filter((c) => !st.countries[c].rebel);
+const realFoes = (game, code) => threatsOf(game.state, code, game).filter((c) => !game.state.countries[c].rebel);
 const powerIn = (st, owners, zone) => Object.values(st.fleets).filter((f) => owners.includes(f.owner) && f.zone === zone && !f.moving).reduce((n, f) => n + fleetPower(f), 0);
 const portsOf = (game, code) => Object.values(game.state.settlements).filter((s) => s.owner === code && game.map.nodes.get(String(s.id)).port);
 
 // does the country face, at war, a fleet stronger than its own in a zone where it holds a port? Then it builds and researches
 // warships better than cogs
 export function navalNeed(game, code) {
-    const st = game.state, foes = realFoes(st, code);
+    const st = game.state, foes = realFoes(game, code);
     if (!foes.length) return false;
     return portsOf(game, code).some((s) => {
         const z = game.map.nodes.get(String(s.id)).zone;
@@ -127,7 +127,7 @@ function zonesApart(zones, from, to, ok) {
 export function navyOrders(game, code, ctx = { budget: 0 }) {
     const st = game.state, zones = game.map.zones, out = [], keep = new Set();
     const cmd = (type, rest) => out.push({ type, country: code, ...rest });
-    const foes = realFoes(st, code);
+    const foes = realFoes(game, code);
     // and a war its scenario's events will declare within the year (util.js, foretold): the straits and the landing readied for its
     // target as for an enemy's — the ships there, carracks bought for the ocean — before it is declared (nothing more: no blockade)
     const t = ctx.foretold?.gather ? ctx.foretold.target : null;

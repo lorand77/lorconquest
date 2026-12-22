@@ -25,8 +25,10 @@ export function ownFleet(game, cmd, { id = cmd.fleet } = {}) {
     return { fleet };
 }
 
-// a country the player may give orders for: not peasant rebels
+// a country the player may give orders for: not peasant rebels — but those a person leads (lead.js), their armies' orders alone
 export const isPlayable = (state, code) => Boolean(state.countries[code]) && !isRebel(state, code);
+export const REBEL_ORDERS = ["move", "stop", "besiege", "storm", "stormPost", "sortie", "split", "merge", "riseAs"];
+export const ledRebels = (state, code) => isRebel(state, code) && state.humans.includes(code);
 
 // can the country pay? "You may not buy anything that would take your treasury below zero" (RULES.md §2)
 export function afford(country, amount) {

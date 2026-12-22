@@ -216,6 +216,8 @@ const rulersOf = (code) => seats.filter((s) => s.country === code).map((s) => wi
 function onTick(m) {
     // our country made part of another by a union: the page joins again, as the country we now rule with its own person
     if (me && m.events.some((e) => e.type === "union" && e.with === me)) { location.reload(); return; }
+    // we left our country to lead its rebels, or what an event made of it (RULES.md §11, Leading a revolt): the page joins again as it
+    if (me && m.events.some((e) => e.type === "led" && e.from === me)) { location.reload(); return; }
     const before = state.day;
     applyChanges(state, m.changes);
     lastTick = performance.now();
@@ -584,7 +586,7 @@ function renderTop() {
     $("pause").disabled = pb.disabled;
     $("pause").classList.toggle("paused", paused);
     for (const b of $("speeds").children) { b.classList.toggle("on", Number(b.dataset.speed) === speed); b.disabled = Boolean(state.winner); }
-    if (me && country(me).treasury !== undefined) {
+    if (me && country(me).treasury !== undefined && !country(me).rebel) {          // (peasant rebels a person leads have no money)
         const e = economyOf(game, me);
         $("treasury").textContent = `Treasury ${formatNumber(country(me).treasury)} (${e.moneyPerYear >= 0 ? "+" : "−"}${formatNumber(Math.abs(e.moneyPerYear))} a year)`;
         $("treasury").classList.toggle("bad", country(me).treasury < 0);
@@ -748,7 +750,7 @@ function renderPhoneBar() {
     if (me) $("pb-who").replaceChildren(swatch(me), ` ${mapCode(state, scenario, me)}`); else $("pb-who").textContent = "👁";
     $("pb-who").title = me ? country(me).name : "Watching";
     if ($("setup").hidden) $("pb-date").textContent = shortDate(longDate(state.day));      // (the setup minute's countdown: renderSetup)
-    const t = me ? country(me).treasury : undefined;
+    const t = me && !country(me).rebel ? country(me).treasury : undefined;
     $("pb-money").textContent = t === undefined ? "" : `💰 ${shortMoney(t)}`;
     $("pb-money").classList.toggle("bad", t !== undefined && t < 0);
     // and what a year brings, or takes
@@ -813,7 +815,9 @@ function renderPanel(force = false) {
     panel.hidden = tab === "events";
     if (tab === "events") return;
     let nodes;
-    if (tab === "country") nodes = countryTab(ctx);
+    // peasants a person leads (RULES.md §11, Leading a revolt): no shop, no research, no envoys — the Country tab says what they are
+    if (me && country(me)?.rebel && ["shop", "research", "diplomacy"].includes(tab)) nodes = [make("p", { class: "hint" }, "Peasant rebels buy nothing, research nothing and send no envoys: they march, besiege, storm, sally out, split and merge. The Country tab says where they stand.")];
+    else if (tab === "country") nodes = countryTab(ctx);
     else if (tab === "shop") nodes = shopTab(ctx);
     else if (tab === "research") nodes = researchTab(ctx);
     else if (tab === "diplomacy") nodes = diplomacyTab(ctx);
@@ -901,7 +905,7 @@ function armyPanel(a) {
     }
     out.push(make("div", { class: "buttons" }, ...buttons));
     if (splitOpen && a.at) out.push(splitForm(a));
-    out.push(...armyEquipment(ctx, a));
+    if (!country(me)?.rebel) out.push(...armyEquipment(ctx, a));                   // (peasants buy no weapons: lead.js)
     return out;
 }
 

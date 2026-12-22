@@ -1431,6 +1431,8 @@ some three times as much as it did.
 |---|---|---|
 | Inland | 2.5 | The farmland of the age: Europe's villages full again by the 1580s, China's by about 1600. |
 | On a river or the coast | 3 | The towns trade fed — London eightfold, Amsterdam tenfold, Seville and Lisbon with the Indies — by people who came, not born there. |
+| In India: 252–308 | 5 | India's people about doubled in these two centuries (82 to 160 million, *People in history*): rice and wheat land not yet full, and the Mughals' peace from Akbar on. Higher than the rest because plague and war keep a town well under its ceiling: at the usual multiple its towns grew a third. |
+| In Korea and Japan: 204–208, 210–222 | 5 | Japan's people doubled and more (new rice land, the Tokugawa peace), Korea's grew until the Imjin War: the region from 15 to 31 million. At the usual multiple its towns grew a third. |
 | Colonies | 5,000 people | The colonies of the age were small: New England some 23,000 souls in 1650, New Netherland 4,000, New France under 1,000, the Siberian forts a few hundred; Portuguese Brazil the largest, with perhaps 70,000 settlers and more enslaved Africans. Bigger here than history (a game person is about a hundred), so that a colony still pays for its founding. |
 | Struck by the Great Dying | what the epidemic leaves | Mexico's people fell from perhaps 15–25 million to under 2 million by 1620, the Andes' by as much; they grew again only in the next century. Once a region's epidemic has begun its towns grow back no further than what its thirty years leave of their people of 1440 (*No immunity*) — about a third for Mexico and the Andes. |
 ### Nomads

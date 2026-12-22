@@ -83,6 +83,8 @@ export function capture(game, s, country, events, how) {
     s.siege = null;
     s.heldSince = game.state.day;
     s.courthouse = false;
+    // (the Peasant Republic of the World's, every town it takes: core at once — events.js, worldWars)
+    if (st0.countries[country]?.world && !s.cores.includes(country)) s.cores.push(country);
     cancelAt(game.state, s.id);
     events.push({ type: "capture", day: game.state.day, settlement: s.id, from, to: country, how });
     // the capital a country began with, taken back (by storm, siege or peace): its capital again at once (RULES.md §2) — and in

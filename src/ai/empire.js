@@ -47,7 +47,7 @@ export function crownOrders(game, code) {
     const cmd = (type, rest = {}) => [{ type, country: code, ...rest }];
     if (!reformError(game, code) && dietVotes(game, code).passed) return cmd("proposeReform");
     if (emp.emperor !== code) return [];
-    const foes = threatsOf(st, code).filter((c) => !st.countries[c].rebel);
+    const foes = threatsOf(st, code, game).filter((c) => !st.countries[c].rebel);
     if (emp.authority >= BAN_COST + 15 && foes.length <= 1) {
         const mine = militaryPowerOf(st, code);
         const banned = germanStates(game).filter((c) => !banError(game, code, c) && !atWar(st, code, c) && 1.25 * militaryPowerOf(st, c) <= mine)

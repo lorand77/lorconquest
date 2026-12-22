@@ -796,8 +796,19 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
             else GROWTH_CEILING.dying = true;
             continue;
         }
+        // a region of its own ("In India: 252–308"): its towns' multiple, inland or not
+        const region = /^in (.+?):\s*([\d,\s–-]+)$/i.exec((r.Towns ?? "").trim());
+        if (region) {
+            const times = Number(ceiling), list = region[2].split(",").flatMap((x) => { const m = /^\s*(\d+)\s*(?:[–-]\s*(\d+))?\s*$/.exec(x); if (!m) return [NaN]; const a = Number(m[1]), b = Number(m[2] ?? m[1]); return Array.from({ length: b - a + 1 }, (_, i) => a + i); });
+            const known = new Set(S.keys()), taken = new Set((GROWTH_CEILING.regions ?? []).flatMap((x) => x.towns));
+            if (!(times > 1 && times <= 20)) err(`Growth line ${r._line}: the ceiling is a multiple over 1, not '${r.Ceiling}'`);
+            else if (list.some((id) => !known.has(id))) err(`Growth line ${r._line}: '${region[2]}' names a town the map has not`);
+            else if (list.some((id) => taken.has(id))) err(`Growth line ${r._line}: a town of ${region[1]} is in another region's row already`);
+            else (GROWTH_CEILING.regions ??= []).push({ name: region[1], towns: list, times });
+            continue;
+        }
         const key = towns.startsWith("inland") ? "inland" : towns.startsWith("on a river") ? "water" : null, times = Number(ceiling);
-        if (!key) { err(`Growth line ${r._line}: the towns are "Inland", "On a river or the coast", "Colonies" or "Struck by the Great Dying", not '${r.Towns}'`); continue; }
+        if (!key) { err(`Growth line ${r._line}: the towns are "Inland", "On a river or the coast", "In <a region>: <towns>", "Colonies" or "Struck by the Great Dying", not '${r.Towns}'`); continue; }
         if (!(times > 1 && times <= 20)) { err(`Growth line ${r._line}: the ceiling is a multiple over 1, not '${r.Ceiling}'`); continue; }
         GROWTH_CEILING[key] = times;
     }

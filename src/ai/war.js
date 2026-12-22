@@ -207,7 +207,7 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
     // stir a country with no other war
     const own = new Set(ownSettlements(st, code).map((s) => String(s.id)));
     const peasantsNear = Object.values(st.settlements).some((s) => foes.has(s.owner) && isRebel(st, s.owner) && game.map.adj.get(String(s.id)).some((e) => own.has(e.to)));
-    if (!threatsOf(st, code).length && !prepare && !peasantsNear) return out;
+    if (!threatsOf(st, code, game).length && !prepare && !peasantsNear) return out;
 
     const base = stagingSettlement(game, code, toward), baseKey = base ? String(base.id) : null;       // (toward: the war it plans, index.js)
     const enemyArmies = armyList(st).filter((a) => foes.has(a.owner));

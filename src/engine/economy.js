@@ -276,7 +276,8 @@ function bankrupt(game, code, events) {
 // the start times the multiple for an inland town or for one on a river or the coast; a colony's own number where the scenario gives
 // one (else a grown colony's, COLONY_GROWN, times the multiple); and, where it says so, a town of a people without immunity once
 // their epidemic has begun (RULES.md §11, The Great Dying): what the epidemic's thirty years leave of its people of the start, the
-// land not filled again within the game. Null where the scenario sets none: growth without end, as on Mitteleuropa
+// land not filled again within the game. A town of a region the scenario names (World 1440: India, Korea and Japan) takes that region's
+// multiple, inland or not. Null where the scenario sets none: growth without end, as on Mitteleuropa
 export function growthCeiling(game, id) {
     const g = game.map.scenario.growthCeiling;
     if (!g) return null;
@@ -284,7 +285,13 @@ export function growthCeiling(game, id) {
     const n = game.map.nodes.get(String(id)), start = startPeople(game).get(Number(id)) ?? 0, struck = game.map.noImmunity.get(Number(id));
     if (g.dying && struck && dyingSince(game.state, struck.region) !== undefined)
         return start * (1 - struck.first) ** DYING_FIRST_YEARS * (1 - struck.then) ** (DYING_YEARS - DYING_FIRST_YEARS);
-    return Math.max(start, COLONY_GROWN) * (n.river || n.port ? g.water : g.inland);
+    return Math.max(start, COLONY_GROWN) * (regionTimes(game).get(Number(id)) ?? (n.river || n.port ? g.water : g.inland));
+}
+// each town of a region with its own multiple (growthCeiling.regions), by id: built once for the map
+const REGIONS = new WeakMap();
+function regionTimes(game) {
+    if (!REGIONS.has(game.map)) REGIONS.set(game.map, new Map((game.map.scenario.growthCeiling?.regions ?? []).flatMap((r) => r.towns.map((id) => [id, r.times]))));
+    return REGIONS.get(game.map);
 }
 // each town's people of the start, by id: the map's, built once for it (static data, not the state)
 const STARTS = new WeakMap();

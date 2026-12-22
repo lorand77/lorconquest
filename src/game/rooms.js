@@ -143,6 +143,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
                     const gone = e.type === "eliminated" ? e.country : e.type === "integrated" ? e.subject : null;     // out of the game either way
                     if (gone) for (const seat of rulers(room, gone)) seatOut(room, seat, e.day);
                     if (e.type === "union") united(room, e.country, e.with);
+                    if (e.type === "led") led(room, e.country, e.from);
                 }
                 everyone(room).emit("tick", { day: m.day, events: m.events, changes: m.pub });
                 // each country's private part: what changed of it, and the events only it may see (view.js, splitEvents)
@@ -260,6 +261,18 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             log.info("game.seat_united", { game: room.id, country: seat.country, into });
         }
         hand(room, into);
+    }
+    // a person who left their country to lead what it gave birth to (RULES.md §11, Leading a revolt; the engine's "led"): their seat
+    // rules the new one — their page joins again as it — and the country they left is the computer's
+    function led(room, to, from) {
+        for (const seat of rulers(room, from)) {
+            seat.plays = to;
+            db.q.setPlays.run(to, room.id, seat.country);
+            tell(room, seat);
+            log.info("game.seat_led", { game: room.id, country: seat.country, from, to });
+        }
+        hand(room, to);
+        hand(room, from);
     }
     const setPaused = (room, paused) => room.worker.postMessage({ type: "pause", paused });
     // a single-player game's speed (socket.js checks it is one of SPEEDS); not saved: a game brought back runs at 1

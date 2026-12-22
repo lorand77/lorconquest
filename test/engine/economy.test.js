@@ -135,6 +135,9 @@ test("a scenario's ceiling on growth: the rate falls by the share of it still em
     assert.equal(game.state.settlements[3].pop, 25000);
     close(game.state.settlements[1].pop, 20000 * (1 + 0.015 * (1 - 20000 / 50000) / 12));
     assert.equal(growthCeiling(tinyGame(), 2), null);                      // no table: growth without end, as before
+    // a region of its own: its multiple for all its towns, inland or not
+    const regional = tinyGame(1, (sc) => { sc.growthCeiling = { inland: 2, water: 2.5, regions: [{ name: "Ones", towns: [1, 2], times: 5 }] }; });
+    assert.deepEqual([1, 2, 3].map((id) => growthCeiling(regional, id)), [100000, 50000, 20000]);
 });
 
 test("a scenario's ceiling for colonies and for the towns the Great Dying strikes; buying fills a town no further than its growth may", () => {

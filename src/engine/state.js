@@ -186,6 +186,16 @@ export const armsOf = (state, code) => { const c = state.countries[code]; return
 // peasant rebels are a country of their own (src/engine/events.js), made of the people of `of`
 export const isRebel = (state, code) => Boolean(state.countries[code]?.rebel);
 
+// a person leaves their country for one it gave birth to (RULES.md §11, Leading a revolt; lead.js, history.js): their own peasants'
+// revolt, or the state or rebels a scenario's event raised. `from` is the computer's from now on, `to` theirs — a proposal to it waits
+// for them, the computer gives it no orders; the "led" event tells the server, which moves their seat (src/game/rooms.js)
+export function handOver(state, from, to, events) {
+    state.humans = state.humans.map((h) => (h === from ? to : h));
+    // (and who was left, for the computer players: a country they were told is a person's, theirs to play now — src/ai/index.js)
+    (state.memory.left ??= []).push(from);
+    events.push({ type: "led", day: state.day, country: to, from });
+}
+
 // a place's owner: a settlement's, or for a pass the owner of the settlement whose land it lies in (RULES.md §8)
 // (null for a colony site not yet founded: no one's, and no settlement in the state — colony.js)
 export const ownerOf = (game, key) => game.state.settlements[game.map.nodes.get(key).land]?.owner ?? null;

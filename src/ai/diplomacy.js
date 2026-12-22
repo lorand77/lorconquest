@@ -275,7 +275,8 @@ export function diplomacyOrders(game, code, fl, { plans, asked }, cash = game.st
     // (the land, the money and the wars it ends) for any other
     for (const foe of foes) {
         // (and none at all in a war either side's events declared to the end: Cortés's, Pizarro's — the declarer's computer makes no peace)
-        if (isVassal(st, foe) || !mayAsk(foe, "peace") || toTheEnd(game, code, foe) || (toTheEnd(game, foe, code) && !st.humans.includes(foe))) continue;
+        // (none with the Peasant Republic of the World, nor for it: events.js, worldWars)
+        if (isVassal(st, foe) || st.countries[foe].world || st.countries[code].world || !mayAsk(foe, "peace") || toTheEnd(game, code, foe) || (toTheEnd(game, foe, code) && !st.humans.includes(foe))) continue;
         // (never one its events declared: a war history made is not ended for the next it makes — the Aztecs' and the Inca's, years apart)
         const terms = peaceTerms(game, code, foe, cash, coming && coming !== foe && !eventWar(game, code, foe) ? { ...fl, elsewhere: true } : fl);
         if (!terms) continue;

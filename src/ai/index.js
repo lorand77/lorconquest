@@ -91,7 +91,7 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
         const base = flavor(game, code);
         const fl = endgame(game) && holdsSmallLead(game, code) ? { ...base, aggression: Math.max(0, base.aggression - 0.3), defending: true }
             : racing(game, code) ? { ...base, aggression: Math.min(1, base.aggression + 0.3), racing: true } : base;
-        const atWarNow = threatsOf(st, code).length > 0;
+        const atWarNow = threatsOf(st, code, game).length > 0;
         // `plan`: the war it is preparing, if any (diplomacy.js) — its forces arm for it before it is declared; `foretold`: a war or men its
         // scenario's events foretell it (util.js), which every layer readies for
         const coming = foretold(game, code);
@@ -143,7 +143,9 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
             const landed = new Set(Object.values(st.settlements).map((s) => s.owner));
             for (const code of Object.keys(st.countries).sort()) {
                 if (st.countries[code].rebel || !landed.has(code)) continue;       // peasants, and countries with no land left, play no more
-                const human = humans.includes(code), mode = human ? caretaken.get(code) : "full";
+                // (a person's: one it was told of — or told to leave alone: tools/strength.js — unless the person left it, or one the
+                // state says a person leads now: lead.js, state.js handOver)
+                const human = st.humans.includes(code) || (humans.includes(code) && !st.memory.left?.includes(code)), mode = human ? caretaken.get(code) : "full";
                 if (!mode) continue;
                 const source = human ? "caretaker" : "computer";
                 // never a move it would be refused at once — a crossing without the ships: asked again at every think (TODO.md #57)
@@ -152,7 +154,7 @@ export function createAI({ seed, humans = [], profile = null, level = "normal", 
                 let why = null;
                 parts = {};
                 if (thinksOn(code, st.day, game.map.scenario)) { why = "think"; give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : think(game, code)); }
-                else if (wake.has(code) || followUp.has(code) || (looksOn(code, st.day, game.map.scenario) && threatsOf(st, code).length)) {
+                else if (wake.has(code) || followUp.has(code) || (looksOn(code, st.day, game.map.scenario) && threatsOf(st, code, game).length)) {
                     why = wake.has(code) ? "woken" : followUp.has(code) ? "follow-up" : "look";
                     give(mode === "caretaker" ? caretakerOrders(game, code, flavor(game, code)) : lap("war", () => warOrders(game, code, flavor(game, code), { muster: false, prepare: memory.plans.has(code) || readies(foretold(game, code), false, true).prepare, toward: memory.plans.get(code)?.target ?? null, market })));
                 }

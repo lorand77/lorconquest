@@ -9,6 +9,7 @@ import { findRoute, isVoyage, maySail, seaDepth, stepsOf, waypoint } from "../en
 import { contested, farOk, fleetPower, mayEnter, oceanOpen, straitClear } from "../engine/naval.js";
 import { YEAR_DAYS, isIndies, armiesOf, armyList, atWar, canEnter, dayOf, fleetsOf, isRebel, power, scores, settlementsOf, victoryOf } from "../engine/index.js";
 import { memo } from "../engine/memo.js";
+import { bordering } from "../engine/opinion.js";
 import { landFounder } from "../engine/colony.js";
 import { countryOf, dueYear, eventsOf, pending } from "../engine/history.js";
 import { mayDepart, routeFor } from "../engine/movement.js";
@@ -150,7 +151,10 @@ export function leaderFor(game, code, fl = null) {
 export const enemiesOf = (st, code) => memo("enemies", code, () => Object.keys(st.countries).filter((c) => atWar(st, code, c)));
 // the enemies that put a country on a war footing (taxes, spending, raising): real countries, and its own peasants — not other
 // countries' peasants, with whom it is at war only as their country's enemy or because their country is gone (RULES.md §11)
-export const threatsOf = (st, code) => enemiesOf(st, code).filter((c) => !st.countries[c].rebel || st.countries[c].of === code);
+// (the Peasant Republic of the World — at war with everyone: events.js, worldWars — is a threat only to its neighbours: the rest of the
+// world is at war with it on paper, and goes on as at peace until it comes near)
+export const threatsOf = (st, code, game) => enemiesOf(st, code).filter((c) => (!st.countries[c].rebel || st.countries[c].of === code)
+    && !(st.countries[c].world && !bordering(game, code, c)));
 export const ownSettlements = (st, code) => settlementsOf(st, code);
 export const ownArmies = (st, code) => armiesOf(st, code);
 

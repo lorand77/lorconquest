@@ -35,7 +35,9 @@ for (const [country, mode] of workerData.caretakers ?? []) ai.setCaretaker(count
 const queue = [];
 let toSave = [], snap = null, times = [], next = 0, timer = null, stopping = false, finished = false;
 let heard = [];            // events of commands applied since the last day, for the computer players to hear with the next
-const isOver = () => Boolean(game.state.winner) || (humans.length > 0 && humans.every((h) => game.state.countries[h].out !== null));
+// (the state's humans: a person may have left their country for its rebels — lead.js — and rebels crushed are no country at all)
+const isOut = (h) => !game.state.countries[h] || (game.state.countries[h].out ?? null) !== null;
+const isOver = () => Boolean(game.state.winner) || (game.state.humans.length > 0 && game.state.humans.every(isOut));
 const post = (m) => parentPort.postMessage(m);
 
 function applyQueue(events) {

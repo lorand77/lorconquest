@@ -110,6 +110,16 @@ find. With the server alone running the rules, only Node has to agree with itsel
   are not saved — after a restart, the rulers agree again. Which country a union keeps is the engine's (`unionInto`), and so is its name, both names joined (`unite`); the map's bands of its
   members' colours come from the engine's record of who united with whom, `state.memory.unions` (`mapdraw.js`, `unionMembers`). The results rank rulers of one
   country together, in one place; achievements follow the country a seat rules (`analyze.js`).
+- **Leading a revolt** (RULES.md §11; `src/engine/lead.js`, `history.js` `leadEvent`): a person leaves their country for its peasants'
+  band, or for what one of its scenario's events made. The engine changes `state.humans` itself (`state.js`, `handOver`) and says so
+  with a `led` event, on which `rooms.js` moves the seat's `plays`, as in a union, and the page reloads as the new country. So the
+  state's humans may differ from the seats' first countries: the replay starts from the seats' (`game_seats.country`) and the logged
+  order moves them again; the private views (`view.js`, `Changes`) and the game's end (`worker.js`, `isOver`) read `state.humans` as it
+  stands, and the computer players skip those and the countries they were told of, but play one a person has left (`memory.left`). A person's rebels take only their armies' orders (`command-util.js`, `REBEL_ORDERS`) and are left
+  out of the rebels' own moves; crushed, they are deleted as any rebels are, with an `eliminated` event for the seat. Risen as the
+  Peasant Republic of the World (`riseAs`, `events.js` `worldWars`), the country carries `world`: its wars with every other country are
+  opened, not declared, at the end of each day and of each order, like the rebels' (`rebelWars`); `commands-diplomacy.js` (`other`) and
+  `commands.js` refuse any diplomacy with it; `fighting.js` (`capture`) cores what it takes.
 - **Eliminated** (RULES.md §10): a player whose country loses its last settlement is *out*. They may open the game and watch
   to the end; the engine refuses their orders ("your country is no more"); they are placed after everyone still in, the later
   to fall first. When every player's country has fallen — in a single-player game, when the one has — the worker ends the game

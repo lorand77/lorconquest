@@ -33,7 +33,7 @@ export function fleetsHome(game, code, keep = new Set()) {
 
 export function forceOrders(game, code, fl, ctx) {
     const st = game.state, c = st.countries[code], e = economyOf(game, code), out = [];
-    const foes = threatsOf(st, code), atWarNow = foes.length > 0;
+    const foes = threatsOf(st, code, game), atWarNow = foes.length > 0;
     const cmd = (type, rest) => out.push({ type, country: code, ...rest });
 
     // distress: in the red and losing money, soldiers above what the law allows go home (their weapons to the reserve) — as many

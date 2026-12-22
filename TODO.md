@@ -18,10 +18,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
   against history's ×1.45, Europe, China, Africa and the Middle East near history, the Americas' native towns at a quarter. Left:
   India and Korea–Japan grow too little (×1.3 against ×2), their wars eating it. Mitteleuropa keeps growth without end, by
   choice — maps, rules, S
-- [ ] #111 World 1440: is the New World too easy for a person? An Iberian Union held most of the Americas by 1504 with 20–30,000 men
-  and no rival there; to be tried with Hermes — maps, AI, S
-
-
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,
@@ -38,11 +34,10 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Ideas
 
-- [ ] #54 An easter egg: play as rebels — start an uprising in a country and lead it — rules, screen, M. Once they hold out, a choice:
-  become a regular country (as the computer's risen do), or — the egg — a true Peasant Republic of the World, at war with every country
-  for good, no peace with anyone ever, and cores on every town it takes (the computer's never do this). And a person may play a
-  country that history's rebels made, one a scenario's event raises (World 1440: the Dutch Republic, the Safavids, the Later Jin,
-  Portugal's Restoration): chosen in the lobby, the person waits (or plays another country) until the event fires, then leads it
+- [ ] #54 Play as rebels — rules, screen, M. In: a person stages their own peasants' revolt (while its chance is above 0) and leads the
+  band, or stages or signs up to lead what their country's event makes; their rebels may rise as the Peasant Republic of the World
+  (RULES.md §11, Leading a revolt). Left: a coup (the capital and its armies seized, a civil war with peace); and choosing in the lobby a
+  country an event will make (World 1440: the Dutch Republic, the Safavids, the Later Jin, Portugal's Restoration), waiting till it fires
 - [ ] #43 World maps — maps, L: World: Grand (~400 settlements, ± 100) and World (~200, ± 50), each with an Old World map cut from it
   (the Americas left out, as Italy 1440 was first cut from Europe's data). Coastlines typed by hand, Europe's reused. Steps 1–4 are
   done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's

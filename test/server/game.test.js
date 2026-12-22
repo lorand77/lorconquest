@@ -208,6 +208,35 @@ test("leaving pauses a single-player game", async () => {
     }
 });
 
+test("a person who stages a revolt leads its band from then on: the seat moves, the order is logged and replays", async () => {
+    const dbPath = tempDb(), server = await startServer({ dbPath });
+    let id, band;
+    try {
+        id = await newGame(server);
+        const s = await connect(server);
+        await emitAck(s, "join", { gameId: id });
+        assert.equal((await emitAck(s, "command", { cmd: { type: "leadUprising" } })).ok, false);      // tax 2: content peasants
+        await emitAck(s, "command", { cmd: { type: "setTax", tax: 3 } });
+        const r = await emitAck(s, "command", { cmd: { type: "leadUprising" } });
+        assert.equal(r.ok, true);
+        band = r.events.find((e) => e.type === "led").country;
+        const j = await emitAck(s, "join", { gameId: id });                     // the page joins again, as the band
+        assert.equal(j.me, band);
+        assert.equal(j.view.countries[band].rebel, true);
+        assert.match((await emitAck(s, "command", { cmd: { type: "setTax", tax: 2 } })).error, /only march/);
+        await runUntil(s, 40);
+    } finally {
+        await server.close();
+    }
+    const db = openDb(dbPath);
+    assert.deepEqual(db.q.seats.all(id).map((x) => [x.country, x.plays]), [["BAV", band]], "the seat keeps BAV and plays the band");
+    const rows = db.db.prepare("SELECT day, cmd FROM commands WHERE game_id = ? ORDER BY seq").all(id);
+    const game = db.q.game.get(id);
+    const rebuilt = replay(scenario, game.seed, rows.map((x) => ({ day: x.day, cmd: JSON.parse(x.cmd) })), game.day, ["BAV"]);
+    assert.deepEqual(rebuilt.state.humans, [band], "the log moves the person again");
+    db.close();
+});
+
 test("a restarted server resumes the game exactly, and its log replays it from the seed", async () => {
     const dbPath = tempDb();
     let server = await startServer({ dbPath });

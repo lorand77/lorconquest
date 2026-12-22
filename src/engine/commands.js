@@ -12,7 +12,7 @@
 
 import { CREW_PER_CANNON, WEAPONS, emptyMen, menOf } from "./army.js";
 import { inheritCooldowns, mayFight } from "./battle.js";
-import { done, isPlayable, ownArmy, refuse, whole } from "./command-util.js";
+import { REBEL_ORDERS, done, isPlayable, ledRebels, ownArmy, refuse, whole } from "./command-util.js";
 import { countryCommands } from "./commands-country.js";
 import { diplomacyCommands } from "./commands-diplomacy.js";
 import { navalCommands } from "./commands-naval.js";
@@ -21,7 +21,7 @@ import { follow, routeFor } from "./movement.js";
 import { atWar, newArmy, removeArmy } from "./state.js";
 import { isVassal } from "./relations.js";
 import { eliminations } from "./elimination.js";
-import { rebelWars } from "./events.js";
+import { rebelWars, worldWars } from "./events.js";
 
 const COMMANDS = {
     move(game, cmd) {
@@ -158,13 +158,17 @@ export const COMMAND_TYPES = Object.keys(COMMANDS);
 export function applyCommand(game, cmd) {
     if (!cmd || typeof cmd !== "object" || !Object.hasOwn(COMMANDS, cmd.type)) return refuse(`unknown command ${cmd && cmd.type}`);
     if (!game.state.countries[cmd.country]) return refuse(`no country ${cmd.country}`);
-    if (!isPlayable(game.state, cmd.country)) return refuse("peasant rebels take no orders");
+    if (ledRebels(game.state, cmd.country)) {
+        if (!REBEL_ORDERS.includes(cmd.type)) return refuse("peasant rebels only march, besiege, storm, sally out, split and merge: they have no money, no laws and no envoys");
+    } else if (!isPlayable(game.state, cmd.country)) return refuse("peasant rebels take no orders");
     if (game.state.winner) return refuse("the game is over");
-    if (game.state.countries[cmd.country].out !== null) return refuse("your country is no more");
+    if ((game.state.countries[cmd.country].out ?? null) !== null) return refuse("your country is no more");
     if (DIPLOMACY.includes(cmd.type) && isVassal(game.state, cmd.country)) return refuse("a vassal has no diplomacy of its own: its overlord speaks for it");
+    if ((DIPLOMACY.includes(cmd.type) || cmd.type === "answerOffer") && game.state.countries[cmd.country].world) return refuse("the Peasant Republic of the World treats with no one: it is at war with every country, for good");
     const result = COMMANDS[cmd.type](game, cmd);
     if (result.ok) {
         eliminations(game, result.events);           // a capture or a peace may have taken a country's last settlement
+        worldWars(game, result.events);              // (a country made by an order: the Peasant Republic of the World at war with it too)
         rebelWars(game, result.events);              // a war declared or ended on a country is one on its peasants too
     }
     return result;

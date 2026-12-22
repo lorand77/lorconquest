@@ -12,7 +12,7 @@ import { asPatch, diff as patchOf, listDiff } from "../../public/js/patch.js";
 // those private, and watchers must never see them (public/privacy.html). { pub: [event], priv: { code: [event] } }
 const PRIVATE_EVENTS = {
     offer: (e) => [e.country, e.from], lapsed: (e) => [e.country, e.from],
-    tech: (e) => [e.country], law: (e) => [e.country], default: (e) => [e.country], cancelled: (e) => [e.country],
+    tech: (e) => [e.country], law: (e) => [e.country], default: (e) => [e.country], cancelled: (e) => [e.country], leading: (e) => [e.country],
 };
 export function splitEvents(events) {
     const pub = [], priv = {};
@@ -26,7 +26,7 @@ export function splitEvents(events) {
 
 // the public part of a country
 const publicCountry = (c) => ({ code: c.code, name: c.name, capital: c.capital, seats: c.seats ?? [], rebel: Boolean(c.rebel), of: c.of ?? null, warmonger: c.warmonger, overlord: c.overlord, subjectKind: c.subjectKind,
-    vassalSince: c.vassalSince ?? null, out: c.out ?? null, formed: c.formed ?? null, risen: c.risen ?? null, religion: c.religion ?? null, reformed: c.reformed ?? null,
+    vassalSince: c.vassalSince ?? null, out: c.out ?? null, ...(c.world ? { world: true } : {}), formed: c.formed ?? null, risen: c.risen ?? null, religion: c.religion ?? null, reformed: c.reformed ?? null,
     // a commercial economy's day (commerce.js), where the map has one
     ...(c.commerce != null ? { commerce: c.commerce } : {}),
     // a people without steel's share in battle (RULES.md §5, Arms): public, as the scenario is; the screen shows its lessons by it
@@ -36,7 +36,7 @@ const publicCountry = (c) => ({ code: c.code, name: c.name, capital: c.capital, 
     nomad: Boolean(c.nomad), ...(c.nomadGuns != null ? { nomadGuns: c.nomadGuns } : {}), ...(c.indies ? { indies: true } : {}),
     ...(c.inquisition != null ? { inquisition: c.inquisition } : {}), ...(c.persecuted ? { persecuted: c.persecuted } : {}) });
 // the private part, for its own player
-const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known", "named"];
+const PRIVATE = ["treasury", "bank", "loans", "noBorrowUntil", "debtSince", "tax", "taxSum", "harvest", "slider", "law", "lawDay", "techs", "target", "r", "reserve", "training", "hires", "rivals", "known", "named", "holding", "riseWorld"];
 const privateCountry = (c, state) => ({
     ...Object.fromEntries(PRIVATE.filter((k) => c[k] !== undefined).map((k) => [k, c[k]])),
     // its last colony's day (colony.js) and its missions going (missions.js), sent always so that a mission ended clears
@@ -72,8 +72,8 @@ export function viewFor(state, country) {
 // The private parts are only those of `own`, the countries people play (state.humans): no one else is sent one, and on the world map
 // following all 185 had cost a day as much as the rest of the changes together.
 export class Changes {
-    constructor(state, own = state.humans ?? []) {
-        this.own = [...own];
+    constructor(state, own = null) {
+        this.own = own ? [...own] : null;            // (none given: the state's humans as they stand — a person may lead a revolt: lead.js)
         this.seen = { armies: new Map(), fleets: new Map(), settlements: new Map(), countries: new Map(), posts: new Map(), priv: new Map(), wars: "", blobs: new Map() };
         this.next(state);
     }
@@ -109,7 +109,7 @@ export class Changes {
             const plain = (x) => x !== null && typeof x === "object" && !Array.isArray(x), p = plain(old) && plain(now) ? patchOf(old, now) : null;
             pub[name] = p ? asPatch(p) : (Array.isArray(old) && listDiff(old, now)) || now;
         }
-        for (const code of this.own) {
+        for (const code of this.own ?? state.humans ?? []) {
             const c = state.countries[code];
             if (!c) continue;
             const json = JSON.stringify(privateCountry(c, state)), was = this.seen.priv.get(c.code);

@@ -43,6 +43,8 @@ function other(game, cmd, code) {
     if (code === cmd.country) return { error: "that is your own country" };
     if (isRebel(st, code)) return { error: "peasants are always at war with their country, and nothing else" };
     if (st.countries[code].out !== null) return { error: `${code} is no more` };
+    // (the Peasant Republic of the World treats with no one, nor anyone with it: events.js, worldWars)
+    if (st.countries[code].world || st.countries[cmd.country]?.world) return { error: "the Peasant Republic of the World treats with no one: it is at war with every country, for good" };
     return { c: code };
 }
 // a question to a person — one of each kind (and agreement) from the same country at a time: a new peace offer replaces the

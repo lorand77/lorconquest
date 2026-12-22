@@ -33,6 +33,12 @@ import { armiesAt, armyList, atWar, isCore, isRebel, makeCountry, newArmy, remov
 
 // the part of the chance of an uprising that tax and the law make (RULES.md §11)
 const taxUnrest = (c, tax) => (tax - 2) ** 2 * 0.25 + (LAWS[c.law ?? "feudal"]?.unrest ?? 0);
+// the whole chance of an uprising this year, at today's tax kept all year: the roll's own sum (yearly, below) — what a person may lead a
+// revolt on while it is above nothing (lead.js)
+export const unrestNow = (game, code) => {
+    const c = game.state.countries[code];
+    return taxUnrest(c, c.tax) + commerceUnrest(game.state, c) + inquisitionUnrest(game.state, c) + faithUnrest(game, code);
+};
 
 export function yearly(game, events) {
     const st = game.state;
@@ -152,7 +158,7 @@ export function rebelOrders(game, events) {
     if (st.day % 10) return;
     for (const code of Object.keys(st.countries).sort()) {
         const rebel = st.countries[code];
-        if (!rebel.rebel) continue;
+        if (!rebel.rebel || st.humans.includes(code)) continue;          // (a person's band goes where they send it: lead.js)
         gather(game, code);
         const bands = () => armyList(st).filter((a) => a.owner === code && a.at && !a.retreating);
         for (const army of bands()) {
@@ -280,20 +286,38 @@ export function riseAsState(game, code, events) {
     const st = game.state, rebel = st.countries[code], of = rebel.of, parent = st.countries[of] ?? null;
     const held = ownedBy(st, code).sort((a, b) => b.pop - a.pop || a.id - b.id), capital = held[0];
     const town = game.map.nodes.get(String(capital.id)).name;
+    // (a person's rebels who chose it — riseAs, commands-country.js: the Peasant Republic of the World, at war with every country for good: worldWars, below)
+    const world = Boolean(rebel.riseWorld) && st.humans.includes(code);
     // (a scenario event's rebels take the name it gives them: history.js — Li Zicheng's Shun)
-    const name = rebel.named ?? (rebel.faith ? `${RELIGION_NAMES[rebel.faith] ?? rebel.faith} League of ${town}` : `Peasant Republic of ${town}`);
+    const name = world ? WORLD_NAME : rebel.named ?? (rebel.faith ? `${RELIGION_NAMES[rebel.faith] ?? rebel.faith} League of ${town}` : `Peasant Republic of ${town}`);
     const pop = held.reduce((n, s) => n + s.pop, 0);
     const c = makeCountry({ code, name, capital: capital.id, religion: rebel.faith ?? parent?.religion ?? null,
         treasury: game.map.scenario.scaleX * pop * 2, techs: parent?.techs, arms: parent?.arms ?? null });
     c.taxSum = c.tax * (st.day % YEAR_DAYS);                  // the year so far at the tax it begins with, for the yearly roll
-    c.risen = { code: shortCode(game, town), colour: RISEN_COLOURS[(Number(code.slice(3)) - 1) % RISEN_COLOURS.length], of, day: st.day };
+    c.risen = { code: shortCode(game, world ? "World" : town), colour: world ? WORLD_COLOUR : RISEN_COLOURS[(Number(code.slice(3)) - 1) % RISEN_COLOURS.length], of, day: st.day };
+    if (world) c.world = true;
     st.countries[code] = c;
     for (const s of held) if (!s.cores.includes(code)) s.cores.push(code);
     st.wars = st.wars.filter((w) => !w.split("|").includes(code));
     const war = Boolean(parent && parent.out === null);
     if (war) openWar(game, code, of, code);
     evictClosed(game, events);
-    events.push({ type: "risen", day: st.day, country: code, of, name, capital: capital.id, settlements: held.length, ...(war ? { war } : {}) });
+    events.push({ type: "risen", day: st.day, country: code, of, name, capital: capital.id, settlements: held.length, ...(war ? { war } : {}), ...(world ? { world } : {}) });
+    if (world) worldWars(game, events);
+}
+
+// the Peasant Republic of the World (RULES.md §11, Leading a revolt): a person's rebels risen as it are at war with every country in the
+// game, for good — every country there is now and every one that rises later (a new state, a split, rebels risen as a state), worked
+// out at the end of each day and of each order, as the rebels' wars are. No one declares them (no warmonger score, no allies called);
+// none ends in a peace (commands-diplomacy.js: it treats with no one); every town it takes is its core (fighting.js, capture)
+export const WORLD_NAME = "Peasant Republic of the World", WORLD_COLOUR = "#b22222";
+export function worldWars(game, events) {
+    const st = game.state, worlds = Object.keys(st.countries).filter((c) => st.countries[c].world && st.countries[c].out === null);
+    for (const w of worlds) {
+        const against = Object.keys(st.countries).filter((c) => c !== w && !st.countries[c].rebel && st.countries[c].out === null && !st.wars.includes(warKey(w, c))).sort();
+        for (const c of against) openWar(game, w, c, w);
+        if (against.length) events.push({ type: "worldWar", day: st.day, country: w, against });
+    }
 }
 
 // three letters for the map, from the town's name, that no country is known by: its first three, or its first and two others in order
@@ -331,12 +355,13 @@ export function rebelWars(game, events) {
     if (ended) evictClosed(game, events);
 }
 
-// an uprising is over when its country has no army and holds no settlement
-export function endUprisings(game) {
+// an uprising is over when its country has no army and holds no settlement — and the person leading it, if one did, is out of the game
+export function endUprisings(game, events = []) {
     const st = game.state;
     for (const code of Object.keys(st.countries)) {
         if (!st.countries[code].rebel) continue;
         if (armyList(st).some((a) => a.owner === code) || Object.values(st.settlements).some((s) => s.owner === code)) continue;
+        if (st.humans.includes(code)) events.push({ type: "eliminated", day: st.day, country: code });
         delete st.countries[code];
         st.wars = st.wars.filter((w) => !w.split("|").includes(code));
     }

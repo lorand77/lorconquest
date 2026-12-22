@@ -6,7 +6,7 @@
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
     TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded,
-    NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError, historyFor, NAME_MAX, townNameError } from "/engine/index.js";
+    NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError, historyFor, NAME_MAX, townNameError, leadUprisingError, unrestNow } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
 import { BEST_FIRST, armingCost, fleetStrength, bestArming, cheapestOpenTech, compliance, formatNumber, halfFleet, hireAll, modernising, pikesToMuskets, recruitAll } from "./mirror.js";
 
@@ -39,10 +39,65 @@ const actAll = (ctx, plan) => async () => { for (const cmd of plan()) if (!(awai
 const go = (ctx, cmd) => (ctx.dispatch ? () => ctx.dispatch(cmd()) : act(ctx, cmd));
 
 // ---------- Country ----------
+// the button that stages a revolt of one's own peasants and leads it, or why not now (lead.js)
+function leadRevolt(ctx) {
+    const { game, me, make } = ctx, why = leadUprisingError(game, me), chance = unrestNow(game, me);
+    return make("div", { class: "lead-revolt" },
+        row(ctx, make("span", { class: "hint" }, why ? `Stage a peasant revolt and lead it: ${why}.` : `Stage a peasant revolt and lead it: the chance of a rising this year, faith and all, is ${pct(chance)}. Your peasants rise as the year's roll would raise them, and you lead them against your own crown — which the computer plays from then on.`),
+            make("button", { disabled: Boolean(why), onclick: async () => {
+                if (!confirm("Stage a peasant revolt and lead it? You leave your country for good — the computer plays it from now on — and lead its peasants against it, with no money, no laws and no peace. Crushed, you are out of the game.")) return;
+                await ctx.send({ type: "leadUprising" });
+            } }, "Stage a peasant revolt…")));
+}
+
+// an event's buttons for leading what it makes (history.js, historyFor's lead): staged now once its year has come, else when it comes;
+// for a split, one for each of its countries; or, signed up, the way back
+function leadButtons(ctx, h) {
+    const { make } = ctx, l = h.lead;
+    if (!l) return "";
+    if (l.signed) return row(ctx, make("span", {}, `You will leave your crown to lead ${l.group ? l.choices.find((x) => x.group === l.group)?.name ?? l.group : l.as ?? "what it makes"} when it comes.`),
+        make("button", { onclick: async () => { await ctx.send({ type: "leadEvent", event: h.id, cancel: true }); ctx.redraw(); } }, "Do not lead it"));
+    return make("div", { class: "buttons" }, ...l.choices.map((x) => {
+        const what = x.name ?? l.as ?? (h.kind === "rising" ? "its rebels" : "what it makes");
+        return make("button", { disabled: Boolean(x.error), title: x.error ?? "", onclick: async () => {
+            const sure = l.now ? `Stage ${h.name} now and lead ${what}? You leave your country for good — the computer plays it from now on.`
+                : `Lead ${what} when ${h.name} comes? When it happens you leave your country for good — the computer plays it from then on. You may change your mind until then.`;
+            if (!confirm(sure)) return;
+            await ctx.send({ type: "leadEvent", event: h.id, ...(x.group ? { group: x.group } : {}) });
+            ctx.redraw();
+        } }, l.now ? `Stage it now and lead ${what}` : `Lead ${what} when it comes`);
+    }));
+}
+
+// the Country tab of peasants a person leads (RULES.md §11, Leading a revolt; lead.js): what they are, what they may do, when they rise
+// as a state, and how it ends
+function rebelTab(ctx) {
+    const { state, game, me, make } = ctx, c = state.countries[me], of = state.countries[c.of]?.name ?? c.of;
+    const bands = Object.values(state.armies).filter((a) => a.owner === me), men = bands.reduce((n, a) => n + Object.values(a.men).reduce((x, y) => x + y, 0), 0);
+    const towns = Object.values(state.settlements).filter((s) => s.owner === me).length, years = game.map.scenario.riseYears ?? 5;
+    return [section(ctx, c.name,
+        make("p", {}, `You lead the peasants risen against ${of}: ${formatNumber(men)} men in ${bands.length} band${bands.length === 1 ? "" : "s"}, holding ${towns} settlement${towns === 1 ? "" : "s"}.`),
+        make("p", { class: "hint" }, "They have no money, no laws and no envoys, and make no peace: they march, besiege, storm, sally out, split and merge — nothing else. A town they hold gives them 1% of its people a month, a tenth of them at most; the unrest of the crown they rose against feeds them more."),
+        make("p", {}, c.holding != null ? `Holding land since ${longDate(c.holding)}: they rise as a state of their own on ${longDate(c.holding + years * 365)} if they hold land till then, and you rule it.`
+            : `Once they hold land for ${years} years on end they rise as a state of their own, and you rule it.`),
+        // what they rise as (riseAs): a Peasant Republic like any, or the Peasant Republic of the World
+        make("p", {}, c.riseWorld ? "They will rise as the Peasant Republic of the World: at war with every country for good, never at peace, and every town it takes its core."
+            : "They will rise as a Peasant Republic of their largest town: a country like any, at war with the crown they rose against."),
+        make("div", { class: "buttons" }, make("button", { onclick: async () => {
+            if (!c.riseWorld && !confirm("Rise as the Peasant Republic of the World? At war with every country in the world, for good: no peace, no treaty, no ally, ever — and every town you take is your core. It wins as any country does.")) return;
+            await ctx.send({ type: "riseAs", world: !c.riseWorld });
+            ctx.redraw();
+        } }, c.riseWorld ? "Rise as a Peasant Republic instead" : "Rise as the Peasant Republic of the World…")),
+        make("p", { class: "bad" }, "Crushed — no men left and no settlement — they are no more, and you are out of the game."))];
+}
+
 export function countryTab(ctx) {
     const { state, game, me, make } = ctx;
+    if (state.countries[me]?.rebel) return rebelTab(ctx);
     const c = state.countries[me], e = economyOf(game, me), day = state.day;
     const out = [];
+    // the Peasant Republic of the World (RULES.md §11, Leading a revolt): what it is, once
+    if (c.world) out.push(make("p", { class: "bad" }, "The Peasant Republic of the World: at war with every country, for good. It treats with no one, and every town it takes is its core."));
 
     // a name of one's own for the country (RULES.md §2, Names; TODO.md #106): once a year; the engine checks the shape, the server the
     // decency
@@ -86,6 +141,8 @@ export function countryTab(ctx) {
         c.debtSince !== null ? make("p", { class: "bad" }, `In debt since ${longDate(c.debtSince)}: bankruptcy 10 years on if it is over ${money(e.pop * 10)}.`) : "",
         row(ctx, make("label", {}, "Tax ", taxLabel), tax),
         make("p", { class: "hint" }, `The chance of peasants rising each year, at this tax kept all year and this law: ${pct((c.tax - 2) ** 2 * 0.25 + (LAWS[c.law]?.unrest ?? 0))}.`),
+        // staging the revolt and leading it (RULES.md §11, Leading a revolt; lead.js): while the chance — faith and all — is above nothing
+        leadRevolt(ctx),
         row(ctx, make("label", {}, "Research ", sliderLabel), slider),
         line(ctx, "Research a year", `${money(e.rPerYear)} R${e.libraryShare !== undefined
             ? (e.libraryShare ? ` (libraries in ${Math.round(e.libraryShare * 100)}% of your settlements: +${Math.round(e.libraryShare * 50)}%)` : "")
@@ -186,7 +243,8 @@ export function countryTab(ctx) {
                     : row(ctx, make("span", { class: "hint" }, `Relief — remitted taxes, grain, gifts to the lords — puts it off 10 years.`),
                         make("button", { onclick: async () => {
                             if (confirm(`Buy relief for ${money(h.relief.price)}? ${h.name} is put off 10 years; the next relief costs more.`)) { await ctx.send({ type: "relief", event: h.id }); ctx.redraw(); }
-                        } }, `Buy relief (${money(h.relief.price)})`))))));
+                        } }, `Buy relief (${money(h.relief.price)})`)),
+                leadButtons(ctx, h)))));
     }
 
     // a commercial economy (RULES.md §2; commerce.js), where the map has one: adopted, and what it adds; or what it needs; or the button

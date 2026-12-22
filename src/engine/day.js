@@ -5,7 +5,7 @@
 import { YEAR_DAYS, isMonthStart } from "./calendar.js";
 import { diplomacyDay } from "./diplomacy-day.js";
 import { monthly } from "./economy.js";
-import { endUprisings, rebelOrders, rebelRecruits, rebelStates, rebelWars, yearly } from "./events.js";
+import { endUprisings, rebelOrders, rebelRecruits, rebelStates, rebelWars, worldWars, yearly } from "./events.js";
 import { arrive, meetings, placeBattles, settle, surrenders } from "./fighting.js";
 import { forcesDay } from "./forces.js";
 import { liftBlockades, navalDay, oceanDay } from "./naval.js";
@@ -56,7 +56,7 @@ export function advanceDay(game) {
         scoreMonth(game);
         rebelRecruits(game);
         rebelStates(game, events);
-        endUprisings(game);
+        endUprisings(game, events);
     }
     missionsDay(game, events);
     diplomacyDay(game, events);
@@ -65,6 +65,7 @@ export function advanceDay(game) {
     // the armies of each place gathered once: in the settling no army arrives anywhere (state.js, withPlacesIndexed)
     withPlacesIndexed(st, () => { for (const s of Object.values(st.settlements)) if (s.siege || occupied.has(String(s.id))) settle(game, String(s.id), events); });
     eliminations(game, events);
+    worldWars(game, events);             // (the Peasant Republic of the World's, with any country new today: before the rebels', who follow)
     rebelWars(game, events);
     liftBlockades(game, events);
     return events;

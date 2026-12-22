@@ -55,6 +55,8 @@ function offerText(ctx, o) {
 
 export function diplomacyTab(ctx) {
     const { state, game, me, make: mk } = ctx, c = state.countries[me];
+    // the Peasant Republic of the World treats with no one (RULES.md §11, Leading a revolt)
+    if (c.world) return [mk("p", { class: "hint" }, "The Peasant Republic of the World treats with no one: it is at war with every country, for good — no peace, no treaty, no ally.")];
     const out = [];
     const name = (code) => state.countries[code]?.name ?? code;
     const offers = c.offers ?? [];
