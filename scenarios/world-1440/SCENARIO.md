@@ -1650,6 +1650,16 @@ Gunpowder's arms came in their own time, whatever a court spent: these may be re
 | arquebuses | 1470 | The matchlock, its trigger and serpentine, spread in the Burgundian and Italian wars of the 1470s. |
 | muskets | 1520 | The heavy musket of the Spanish tercios, from the Italian Wars of the 1520s. |
 
+### Technologies of its own
+
+Three more in this map's tree, beside the guns and the ships ([the rules](#rules-4)), each from its year.
+
+| Technology | Why |
+|---|---|
+| fieldArtillery | From 1500, needing cannons. The cannon on a limbered carriage that kept pace with the army, Charles VIII's in Italy in 1494: your cannons count a quarter more in every battle but a storm. |
+| quarantine | From 1450. The lazaretto of Venice (1423) and Ragusa's forty days: plague strikes half as often. |
+| silverSmelting | From 1555. The patio process, silver won from its ore with mercury — Bartolomé de Medina's at Pachuca (1554), Potosí's from 1571, when its yield rose fivefold: your silver mines yield half as much again. |
+
 ## Society
 
 **A commercial economy may be adopted** from 1500 ([the rules](#rules-2)), by a country with steel and a market in a quarter of its settlements:

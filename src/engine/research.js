@@ -12,6 +12,9 @@
 // contacts has them — they travelled by war, trade and neighbours, to Persia after Chaldiran, India with Babur, Ming and Japan from the
 // Portuguese. A country's contacts: its neighbours by land or strait, the countries with ports on its seas or ships sailing them, and
 // its enemies in war.
+//
+// And a scenario may have technologies of its own (costs.js, TECHS: `own`; World 1440's field artillery, new crops and quarantine),
+// listed in its Research: the game's tree is the regular one and those (techsFor).
 import { militaryPowerOf } from "./opinion.js";
 import { TECHS } from "./costs.js";
 import { isRebel, settlementsOf } from "./state.js";
@@ -24,12 +27,24 @@ export const SPREAD_SHARE = 0.10, SPREAD_FLOOR = 0.5;
 export const researchRules = (game) => game.map.scenario.research ?? null;
 // whether libraries count by the share of the land that has one (economy.js, learning)
 export const librariesByShare = (game) => Boolean(game.map.scenario.research?.libraryShare);
+// the technologies of a scenario's games: the regular ones and its own that its Research lists, in the order of TECHS
+const TREES = new WeakMap();
+export function techsFor(scenario) {
+    if (!TREES.has(scenario)) {
+        const own = scenario.research?.techs ?? [];
+        TREES.set(scenario, Object.fromEntries(Object.entries(TECHS).filter(([k, t]) => !t.own || own.includes(k))));
+    }
+    return TREES.get(scenario);
+}
+export const techsIn = (game) => techsFor(game.map.scenario);
+// whether a country holding `owned` has what `tech` needs (a scenario's own may need nothing)
+export const needsMet = (owned, tech) => !TECHS[tech]?.needs || owned.includes(TECHS[tech].needs);
 // the year from which `tech` may be researched, or null: the scenario's, else the tech's own
 export const techFrom = (game, tech) => game.map.scenario.research?.from?.[tech] ?? TECHS[tech]?.from ?? null;
 // the tech tree with this game's years in it, for the screen's lists and the computer's choice
 // — for `code`, a gun it may not yet learn for want of a contact who has it marked closed (gunClosed)
-export const techsOf = (game, code = null) => Object.fromEntries(Object.entries(TECHS).map(([k, t]) => [k, { ...t, ...(techFrom(game, k) ? { from: techFrom(game, k) } : {}),
-    ...(code && gunClosed(game, code, k) ? { closed: true } : {}) }]));
+export const techsOf = (game, code = null) => Object.fromEntries(Object.entries(techsIn(game)).map(([k, t]) => [k, { ...t, ...(techFrom(game, k) ? { from: techFrom(game, k) } : {}),
+    ...(code && gunClosed(game, code, k) ? { closed: gunClosed(game, code, k) } : {}) }]));
 
 const inGame = (st, c) => st.countries[c] && !isRebel(st, c) && st.countries[c].out == null;
 
@@ -90,14 +105,14 @@ export function researchMonth(game) {
 // (each country's power asked once, though it is every neighbour's rival or not: memo.js — what is written here, the rivals and what
 // the contacts know, is read by nothing asked in it)
 function researchMonthNow(game) {
-    const rules = researchRules(game), st = game.state;
+    const rules = researchRules(game), st = game.state, trees = techsIn(game);
     for (const code of Object.keys(st.countries).sort()) {
         const c = st.countries[code];
         if (!inGame(st, code)) continue;
         if (rules.rivals) c.rivals = rivalsOf(game, code);
         if (rules.spread || rules.gunpowder) {
             const contacts = contactsOf(game, code), known = {};
-            for (const t of Object.keys(TECHS)) {
+            for (const t of Object.keys(trees)) {
                 if (c.techs.includes(t)) continue;
                 const n = contacts.filter((o) => st.countries[o].techs.includes(t)).length;
                 if (n) known[t] = n;

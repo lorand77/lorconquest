@@ -13,7 +13,7 @@
 //
 // A game still going may be played over the same way up to its last saved day (`progress`: TODO.md #79, the button that checks what a
 // person has earned so far): no fingerprint to compare, and none of what needs the end — a win, surviving, keeping, a faith at the end.
-import { Game, START_YEAR, TECHS, YEAR_DAYS, fingerprint } from "../engine/index.js";
+import { Game, START_YEAR, YEAR_DAYS, fingerprint, techsIn } from "../engine/index.js";
 import { BY_KEY as A, scenarioAchievements } from "./catalogue.js";
 
 const SEA = new Set(["naval", "strait"]);
@@ -25,7 +25,7 @@ export function analyzeGame(job) {
     const game = Game.create(scenario, { seed: job.seed, humans: job.humans, length: job.length ?? "normal" });
     const capitals = new Map(scenario.countries.map((c) => [c.code, c.capital]));
     const goals = scenarioAchievements(job.scenarioId, scenario);
-    const allTechs = Object.keys(TECHS);
+    const allTechs = Object.keys(techsIn(game));                  // (the map's tree: World 1440's has its own too)
     const seats = new Map(job.seats.map((s) => [s.country, {
         code: s.country,                    // the country it rules now
         quitDay: s.quitDay ?? Infinity, feats: new Set(), captures: 0, cored: 0, lostAny: false, lostCapital: false,

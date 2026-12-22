@@ -2,7 +2,7 @@
 // what the game plays: what wins, what its x makes things cost, how 1440 stands (wars, agreements), the regions to proclaim and
 // the new states they make, the Empire, the faiths, its achievements and its countries. The computer's characters are left out:
 // they are how it plays, not rules. Pure, and tested in Node.
-import { LONG_HOLD_DAYS, RELIGION_NAMES, lengthsFor, longTarget, shortTarget, SHARPSHOOTERS_PER_PASS, TECHS } from "/engine/index.js";
+import { LONG_HOLD_DAYS, RELIGION_NAMES, lengthsFor, longTarget, shortTarget, SHARPSHOOTERS_PER_PASS, techsFor } from "/engine/index.js";
 import { TECH_NAMES } from "./panels.js";
 
 const fmt = (n) => Math.round(n).toLocaleString("en-US");
@@ -33,7 +33,7 @@ export function scenarioPage(sc, name) {
     out.push(`## Scale: x = ${x}`,
         `This scenario's **x** multiplies tech costs, starting treasuries, the flat research every country gets, the sharpshooters a pass holds, the cannons that count against walls and the ships needed to cross a strait ([the scaling note](#rules)). Shop prices are the same everywhere.`,
         "| Technology | Needs | Cost |", "|---|---|---|",
-        ...Object.entries(TECHS).map(([t, d]) => `| ${techName(t)} | ${techName(d.needs)} | ${millions(d.cost * 1e6 * x)} R |`),
+        ...Object.entries(techsFor(sc)).map(([t, d]) => `| ${techName(t)}${d.own ? " (this map's own)" : ""} | ${d.needs ? techName(d.needs) : "—"} | ${millions(d.cost * 1e6 * x)} R |`),
         "",
         `- Research: **${fmt(10000 * x)} R** a year for every country, whatever its slider.`,
         `- Treasury at the start: **${x === 1 ? "" : `${x} × `}pop × 2** — ${fmt(x * 10000 * 2)} for a country of one town.`,

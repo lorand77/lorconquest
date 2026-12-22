@@ -214,6 +214,21 @@ test("research: with nothing left it wants, the slider goes to 0 — under 50% i
     assert.deepEqual(orders.filter((o) => o.type === "setSlider" || o.type === "research").map((o) => [o.type, o.slider ?? o.tech]), [["setSlider", 100], ["research", "muskets"]]);
 });
 
+test("research: once its guns are all in hand, a country with a port goes on to the ships; one waiting for a gun's year, or with no port, does not", () => {
+    const land = ["swords", "pikes", "cavalry", "cannons", "cogs", "handCannons", "arquebuses", "sharpshooters", "muskets"];
+    const asks = (code, techs) => {
+        const game = tinyGame(1), c = game.state.countries[code];
+        c.treasury = 2e6;
+        c.techs = techs;
+        c.target = null;
+        return economyOrders(game, code, fl, { budget: 0 }).filter((o) => o.type === "setSlider" || o.type === "research").map((o) => o.tech ?? `slider ${o.slider}`);
+    };
+    assert.deepEqual(asks("AAA", land), ["slider 0"], "the trace italienne waits for 1520: nothing else till then");
+    assert.deepEqual(asks("AAA", [...land, "fortifications"]), ["slider 100", "carracks"], "AAA holds the port One");
+    assert.deepEqual(asks("AAA", [...land, "fortifications", "carracks", "galleons"]), ["slider 100", "menOfWar"]);
+    assert.deepEqual(asks("CCC", [...land, "fortifications"]), ["slider 0"], "CCC has no port");
+});
+
 test("subjects on demand: its own protectorate made a vassal first, then a much weaker neighbour, up to its subjectCap", () => {
     const demands = (prepare, flavour = fl) => {
         const game = tinyGame(1), st = game.state;

@@ -28,7 +28,7 @@ import { buyRelief, leadEvent, leadEventError, reliefError } from "./history.js"
 import { leadUprising, leadUprisingError } from "./lead.js";
 import { inquisition, inquisitionError, missionError, sendMission } from "./missions.js";
 import { settlementName, townNameError } from "./text.js";
-import { gunClosed, librariesByShare, techFrom } from "./research.js";
+import { gunClosed, librariesByShare, needsMet, techFrom, techsIn } from "./research.js";
 
 const mine = (game, cmd) => game.state.countries[cmd.country];
 const near = (x, step) => Math.abs(x / step - Math.round(x / step)) < 1e-9;
@@ -85,10 +85,10 @@ export const countryCommands = {
             unlockTech(game, c.code, events);
             return done(events);
         }
-        if (!Object.hasOwn(TECHS, tech)) return refuse(`no tech ${tech}`);
+        if (!Object.hasOwn(techsIn(game), tech)) return refuse(`no tech ${tech}${Object.hasOwn(TECHS, tech) ? " on this map" : ""}`);
         if (lacked.includes("steel")) return refuse(`first learn what the others fight with: ${lacked.join(", ")}`);
         if (unlocked(c, tech)) return refuse(`${tech} is already unlocked`);
-        if (!unlocked(c, TECHS[tech].needs)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
+        if (!needsMet(c.techs, tech)) return refuse(`${tech} needs ${TECHS[tech].needs} first`);
         const closed = gunClosed(game, c.code, tech);
         if (closed) return refuse(closed);
         const from = techFrom(game, tech);

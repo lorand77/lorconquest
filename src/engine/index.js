@@ -20,7 +20,7 @@ export { leadUprisingError } from "./lead.js";
 export { unrestNow } from "./events.js";
 export { NOMAD_GUNS, NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, gunsAround, isNomad, landNeighbours, nomadLevy, settleError } from "./nomads.js";
 export { COMMERCE_FROM, COMMERCE_GROWTH, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded } from "./commerce.js";
-export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, librariesByShare, researchRules, rivalBonus, rivalsOf, spreadShare, techFrom, techsOf, gunClosed, gunpowder } from "./research.js";
+export { RIVAL_BONUS, RIVAL_MAX, SPREAD_FLOOR, SPREAD_SHARE, contactsOf, librariesByShare, researchRules, rivalBonus, rivalsOf, spreadShare, techFrom, techsOf, gunClosed, gunpowder, needsMet, techsFor, techsIn } from "./research.js";
 export { CREW_PER_CANNON, WEAPONS, MULTIPLIER, menOf, militaryPower, power } from "./army.js";
 export { COOLDOWN_DAYS } from "./battle.js";
 export { besiegedIn, siegeDays, situation, wallDefence } from "./fighting.js";

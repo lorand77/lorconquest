@@ -828,6 +828,13 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         if (!(from >= 1440 && from <= 1700)) { err(`Not before line ${r._line}: ${tech}'s year is '${r.From}'`); continue; }
         (RESEARCH.from ??= {})[tech] = from;
     }
+    // "### Technologies of its own" (Technology, Why) under Research: the scenario's own technologies, in its games' tree beside the regular
+    // ones (costs.js, TECHS: own; research.js, techsFor)
+    for (const r of sub("Technologies of its own")) {
+        const tech = /\b([a-zA-Z]+)\b/.exec(r.Technology ?? "")?.[1];
+        if (!TECHS[tech]?.own) { err(`Technologies of its own line ${r._line}: no technology of a scenario's own '${r.Technology}' (${Object.keys(TECHS).filter((t) => TECHS[t].own).join(", ")})`); continue; }
+        (RESEARCH.techs ??= []).push(tech);
+    }
     // "### Sea bans" (Country, Until, Why): a country whose computer buys no ships until the year (src/ai/util.js, seaBanned)
     for (const r of sub("Sea bans")) {
         const code = codesIn(r.Country ?? "")[0], until = Number(r.Until);

@@ -36732,7 +36732,12 @@
   "from": {
    "arquebuses": 1470,
    "muskets": 1520
-  }
+  },
+  "techs": [
+   "fieldArtillery",
+   "quarantine",
+   "silverSmelting"
+  ]
  },
  "commerce": {
   "leans": [

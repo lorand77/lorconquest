@@ -8,7 +8,7 @@
 import { WEAPONS, isEmpty, menOf, takeMen } from "./army.js";
 import { learnt, researchIdle, startOf as dyingSince } from "./arms.js";
 import { BANK_RATE_MONTHLY, LEARNT_ARMS, CAPITAL_MONEY, CAPITAL_SOLDIERS, BUILDING_PRICE, BUILDINGS, CANNON_PRICE, DEBT_DAYS, LAWS, LIBRARY_BONUS, LOAN_RATE, MAX_UNIVERSITIES, UNIVERSITY_BONUS,
-    DYING_FIRST_YEARS, DYING_YEARS, HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
+    DYING_FIRST_YEARS, DYING_YEARS, HIRE_ROOM, PEOPLE_CEILING, SPICE_EUROPE, MARKET_BONUS, MAX_LIBRARIES, MERCENARY_GROWS, MERCENARY_REFILL, MERCENARY_SHARE, MERCENARY_SHARE_LATE, MERCENARY_UPKEEP, SILVER_SMELTING, SOLDIER_UPKEEP, TECHS, WEAPON_PRICE, WORKSHOP_MONEY } from "./costs.js";
 import { blockaded, blockaders, crewAtSea, spiceTaker } from "./naval.js";
 import { subjectKind, subjectsOf } from "./relations.js";
 import { armiesOf, armyList, atWar, capitalsOf, isIndies, reformPassed, settlementsOf, isCore, isGermanState, isRebel, killPeople, removeArmy } from "./state.js";
@@ -167,6 +167,7 @@ function economyBaseNow(game, code) {
     // a silver mine's yield (RULES.md §6, Treasure): its holder's from the year it opened, whoever that is — no tax, law or harvest in it
     let silverMoney = 0;
     for (const s of owned) { const m = game.map.silver.get(s.id); if (m && st.day >= dayOf(m.from)) silverMoney += m.money; }
+    if (c.techs?.includes("silverSmelting")) silverMoney *= 1 + SILVER_SMELTING;          // (the patio process: costs.js, TECHS)
     // the furs' (RULES.md §6, Furs): a fur town's sum, its holder's, as a mine's — no tax, law or harvest in it
     let furMoney = 0;
     for (const s of owned) furMoney += game.map.fur?.get(s.id) ?? 0;

@@ -1,4 +1,4 @@
-// Leading your own peasants' revolt (RULES.md §11, Leading a revolt; TODO.md #54): a person whose peasants might rise this year — the
+// Leading your own peasants' revolt (RULES.md §11, Leading a revolt): a person whose peasants might rise this year — the
 // chance of an uprising above nothing — may stage the revolt and lead it. The peasants rise as the year's roll would raise them (events.js,
 // uprising), and the person's seat passes to their band: the country they left is the computer's from then on (state.js, handOver).
 // A person's band takes their orders, its armies' alone (command-util.js, REBEL_ORDERS), and no longer marches by itself (events.js,

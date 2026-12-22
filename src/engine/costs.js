@@ -36,7 +36,15 @@ export const TECHS = {
     // the trace italienne: bastions that cannon cannot batter down as they do old walls — a Star fort (RULES.md §3, §6). `from`: the
     // year it may be researched from, whatever the research: its age, not its price, holds it back
     fortifications: { cost: 2.5, needs: "arquebuses", from: 1520 },
+    // a scenario's own (`own`): in a game only where its Research lists them (World 1440: research.js, techsFor), every other map's tree
+    // unchanged. `needs` null: none before it. Field artillery, the cannon on a limbered carriage of Charles VIII's Italian war, +25% to
+    // cannons in battle but a storm (battle.js); quarantine, the lazaretto of Venice and Ragusa, plague half as often (events.js); silver
+    // smelting, the patio process with mercury of Pachuca (1554) and Potosí, a silver mine's yield half as much again (economy.js)
+    fieldArtillery: { cost: 3, needs: "cannons", from: 1500, own: true },
+    quarantine: { cost: 3, needs: null, from: 1450, own: true },
+    silverSmelting: { cost: 3, needs: null, from: 1555, own: true },
 };
+export const FIELD_ARTILLERY = 0.25, QUARANTINE_SHARE = 0.5, SILVER_SMELTING = 0.5;
 export const START_TECHS = ["swords", "pikes", "cavalry", "cannons", "cogs"];
 // what a country a scenario starts without arms (RULES.md §5, Arms) pays to learn each, × 1M × x, from a country that has it; steel
 // is no one else's tech, only what everyone else fights with

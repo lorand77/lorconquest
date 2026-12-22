@@ -458,6 +458,13 @@ A scenario's *Research* may also say:
   on the first of the month with the rest. A gun already being researched goes on.
 - **Not before**: a technology may be researched only from the year its table gives, as the Trace italienne only from 1520 (World
   1440: arquebuses from 1470, muskets from 1520).
+- **Technologies of its own**: a scenario may add to the tree (World 1440: its *Technologies of its own*). World 1440 has three:
+
+| Technology | Cost | Needs | From | Effect |
+|---|---|---|---|---|
+| Field artillery | x3MR | Cannons | 1500 | Your cannons count **a quarter more** (×1.25) in every battle but a storm (§5). |
+| Quarantine | x3MR | — | 1450 | Plague strikes **half as often**: 2.5% a year (§11). |
+| Silver smelting | x3MR | — | 1555 | Your **silver mines** (§6, *Treasure*) yield **half as much again**. |
 
 **Naming the tech.** A tech needs its parent unlocked first (the tree above). The **Trace italienne** may be chosen only
 **from 1520**, however far the research has come: it belongs to its age, the Italian Wars. Choosing another tech
@@ -477,6 +484,7 @@ power = (men + cannons × 13) × (2d6 + 4)
 - **Men without weapons have power 0.**
 - Multipliers apply per weapon group — if 1,000 men have muskets and the rest swords, only those
   1,000 get the ×2. The cannons’ ×1.2 applies only to the `cannons × 13` part.
+- **Field artillery** (World 1440, §4): a country's cannons count ×1.25 in every battle but a storm.
 - **Pike and shot.** If at least **a third** of an army's armed men carry pikes, its guns — hand
   gunners, arquebusiers and musketeers — fight at **+20%** (muskets ×2.4, arquebuses ×1.92, hand
   cannons ×1.56). A third pikes and two thirds arquebuses averages ×1.68, better and cheaper than
@@ -647,7 +655,7 @@ it is taken from anyone else, given in a peace (§10), or taken by rebels (§11)
 scenario lists without immunity (§11, The Great Dying): it is the newcomers' prize. The same table may make a settlement a **silver mine**
 — Potosí from 1545, Zacatecas from 1548: from 1 January of the year it opened, its holder earns its yield a year on top of the town's
 tax, whoever that is. The yield is the mine's own: no law's penalty (§9), harvest or blockade changes it, and a subject's tribute is
-counted on it as on the rest of its money.
+counted on it as on the rest of its money. **Silver smelting** (§4, World 1440) makes it half as much again.
 
 **Spices.** A scenario may make ports **spice ports** — Malacca, Calicut, Ternate on the world map, and the cotton-cloth ports of Gujarat and Bengal — in its SCENARIO.md (*Spices*): each
 pays a sum a year, like a mine's yield and as free of tax, law and harvest. It goes to the port's holder — but while a country **at war
@@ -1488,7 +1496,7 @@ Rolled at the start of each year.
 | Event | Chance | Effect |
 |---|---|---|
 | Good harvest | 10% | +10% money that year |
-| Plague | 5% | −10% pop |
+| Plague | 5% (2.5% with Quarantine, §4: World 1440) | −10% pop |
 | Peasant uprising | (average tax − 2)² × 25% — **0%** at tax 2, **25%** at tax 3 (§2) — plus the law's unrest: +5% under Mass levy, +15% under Scrape the barrel (§9), plus the unrest of faith, up to +10%, and +5% for 5 years after adopting the Reformation (§2, Religion), and +5% for 10 years after the Inquisition last worked (§2, Converting) | See below |
 
 **Peasant uprising.** Overtaxed peasants rise against you. Each country rolls once a year, on 1 January, against the chance in

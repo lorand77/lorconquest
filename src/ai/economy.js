@@ -5,7 +5,7 @@
 // sends home soldiers its law no longer allows, enough to stop the loss (forces.js), and after a year of it defaults on its loans, which the
 // rules allow once in 20 years, rather than sit in debt until the bankers' interest has eaten it. A vassal of 10 years it
 // integrates when it can pay.
-import { BUILDING_PRICE, LAWS, LOAN_CHUNK, settlementsOf, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, TECHS, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed,
+import { BUILDING_PRICE, LAWS, LOAN_CHUNK, settlementsOf, MAX_LIBRARIES, MAX_UNIVERSITIES, dayOf, SOLDIER_UPKEEP, YEAR_DAYS, economyOf, integrateError, integratePrice, lawChangeDay, coringDays, reformationError, religionOf, commerceError, settleError, historyFor, missionsAllowed, missionError, missionPrice, missionChance, sendsMissions, CONVERT_YEARS, CONVERT_LIBRARY_YEARS, inquisitionError, lawAllowed, marketsNeeded, techFrom, gunClosed, needsMet, techsIn,
     manpowerOf, militaryPowerOf, neighboursOf, subjectsOf, capitalsOf, proclaimCheck, lackedArms, learnableArms } from "../engine/index.js";
 import { navalNeed } from "./navy.js";
 import { dice, exposed, hash, nextToEnemy, oceanPorts, ownSettlements, reserveOf, sailsForIndies, threatsOf } from "./util.js";
@@ -53,11 +53,14 @@ export function threatRatio(game, code) {
     return Math.max(0, ...neighboursOf(game, code).map((c) => militaryPowerOf(st, c))) / mine;
 }
 
-// the tech to research next: the guns, then — only for a country facing a stronger fleet where it has a port, the only one
-// that builds anything but cogs (navy.js) — the ships
+// the tech to research next: the guns, then the scenario's own (World 1440: field artillery, quarantine, and silver smelting for a country
+// holding a silver mine, the only one it is worth anything to — while a gun waits for its year or a contact too), then the ships — at once for a country facing a stronger fleet where it has a port, the only one that builds
+// anything but cogs (navy.js); else once every gun, the trace italienne and the scenario's own are in hand (not merely waiting for a year
+// or a contact) and it holds a port: the R it would bank with nothing to reach (the slider at 0) goes to the whole tree
 // the star forts a computer country builds at most: its capital and two great fortresses
 const MAX_FORTS = 3;
 const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "menOfWar"];
+const OWN = ["fieldArtillery", "quarantine", "silverSmelting"];
 const CARRACKS_FROM = dayOf(1460);
 function nextTech(game, code) {
     const c = game.state.countries[code];
@@ -67,11 +70,17 @@ function nextTech(game, code) {
     // a people of iron without horses, cannons or ships: each as it meets one who has it, before its guns
     const lesson = lacked.length ? learnableArms(game, code)[0] : undefined;
     if (lesson) return lesson;
-    const open = (t) => !c.techs.includes(t) && c.techs.includes(TECHS[t].needs) && !(techFrom(game, t) && game.state.day < dayOf(techFrom(game, t))) && !gunClosed(game, code, t);
+    const mine = ownSettlements(game.state, code).some((s) => game.map.silver.has(s.id));
+    const own = OWN.filter((t) => techsIn(game)[t] && (t !== "silverSmelting" || mine));
+    const open = (t) => !c.techs.includes(t) && needsMet(c.techs, t) && !(techFrom(game, t) && game.state.day < dayOf(techFrom(game, t))) && !gunClosed(game, code, t);
     // a country with ports on the open ocean (RULES.md §8), one that sails for the Indies, crosses it from 1492 only with carracks: from
     // 1460 it researches them first
     if (game.state.day >= CARRACKS_FROM && open("carracks") && sailsForIndies(game, code) && oceanPorts(game, code).length) return "carracks";
-    return LAND.find(open) ?? (navalNeed(game, code) ? SEA.find(open) : undefined);
+    const land = LAND.find(open) ?? own.find(open);
+    if (land) return land;
+    const landDone = [...LAND, ...own].every((t) => c.techs.includes(t));
+    const port = landDone && ownSettlements(game.state, code).some((s) => game.map.nodes.get(String(s.id))?.port);
+    return navalNeed(game, code) || port ? SEA.find(open) : undefined;
 }
 
 export function economyOrders(game, code, fl, ctx) {
@@ -168,14 +177,17 @@ export function economyOrders(game, code, fl, ctx) {
     // research: less when poor and at war, more when rich (the bank counts) and at peace — and none once there is nothing left
     // it wants: under 50% the slider adds to the money (RULES.md §4), so research with no tech to reach is money thrown away
     const wealth = c.treasury + (c.bank ?? 0);
-    const tech = c.target ?? nextTech(game, code);
+    let tech = c.target ?? nextTech(game, code);
+    // a scenario's own tech being researched gives way to a gun the moment one opens — its year come, or a contact who has it — the R in
+    // store staying (RULES.md §4): the guns first, as when nothing is being researched
+    if (c.target && OWN.includes(c.target)) { const gun = nextTech(game, code); if (LAND.includes(gun)) tech = gun; }
     let slider = 50;
     if (!tech) slider = 0;
     else if (c.treasury < 0 || (atWarNow && c.treasury < reserve)) slider = 20;
     else if (wealth > 6 * reserve) slider = 100;
     else if (!atWarNow && wealth > 3 * reserve) slider = 70;
     if (slider !== c.slider) cmd("setSlider", { slider });
-    if (!c.target && tech) cmd("research", { tech });
+    if (tech && tech !== c.target) cmd("research", { tech });
 
     // the law (RULES.md §9): more soldiers when at war or when a neighbour is strong; more again against a stronger enemy or two;
     // and the two harshest only for a war fought for its life (lawFor) — if the money will carry them. Up when the rules allow

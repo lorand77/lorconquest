@@ -19,7 +19,7 @@ import { dyingYear, meleeOf } from "./arms.js";
 import { WEAPONS, emptyMen, menOf, militaryPower } from "./army.js";
 import { inheritCooldowns, mayFight } from "./battle.js";
 import { YEAR_DAYS } from "./calendar.js";
-import { LAWS } from "./costs.js";
+import { LAWS, QUARANTINE_SHARE } from "./costs.js";
 import { ownedBy, plague, popOf } from "./economy.js";
 import { evictClosed, openWar } from "./diplomacy.js";
 import { settle, situation, storm, wallDefence } from "./fighting.js";
@@ -50,7 +50,7 @@ export function yearly(game, events) {
         if (c.out !== null) continue;                            // a country out of the game: nothing befalls it
         c.harvest = harvest < 0.10;
         if (c.harvest) events.push({ type: "harvest", day: st.day, country: code });
-        if (sick < 0.05) plague(game, code, 0.10, events);
+        if (sick < 0.05 * (c.techs?.includes("quarantine") ? QUARANTINE_SHARE : 1)) plague(game, code, 0.10, events);       // (quarantine: half as often)
         const average = c.taxSum / YEAR_DAYS;
         c.taxSum = 0;
         // the first years of a commercial economy (commerce.js) add to the tax's and the law's part

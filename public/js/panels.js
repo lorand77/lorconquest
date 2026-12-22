@@ -4,7 +4,7 @@
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
 import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
-    TECHS, lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
+    lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded,
     NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError, historyFor, NAME_MAX, townNameError, leadUprisingError, unrestNow } from "/engine/index.js";
 import { FAITH_COLOURS } from "./mapdraw.js";
@@ -15,7 +15,14 @@ export const money = (x) => (Math.abs(x) >= 1e6 ? `${(x / 1e6).toFixed(2)}M` : n
 const pct = (x) => `${Math.round(x * 100)}%`;
 const WEAPON_NAMES = { cannons: "cannons", unarmed: "unarmed", stone: "stone and obsidian", swords: "swords", pikes: "pikes", cavalry: "cavalry", handCannons: "hand cannons", arquebuses: "arquebuses", muskets: "muskets" };
 const SHIP_NAMES = { cogs: "cogs", carracks: "carracks", galleons: "galleons", menOfWar: "men-of-war" };
+// what a scenario's own technology does (costs.js, TECHS: own), under its name in the tree
+const TECH_WHAT = {
+    fieldArtillery: "Cannons on limbered carriages: your cannons count a quarter more in every battle but a storm.",
+    silverSmelting: "The patio process, silver won from its ore with mercury: your silver mines yield half as much again.",
+    quarantine: "The lazaretto: plague strikes half as often.",
+};
 export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne",
+    fieldArtillery: "Field artillery", quarantine: "Quarantine", silverSmelting: "Silver smelting",
     // the arms a people without them learns (RULES.md §5, Arms)
     steel: "Steel", cavalry: "Horses", cannons: "Cannons", cogs: "Cogs" };
 // the buildings as the Shop names them (the rest by their key)
@@ -452,7 +459,7 @@ export function researchTab(ctx) {
                 make("p", {}, make("b", {}, "Nothing is being researched."), " R piles up meanwhile."),
                 make("button", { class: "primary", onclick: act(ctx, () => ({ type: "research", tech: open[0] })) }, `Research ${TECH_NAMES[open[0]]} · ${money(techCost(game, open[0], me))} R`))
             : stoneAge ? make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing to learn yet."), " Your people learn steel, horses, cannons and ships only from a neighbour or an enemy who has them."))
-                : Object.keys(TECHS).every((t) => c.techs.includes(t))
+                : Object.keys(techsOf(game)).every((t) => c.techs.includes(t))
                     ? make("div", { class: "notice done" }, make("p", {}, make("b", {}, "Every technology is researched."), " R still banks, for nothing."))
                     : make("div", { class: "notice" }, make("p", {}, make("b", {}, "Nothing can be researched yet."), " Each technology needs the one before it.")));
     }
@@ -470,13 +477,14 @@ export function researchTab(ctx) {
     // (with this map's years: research.js, techsOf)
     const rows = Object.entries(techsOf(game, me)).map(([id, t]) => {
         const year = dateOf(state.day).year, early = t.from > year;
-        const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && c.techs.includes(t.needs) && !early && !stoneAge && !t.closed, target = c.target === id;
+        const cost = techCost(game, id, me), have = c.techs.includes(id), open = !have && (!t.needs || c.techs.includes(t.needs)) && !early && !stoneAge && !t.closed, target = c.target === id;
         const bar = make("div", { class: "bar" }, make("i", { style: `width:${Math.min(100, (c.r / cost) * 100).toFixed(1)}%` }));
         return make("div", { class: `tech${have ? " done" : ""}${target ? " target" : ""}` },
-            make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R${c.known?.[id] ? ` (−${Math.round((1 - spreadShare(c, id)) * 100)}%: ${c.known[id]} near know it)` : ""} · needs ${TECH_NAMES[t.needs] ?? t.needs}${t.from ? ` · from ${t.from}` : ""}`)),
+            make("div", { class: "row" }, make("b", {}, TECH_NAMES[id]), make("span", { class: "hint" }, have ? "unlocked" : `${money(cost)} R${c.known?.[id] ? ` (−${Math.round((1 - spreadShare(c, id)) * 100)}%: ${c.known[id]} near know it)` : ""}${t.needs ? ` · needs ${TECH_NAMES[t.needs] ?? t.needs}` : ""}${t.from ? ` · from ${t.from}` : ""}`)),
+            ...(TECH_WHAT[id] ? [make("span", { class: "hint" }, TECH_WHAT[id])] : []),
             ...(target ? [bar] : []),
-            // a gun this land did not make, learnt only once a neighbour, trading partner or enemy has it (research.js, gunClosed)
-            ...(!have && t.closed && !target ? [make("span", { class: "hint" }, "learnt from those who have it: none of your neighbours, trading partners or enemies has it yet")] : []),
+            // a gun this land did not make, learnt only once a neighbour, trading partner or enemy has it (research.js, gunClosed): why
+            ...(!have && t.closed && !target ? [make("span", { class: "hint" }, typeof t.closed === "string" ? t.closed.replace(/^\w+ must be /, "") : "learnt from those who have it: none of your neighbours, trading partners or enemies has it yet")] : []),
             ...(open && !target ? [make("button", { onclick: act(ctx, () => ({ type: "research", tech: id })) }, "Research")] : []),
             ...(target ? [make("span", { class: "hint" }, "being researched")] : []));
     });
@@ -587,7 +595,7 @@ export function armyEquipment(ctx, a) {
             make("button", { onclick: act(ctx, () => ({ type: "equipCannons", army: a.id, n: -Number(cannons.value) })) }, "Return cannons")) : "",
         c.reserve.cannons || a.cannons ? make("p", { class: "hint" }, "Each cannon is manned by 10 of the army's soldiers, unarmed men first; their weapons go to the reserve. Returned, they are soldiers again, unarmed.") : "",
         make("div", { class: "buttons" },
-            make("button", { onclick: async () => { if (confirm(`Send ${n(Number(count.value))} ${WEAPON_NAMES[from.value]} home? Their weapons go to the reserve.`)) { await ctx.send({ type: "disband", army: a.id, men: { [from.value]: Number(count.value) } }); ctx.redraw(); } } }, "Disband men"),
+            make("button", { title: "Send the men home; their weapons go to the reserve", onclick: act(ctx, () => ({ type: "disband", army: a.id, men: { [from.value]: Number(count.value) } })) }, "Disband men"),
             a.mercs ? make("button", { onclick: act(ctx, () => ({ type: "dismissMercenaries", army: a.id, n: Math.min(a.mercs, Number(count.value)) })) }, `Dismiss mercenaries (${n(a.mercs)})`) : "")));
     return out;
 }

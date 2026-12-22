@@ -103,7 +103,7 @@ test("gunpowder: where it was made it is researched freely; elsewhere once a con
     assert.equal(game.command({ type: "research", country: "BBB", tech: "arquebuses" }).ok, true);
     // EEE, far from BBB: closed until one of its contacts has arquebuses
     assert.match(game.command({ type: "research", country: "EEE", tech: "arquebuses" }).error, /learnt from those who have it/);
-    assert.equal(techsOf(game, "EEE").arquebuses.closed, true);
+    assert.match(techsOf(game, "EEE").arquebuses.closed, /learnt from those who have it/, "closed, and why");
     st.countries.BBB.techs.push("arquebuses");
     researchMonth(game);
     assert.match(game.command({ type: "research", country: "EEE", tech: "arquebuses" }).error, /learnt from those who have it/);

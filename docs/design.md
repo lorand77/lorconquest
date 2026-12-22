@@ -280,7 +280,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   war (`war.js`). The forces and the economy share one budget (the treasury less a reserve of a third of a year's
   money, or a tenth at war), so a think never orders what it cannot pay.
 - **Economy:** tax 2, a little more at war and 2.5 when in the red (3 when it is also losing money); the research slider by what the treasury
-  allows, and 0 once there is nothing left it wants to research (under 50% the slider adds to the money); the research order (guns, sharpshooters, then ships for a country that has them); the law by
+  allows, and 0 once there is nothing left it wants to research (under 50% the slider adds to the money); the research order (guns, sharpshooters, the trace italienne, then a scenario's own — given up for a gun the moment one opens — then ships: at once for a country facing a stronger fleet at its ports, else once the guns are all in hand, for a country with a port — the R it would bank idle goes to the whole tree); the law by
   threat (`lawFor`): Standing army at war or under threat, Militarized against a stronger enemy or two, Mass levy for a war
   fought for its life (an enemy side twice its strength, a core town besieged, a quarter of its first towns lost) and Scrape the
   barrel for a last stand (its capital besieged or lost, or half its cores gone, against 2.5 times its strength) — those two only
@@ -325,7 +325,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   strait: the two ends of the shortest way by sea from a port of its own to the nearest enemy's are held with the fleet it has,
   never with cogs bought for it, and its armies, finding the route open, sail (its march estimates count voyages wherever its
   ships hold the sea) — and patrols only where enemy ships are at sea and its
-  side has 1.3 times their power, going back to port when outmatched or alone; it researches no warships it would not build.
+  side has 1.3 times their power, going back to port when outmatched or alone; it researches warships it would not build only once its guns are all in hand (`economy.js`, `nextTech`).
   **Across the open ocean** (a world map; TODO.md #43): a country with ports a voyage across it starts from — one of those its
   scenario says *Sail for the Indies*, where it names any (`util.js`, `sailsForIndies`) — researches carracks
   first from 1460; from 1492 — or the year its scenario gives it, *Across the ocean*: England 1585 — the countries of the far side are targets beside its neighbours — all their land and their riches
@@ -754,7 +754,10 @@ would break that.
   date in the state only once begun), `research` (rivals, the spread of ideas and where gunpowder was made, where a scenario has them —
   a gun not made at home closed until a contact has it, `gunClosed`, from the month's `known`: each country's `rivals` and
   `known` worked out on the first of the month before its research, kept on the country and private to it as its techs are — optional
-  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
+  keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount; and a scenario's own
+  technologies — in costs.js's TECHS, marked `own`, with their effects in the engine where they act, and in a game's tree only where its
+  Research lists them, `techsFor(scenario)` / `techsIn(game)`, which everything that walks the tree asks rather than TECHS: World 1440's
+  field artillery, quarantine and silver smelting), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
   `ownerOf` gives null for one, `canEnter` refuses it, and every reader of a map node's settlement in the state asks whether it is
   there; a founded colony carries `founded`, its day; ids after every town's, so the map pictures' frames keep their order; founded from
   the sea, or by land along the scenario's roads — `reachesByLand`, which the computer's `landSiteWanted` reads the same way: an inland

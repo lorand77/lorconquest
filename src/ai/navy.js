@@ -24,7 +24,8 @@
 //   posts      where it wants a trading post (util.js, postWanted) and could pay for it, a fleet of as many ships as the post needs
 //              there (trade.js, postShipsError) sails to the port's zone, a zone at a think, and stays — diplomacy.js asks once it is there;
 //   ships      against an enemy with more ships than its own where it holds a port, it builds the best kind it has, and only
-//              then researches carracks, galleons and men-of-war (navalNeed, economy.js) — otherwise cogs only. A country under a sea
+//              then researches carracks, galleons and men-of-war (navalNeed, economy.js; a country with a port researches them too
+//              once its guns are all in hand, economy.js, nextTech) — otherwise cogs only. A country under a sea
 //              ban (its scenario's Sea bans: the Ming's haijin until 1567) buys none, and sails what it has.
 // Fleets of its own idle at the same place are merged. Fleets in port cannot be fought (RULES.md §7): there is nothing to hunt.
 import { CREW_PER_SHIP as CREW, SEA_ZONES_MAX, SHIPS, SHIP_POWER, SHIP_PRICE } from "../engine/costs.js";

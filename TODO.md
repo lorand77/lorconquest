@@ -9,15 +9,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #97 World 1440 against history — what is left (experiments/, 38 and after; tools/history.js, six games): France about twice
-  its 1650 size (32 towns against 17: Burgundy and the Empire before 1562); the Uzbeks gone before 1500; Bengal and the Deccan
-  sultanates too big; Muscovy and Portugal a little short — maps, rules, AI, M
-- [ ] #114 World 1440: does the world grow about as fast as the real one did? It grew some three times too fast (×2.3 by 1550,
-  history ×1.3) — natural growth, not people bought (4% of it). Now a ceiling (SCENARIO.md, *Growth*: 2.5 times a town's people of
-  1440, 3 on a river or the coast; colonies 5,000; the Americas' towns no more than the epidemics leave): the world ×1.48 by 1650
-  against history's ×1.45, Europe, China, Africa and the Middle East near history, the Americas' native towns at a quarter. Left:
-  India and Korea–Japan grow too little (×1.3 against ×2), their wars eating it. Mitteleuropa keeps growth without end, by
-  choice — maps, rules, S
+- [ ] #97 World 1440 against history — what is left (experiments/, 43–47; tools/history.js, six games, last run 2026-12-22, towns by
+  1650, the games' mean against history): too big — England 16.8 against 5, Austria 16.3 against 5, Vijayanagara 16.3 and Bengal 13
+  where both were gone, Songhai 11.8 (gone), Đại Việt 8 against 5, the Timurids 3.2 (gone); Muscovy early (20.8 against 11 in 1550).
+  Too small — Portugal 4.3 against 10, the Dutch 1 against 5, Sweden 1.2 against 4, Venice 1 against 3, Ethiopia 0.8 against 3, the
+  Uzbeks gone before 1500 (0.2 against 3); the Bahmanis and the Lodis short in 1500. Near history: the Ottomans (28 against 27),
+  Castile and Aragon (52 against 46), France (24 against 17, from 32), the Qing (62 against 59), Japan and Korea — maps, rules, AI, M
 - [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
   `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
 - [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,
@@ -28,16 +25,12 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #75 More technologies: a wider tree past the arms and ships (printing, navigation, banking, medicine, agriculture…), and steam
-  engines — which came after 1650 (Newcomen 1712), so with a later end year or a later scenario. For the world map: World 1440's own
-  techs, listed in its scenario, the other maps' tree unchanged — so only its games break — rules, M
+- [ ] #75 More technologies: World 1440 has three of its own (field artillery, quarantine, silver smelting: RULES.md §4, a scenario's own in
+  costs.js); more to come — printing, banking, navigation — and perhaps the other maps' too, whose leaders finish the
+  tree in the 1520s; steam engines came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
 
 ## Ideas
 
-- [ ] #54 Play as rebels — rules, screen, M. In: a person stages their own peasants' revolt (while its chance is above 0) and leads the
-  band, or stages or signs up to lead what their country's event makes; their rebels may rise as the Peasant Republic of the World
-  (RULES.md §11, Leading a revolt). Left: a coup (the capital and its armies seized, a civil war with peace); and choosing in the lobby a
-  country an event will make (World 1440: the Dutch Republic, the Safavids, the Later Jin, Portugal's Restoration), waiting till it fires
 - [ ] #43 World maps — maps, L: World: Grand (~400 settlements, ± 100) and World (~200, ± 50), each with an Old World map cut from it
   (the Americas left out, as Italy 1440 was first cut from Europe's data). Coastlines typed by hand, Europe's reused. Steps 1–4 are
   done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's

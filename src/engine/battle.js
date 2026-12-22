@@ -4,7 +4,7 @@
 
 import { applyLosses, combine, isEmpty, lossesFor, menOf, peopleLost, power, stopsCavalry } from "./army.js";
 import { MONTH } from "./calendar.js";
-import { LANDING } from "./costs.js";
+import { FIELD_ARTILLERY, LANDING } from "./costs.js";
 import { battleRoll } from "./random.js";
 import { armsOf, fleetList, isFriend, killPeople, removeArmy } from "./state.js";
 
@@ -71,7 +71,9 @@ export function fight(game, { kind, place, a, b, defenceB = 1, plainCavalry = fa
     const cavB = plainCavalry || stopsCavalry(mixA.men) ? 1 : 1.4;
     const rollA = battleRoll(st), rollB = battleRoll(st);
     const landA = landing(st, a), landB = landing(st, b);
-    const pa = power(mixA, cavA) * rollA * landA * arms(st, a), pb = power(mixB, cavB) * rollB * defenceB * landB * arms(st, b);
+    // (field artillery, its owner's: its cannons a quarter more in any battle but a storm — costs.js, TECHS)
+    const guns = (mix, armies) => (kind === "storm" ? mix : { ...mix, cannons: mix.cannons + FIELD_ARTILLERY * armies.filter((x) => st.countries[x.owner]?.techs?.includes("fieldArtillery")).reduce((n, x) => n + x.cannons, 0) });
+    const pa = power(guns(mixA, a), cavA) * rollA * landA * arms(st, a), pb = power(guns(mixB, b), cavB) * rollB * defenceB * landB * arms(st, b);
     const winner = pa > pb ? "a" : pb > pa ? "b" : tie;
     const { winner: winPct, loser: losePct } = winner === "a" ? damage(pa, pb) : damage(pb, pa);
     const side = (armies, mix, p, roll) => ({
