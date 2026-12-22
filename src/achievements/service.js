@@ -17,8 +17,8 @@ import { ACHIEVEMENTS, BY_KEY as A, GROUPS, describe, maxTier, scenarioAchieveme
 
 // Bump when the catalogue gains achievements that games already awarded could have earned: at the next boot every finished
 // game is awarded again (games.awards_version), which only ever adds. 1: the first catalogue; 2: five more historical ones; 3: a Germany in each scenario;
-// 6: World 1440's Sun Never Sets, Pater Europae, Dual Monarchy and Fifth Sun in Seville.
-export const AWARDS_VERSION = 6;
+// 6: World 1440's Sun Never Sets, Pater Europae, Dual Monarchy and Fifth Sun in Seville; 7: the Rebellion group and World 1440's Orbis Terrarum.
+export const AWARDS_VERSION = 7;
 
 const WORKER = new URL("./worker.js", import.meta.url);
 
@@ -269,6 +269,8 @@ export function createAchievements({ db, scenarios, io, log }) {
         };
         const item = (a) => {
             const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a);
+            // a secret one not yet earned: that it exists, nothing more
+            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, progress: null, earnedAt: null, gameId: null, secret: true };
             return {
                 key: a.key, name: a.name, icon: a.icon, tier, max, tierName: tier ? tierName(a, tier) : null,
                 // the next tier's goal while there is one, else the tier held

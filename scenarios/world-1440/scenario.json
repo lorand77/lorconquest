@@ -36237,6 +36237,15 @@
  ],
  "achievements": [
   {
+   "id": "orbis-terrarum",
+   "name": "Orbis Terrarum",
+   "icon": "🌎",
+   "desc": "Win a game on the world map.",
+   "goal": {
+    "win": true
+   }
+  },
+  {
    "id": "two-empires",
    "name": "Two Empires",
    "icon": "🐴",

@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { economyOf, historyFor, reliefPrice, testOf } from "../../src/engine/index.js";
-import { order, refused, runTo, setArmy, tinyGame } from "../helpers/tiny.js";
+import { giveFleet, order, refused, runTo, setArmy, tinyGame } from "../helpers/tiny.js";
 
 const Y = (year) => (year - 1440) * 365;
 const RISING = { id: "risings", name: "Risings", year: 1446, country: "AAA", kind: "rising", towns: [2, 3], share: 0.25, as: "Shun", band: "Li's rebels", test: [{ kind: "debt" }, { kind: "holds", by: "BBB" }] };
@@ -226,4 +226,25 @@ test("a new state may take the colonies a named country founded that its holder 
     runTo(game, Y(1441) + 1);
     assert.deepEqual([4, 9, 10, 11].map((id) => st.settlements[id].owner), ["NED", "NED", "BBB", "CCC"]);
     assert.deepEqual([st.settlements[4].starFort, st.settlements[9].starFort], [true, false], "the star fort on the towns it names");
+});
+
+test("a port an event gives away is lost to the fleets as a captured one: they slip out, or are paid off with the last port", () => {
+    const cede = { id: "cede", name: "Cede", year: 1441, country: "AAA", kind: "cede", towns: [1], to: "BBB" };
+    // AAA's only port ceded: its fleets are paid off
+    const lost = withEvents([cede]), f1 = giveFleet(lost, "AAA", { cogs: 10 }, 1);
+    let events = runTo(lost, Y(1441) + 1);
+    assert.equal(lost.state.fleets[f1.id], undefined);
+    assert.deepEqual(ofType(events, "fleetPaidOff").map((e) => e.fleet), [f1.id]);
+    // with another port of its own (Four, in another zone): the fleet slips out to sea in Ones's zone
+    const kept = withEvents([cede]), f2 = giveFleet(kept, "AAA", { cogs: 10 }, 1);
+    kept.state.settlements[4].owner = "AAA";
+    events = runTo(kept, Y(1441) + 1);
+    assert.deepEqual([kept.state.fleets[f2.id].port, kept.state.fleets[f2.id].zone], [null, "north"]);
+    assert.deepEqual(ofType(events, "fleetAtSea").map((e) => e.fleet), [f2.id]);
+    // a split's port the same
+    const split = withEvents([{ id: "split", name: "Split", year: 1441, country: "AAA", kind: "split", groups: [{ towns: [1], name: "Oneland", code: "ONE", colour: "#aa8844" }] }]);
+    const f3 = giveFleet(split, "AAA", { cogs: 10 }, 1);
+    split.state.settlements[4].owner = "AAA";
+    runTo(split, Y(1441) + 1);
+    assert.equal(split.state.fleets[f3.id].port, null);
 });

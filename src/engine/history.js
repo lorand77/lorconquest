@@ -26,6 +26,7 @@ import { YEAR_DAYS } from "./calendar.js";
 import { absorb, declareWar, evictClosed, openWar, addAgreement } from "./diplomacy.js";
 import { economyOf, ownedBy } from "./economy.js";
 import { settle } from "./fighting.js";
+import { leavePort, payOffPortless } from "./naval.js";
 import { joinArmy } from "./forces.js";
 import { militaryPowerOf, neighboursOf } from "./opinion.js";
 import { RELIGION_NAMES } from "./religion.js";
@@ -201,7 +202,7 @@ function fire(game, ev, events) {
         // the land that founded them takes them (the Dutch Republic, Burgundy's — RULES.md §11)
         const colonies = ev.colonies ? Object.values(st.settlements).filter((s) => s.owner === code && s.founded !== undefined && ev.colonies.includes(s.founder) && !named.includes(s.id)).map((s) => s.id) : [];
         const towns = [...named, ...colonies];
-        const state = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code });
+        const state = newState(game, { code: ev.code, name: ev.as, colour: ev.colour, religion: ev.faith ?? c.religion ?? null, towns, parent: code }, events);
         made.push(ev.code);
         // behind walls where the scenario says so — or a star fort over them (the Dutch Republic: the trace italienne and its waters); the
         // towns it names, not the colonies it takes
@@ -237,7 +238,7 @@ function fire(game, ev, events) {
         for (const g of ev.groups) {
             const towns = g.towns.filter((id) => st.settlements[id]?.owner === code);
             if (!towns.length || st.countries[g.code]) continue;
-            newState(game, { code: g.code, name: g.name, colour: g.colour, religion: c.religion ?? null, towns, parent: code });
+            newState(game, { code: g.code, name: g.name, colour: g.colour, religion: c.religion ?? null, towns, parent: code }, events);
             made.push(g.code);
             if (ev.forGood) for (const id of towns) st.settlements[id].cores = st.settlements[id].cores.filter((x) => x !== code);   // (its claim given up)
             events.push({ type: "risen", day: st.day, country: g.code, of: code, name: g.name, capital: towns[0], settlements: towns.length });
@@ -260,6 +261,7 @@ function fire(game, ev, events) {
             events.push({ type: "capture", day: st.day, settlement: id, from: code, to: ev.to, how: "peace" });
             settle(game, String(id), events);                        // (ceded to an enemy: the soldiers still in it fight or go)
         }
+        portsGiven(game, code, ev.towns, events);
     } else if (ev.kind === "inherit") {
         const n = absorb(game, ev.by, code, events);
         events.push({ type: "integrated", day: st.day, country: ev.by, subject: code, settlements: n });
@@ -271,7 +273,7 @@ function fire(game, ev, events) {
 // a new country made by an event (state, split): its towns, core for it, taken from `parent`, the parent's knowledge, a treasury as a
 // country of their people begins with (x × pop × 2), the code and colour the scenario gives it on the map — as rebels rising as a state
 // get (events.js, riseAsState). The computer plays it
-function newState(game, { code, name, colour, religion, towns, parent }) {
+function newState(game, { code, name, colour, religion, towns, parent }, events) {
     const st = game.state, p = st.countries[parent], held = towns.map((id) => st.settlements[id]);
     const pop = held.reduce((n, s) => n + s.pop, 0);
     const c = makeCountry({ code, name, capital: towns[0], religion, treasury: game.map.scenario.scaleX * pop * 2, techs: p?.techs, arms: p?.arms ?? null });
@@ -284,7 +286,17 @@ function newState(game, { code, name, colour, religion, towns, parent }) {
         s.courthouse = false;
         if (!s.cores.includes(code)) s.cores.push(code);
     }
+    portsGiven(game, parent, towns, events);
     return c;
+}
+
+// the ports an event gave away, as a capture's (fighting.js, capture; RULES.md §7): the country that held them, left without a port, has
+// its fleets paid off; else its fleets in them slip out — to a port of its own in the zone, or to sea
+function portsGiven(game, from, towns, events) {
+    const st = game.state, ports = towns.filter((id) => game.map.nodes.get(String(id))?.port && st.settlements[id] && st.settlements[id].owner !== from);
+    if (!ports.length) return;
+    payOffPortless(game, from, events);
+    for (const id of ports) leavePort(game, st.settlements[id], events);
 }
 
 // ---------- relief (RULES.md §11, History) ----------

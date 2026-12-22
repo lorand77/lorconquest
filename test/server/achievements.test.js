@@ -55,6 +55,53 @@ test("playing a game over finds what each person did: a capital and a last settl
     assert.equal(analyzeGame({ ...job, log: [{ day: 0, cmd: { type: "storm", country: "CCC", army: 6 } }] }).error, "refused");
 });
 
+// Leading a revolt (RULES.md §11), on the tiny map with one settlement a country beside AAA's two: AAA, a person, stages its peasants'
+// revolt and leads the band, which storms Two and rises as a state — as the Peasant Republic of the World, if asked, which then takes
+// Four and Six, three settlements, and wins
+function revolt(world) {
+    const sc = tinyScenario();
+    sc.victory = { settlements: 3, endYear: 1460 };
+    sc.riseYears = 0.1;
+    const own = { 3: "GGG", 5: "HHH" };
+    for (const s of sc.settlements) if (own[s.id]) s.country = own[s.id];
+    for (const c of sc.countries) c.settlements = c.settlements.filter((id) => !own[id]);
+    for (const [id, code] of Object.entries(own)) sc.countries.push({ ...sc.countries.find((c) => c.code === "CCC"), code, name: code, capital: Number(id), settlements: [Number(id)] });
+    sc.settlements.find((s) => s.id === 1).pop = 200000;                // a band of 12,000
+    const game = Game.create(sc, { seed: 1, humans: ["AAA"] }), st = game.state, log = [];
+    const cmd = (c) => { const r = game.command(c); assert.ok(r.ok, r.error); log.push({ day: game.day, cmd: c }); return r; };
+    cmd({ type: "setTax", country: "AAA", tax: 3 });
+    const band = cmd({ type: "leadUprising", country: "AAA" }).events.find((e) => e.type === "uprising").rebels;
+    const army = Object.values(st.armies).find((a) => a.owner === band).id;
+    if (world) cmd({ type: "riseAs", country: band, world: true });
+    const take = (to) => {
+        cmd({ type: "move", country: band, army, to });
+        while (st.armies[army].at !== to || st.armies[army].march) game.advance();
+        cmd({ type: "storm", country: band, army });
+        assert.equal(st.settlements[to].owner, band);
+    };
+    take("2");
+    while (st.countries[band].rebel) game.advance();
+    if (world) { take("4"); take("6"); }
+    game.advance();
+    assert.equal(Boolean(st.countries[band].world), world);
+    const job = { scenarioId: "tiny", scenario: sc, seed: 1, humans: ["AAA"], log, endDay: game.day, resultHash: fingerprint(game.snapshot()), seats: [{ country: "AAA", quitDay: null }] };
+    return { game, r: analyzeGame(job) };
+}
+
+test("a person who leads their peasants' revolt: Jacquerie; risen, Peasant Republic; of the World, Workers of the World; and its win, World Revolution", () => {
+    const rebellion = ["jacquerie", "peasant_republic", "workers_of_the_world", "world_revolution"];
+    const plain = revolt(false).r, world = revolt(true);
+    assert.equal(plain.ok, true);
+    assert.deepEqual(rebellion.filter((k) => plain.seats.AAA.feats.includes(k)), ["jacquerie", "peasant_republic"]);
+    assert.equal(world.r.ok, true);
+    assert.equal(world.r.why, "reached", "the World Republic won");
+    assert.deepEqual(rebellion.filter((k) => world.r.seats.AAA.feats.includes(k)), rebellion);
+    // followed to the band: what it took is the person's
+    assert.equal(world.r.seats.AAA.captures, 3);
+    assert.ok(world.r.seats.AAA.feats.includes("by_the_sword") && world.r.seats.AAA.feats.includes("kingslayer"));
+    assert.ok(ACHIEVEMENTS.filter((a) => a.secret).every((a) => ["workers_of_the_world", "world_revolution"].includes(a.key)));
+});
+
 // faith goals, on the tiny map with religions and its game running to 1650: AAA and CCC are people; DDD, Protestant from the start,
 // is the faith to see gone. AAA adopts the Reformation in 1517 — or, in a second game, does not, and CCC takes DDD's only town
 function faithGame(reform) {
@@ -137,11 +184,14 @@ test("a finished game is played over and awarded: the record, the result, a toas
         assert.ok(earned.some((a) => a.key === "blitz"));
 
         const mine = (await api(server, "GET", "/api/achievements", null, "alice")).body;
-        assert.deepEqual(mine.groups.map((x) => x.title), ["Victory", "Conquest", "Realm", "Milestones", "Mitteleuropa"]);
+        assert.deepEqual(mine.groups.map((x) => x.title), ["Victory", "Conquest", "Realm", "Rebellion", "Milestones", "Mitteleuropa"]);
         const item = (list, key) => list.groups.flatMap((x) => x.items).find((a) => a.key === key);
         assert.deepEqual([item(mine, "laurels").tier, item(mine, "laurels").gameId], [1, id]);
         assert.deepEqual([item(mine, "games_played").tier, item(mine, "games_played").progress, item(mine, "games_played").desc], [0, 1, "Finish 5 games."]);
         assert.equal(item(mine, "mitteleuropa:north-star").tier, 0);
+        // a secret one not yet earned: only that it is there
+        assert.deepEqual([item(mine, "world_revolution").name, item(mine, "world_revolution").desc, item(mine, "world_revolution").tier], ["???", "A secret achievement.", 0]);
+        assert.equal(item(mine, "jacquerie").name, "Jacquerie");
         const theirs = (await api(server, "GET", "/api/achievements/user/ALICE", null, "bobby")).body;
         assert.equal(item(theirs, "laurels").tier, 1);
         assert.equal(item((await api(server, "GET", "/api/achievements", null, "bobby")).body, "laurels").tier, 0);

@@ -1615,7 +1615,9 @@ history's did — and a person's only if they play as badly. **Five years before
 test and where you stand — and another country's events that would give you its crown or its towns (Aragon's to Castile in 1479), with that country's test. A rising, a new state or a split may be **put off 10 years** by buying **relief** — remitted taxes, grain, gifts to the lords — for two
 years of the tax of the towns it names (of all your land if it names none) — but never less than **half a year of all your tax** — as much
 again the second time, and **no more than twice**; unless the scenario says it
-**cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A state an event makes is a computer country like any,
+**cannot be bought off** (Ming's peasants). No dice: what an event does is decided by the state alone. A port an event gives away (a
+new state's, a split's, a town ceded) is lost to the fleets as a captured one is (§7): the old owner's fleets in it slip out, and a
+country left with no port has its fleets paid off. A state an event makes is a computer country like any,
 its code and colour on the map the scenario's — unless a person leads it. **Leading what an event makes** (a rising's rebels, a new
 state, one of a split's countries; the Dutch Republic, the Safavids, the Later Jin): a person whose own country it befalls may, from the
 *History* list, **stage it now and lead it** once its year has come — it happens at once, **whatever its test**, if they still hold any of

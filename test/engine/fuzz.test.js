@@ -185,6 +185,11 @@ function randomCommand(game, r) {
         case "renameSettlement": return { ...a, settlement: place?.id, name: pick(["New Town", "Ünterbürg", "", " X", "a".repeat(30), "St. Anne's", "4"]) };
         case "renameCountry": return { ...a, name: pick(["New Realm", "Ünterland", "", " X", "a".repeat(30), "St. Anne's", "4"]) };
         case "relief": return { ...a, event: "none" };                                  // (refused on a map without events)
+        // a person's own revolt (taken while the tax stirs the peasants: the person leads the band from then on), what it rises as, and
+        // an event's country (refused on a map without events)
+        case "leadUprising": return a;
+        case "riseAs": return { ...a, world: r() < 0.5 };
+        case "leadEvent": return { ...a, event: "none" };
         case "proposePost": return { ...a, with: pick(Object.keys(st.countries)), settlement: place?.id, money: int(0, 300000) };   // (refused on a map without posts)
         case "cancelPost": case "abandonPost": return { ...a, settlement: place?.id };
         case "foundColony": return { ...a, settlement: place?.id };
@@ -234,6 +239,7 @@ test("random play: 45 countries giving every kind of command keep the state sane
     // a vassal of 10 years at peace, which random play, always at war, hardly ever leaves: subjects.test.js covers it)
     const never = COMMAND_TYPES.filter((t) => !accepted.has(t));
     // (joinWar needs a protectorate at war, which random play seldom makes: subjects.test.js covers it; a union two people at
-    // peace with the same enemies: union.test.js)
-    assert.deepEqual(never.filter((t) => !["stormPost", "setCapital", "proclaim", "blockade", "cancelAccess", "proposeEmpire", "integrate", "joinWar", "proposeUnion", "adoptReformation", "adoptCommerce", "proposePost", "cancelPost", "abandonPost", "proposeCharter", "foundColony", "settleDown", "sendMission", "inquisition", "relief", "promise", "electorVote", "reformVote", "ban", "proposeReform"].includes(t)), [], "never accepted");
+    // peace with the same enemies: union.test.js; leadEvent a map with events, riseAs a person's band, which the fuzz gives no
+    // orders: lead.test.js)
+    assert.deepEqual(never.filter((t) => !["stormPost", "setCapital", "proclaim", "blockade", "cancelAccess", "proposeEmpire", "integrate", "joinWar", "proposeUnion", "adoptReformation", "adoptCommerce", "proposePost", "cancelPost", "abandonPost", "proposeCharter", "foundColony", "settleDown", "sendMission", "inquisition", "relief", "promise", "electorVote", "reformVote", "ban", "proposeReform", "leadEvent", "riseAs"].includes(t)), [], "never accepted");
 });

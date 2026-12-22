@@ -10,6 +10,7 @@
 //   n      the threshold of a one-shot achievement that has one; analyze.js checks against this same number
 //   tiers  the thresholds of a tiered one (Bronze, Silver, Gold), counted over a person's games (service.js)
 //   game   true when it is decided by replaying the game (analyze.js); the rest come from results and the record
+//   secret true when the profile shows it as "???" until earned (service.js, listFor): what it takes is the surprise
 
 export const TIER_NAMES = ["Bronze", "Silver", "Gold"];
 
@@ -17,6 +18,7 @@ export const GROUPS = [
     { key: "victory", title: "Victory" },
     { key: "conquest", title: "Conquest" },
     { key: "realm", title: "Realm" },
+    { key: "rebellion", title: "Rebellion" },
     { key: "milestones", title: "Milestones" },
 ];
 
@@ -46,6 +48,12 @@ export const ACHIEVEMENTS = [
     { key: "diktat", name: "Diktat", icon: "✍️", group: "realm", game: true, n: 3, desc: "Make a peace that takes {n} settlements." },
     { key: "rightful", name: "Rightful Ruler", icon: "⚖️", group: "realm", game: true, n: 10, desc: "Make {n} settlements core with courthouses in one game." },
     { key: "scholar", name: "Scholar", icon: "📚", group: "realm", game: true, desc: "Research every technology in one game." },
+
+    // ---- rebellion (RULES.md §11, Leading a revolt): a person who leaves their crown to lead peasant rebels ----
+    { key: "jacquerie", name: "Jacquerie", icon: "🪓", group: "rebellion", game: true, desc: "Stage a peasant revolt in your own country and lead it." },
+    { key: "peasant_republic", name: "Peasant Republic", icon: "⚒️", group: "rebellion", game: true, desc: "Lead rebels until they rise as a state." },
+    { key: "workers_of_the_world", name: "Workers of the World", icon: "✊", group: "rebellion", game: true, secret: true, desc: "Rise as the Peasant Republic of the World." },
+    { key: "world_revolution", name: "World Revolution", icon: "🚩", group: "rebellion", game: true, secret: true, desc: "Win a game as the Peasant Republic of the World." },
 
     // ---- milestones (tiered, over every game a person finished) ----
     { key: "games_played", name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },

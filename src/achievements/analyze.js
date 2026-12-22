@@ -4,7 +4,8 @@
 // it runs in a worker thread (worker.js) and is tested in Node.
 //
 // A seat counts only up to the day its person quit (after that the computer played the country), and follows the country its
-// person rules — after a union (RULES.md §10), the one theirs became part of. The answer:
+// person rules — after a union (RULES.md §10), the one theirs became part of; after leading a revolt or an event's new country
+// (RULES.md §11, the "led" event), the one they lead. The answer:
 //   { ok, error?, why, seats: { <country>: { feats: [key], captures, battles } } }
 // where `feats` are the regular achievements earned in the game (catalogue.js; those that need the win among them) and the
 // scenario's own, and `why` is how the game was won ("reached" or "end"). A game that cannot be played over exactly — its log
@@ -34,6 +35,7 @@ export function analyzeGame(job) {
     // every faith a country had at some time in the game: the start's, and Protestant once one turns (a "none" goal needs it there)
     const faiths = new Set(Object.values(game.state.countries).map((c) => c.religion).filter(Boolean));
     const lastTaker = new Map();            // country -> who last took a settlement of its
+    const bands = new Map();                // rebels -> the country they rose in
 
     const note = (seat, key, clause, day) => { const m = seat.met.get(key) ?? new Map(); if (!m.has(clause)) m.set(clause, day); seat.met.set(key, m); };
     const holds = (code, ids) => ids.every((id) => game.state.settlements[id]?.owner === code);
@@ -53,6 +55,7 @@ export function analyzeGame(job) {
             if (e.type === "victory") { why = e.why; winner = e.country; }
             if (e.type === "reformation") faiths.add("protestant");
             if (e.type === "union") { owners = true; subjects = true; for (const s of seats.values()) if (s.code === e.with) s.code = e.country; }
+            if (e.type === "uprising") bands.set(e.rebels, e.country);
             for (const s of seats.values()) {
                 const code = s.code;
                 if (e.day >= s.quitDay) continue;
@@ -92,6 +95,16 @@ export function analyzeGame(job) {
                         if (e.kind === "relief") s.feats.add("relief");
                         if (e.kind === "storm" && e.winner === "a" && e.a.cannons > 0) s.feats.add("thunder");
                         break;
+                    case "led":
+                        if (e.from !== code) break;
+                        // (one's own peasants: a revolt staged, or a scenario's rising in one's own country)
+                        if (bands.get(e.country) === code) s.feats.add("jacquerie");
+                        break;
+                    case "risen":
+                        if (e.country !== code) break;
+                        s.feats.add("peasant_republic");
+                        if (e.world) s.feats.add("workers_of_the_world");
+                        break;
                     case "proclaimed":
                         if (e.country !== code) break;
                         s.feats.add("proclaimed");
@@ -113,6 +126,8 @@ export function analyzeGame(job) {
                         break;
                 }
             }
+            // the person now leads the band or the new country (after its own feats are seen, above)
+            if (e.type === "led") for (const s of seats.values()) if (s.code === e.from) s.code = e.country;
         }
         // what is checked against the state: subjects held at once, settlements held at once
         for (const s of seats.values()) {
@@ -147,11 +162,14 @@ export function analyzeGame(job) {
     const st = game.state, byDay = (year) => (year - START_YEAR) * YEAR_DAYS;
     const out = {};
     for (const [seat, s] of seats) {
-        const code = s.code, stayed = s.quitDay === Infinity, won = stayed && winner === code, alive = stayed && (st.countries[code].out ?? null) === null;
+        const code = s.code, stayed = s.quitDay === Infinity, won = stayed && winner === code;
+        // (a person's rebel band, crushed, is gone from the state altogether)
+        const alive = stayed && Boolean(st.countries[code]) && (st.countries[code].out ?? null) === null;
         if (won) {
             if (why === "reached") s.feats.add("by_the_sword");
             if (!s.lostAny) s.feats.add("unbroken");
             if (s.lostCapital) s.feats.add("comeback");
+            if (st.countries[code]?.world) s.feats.add("world_revolution");
         }
         for (const g of goals) {
             const goal = g.goal, met = s.met.get(g.key) ?? new Map();
@@ -159,7 +177,7 @@ export function analyzeGame(job) {
             if (job.progress && (goal.win || goal.survive || goal.keep || goal.faith || goal.none)) continue;   // (the end is not yet)
             if ((goal.win && !won) || (goal.survive && !alive) || (goal.keep && !(stayed && holds(code, goal.keep)))) continue;
             // faith at the end: the person's country's, and a faith gone — that had been there
-            if (goal.faith && !(stayed && st.countries[code].religion === goal.faith)) continue;
+            if (goal.faith && !(stayed && st.countries[code]?.religion === goal.faith)) continue;
             if (goal.none && !(faiths.has(goal.none) && !Object.values(st.countries).some((c) => !c.rebel && (c.out ?? null) === null && c.religion === goal.none))) continue;
             const clauses = [...(goal.reform ? ["reform"] : []), ...(goal.proclaim ? ["proclaim"] : []), ...(goal.hold ? ["hold"] : []), ...(goal.empire ? ["empire"] : []), ...(goal.eliminate ?? []).map((c) => `eliminate ${c}`)];
             if (!clauses.every((c) => met.has(c))) continue;

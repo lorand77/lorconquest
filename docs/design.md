@@ -601,7 +601,8 @@ Victory (a win; by reaching the number, not on time; within 100 years; with a co
 a settlement; after losing the capital; with 3 people or more; 3 in a row), Conquest (a capital taken; a country's last
 settlement; a land battle won outnumbered 2 to 1; a relief battle; a storm with cannons; a sea battle; 20 settlements in a
 game), Realm (3 subjects at once; a region proclaimed; a peace taking 3 settlements; 10 courthouse cores in a game; every
-technology) and Milestones, tiered Bronze, Silver and Gold over a person's finished games (games, wins, settlements taken,
+technology), Rebellion (RULES.md §11, *Leading a revolt*: one's own peasants' revolt led; rebels led until they rise as a state; risen
+as the Peasant Republic of the World; a win as it — the last two **secret**, shown as "???" until earned) and Milestones, tiered Bronze, Silver and Gold over a person's finished games (games, wins, settlements taken,
 battles won). A **scenario's own** are a table in its SCENARIO.md, *Achievements* — a name, an icon, a description and a goal
 of clauses (`as` codes, `win`, `survive`, `proclaim` a region, `hold` settlements at once, `keep` them to the end, `eliminate`
 a country, `empire` n, `by` a year; on a map with religions `reform`, `faith` at the end, and `none` of a faith left at the end — one
@@ -611,7 +612,8 @@ loses it. No two achievements on the profile page share a name or an emoji (`tes
 
 **Awarding** (`service.js`): when a game finishes, rooms.js queues it; a worker thread (`worker.js`) plays it over from its log
 (`analyze.js`: the engine, the seed, the humans and each day's commands, as the replay page does) and watches the events for
-each person's country, up to the day they quit — after that the computer played it. The main thread then awards, in one
+each person's country, up to the day they quit — after that the computer played it — and follows the person: after a union
+the country theirs became part of, after a `led` event the band or new country they lead. The main thread then awards, in one
 transaction: what the replay found, what the result says (the winner, the end day, the people, the country's size at the
 start), and the record over the person's finished games; a tier only ever rises. Only a finished game's people with a place
 earn; an abandoned game earns nothing. A game played under another `RULES_VERSION`, or whose replay does not end on the stored
