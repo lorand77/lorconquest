@@ -22,9 +22,10 @@ const TECH_WHAT = {
     cuirassiers: "Armoured pistol horsemen: your cavalry fights at ×1.8, and neither pikes nor muskets stop it.",
     silverSmelting: "The patio process, silver won from its ore with mercury: your silver mines yield half as much again.",
     quarantine: "The lazaretto: plague strikes half as often.",
+    navigation: "Charts, the log and the pilots of the ocean crossings: your fleets and your armies at sea sail a quarter faster.",
 };
 export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne",
-    fieldArtillery: "Field artillery", reiters: "Reiters", cuirassiers: "Cuirassiers", quarantine: "Quarantine", silverSmelting: "Silver smelting",
+    fieldArtillery: "Field artillery", reiters: "Reiters", cuirassiers: "Cuirassiers", quarantine: "Quarantine", silverSmelting: "Silver smelting", navigation: "Navigation",
     // the arms a people without them learns (RULES.md §5, Arms)
     steel: "Steel", cavalry: "Horses", cannons: "Cannons", cogs: "Cogs" };
 // the buildings as the Shop names them (the rest by their key)

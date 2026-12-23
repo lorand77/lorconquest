@@ -8,7 +8,7 @@
 import { shareOut } from "./army.js";
 import { COOLDOWN_DAYS, damage, mayFight } from "./battle.js";
 import { MONTH, dayOf } from "./calendar.js";
-import { CREW_PER_SHIP, SEA_ZONES_MAX, SHIPS, SHIP_POWER } from "./costs.js";
+import { CREW_PER_SHIP, NAVIGATION, SEA_ZONES_MAX, SHIPS, SHIP_POWER } from "./costs.js";
 import { hopInto, maySail, seaDepth } from "./map.js";
 import { memoTable } from "./memo.js";
 import { battleRoll } from "./random.js";
@@ -29,8 +29,10 @@ export const crewAtSea = (state, country) => sum(fleetsOf(state, country).filter
 export const shipsIn = (state, country, zone, oceanGoing = false) =>
     sum(fleetsOf(state, country).filter((f) => f.zone === zone && !f.moving), (f) => shipCount(f) - (oceanGoing ? f.ships.cogs : 0));
 
-// a fleet's hop into zone `z`: the zone's own days, where the scenario sizes its zones (map.js, hopInto)
-export const sailDays = (game, z) => hopInto(game.map, z);
+// how much of a voyage's or a hop's days a country's ships take: a quarter less with navigation (RULES.md §8, World 1440's own)
+export const pace = (game, country) => (game.state.countries[country]?.techs?.includes("navigation") ? NAVIGATION : 1);
+// a fleet's hop into zone `z`: the zone's own days, where the scenario sizes its zones (map.js, hopInto), at its country's pace
+export const sailDays = (game, z, country) => hopInto(game.map, z) * pace(game, country);
 
 // the fleets blockading at sea, in id order — a short list, found once by a caller that asks about many ports (economy.js)
 export const blockaders = (state) => fleetList(state).filter((f) => f.order?.type === "blockade" && atSea(f));

@@ -1652,7 +1652,7 @@ Gunpowder's arms came in their own time, whatever a court spent: these may be re
 
 ### Technologies of its own
 
-Five more in this map's tree, beside the guns and the ships ([the rules](#rules-4)), each from its year.
+Six more in this map's tree, beside the guns and the ships ([the rules](#rules-4)), each from its year.
 
 | Technology | Why |
 |---|---|
@@ -1661,6 +1661,7 @@ Five more in this map's tree, beside the guns and the ships ([the rules](#rules-
 | cuirassiers | From 1600, needing reiters. The armoured pistol horsemen of the Thirty Years' War, Pappenheim's and the Swedes': your cavalry fights at ×1.8, and neither pikes nor muskets stop it. |
 | quarantine | From 1450. The lazaretto of Venice (1423) and Ragusa's forty days: plague strikes half as often. |
 | silverSmelting | From 1555. The patio process, silver won from its ore with mercury — Bartolomé de Medina's at Pachuca (1554), Potosí's from 1571, when its yield rose fivefold: your silver mines yield half as much again. |
+| navigation | From 1580, needing carracks. The charts, the log line and the pilots' rutters of the ocean crossings — Mercator's projection (1569), the Casa de Contratación's Padrón Real: your fleets and your armies at sea sail a quarter faster. |
 
 ## Society
 

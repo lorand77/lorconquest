@@ -44,8 +44,9 @@ export const navalCommands = {
         fleet.port = null;
         fleet.order = null;
         if (zone === fleet.zone) return done([{ type: "fleetAtSea", day: st.day, fleet: fleet.id, owner: fleet.owner, zone }]);
-        fleet.moving = { to: zone, start: st.day, end: st.day + sailDays(game, zone) };
-        return done([{ type: "fleetSails", day: st.day, fleet: fleet.id, owner: fleet.owner, from: fleet.zone, to: zone, days: sailDays(game) }]);
+        const days = sailDays(game, zone, fleet.owner);
+        fleet.moving = { to: zone, start: st.day, end: st.day + days };
+        return done([{ type: "fleetSails", day: st.day, fleet: fleet.id, owner: fleet.owner, from: fleet.zone, to: zone, days }]);
     },
 
     blockade(game, cmd) {

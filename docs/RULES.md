@@ -458,7 +458,7 @@ A scenario's *Research* may also say:
   on the first of the month with the rest. A gun already being researched goes on.
 - **Not before**: a technology may be researched only from the year its table gives, as the Trace italienne only from 1520 (World
   1440: arquebuses from 1470, muskets from 1520).
-- **Technologies of its own**: a scenario may add to the tree (World 1440: its *Technologies of its own*). World 1440 has five:
+- **Technologies of its own**: a scenario may add to the tree (World 1440: its *Technologies of its own*). World 1440 has six:
 
 | Technology | Cost | Needs | From | Effect |
 |---|---|---|---|---|
@@ -467,6 +467,7 @@ A scenario's *Research* may also say:
 | Cuirassiers | x3MR | Reiters | 1600 | Your **cavalry** fights at **×1.8**, and neither pikes nor **muskets** stop it (§5). |
 | Quarantine | x3MR | — | 1450 | Plague strikes **half as often**: 2.5% a year (§11). |
 | Silver smelting | x3MR | — | 1555 | Your **silver mines** (§6, *Treasure*) yield **half as much again**. |
+| Navigation | x3MR | Carracks | 1580 | Your fleets and your armies at sea sail **a quarter faster** (×0.75 the time, §8). |
 
 **Naming the tech.** A tech needs its parent unlocked first (the tree above). The **Trace italienne** may be chosen only
 **from 1520**, however far the research has come: it belongs to its age, the Italian Wars. Choosing another tech
@@ -796,7 +797,8 @@ counting until they arrive.
 
 A scenario may say its **sea zones take time by their size** (World 1440, whose zones run from the Ligurian Sea to the Indian Ocean): a
 fleet's hop into a zone, and an army's at sea, takes the scenario's months a zone times the zone's breadth against the middling zone's
-— the square root of its area against the median's — between half and three times that, to a quarter of a month.
+— the square root of its area against the median's — between half and three times that, to a quarter of a month. A country that has
+researched **Navigation** (World 1440's own, §4) takes **a quarter less**: its fleets' hops and its armies' voyages by sea lane alike.
 
 **Marching time is proportional to distance.** Every route has a length — the length of its line on
 the map — and an army covers it at the army speed set by the scenario. A route twice as long takes

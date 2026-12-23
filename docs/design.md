@@ -757,7 +757,7 @@ would break that.
   keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount; and a scenario's own
   technologies — in costs.js's TECHS, marked `own`, with their effects in the engine where they act, and in a game's tree only where its
   Research lists them, `techsFor(scenario)` / `techsIn(game)`, which everything that walks the tree asks rather than TECHS: World 1440's
-  field artillery, reiters, cuirassiers, quarantine and silver smelting), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
+  field artillery, reiters, cuirassiers, quarantine, silver smelting and navigation), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
   `ownerOf` gives null for one, `canEnter` refuses it, and every reader of a map node's settlement in the state asks whether it is
   there; a founded colony carries `founded`, its day; ids after every town's, so the map pictures' frames keep their order; founded from
   the sea, or by land along the scenario's roads — `reachesByLand`, which the computer's `landSiteWanted` reads the same way: an inland

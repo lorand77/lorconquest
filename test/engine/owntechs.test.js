@@ -1,7 +1,7 @@
 // A scenario's own technologies (RULES.md §4, Technologies of its own; costs.js TECHS `own`, research.js techsFor), on the tiny map:
 // in a game's tree only where its Research lists them; field artillery's cannons a quarter more in battle but a storm, reiters' and
-// cuirassiers' cavalry, quarantine's plague half as often, silver smelting's mines half as much again — and the computer's order: guns,
-// these, ships.
+// cuirassiers' cavalry, quarantine's plague half as often, silver smelting's mines half as much again, navigation's voyages a quarter
+// quicker — and the computer's order: guns, these, ships (navigation among them).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Game, economyOf, techsIn } from "../../src/engine/index.js";
@@ -11,9 +11,9 @@ import { fight } from "../../src/engine/battle.js";
 import { random } from "../../src/engine/random.js";
 import { dayOf } from "../../src/engine/calendar.js";
 import { economyOrders } from "../../src/ai/economy.js";
-import { order, refused, rig, setArmy, tinyScenario } from "../helpers/tiny.js";
+import { giveFleet, order, refused, rig, runTo, setArmy, tinyScenario } from "../helpers/tiny.js";
 
-const OWN = ["fieldArtillery", "reiters", "cuirassiers", "quarantine", "silverSmelting"];
+const OWN = ["fieldArtillery", "reiters", "cuirassiers", "quarantine", "silverSmelting", "navigation"];
 // the tiny map with the three and World 1440's years for the guns; `mine`: Two (AAA's) a silver mine of 50,000 a year
 function ownGame(mine = false) {
     const sc = tinyScenario();
@@ -94,6 +94,25 @@ test("silver smelting: a silver mine's yield half as much again, from 1555", () 
     assert.equal(economyOf(game, "BBB").silverMoney, 0);
 });
 
+test("navigation: a country's fleets and its armies at sea a quarter quicker", () => {
+    const game = ownGame(), st = game.state, c = st.countries.AAA;
+    order(game, { type: "declareWar", country: "AAA", target: "BBB" });
+    giveFleet(game, "AAA", { cogs: 10 }, 1, "north");
+    giveFleet(game, "AAA", { cogs: 10 }, null, "south");
+    const hop = giveFleet(game, "AAA", { cogs: 1 }, 1, "north");
+    order(game, { type: "sail", country: "AAA", fleet: hop.id, zone: "south" });
+    assert.equal(hop.moving.end - hop.moving.start, 61, "without: the zone's two months");
+    c.techs.push("carracks", "navigation");
+    const fast = giveFleet(game, "AAA", { cogs: 1 }, 1, "north");
+    order(game, { type: "sail", country: "AAA", fleet: fast.id, zone: "south" });
+    assert.equal(fast.moving.end - fast.moving.start, 61 * 0.75);
+    order(game, { type: "move", country: "AAA", army: 1, to: 4 });
+    const army = st.armies[1];
+    assert.deepEqual([army.march.sea, army.march.end - army.march.start], [["north", "south"], 122 * 0.75]);
+    runTo(game, st.day + 92);
+    assert.equal(army.at, "4", "ashore three months on, not four");
+});
+
 test("the computer researches the guns first, then the scenario's own — silver smelting only with a mine, and given up for a gun that opens — then the ships", () => {
     const fl = { aggression: 0.5, friendliness: 0.5, builder: 0.5 };
     const asks = (techs, year, mine = false, target = null) => {
@@ -119,5 +138,9 @@ test("the computer researches the guns first, then the scenario's own — silver
     assert.deepEqual(asks(land, 1600), ["cuirassiers"]);
     assert.deepEqual(asks([...land, "cuirassiers"], 1600), ["carracks"]);
     assert.deepEqual(asks([...land, "cuirassiers"], 1600, true), ["silverSmelting"]);
-    assert.deepEqual(asks([...guns, ...OWN], 1560, true), ["carracks"]);
+    assert.deepEqual(asks([...guns, ...OWN.filter((t) => t !== "navigation")], 1560, true), ["carracks"]);
+    // navigation among the ships, after galleons, from 1580
+    const ships = [...land, "cuirassiers", "carracks", "galleons"];
+    assert.deepEqual(asks(ships, 1570), ["menOfWar"]);
+    assert.deepEqual(asks(ships, 1580), ["navigation"]);
 });

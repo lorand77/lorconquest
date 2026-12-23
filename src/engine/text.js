@@ -88,7 +88,7 @@ export function describeEvent(map, e, state = null) {
         case "fleetInPort": return `fleet ${e.fleet} (${e.owner}) ${e.fled ? `slips out of ${place(String(e.fled))}, lost, and ` : ""}enters ${place(String(e.port))}`;
         case "fleetPaidOff": return `fleet ${e.fleet} (${e.owner}) is paid off, ${fmt(e.ships)} ships: ${e.owner} has no port left${e.crew ? `, and its ${fmt(e.crew)} crew come home` : ""}`;
         case "fleetAtSea": return `fleet ${e.fleet} (${e.owner}) ${e.fled ? `slips out of ${place(String(e.fled))}, lost, and ` : ""}puts to sea in ${place(e.zone)}`;
-        case "fleetSails": return `fleet ${e.fleet} (${e.owner}) sails from ${place(e.from)} to ${place(e.to)}, ${e.days} days`;
+        case "fleetSails": return `fleet ${e.fleet} (${e.owner}) sails from ${place(e.from)} to ${place(e.to)}, ${Math.round(e.days)} days`;
         case "fleetArrives": return `fleet ${e.fleet} (${e.owner}) arrives in ${place(e.zone)}`;
         case "blockade": return `fleet ${e.fleet} (${e.owner}) blockades ${place(String(e.port))}`;
         case "blockadeLifted": return `fleet ${e.fleet} (${e.owner}) lifts its blockade of ${place(String(e.port))}`;

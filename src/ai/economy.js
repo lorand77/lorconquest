@@ -59,7 +59,7 @@ export function threatRatio(game, code) {
 // the scenario's own too but those whose year has not come (World 1440's cuirassiers wait for 1600), and it holds a port: the R it would bank with nothing to reach (the slider at 0) goes to the whole tree
 // the star forts a computer country builds at most: its capital and two great fortresses
 const MAX_FORTS = 3;
-const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "menOfWar"];
+const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "navigation", "menOfWar"];
 const OWN = ["fieldArtillery", "quarantine", "reiters", "cuirassiers", "silverSmelting"];
 const CARRACKS_FROM = dayOf(1460);
 function nextTech(game, code) {
@@ -81,7 +81,7 @@ function nextTech(game, code) {
     const early = (t) => techFrom(game, t) && game.state.day < dayOf(techFrom(game, t));
     const landDone = LAND.every((t) => c.techs.includes(t)) && own.every((t) => c.techs.includes(t) || early(t));
     const port = landDone && ownSettlements(game.state, code).some((s) => game.map.nodes.get(String(s.id))?.port);
-    return navalNeed(game, code) || port ? SEA.find(open) : undefined;
+    return navalNeed(game, code) || port ? SEA.find((t) => techsIn(game)[t] && open(t)) : undefined;
 }
 
 export function economyOrders(game, code, fl, ctx) {

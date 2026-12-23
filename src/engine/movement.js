@@ -5,7 +5,7 @@
 
 import { menOf, peopleLost } from "./army.js";
 import { findNearest, findRoute, isVoyage, legKey, voyageDays } from "./map.js";
-import { contested, crossSea, crossStrait, farOk, mayEnter, straitClear, voyage } from "./naval.js";
+import { contested, crossSea, crossStrait, farOk, mayEnter, pace, straitClear, voyage } from "./naval.js";
 import { atWar, canEnter, isFriend, isRebel, killPeople, removeArmy } from "./state.js";
 
 // how far along its leg a march is on `day`: 0 at the start, 1 on arrival (not clamped)
@@ -19,12 +19,12 @@ export function positionOf(army, day) {
     return { from: m.from, to: m.to, f: clamp01(progress(m, day)), days: m.end - m.start };
 }
 
-// on its way along the leg, or by sea lane from port to port (the zones given, or the clear way's)
+// on its way along the leg, or by sea lane from port to port (the zones given, or the clear way's), at its country's pace at sea
 export function startLeg(game, army, from, to, start, zones = null) {
     army.at = null;
     if (isVoyage(game.map, from, to)) {
         const sea = zones ?? voyage(game, army.owner, from, to) ?? voyage(game, army.owner, from, to, false);
-        army.march = { from, to, start, end: start + voyageDays(game.map, sea), sea };
+        army.march = { from, to, start, end: start + voyageDays(game.map, sea) * pace(game, army.owner), sea };
         return;
     }
     army.march = { from, to, start, end: start + game.map.legDays.get(legKey(from, to)) };
