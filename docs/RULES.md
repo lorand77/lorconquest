@@ -458,11 +458,13 @@ A scenario's *Research* may also say:
   on the first of the month with the rest. A gun already being researched goes on.
 - **Not before**: a technology may be researched only from the year its table gives, as the Trace italienne only from 1520 (World
   1440: arquebuses from 1470, muskets from 1520).
-- **Technologies of its own**: a scenario may add to the tree (World 1440: its *Technologies of its own*). World 1440 has three:
+- **Technologies of its own**: a scenario may add to the tree (World 1440: its *Technologies of its own*). World 1440 has five:
 
 | Technology | Cost | Needs | From | Effect |
 |---|---|---|---|---|
 | Field artillery | x3MR | Cannons | 1500 | Your cannons count **a quarter more** (×1.25) in every battle but a storm (§5). |
+| Reiters | x2.5MR | Arquebuses | 1540 | Your **cavalry** fights at **×1.6**, and **pikes** no longer stop it (§5). |
+| Cuirassiers | x3MR | Reiters | 1600 | Your **cavalry** fights at **×1.8**, and neither pikes nor **muskets** stop it (§5). |
 | Quarantine | x3MR | — | 1450 | Plague strikes **half as often**: 2.5% a year (§11). |
 | Silver smelting | x3MR | — | 1555 | Your **silver mines** (§6, *Treasure*) yield **half as much again**. |
 
@@ -493,6 +495,9 @@ power = (men + cannons × 13) × (2d6 + 4)
 - **Cavalry** is a field arm. It fights at **×1** — no bonus — in a storm on either side (§6), at
   a mountain pass, against a sharpshooter post, and against an army in which at least **a third**
   of the armed men carry pikes or **half** carry muskets.
+- **Reiters and Cuirassiers** (World 1440, §4): a country with Reiters has its cavalry fight at **×1.6**, and a third pikes no longer
+  stops it; with Cuirassiers at **×1.8**, and half muskets does not either. Storms, passes and sharpshooter posts still do. Allies
+  fighting together each have their own: the side's cavalry fights at the average of its countries', by their horsemen.
 - **`2d6 + 4`** — each side rolls two dice and adds 4, so its factor is 6–16, most often around
   11. Every battle in the game uses it (land, sharpshooter posts, sea). An army 2:1 stronger wins
   about 98% of the time; only at about 2.7:1 is the win certain.
@@ -504,7 +509,7 @@ military power = men × their weapon multiplier + cannons × 15.6 + sharpshooter
 ```
 It is the power formula without the dice or any defence bonus, summed over every army, garrison
 and sharpshooter post the country owns. Weapons count at their plain multipliers — cavalry ×1.4,
-no pike-and-shot bonus. Men without weapons and men still in training count 0; ships do not
+whatever the country has researched, and no pike-and-shot bonus. Men without weapons and men still in training count 0; ships do not
 count.
 
 **Damage** — applied as a percentage of men, cannons and equipment:

@@ -1,6 +1,8 @@
 // What an army is made of and what it is worth (RULES.md §3, §5): men by weapon, cannons and their crews, the
 // power formula with its weapon rules, and losses as whole men. Pure arithmetic on army objects.
 
+import { CUIRASSIERS, REITERS } from "./costs.js";
+
 // stone: obsidian blades, bronze maces, slings and clubs — the arms of a people a scenario starts without steel (RULES.md §5, Arms)
 export const WEAPONS = ["unarmed", "stone", "swords", "pikes", "cavalry", "handCannons", "arquebuses", "muskets"];
 export const MULTIPLIER = { unarmed: 0, stone: 0.5, swords: 1, pikes: 1.2, cavalry: 1.4, handCannons: 1.3, arquebuses: 1.6, muskets: 2 };
@@ -41,8 +43,16 @@ export function combine(armies) {
 export const pikeAndShot = (men) => armedOf(men) > 0 && men.pikes * 3 >= armedOf(men);
 // cavalry has no bonus against an army with a third pikes or half muskets
 export const stopsCavalry = (men) => armedOf(men) > 0 && (men.pikes * 3 >= armedOf(men) || men.muskets * 2 >= armedOf(men));
+// what a country's cavalry fights at against an army of `foe` men (RULES.md §5): ×1.4, or ×1 where the foe stops it — a third pikes, half
+// muskets; with reiters (a scenario's own tech: World 1440's) ×1.6 and pikes no longer stop it, with cuirassiers ×1.8 and muskets
+// neither
+export function cavalryBonus(techs, foe) {
+    const cuirassiers = Boolean(techs?.includes("cuirassiers")), reiters = cuirassiers || Boolean(techs?.includes("reiters")), armed = armedOf(foe);
+    if (armed > 0 && ((!reiters && foe.pikes * 3 >= armed) || (!cuirassiers && foe.muskets * 2 >= armed))) return 1;
+    return cuirassiers ? CUIRASSIERS : reiters ? REITERS : MULTIPLIER.cavalry;
+}
 
-// a side's power before the dice and any defence bonus; `cavalry` is 1.4, or 1 where cavalry has no bonus
+// a side's power before the dice and any defence bonus; `cavalry` is 1.4, or 1 where cavalry has no bonus, or the side's own (cavalryBonus)
 export function power({ men, cannons }, cavalry) {
     const shot = pikeAndShot(men) ? 1.2 : 1;
     return men.stone * MULTIPLIER.stone + men.swords * MULTIPLIER.swords + men.pikes * MULTIPLIER.pikes + men.cavalry * cavalry

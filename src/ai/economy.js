@@ -53,14 +53,14 @@ export function threatRatio(game, code) {
     return Math.max(0, ...neighboursOf(game, code).map((c) => militaryPowerOf(st, c))) / mine;
 }
 
-// the tech to research next: the guns, then the scenario's own (World 1440: field artillery, quarantine, and silver smelting for a country
+// the tech to research next: the guns, then the scenario's own (World 1440: field artillery, quarantine, reiters, cuirassiers, and silver smelting for a country
 // holding a silver mine, the only one it is worth anything to — while a gun waits for its year or a contact too), then the ships — at once for a country facing a stronger fleet where it has a port, the only one that builds
-// anything but cogs (navy.js); else once every gun, the trace italienne and the scenario's own are in hand (not merely waiting for a year
-// or a contact) and it holds a port: the R it would bank with nothing to reach (the slider at 0) goes to the whole tree
+// anything but cogs (navy.js); else once every gun and the trace italienne are in hand (not merely waiting for a year or a contact), and
+// the scenario's own too but those whose year has not come (World 1440's cuirassiers wait for 1600), and it holds a port: the R it would bank with nothing to reach (the slider at 0) goes to the whole tree
 // the star forts a computer country builds at most: its capital and two great fortresses
 const MAX_FORTS = 3;
 const LAND = ["handCannons", "arquebuses", "sharpshooters", "muskets", "fortifications"], SEA = ["carracks", "galleons", "menOfWar"];
-const OWN = ["fieldArtillery", "quarantine", "silverSmelting"];
+const OWN = ["fieldArtillery", "quarantine", "reiters", "cuirassiers", "silverSmelting"];
 const CARRACKS_FROM = dayOf(1460);
 function nextTech(game, code) {
     const c = game.state.countries[code];
@@ -78,7 +78,8 @@ function nextTech(game, code) {
     if (game.state.day >= CARRACKS_FROM && open("carracks") && sailsForIndies(game, code) && oceanPorts(game, code).length) return "carracks";
     const land = LAND.find(open) ?? own.find(open);
     if (land) return land;
-    const landDone = [...LAND, ...own].every((t) => c.techs.includes(t));
+    const early = (t) => techFrom(game, t) && game.state.day < dayOf(techFrom(game, t));
+    const landDone = LAND.every((t) => c.techs.includes(t)) && own.every((t) => c.techs.includes(t) || early(t));
     const port = landDone && ownSettlements(game.state, code).some((s) => game.map.nodes.get(String(s.id))?.port);
     return navalNeed(game, code) || port ? SEA.find(open) : undefined;
 }

@@ -65,6 +65,8 @@ export function forceOrders(game, code, fl, ctx) {
     // ties all muskets, man for man — but no weaker after losses or a split (under a third, the guns lose their +20%) and much
     // the stronger on paper (military power counts pikes ×1.2, muskets ×2: RULES.md §5), which is what neighbours and subjects weigh
     const musketsOnly = c.techs.includes("muskets") && ctx.budget > 3 * 0.3 * e.settlementMoney;
+    // the reserve as this think's orders leave it: the soldiers raised take their weapons from it before the arms below are given out
+    const stock = { ...c.reserve };
 
     // soldiers (all the law allows for a war its scenario's events will declare within the year too: util.js, foretold)
     const readying = Boolean(ctx.foretold?.target && ctx.foretold.gather);
@@ -107,7 +109,7 @@ export function forceOrders(game, code, fl, ctx) {
             const byLots = n >= 1000, lot = byLots ? 1000 : 100, bought = Math.ceil(Math.max(0, n - reserve) / lot) * lot;
             const cost = bought * WEAPON_PRICE[weapon] / 1000, armed = cost <= ctx.budget - 0.3 * e.settlementMoney;
             cmd("raise", { settlement: site.id, kind: "soldiers", ...(byLots ? { lots: n / 1000 } : { hundreds: n / 100 }), ...(armed ? { weapon } : {}) });
-            if (armed) { ctx.budget -= cost; reserve += bought - n; }               // (the next site's weapons: what is left of the reserve)
+            if (armed) { ctx.budget -= cost; reserve += bought - n; stock[weapon] = reserve; }      // (the next site's weapons: what is left of the reserve)
             left -= n;
         }
     }
@@ -158,12 +160,12 @@ export function forceOrders(game, code, fl, ctx) {
     jobs.push(...pikemen);                                // last: what is left of the muskets once the rest are armed
     const bought = {};
     for (const [w, need] of Object.entries(demand)) {
-        const short = Math.max(0, need - c.reserve[w]);
+        const short = Math.max(0, need - stock[w]);
         let lotsNeeded = Math.ceil(short / 1000);
         const price = WEAPON_PRICE[w];
         while (lotsNeeded > 0 && lotsNeeded * price > ctx.budget) lotsNeeded--;
         if (lotsNeeded > 0) { cmd("buyWeapons", { weapon: w, lots: lotsNeeded }); ctx.budget -= lotsNeeded * price; }
-        bought[w] = c.reserve[w] + lotsNeeded * 1000;
+        bought[w] = stock[w] + lotsNeeded * 1000;
     }
     for (const j of jobs) {
         if (j.whole && (bought[j.to] ?? 0) < j.n) continue;

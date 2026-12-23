@@ -2,7 +2,7 @@
 // applied to every army on both sides and to their countries' population. Empty armies are removed. What
 // happens next, retreats or captures, is up to the caller. Also the battle cooldown (§8).
 
-import { applyLosses, combine, isEmpty, lossesFor, menOf, peopleLost, power, stopsCavalry } from "./army.js";
+import { applyLosses, cavalryBonus, combine, isEmpty, lossesFor, menOf, peopleLost, power } from "./army.js";
 import { MONTH } from "./calendar.js";
 import { FIELD_ARTILLERY, LANDING } from "./costs.js";
 import { battleRoll } from "./random.js";
@@ -67,8 +67,14 @@ function arms(st, armies) {
 export function fight(game, { kind, place, a, b, defenceB = 1, plainCavalry = false, tie }) {
     const st = game.state;
     const mixA = combine(a), mixB = combine(b);
-    const cavA = plainCavalry || stopsCavalry(mixB.men) ? 1 : 1.4;
-    const cavB = plainCavalry || stopsCavalry(mixA.men) ? 1 : 1.4;
+    // the cavalry's multiplier: each army's country's against the other side (reiters and cuirassiers, a scenario's own), its share of
+    // the side's horsemen weighed — exactly the one where they all have the same
+    const cavalry = (armies, mix, foe) => {
+        if (plainCavalry || !mix.men.cavalry) return 1;
+        const each = armies.filter((x) => x.men.cavalry).map((x) => [x.men.cavalry, cavalryBonus(st.countries[x.owner]?.techs, foe.men)]);
+        return each.every(([, m]) => m === each[0][1]) ? each[0][1] : each.reduce((n, [men, m]) => n + men * m, 0) / mix.men.cavalry;
+    };
+    const cavA = cavalry(a, mixA, mixB), cavB = cavalry(b, mixB, mixA);
     const rollA = battleRoll(st), rollB = battleRoll(st);
     const landA = landing(st, a), landB = landing(st, b);
     // (field artillery, its owner's: its cannons a quarter more in any battle but a storm — costs.js, TECHS)

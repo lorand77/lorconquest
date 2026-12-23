@@ -3,7 +3,7 @@
 // Research tab, the panel of a selected fleet, and an army's equipment. Every control sends a command to the server,
 // whose engine decides; the numbers shown come from the browser's copy of the engine (economyOf and its friends),
 // run on the mirrored state, so they are the server's own formulas. Nothing here changes the game.
-import { BUILDING_PRICE, CANNON_PRICE, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
+import { BUILDING_PRICE, CANNON_PRICE, CREW_PER_CANNON, LAWS, dateOf, capitalsOf, proclaimCheck, reformationError, RELIGION_NAMES, coringDays, faithGap, landReligion, MERCENARY_PRICE, PEOPLE_PRICE, SHARPSHOOTERS_PER_PASS, SHARPSHOOTER_PRICE, SHIPS, SHIP_PRICE,
     lackedArms, learnableArms, TRAIN_CAPITAL_DAYS, TRAIN_OTHER_DAYS, WEAPONS, WEAPON_PRICE, economyOf, hireRoom, isCore, lawChangeDay, longDate, peopleRoom, rivalBonus, spreadShare, techCost, techsOf, trainingRoom,
     COMMERCE_FROM, COMMERCE_MAX, COMMERCE_UNREST, COMMERCE_UNREST_YEARS, commerceAllowed, commerceBonus, commerceError, commerceUnrest, lawAllowed, marketsNeeded,
     NOMAD_LEVY, NOMAD_TAX, NOMAD_WALLS, SETTLE_TOWNS, settleError, historyFor, NAME_MAX, townNameError, leadUprisingError, unrestNow } from "/engine/index.js";
@@ -18,11 +18,13 @@ const SHIP_NAMES = { cogs: "cogs", carracks: "carracks", galleons: "galleons", m
 // what a scenario's own technology does (costs.js, TECHS: own), under its name in the tree
 const TECH_WHAT = {
     fieldArtillery: "Cannons on limbered carriages: your cannons count a quarter more in every battle but a storm.",
+    reiters: "Pistol horsemen: your cavalry fights at ×1.6, and pikes no longer stop it.",
+    cuirassiers: "Armoured pistol horsemen: your cavalry fights at ×1.8, and neither pikes nor muskets stop it.",
     silverSmelting: "The patio process, silver won from its ore with mercury: your silver mines yield half as much again.",
     quarantine: "The lazaretto: plague strikes half as often.",
 };
 export const TECH_NAMES = { handCannons: "Hand cannons", arquebuses: "Arquebuses", muskets: "Muskets", sharpshooters: "Sharpshooters", carracks: "Carracks", galleons: "Galleons", menOfWar: "Men-of-war", fortifications: "Trace italienne",
-    fieldArtillery: "Field artillery", quarantine: "Quarantine", silverSmelting: "Silver smelting",
+    fieldArtillery: "Field artillery", reiters: "Reiters", cuirassiers: "Cuirassiers", quarantine: "Quarantine", silverSmelting: "Silver smelting",
     // the arms a people without them learns (RULES.md §5, Arms)
     steel: "Steel", cavalry: "Horses", cannons: "Cannons", cogs: "Cogs" };
 // the buildings as the Shop names them (the rest by their key)
@@ -543,6 +545,8 @@ export function fleetPanel(ctx, f) {
 }
 
 // ---------- an army's equipment ----------
+// `k` of an army's cannons disbanded (RULES.md §8): to the reserve, their crew home — 10 a cannon, all but those the cannons left need
+export const disbandCannons = (a, k) => ({ type: "disband", army: a.id, cannons: k, crew: Math.max(0, Math.min(k * CREW_PER_CANNON, a.crew - (a.cannons - k) * CREW_PER_CANNON)) });
 export function armyEquipment(ctx, a) {
     const { state, make, me } = ctx, c = state.countries[me], out = [];
     const reserve = Object.entries(c.reserve).filter(([, k]) => k > 0).map(([w, k]) => `${n(k)} ${w === "cannons" ? "cannons" : WEAPON_NAMES[w]}`);
@@ -588,14 +592,16 @@ export function armyEquipment(ctx, a) {
     } else if (pk) out.push(make("p", { class: "hint" }, `Muskets for all ${n(pk.n)} pikemen cost ${money(pk.cost)}: more than the treasury holds.`));
     out.push(make("details", { class: "equip" }, make("summary", {}, "Equip, disband, dismiss…"),
         make("p", { class: "hint" }, `Reserve: ${reserve.join(", ") || "empty"}.`),
-        row(ctx, make("span", {}, "Change"), count, from, make("span", {}, "to"), to,
-            make("button", { onclick: act(ctx, () => ({ type: "equip", army: a.id, from: from.value, to: to.value, n: Number(count.value) })) }, "Equip")),
+        // (an army of cannons and their crew alone has no men to change or disband: its cannons are returned or disbanded)
+        have.length ? row(ctx, make("span", {}, "Change"), count, from, make("span", {}, "to"), to,
+            make("button", { onclick: act(ctx, () => ({ type: "equip", army: a.id, from: from.value, to: to.value, n: Number(count.value) })) }, "Equip")) : "",
         c.reserve.cannons || a.cannons ? row(ctx, cannons,
             make("button", { onclick: act(ctx, () => ({ type: "equipCannons", army: a.id, n: Number(cannons.value) })) }, "Add cannons"),
-            make("button", { onclick: act(ctx, () => ({ type: "equipCannons", army: a.id, n: -Number(cannons.value) })) }, "Return cannons")) : "",
-        c.reserve.cannons || a.cannons ? make("p", { class: "hint" }, "Each cannon is manned by 10 of the army's soldiers, unarmed men first; their weapons go to the reserve. Returned, they are soldiers again, unarmed.") : "",
+            a.cannons ? make("button", { onclick: act(ctx, () => ({ type: "equipCannons", army: a.id, n: -Number(cannons.value) })) }, "Return cannons") : "",
+            a.cannons ? make("button", { title: "The cannons go to the reserve, their crew home", onclick: act(ctx, () => disbandCannons(a, Number(cannons.value))) }, "Disband cannons") : "") : "",
+        c.reserve.cannons || a.cannons ? make("p", { class: "hint" }, "Each cannon is manned by 10 of the army's soldiers, unarmed men first; their weapons go to the reserve. Returned, they are soldiers again, unarmed; disbanded, they go home.") : "",
         make("div", { class: "buttons" },
-            make("button", { title: "Send the men home; their weapons go to the reserve", onclick: act(ctx, () => ({ type: "disband", army: a.id, men: { [from.value]: Number(count.value) } })) }, "Disband men"),
+            have.length ? make("button", { title: "Send the men home; their weapons go to the reserve", onclick: act(ctx, () => ({ type: "disband", army: a.id, men: { [from.value]: Number(count.value) } })) }, "Disband men") : "",
             a.mercs ? make("button", { onclick: act(ctx, () => ({ type: "dismissMercenaries", army: a.id, n: Math.min(a.mercs, Number(count.value)) })) }, `Dismiss mercenaries (${n(a.mercs)})`) : "")));
     return out;
 }

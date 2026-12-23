@@ -10,7 +10,7 @@ import { friendly, grantsAccess } from "./relations.js";
 import { dayOf } from "./calendar.js";
 
 // bump when the same commands on the same seed would play out differently, or replays of older games break
-export const RULES_VERSION = 100;
+export const RULES_VERSION = 101;
 // bump when the shape of the state changes
 export const FORMAT = 27;
 

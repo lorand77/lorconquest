@@ -13,7 +13,7 @@
 // Portuguese. A country's contacts: its neighbours by land or strait, the countries with ports on its seas or ships sailing them, and
 // its enemies in war.
 //
-// And a scenario may have technologies of its own (costs.js, TECHS: `own`; World 1440's field artillery, new crops and quarantine),
+// And a scenario may have technologies of its own (costs.js, TECHS: `own`; World 1440's field artillery, reiters, cuirassiers, quarantine and silver smelting),
 // listed in its Research: the game's tree is the regular one and those (techsFor).
 import { militaryPowerOf } from "./opinion.js";
 import { TECHS } from "./costs.js";

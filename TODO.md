@@ -25,7 +25,7 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 - [ ] #49 Support games of previous versions: replays (and what else needs them) of games played under an older RULES_VERSION, which are refused now — keep the old engines — replay, L
 
-- [ ] #75 More technologies: World 1440 has three of its own (field artillery, quarantine, silver smelting: RULES.md §4, a scenario's own in
+- [ ] #75 More technologies: World 1440 has five of its own (field artillery, reiters, cuirassiers, quarantine, silver smelting: RULES.md §4, a scenario's own in
   costs.js); more to come — printing, banking, navigation — and perhaps the other maps' too, whose leaders finish the
   tree in the 1520s; steam engines came after 1650 (Newcomen 1712), so with a later end year or a later scenario — rules, M
 

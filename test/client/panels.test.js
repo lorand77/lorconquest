@@ -8,7 +8,7 @@ import scenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "
 register("./loader.mjs", import.meta.url);
 const { Game, TECHS, buildMap, economyOf } = await import("../../src/engine/index.js");
 const { viewFor } = await import("../../src/game/view.js");
-const { armyEquipment, complianceBlock, countryTab, fleetPanel, researchTab, shopTab } = await import("../../public/js/panels.js");
+const { armyEquipment, complianceBlock, disbandCannons, countryTab, fleetPanel, researchTab, shopTab } = await import("../../public/js/panels.js");
 const { fleetStrength } = await import("../../public/js/mirror.js");
 
 // the least element the panels use
@@ -253,6 +253,26 @@ test("an army's equipment: equip, add cannons, disband, dismiss", async () => {
         { type: "equipCannons", army: 37, n: 1 },
         { type: "dismissMercenaries", army: 37, n: 100 },
     ]);
+});
+
+test("an army of cannons and their crew alone: no men to change or disband; its cannons returned or disbanded, the crew home", async () => {
+    const { ctx, sent } = setup((game) => { const a = game.state.armies[37]; for (const w of Object.keys(a.men)) a.men[w] = 0; a.mercs = 0; a.cannons = 2; a.crew = 20; });
+    const a = ctx.state.armies[37];
+    const nodes = armyEquipment(ctx, a);
+    assert.equal(button(nodes, "Equip"), undefined);
+    assert.equal(button(nodes, "Disband men"), undefined);
+    await button(nodes, "Return cannons").handlers.click();
+    await button(nodes, "Disband cannons").handlers.click();
+    assert.deepEqual(sent, [{ type: "equipCannons", army: 37, n: -1 }, { type: "disband", army: 37, cannons: 1, crew: 10 }]);
+    // and the engine takes it: the last cannon disbanded with its crew, the army is gone
+    const game = Game.create(scenario, { seed: 1 });
+    const b = game.state.armies[37];
+    for (const w of Object.keys(b.men)) b.men[w] = 0;
+    Object.assign(b, { mercs: 0, cannons: 2, crew: 20 });
+    assert.equal(game.command({ country: b.owner, ...disbandCannons(b, 1) }).ok, true);
+    assert.deepEqual([b.cannons, b.crew], [1, 10]);
+    assert.equal(game.command({ country: b.owner, ...disbandCannons(b, 1) }).ok, true);
+    assert.equal(game.state.armies[37], undefined);
 });
 
 test("an army's unarmed are armed at one click, with the best weapon the treasury can buy what is missing of", async () => {

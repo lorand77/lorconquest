@@ -219,7 +219,7 @@ for its player to come back.
   (`games.ai_level`) and handed to `createAI` by its worker — and, if the host chooses, another for the Empire's members
   (`games.ai_empire`): a German state's computer player at that one, worked out at each think, as membership changes. A level is
   switches the layers read from a country's character (`fl.level`), not another AI. **Hard** grows bolder with the age — its aggression up to +0.3 from 1550 to the end
-  year (`util.js`, `lateAggression`) — and gangs up on a leader at 60% of the victory target, not 75% (`leaderOf`). (A medium level that counted its allies, joined their sieges and fought on their front measured no stronger — allies
+  year (`util.js`, `lateAggression`) — and gangs up on a leader at 60% of the victory target, not 75% (`leaderOf`); and its armies spread out — a host far stronger than its goal needs splits off a detachment (1,000 armed men at the least, half the host at the most, no cannons) for another goal it can take alone, which it marches to on the next think as a host of its own, and a host counts a goal another of its hosts marches on at 30% (`war.js`, `detach`). (A medium level that counted its allies, joined their sieges and fought on their front measured no stronger — allies
   on these maps meet a shared enemy from opposite sides — and was taken out: experiments/, section 30.) The lobby does not offer the
   choices yet (`lobbylogic.js`, `AI_LEVEL_CHOICE`); `tools/simulate.js` and `tools/strength.js` take `--level` and `--empire-level`.
   Commands are logged, so a level changes no replay.
@@ -280,7 +280,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   war (`war.js`). The forces and the economy share one budget (the treasury less a reserve of a third of a year's
   money, or a tenth at war), so a think never orders what it cannot pay.
 - **Economy:** tax 2, a little more at war and 2.5 when in the red (3 when it is also losing money); the research slider by what the treasury
-  allows, and 0 once there is nothing left it wants to research (under 50% the slider adds to the money); the research order (guns, sharpshooters, the trace italienne, then a scenario's own — given up for a gun the moment one opens — then ships: at once for a country facing a stronger fleet at its ports, else once the guns are all in hand, for a country with a port — the R it would bank idle goes to the whole tree); the law by
+  allows, and 0 once there is nothing left it wants to research (under 50% the slider adds to the money); the research order (guns, sharpshooters, the trace italienne, then a scenario's own — given up for a gun the moment one opens — then ships: at once for a country facing a stronger fleet at its ports, else once the guns and the scenario's own are all in hand, but those still waiting for their year, for a country with a port — the R it would bank idle goes to the whole tree); the law by
   threat (`lawFor`): Standing army at war or under threat, Militarized against a stronger enemy or two, Mass levy for a war
   fought for its life (an enemy side twice its strength, a core town besieged, a quarter of its first towns lost) and Scrape the
   barrel for a last stand (its capital besieged or lost, or half its cores gone, against 2.5 times its strength) — those two only
@@ -757,7 +757,7 @@ would break that.
   keys, absent on the maps without them; `techCost(game, tech, code)` takes the country for its discount; and a scenario's own
   technologies — in costs.js's TECHS, marked `own`, with their effects in the engine where they act, and in a game's tree only where its
   Research lists them, `techsFor(scenario)` / `techsIn(game)`, which everything that walks the tree asks rather than TECHS: World 1440's
-  field artillery, quarantine and silver smelting), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
+  field artillery, reiters, cuirassiers, quarantine and silver smelting), `colony` (colony sites, where a scenario has them: a site is in the map, `map.sites`, but in the state only once founded —
   `ownerOf` gives null for one, `canEnter` refuses it, and every reader of a map node's settlement in the state asks whether it is
   there; a founded colony carries `founded`, its day; ids after every town's, so the map pictures' frames keep their order; founded from
   the sea, or by land along the scenario's roads — `reachesByLand`, which the computer's `landSiteWanted` reads the same way: an inland

@@ -1046,3 +1046,37 @@ test("No demands and Out of reach: no subject asked of a neighbour before the ye
     // Four, BBB's capital: never wanted by AAA's computer — and Five is
     assert.deepEqual([barred(game, "AAA", 4), mayWant(game, "AAA", st.settlements[4]), mayWant(game, "AAA", st.settlements[5]), mayWant(game, "CCC", st.settlements[4])], [true, false, true, true]);
 });
+
+test("war: at the hard level a host far stronger than its goal splits off a detachment, which goes for another town — normal keeps one host", async () => {
+    const { levelOf } = await import("../../src/ai/levels.js");
+    // AAA's host of 9,000 at One, at war with BBB: Four (800 swords) its goal, Five (400) the next
+    const orders = (level) => {
+        const game = tinyGame(1), st = game.state, flv = { ...fl, level: levelOf(level) };
+        game.command({ type: "declareWar", country: "AAA", target: "BBB" });
+        const host = newArmy(st, "AAA", "1", { ...emptyMen(), pikes: 3000, arquebuses: 6000 });
+        const first = warOrders(game, "AAA", flv, { muster: false });
+        applyAll(game, first);
+        return { host: host.id, first, next: warOrders(game, "AAA", flv, { muster: false }) };
+    };
+    const normal = orders("normal");
+    assert.deepEqual(normal.first.map((o) => [o.type, o.to]), [["move", "4"]]);
+    assert.deepEqual(normal.next, []);
+    const hard = orders("hard");
+    // a thousand men, a third of them pikes as in the host; the host goes on to Four
+    assert.deepEqual(hard.first.map((o) => [o.type, o.army, o.to ?? o.men]), [["split", hard.host, { pikes: 333, arquebuses: 667 }], ["move", hard.host, "4"]]);
+    // the detachment, its own host on the next think, goes for Five: Four is the other's
+    assert.deepEqual(hard.next.map((o) => [o.type, o.army, o.to]), [["move", hard.host + 1, "5"]]);
+});
+
+test("forces: the weapons the soldiers raised take from the reserve are not given out again to the unarmed", () => {
+    const game = tinyGame(1), c = game.state.countries.AAA;
+    game.command({ type: "declareWar", country: "AAA", target: "BBB" });        // at war: all the law allows
+    c.treasury = 1e6;
+    c.reserve.pikes = 1000;
+    setArmy(game, 1, { pikes: 300, unarmed: 600 });
+    const orders = forceOrders(game, "AAA", fl, { budget: 0.3 * economyOf(game, "AAA").settlementMoney + 1 });
+    const raise = orders.find((o) => o.type === "raise"), equip = orders.filter((o) => o.type === "equip");
+    assert.equal(raise.weapon, "pikes", "the raised take the reserve's pikes");
+    assert.ok(equip.length, "and the unarmed are given what is left");
+    applyAll(game, orders);                                                     // every order taken: none asks for pikes gone
+});

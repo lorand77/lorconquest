@@ -1652,11 +1652,13 @@ Gunpowder's arms came in their own time, whatever a court spent: these may be re
 
 ### Technologies of its own
 
-Three more in this map's tree, beside the guns and the ships ([the rules](#rules-4)), each from its year.
+Five more in this map's tree, beside the guns and the ships ([the rules](#rules-4)), each from its year.
 
 | Technology | Why |
 |---|---|
 | fieldArtillery | From 1500, needing cannons. The cannon on a limbered carriage that kept pace with the army, Charles VIII's in Italy in 1494: your cannons count a quarter more in every battle but a storm. |
+| reiters | From 1540, needing arquebuses. The German Schwarze Reiter with their wheellock pistols, from Mühlberg (1547) to the Wars of Religion, who rode at the pike squares and fired: your cavalry fights at ×1.6, and pikes no longer stop it. |
+| cuirassiers | From 1600, needing reiters. The armoured pistol horsemen of the Thirty Years' War, Pappenheim's and the Swedes': your cavalry fights at ×1.8, and neither pikes nor muskets stop it. |
 | quarantine | From 1450. The lazaretto of Venice (1423) and Ragusa's forty days: plague strikes half as often. |
 | silverSmelting | From 1555. The patio process, silver won from its ore with mercury — Bartolomé de Medina's at Pachuca (1554), Potosí's from 1571, when its yield rose fivefold: your silver mines yield half as much again. |
 

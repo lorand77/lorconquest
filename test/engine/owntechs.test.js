@@ -1,6 +1,7 @@
 // A scenario's own technologies (RULES.md §4, Technologies of its own; costs.js TECHS `own`, research.js techsFor), on the tiny map:
-// in a game's tree only where its Research lists them; field artillery's cannons a quarter more in battle but a storm, quarantine's
-// plague half as often, silver smelting's mines half as much again — and the computer's order: guns, these, ships.
+// in a game's tree only where its Research lists them; field artillery's cannons a quarter more in battle but a storm, reiters' and
+// cuirassiers' cavalry, quarantine's plague half as often, silver smelting's mines half as much again — and the computer's order: guns,
+// these, ships.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Game, economyOf, techsIn } from "../../src/engine/index.js";
@@ -12,7 +13,7 @@ import { dayOf } from "../../src/engine/calendar.js";
 import { economyOrders } from "../../src/ai/economy.js";
 import { order, refused, rig, setArmy, tinyScenario } from "../helpers/tiny.js";
 
-const OWN = ["fieldArtillery", "quarantine", "silverSmelting"];
+const OWN = ["fieldArtillery", "reiters", "cuirassiers", "quarantine", "silverSmelting"];
 // the tiny map with the three and World 1440's years for the guns; `mine`: Two (AAA's) a silver mine of 50,000 a year
 function ownGame(mine = false) {
     const sc = tinyScenario();
@@ -27,7 +28,7 @@ test("a scenario's own technologies are in a game's tree only where its Research
     assert.match(refused(plain, { type: "research", country: "AAA", tech: "quarantine" }), /no tech quarantine on this map/);
     const game = ownGame();
     assert.deepEqual(OWN.filter((t) => techsIn(game)[t]), OWN);
-    assert.deepEqual(Object.keys(techsOf(game)).slice(-3), OWN, "in the order of TECHS");
+    assert.deepEqual(Object.keys(techsOf(game)).slice(-OWN.length), OWN, "in the order of TECHS");
     // each in its year; quarantine and silver smelting need nothing before them, field artillery cannons
     assert.match(refused(game, { type: "research", country: "AAA", tech: "quarantine" }), /from 1450/);
     game.state.day = dayOf(1450);
@@ -47,6 +48,24 @@ test("field artillery: a country's cannons a quarter more in every battle but a 
     };
     assert.ok(Math.abs(power("route", true) / power("route", false) - 1.25) < 1e-9);
     assert.equal(power("storm", true), power("storm", false));
+});
+
+test("reiters and cuirassiers: cavalry ×1.6 not stopped by pikes, ×1.8 not stopped by muskets either; never in a storm", () => {
+    // AAA's 1,000 horsemen against BBB's `foe`; the power of AAA's side, per horseman, with the dice taken out
+    const cav = (techs, foe, kind = "route") => {
+        const game = ownGame(), st = game.state;
+        st.countries.AAA.techs.push(...techs);
+        const a = setArmy(game, 1, { cavalry: 1000 });
+        setArmy(game, 4, foe);
+        rig(game, 3, 3, 3, 3);
+        const ev = fight(game, { kind, place: "1", a: [a], b: [st.armies[4]], plainCavalry: kind === "storm", tie: "b" });
+        return Math.round(ev.a.power / ev.a.roll / 100) / 10;
+    };
+    const swords = { swords: 1000 }, pikes = { pikes: 1000 }, muskets = { muskets: 1000 };
+    assert.deepEqual([cav([], swords), cav([], pikes), cav([], muskets)], [1.4, 1, 1]);
+    assert.deepEqual([cav(["reiters"], swords), cav(["reiters"], pikes), cav(["reiters"], muskets)], [1.6, 1.6, 1]);
+    assert.deepEqual([cav(["reiters", "cuirassiers"], swords), cav(["reiters", "cuirassiers"], pikes), cav(["reiters", "cuirassiers"], muskets)], [1.8, 1.8, 1.8]);
+    assert.equal(cav(["reiters", "cuirassiers"], swords, "storm"), 1);
 });
 
 test("quarantine: plague half as often — a roll between 2.5% and 5% strikes only a country without it", () => {
@@ -93,7 +112,12 @@ test("the computer researches the guns first, then the scenario's own — silver
     assert.deepEqual(asks(waiting, 1465, false, "quarantine"), []);
     assert.deepEqual(asks(waiting, 1470, false, "quarantine"), ["arquebuses"]);
     // no mine: silver smelting is worth nothing to it, and the ships come next (AAA holds the port One)
-    assert.deepEqual(asks([...guns, "fieldArtillery", "quarantine"], 1560), ["carracks"]);
-    assert.deepEqual(asks([...guns, "fieldArtillery", "quarantine"], 1560, true), ["silverSmelting"]);
+    assert.deepEqual(asks([...guns, "fieldArtillery", "quarantine"], 1560), ["reiters"]);
+    // cuirassiers wait for 1600: till then the ships come next
+    const land = [...guns, "fieldArtillery", "quarantine", "reiters"];
+    assert.deepEqual(asks(land, 1560), ["carracks"]);
+    assert.deepEqual(asks(land, 1600), ["cuirassiers"]);
+    assert.deepEqual(asks([...land, "cuirassiers"], 1600), ["carracks"]);
+    assert.deepEqual(asks([...land, "cuirassiers"], 1600, true), ["silverSmelting"]);
     assert.deepEqual(asks([...guns, ...OWN], 1560, true), ["carracks"]);
 });

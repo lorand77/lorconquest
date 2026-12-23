@@ -39,12 +39,16 @@ export const TECHS = {
     // a scenario's own (`own`): in a game only where its Research lists them (World 1440: research.js, techsFor), every other map's tree
     // unchanged. `needs` null: none before it. Field artillery, the cannon on a limbered carriage of Charles VIII's Italian war, +25% to
     // cannons in battle but a storm (battle.js); quarantine, the lazaretto of Venice and Ragusa, plague half as often (events.js); silver
-    // smelting, the patio process with mercury of Pachuca (1554) and Potosí, a silver mine's yield half as much again (economy.js)
+    // smelting, the patio process with mercury of Pachuca (1554) and Potosí, a silver mine's yield half as much again (economy.js); reiters,
+    // the German pistol horsemen of the 1540s, cavalry ×1.6 and not stopped by pikes, and cuirassiers, the armoured pistol cavalry of the
+    // Thirty Years' War, ×1.8 and not stopped by muskets either (army.js, cavalryBonus)
     fieldArtillery: { cost: 3, needs: "cannons", from: 1500, own: true },
+    reiters: { cost: 2.5, needs: "arquebuses", from: 1540, own: true },
+    cuirassiers: { cost: 3, needs: "reiters", from: 1600, own: true },
     quarantine: { cost: 3, needs: null, from: 1450, own: true },
     silverSmelting: { cost: 3, needs: null, from: 1555, own: true },
 };
-export const FIELD_ARTILLERY = 0.25, QUARANTINE_SHARE = 0.5, SILVER_SMELTING = 0.5;
+export const FIELD_ARTILLERY = 0.25, QUARANTINE_SHARE = 0.5, SILVER_SMELTING = 0.5, REITERS = 1.6, CUIRASSIERS = 1.8;
 export const START_TECHS = ["swords", "pikes", "cavalry", "cannons", "cogs"];
 // what a country a scenario starts without arms (RULES.md §5, Arms) pays to learn each, × 1M × x, from a country that has it; steel
 // is no one else's tech, only what everyone else fights with

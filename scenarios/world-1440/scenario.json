@@ -36735,6 +36735,8 @@
   },
   "techs": [
    "fieldArtillery",
+   "reiters",
+   "cuirassiers",
    "quarantine",
    "silverSmelting"
   ]
