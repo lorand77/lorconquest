@@ -79,7 +79,7 @@ dependencies.
 - `src/ai/` — the computer players: `index.js` (`createAI`: who thinks when, reflexes, the caretaker switch), `economy.js`,
   `forces.js`, `war.js`, `navy.js` (cogs for the straits its armies need, patrols where it is the stronger), `diplomacy.js`, `caretaker.js`, `characters.js` (the six characters a scenario assigns in its SCENARIO.md,
   with rivalries; `tools/map.js` checks the spread), `util.js` (their own dice, a country's character for the game, distances), `levels.js` (a game's level, normal or hard, and the Empire's
-  members': the switches its layers read; hard bolder late in the game, quicker to gang up on a leader, and spreading its armies over several goals; the lobby's choice hidden till it measures stronger).
+  members': the switches its layers read; hard bolder late in the game and quicker to gang up on a leader; shelved, as nothing tried measured stronger, the lobby's choice hidden).
 - `public/` — the pages: `game.html` with `js/game.js` (the screen), `js/mapview.js` (the SVG map),
   `js/mirror.js` (the state copy and map geometry, tested in Node), `js/panels.js` (the Country, Shop and
   Research tabs, fleets, an army's equipment), `js/diplomacy.js` (the Diplomacy tab), `js/greatdates.js` (the cards for 1492, 1500 and 1517, tested in Node), `js/patch.js` (what changed of a thing, the day's changes sent as patches: view.js makes them, mirror.js applies them); `index.html` is the lobby (`js/lobby.js`, with `js/lobbylogic.js` for what is tested in Node),

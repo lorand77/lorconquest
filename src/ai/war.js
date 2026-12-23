@@ -1,9 +1,7 @@
 // The computer player's war (docs/design.md, "The computer players", operations and reflexes): it keeps a garrison in
 // every settlement (and, when it means to declare a war, even before it), musters the rest of its armed men into one host at a staging settlement, and marches the host on
 // the settlement it can take soonest — by storm if it is strong enough, else by siege — or on an enemy army it can
-// beat, or to the relief of a besieged settlement of its own. Garrisons sortie when they outmatch the besiegers. At the hard
-// level (levels.js, detach) its armies spread out: a host far stronger than its goal needs sends a detachment to another goal, and
-// a host prefers a goal no other of its hosts is marching on.
+// beat, or to the relief of a besieged settlement of its own. Garrisons sortie when they outmatch the besiegers.
 //
 // Everything is read from the state, nothing is remembered: a restarted game plays on as before. An army's id is only
 // known once its split has been applied, so musters take two thinks (the second a tick after the first, see index.js).
@@ -23,10 +21,6 @@ const postPower = (post) => post.n * 5;
 // undefended towns, and waits at the staging settlement when there is none left within reach
 const RAID = 600, RAID_FROM = 3000, RAIDERS = 3, RAIDER = 800, RAID_DAYS = 60;
 const isRaider = (a) => menIn(a) < RAIDER;
-// detachments (the hard level): a host keeps DETACH_KEEP times what its goal needs and sends one of at least DETACH_MIN armed men,
-// DETACH_KEEP times what the next goal needs without cannons, at most half of it; a goal another host of ours marches on counts
-// SHARED of its worth to the rest
-const DETACH_MIN = 1000, DETACH_KEEP = 1.25, SHARED = 0.3;
 const menIn = (a) => WEAPONS.reduce((n, w) => n + a.men[w], 0);
 const armedIn = (a) => menIn(a) - a.men.unarmed;
 
@@ -242,9 +236,6 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
     // such a town, which would fall without it, stays; for a core town nobody can reach in time, mercenaries, if they can
     const threatened = threatenedOwn(game, code, enemyArmies), covered = new Set();
     let raiders = ownArmies(st, code).filter((a) => isRaider(a) && !garrisoning.has(a.id) && !a.retreating).length;
-    // (the hard level: where its other hosts are marching, to go elsewhere — a goal taken this think is added below)
-    const detach = !defend && Boolean(fl.level?.detach);
-    const ownGoals = new Set(detach ? ownArmies(st, code).filter((a) => a.march && !a.retreating && !isRaider(a)).map(destinationOf) : []);
     for (const [, group] of [...hostsOf(game, code)].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
         group.sort((a, b) => a.id - b.id);
         const host = group[0], ours = forcePower(group), at = host.at, raider = !defend && group.length === 1 && isRaider(host);
@@ -273,7 +264,9 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
         if (here.s && foes.has(here.s.owner) && here.garrison.length && mayWant(game, code, here.s)) {
             if (defend) continue;
             const sees = forcePower(here.garrison) * wallsFactor(game, here.s, guns);
-            if (ours >= 1.35 * sees && mayFight(st, group, here.garrison)) out.push({ type: "storm", country: code, army: host.id });
+            // (whether it may fight as it will be once merged: the host's own battles are the merged army's — the armies merged into
+            // it, fresh as they may be, are gone)
+            if (ours >= 1.35 * sees && mayFight(st, defend ? group : [host], here.garrison)) out.push({ type: "storm", country: code, army: host.id });
             else if (!here.s.siege) out.push({ type: "besiege", country: code, army: host.id });
             continue;
         }
@@ -289,20 +282,20 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
             const days = reach.get(b.key);
             if (days === undefined || b.key === at) continue;
             const against = forcePower(b.hostile), inside = forcePower(b.garrison);
-            if (ours + inside >= 1.2 * against) options.push({ key: b.key, score: (40 + b.s.pop / 1000) / (1 + days / 40), storm: false, need: 1.2 * against - inside, alone: 1.2 * against - inside });
+            if (ours + inside >= 1.2 * against) options.push({ key: b.key, score: (40 + b.s.pop / 1000) / (1 + days / 40), storm: false });
         }
         for (const b of alliedSieges) {
             const days = reach.get(b.key);
             if (days === undefined || b.key === at || raider) continue;
             const against = forcePower(b.hostile), inside = forcePower(b.garrison);
-            if (ours + inside >= 1.2 * against) options.push({ key: b.key, score: (30 + b.s.pop / 1000) / (1 + days / 40), storm: false, need: 1.2 * against - inside, alone: 1.2 * against - inside });
+            if (ours + inside >= 1.2 * against) options.push({ key: b.key, score: (30 + b.s.pop / 1000) / (1 + days / 40), storm: false });
         }
         // a town of ours about to be marched on: there before the enemy, and enough with its garrison to hold it — better
         // met there than relieved later
         for (const t of threatened) {
             const days = reach.get(t.key);
             if (days === undefined || t.key === at || raider || st.day + days >= t.arrives) continue;
-            if (ours + t.inside >= 1.2 * t.against) options.push({ key: t.key, score: (50 + t.s.pop / 1000 + (st.countries[code].capital === t.s.id ? 20 : 0)) / (1 + days / 40), storm: false, defends: true, need: 1.2 * t.against - t.inside });
+            if (ours + t.inside >= 1.2 * t.against) options.push({ key: t.key, score: (50 + t.s.pop / 1000 + (st.countries[code].capital === t.s.id ? 20 : 0)) / (1 + days / 40), storm: false, defends: true });
         }
         if (!defend) for (const s of Object.values(st.settlements)) {
             if (!foes.has(s.owner)) continue;                                // peasants' towns too: theirs to take back, or anyone's
@@ -318,21 +311,17 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
             const value = (s.pop / 1000 + (st.countries[s.owner].capital === s.id ? 15 : 0) + (s.cores.includes(code) ? 10 : 0) + 10 + gold + furs) * (alliedOn(s) ? 1.5 : 1);
             const danger = threat(days);
             if (ours < 1.1 * danger) continue;
-            // (`need`: the power it takes, with the host's cannons; `alone`: a detachment's, without them — the hard level's)
-            const alone = !detach ? undefined : Math.min(ratio * raw * wallsFactor(game, s, 0) + danger, siegeDays(game, s, 0, code) <= 500 ? ratio * raw + danger : Infinity);
-            if (!sit.garrison.length) options.push({ key, score: value / (1 + days / 40), storm: false, open: !sit.relief.length, days, need: 1.1 * danger });
-            else if (ours >= ratio * def + danger) options.push({ key, score: value / (1 + days / 40), storm: true, need: ratio * def + danger, alone });
-            else if (ours >= ratio * raw + danger && siegeDays(game, s, guns, code) <= 500) options.push({ key, score: 0.6 * value / (1 + days / 40), storm: false, need: ratio * raw + danger, alone });
+            if (!sit.garrison.length) options.push({ key, score: value / (1 + days / 40), storm: false, open: !sit.relief.length, days });
+            else if (ours >= ratio * def + danger) options.push({ key, score: value / (1 + days / 40), storm: true });
+            else if (ours >= ratio * raw + danger && siegeDays(game, s, guns, code) <= 500) options.push({ key, score: 0.6 * value / (1 + days / 40), storm: false });
         }
         for (const a of enemyArmies) {
             if (!a.at || !inTheOpen(st, a) || a.at === at) continue;
             const days = reach.get(a.at), their = armyPower(a);
             const land = st.settlements[game.map.nodes.get(a.at).land].owner;
             if (defend && land !== code && !isFriend(st, code, land)) continue;
-            if (days !== undefined && ours >= 1.5 * their) options.push({ key: a.at, score: (8 + menIn(a) / 500) / (1 + days / 40), storm: false, need: 1.5 * their, alone: 1.5 * their });
+            if (days !== undefined && ours >= 1.5 * their) options.push({ key: a.at, score: (8 + menIn(a) / 500) / (1 + days / 40), storm: false });
         }
-        // (the hard level: a goal another host of ours marches on is worth less to this one — one host a town, not all on one)
-        if (detach) for (const o of options) if (ownGoals.has(o.key) && !o.defends) o.score *= SHARED;
         options.sort((x, y) => y.score - x.score || (x.key < y.key ? -1 : 1));
         // no wars of choice: never to an enemy's town that is not its own core, nor by way of one — a march stops there and
         // besieges it, or takes it if empty (the Ming chasing the Later Jin home to Jianzhou)
@@ -354,18 +343,6 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
             for (const w of WEAPONS) if (w !== "unarmed" && host.men[w]) men[w] = Math.floor(host.men[w] * share);
             if (Object.values(men).some((n) => n > 0)) { out.push({ type: "split", country: code, army: host.id, men }); raiders++; }
         }
-        // the hard level: a host far stronger than its goal needs splits off a detachment for the best other goal it can take alone
-        // (no cannons: they stay with the host) — it marches there itself on the next think, its own host, the goal still the best
-        // for it with this host's marked taken
-        if (detach && options.length > 1 && armedIn(host) >= 2 * DETACH_MIN && options[0].need !== undefined) {
-            // (its share of the host: what the goal needs, DETACH_MIN armed men at the least, half at the most — and what stays enough)
-            const sizeOf = (o) => Math.min(0.5, Math.max(DETACH_KEEP * o.alone / ours, DETACH_MIN / armedIn(host)));
-            const next = options.slice(1).find((o) => o.alone !== undefined && o.alone > 0 && !o.open && DETACH_KEEP * o.alone <= sizeOf(o) * ours
-                && (1 - sizeOf(o)) * ours >= DETACH_KEEP * options[0].need);
-            const share = next ? sizeOf(next) : 0, men = {};
-            if (next) for (const w of WEAPONS) if (w !== "unarmed" && host.men[w]) men[w] = Math.round(host.men[w] * share);
-            if (Object.values(men).reduce((n, k) => n + k, 0) >= DETACH_MIN - 10) out.push({ type: "split", country: code, army: host.id, men });
-        }
         // an enemy post at a pass on the way, which the host can take: stop there first, to storm it on the next think, rather
         // than be shot at in passing (and every army after it)
         const way = options.length ? routeFor(game, host, options[0].key)?.path ?? [] : [];
@@ -374,7 +351,6 @@ export function warOrders(game, code, fl, { muster = true, prepare = false, towa
         else if (options.length) {
             out.push({ type: "move", country: code, army: host.id, to: options[0].key, storm: options[0].storm });
             if (options[0].defends) covered.add(options[0].key);
-            if (detach) ownGoals.add(options[0].key);
         }
         // (and one of no wars of choice at a town it may not want goes home, defending or not, rather than take it by siege)
         else if ((!defend || (here.s && foes.has(here.s.owner) && here.garrison.length)) && baseKey && at !== baseKey && reach.has(baseKey) && !astray(baseKey)) out.push({ type: "move", country: code, army: host.id, to: baseKey, storm: false });

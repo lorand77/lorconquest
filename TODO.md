@@ -9,17 +9,9 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #97 World 1440 against history — what is left (experiments/, 43–47; tools/history.js, six games, last run 2026-12-22, towns by
-  1650, the games' mean against history): too big — England 16.8 against 5, Austria 16.3 against 5, Vijayanagara 16.3 and Bengal 13
-  where both were gone, Songhai 11.8 (gone), Đại Việt 8 against 5, the Timurids 3.2 (gone); Muscovy early (20.8 against 11 in 1550).
-  Too small — Portugal 4.3 against 10, the Dutch 1 against 5, Sweden 1.2 against 4, Venice 1 against 3, Ethiopia 0.8 against 3, the
-  Uzbeks gone before 1500 (0.2 against 3); the Bahmanis and the Lodis short in 1500. Near history: the Ottomans (28 against 27),
-  Castile and Aragon (52 against 46), France (24 against 17, from 32), the Qing (62 against 59), Japan and Korea — maps, rules, AI, M
-- [ ] #30 Hard and normal computer players — AI, L. The ground is laid: a game's level (src/ai/levels.js, games.ai_level, `fl.level`,
-  `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level itself with #31
-- [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L. Bolder from 1550 and ganging up at 60% are in,
-  and measured no stronger; harder peace terms were tried and taken out (experiments/, 30–31). Strength needs better choices —
-  which wars, where to march — not bolder settings; the lobby's choice stays hidden till then (#30)
+- [ ] #115 Achievements: how rare each is — the share of players who have it (of the accounts with a finished game), under each
+  achievement on the profile; and a colour of its own for the rare and hard ones (by that share, or marked by hand in catalogue.js) —
+  achievements, S
 
 ## Later
 
@@ -31,6 +23,18 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Ideas
 
+- [ ] #97 World 1440 against history — good enough for now (2026-12-23); what is left (experiments/, 43–47; tools/history.js, six games, last run 2026-12-22, towns by
+  1650, the games' mean against history): too big — England 16.8 against 5, Austria 16.3 against 5, Vijayanagara 16.3 and Bengal 13
+  where both were gone, Songhai 11.8 (gone), Đại Việt 8 against 5, the Timurids 3.2 (gone); Muscovy early (20.8 against 11 in 1550).
+  Too small — Portugal 4.3 against 10, the Dutch 1 against 5, Sweden 1.2 against 4, Venice 1 against 3, Ethiopia 0.8 against 3, the
+  Uzbeks gone before 1500 (0.2 against 3); the Bahmanis and the Lodis short in 1500. Near history: the Ottomans (28 against 27),
+  Castile and Aragon (52 against 46), France (24 against 17, from 32), the Qing (62 against 59), Japan and Korea — maps, rules, AI, M
+- [ ] #30 Hard and normal computer players — AI, L, shelved. The ground is laid: a game's level (src/ai/levels.js, games.ai_level,
+  `fl.level`, `--level` in simulate.js and strength.js) and the lobby's choice, hidden (lobbylogic.js, AI_LEVEL_CHOICE); the hard level
+  itself with #31
+- [ ] #31 Smarter computer players, as the hard level (src/ai/levels.js) — AI, L, shelved. Bolder from 1550 and ganging up at 60% are in;
+  none of what was tried measured stronger — harder peace terms, cavalry, detachments, siege forces, armies on every border
+  (experiments/, 30, 31, 48). Strength needs better choices — which wars, where to march — not other settings
 - [ ] #43 World maps — maps, L: World: Grand (~400 settlements, ± 100) and World (~200, ± 50), each with an Old World map cut from it
   (the Americas left out, as Italy 1440 was first cut from Europe's data). Coastlines typed by hand, Europe's reused. Steps 1–4 are
   done (scenarios/world-1440, a draft), and 5 but its balance runs. The Timurids, split as in 1440, no longer run away. The critic's

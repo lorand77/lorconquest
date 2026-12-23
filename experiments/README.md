@@ -1509,3 +1509,31 @@ Winners: 54 Castile 3, France 2, England 1; 55 Castile 3, France 2, Austria 1.
 
 **The people** (TODO.md #114): `tools/history.js` now also sets the growth of the world's people and each region's since 1440
 beside history's estimates (SCENARIO.md, *People in history*), with the world's median and largest town. Not yet run.
+
+## 48. The hard level: six tries, none stronger; shelved (2026-12-23, TODO.md #30, #31)
+
+**Run.** Each as section 31: `node tools/strength.js --candidate working --level hard --seeds 20 --years 210 --jobs 4 --label <label>`
+(Mitteleuropa, seeds 101–120, each test country alone at hard among normal ones; `strength/2026-12-23-<label>.json`). Every try kept
+section 31's late boldness and earlier ganging up.
+
+| Try | Label | Settlements a country | Wins (hard/normal) | Survived (hard/normal) |
+|---|---|---|---|---|
+| Cavalry where a horseman fights stronger than the man it would arm otherwise | hard-cavalry | −0.37 [−1.32, +0.58] | 15/18 | 62/63 |
+| Detachments: a host far stronger than its goal sends one to another | hard-detach | +0.30 [−1.47, +2.08] | 16/18 | 62/63 |
+| A siege force left at a siege, the rest on with the cannons; hosts gather at a siege an enemy could break | hard-sieges | −0.18 [−2.32, +1.96] | 17/19 | 61/66 |
+| Field armies on every border town, at peace and at war | hard-border | −2.04 [−4.61, +0.52] | 14/19 | 55/66 |
+| The same at peace alone, gathering into one host for a war | hard-border-peace | −1.68 [−3.93, +0.57] | 17/19 | 52/66 |
+
+**What it showed.** Nothing stronger, and spreading out weaker. *Cavalry*: a horseman (×1.4, Reiters ×1.6, Cuirassiers ×1.8) is the
+weaker man beside pike and shot (×1.92, ×2.4), so it was fielded only before the guns against an enemy without a third pikes —
+hardly ever. *Siege forces*: in whole games 1–3 splits against some 135 sieges — the computer besieges only what it cannot storm, when
+its host is under 1.35 times the garrison behind walls, which leaves no men over 1.5 times the garrison to send on. *Borders*: the
+normal neighbours march as one host and beat a spread-out country post by post (Saxony survived 6 of 20 against 12). At peace alone it
+was still behind: Saxony's seed 102 lost its first battle at Poznań in 1442 with 1,843 men against normal's 2,150, a part of its army
+still on the march to a post when the war began, and never recovered — the garrisons it drew on to rebuild were down to 151 at
+Chemnitz when Bavaria came. The battle formula rewards mass (§5: the loser's losses grow with the ratio), so one host is the strong
+play for this computer; what it lacks is choosing its wars and its marches, not where its men stand.
+
+**Kept from it**, at every level: the weapons the soldiers raised take from the reserve are not handed out again (an `equip` refused
+about once a game), and a storm is weighed as the host will be once merged — an army merged into one that had just fought had
+made the engine refuse the storm, think after think. **Shelved:** the hard level as section 31 left it; TODO.md #30 and #31 to Ideas.
