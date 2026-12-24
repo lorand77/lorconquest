@@ -245,7 +245,7 @@ export function openDb(file) {
                 COALESCE(SUM(f.won), 0) AS victories,
                 COALESCE(SUM(f.many AND f.lastLeft), 0) AS unrated
             FROM users u LEFT JOIN (
-                SELECT s.user_id, s.game_id, s.place, (SELECT COUNT(*) FROM game_seats x WHERE x.game_id = g.id) > 1 AS many, g.winner = s.country AND s.quit_day IS NULL AS won,
+                SELECT s.user_id, s.game_id, s.place, (SELECT COUNT(*) FROM game_seats x WHERE x.game_id = g.id) > 1 AS many, g.winner = COALESCE(s.plays, s.country) AND s.quit_day IS NULL AS won,
                     g.winner IS NULL AND s.place = 1 AND s.out_day IS NULL AS lastLeft
                 FROM game_seats s JOIN games g ON g.id = s.game_id
                 WHERE g.status = 'finished' AND s.place IS NOT NULL
@@ -280,11 +280,11 @@ export function openDb(file) {
         // achievements (src/achievements/service.js)
         unawardedGames: db.prepare("SELECT id FROM games WHERE status = 'finished' AND awards_version < ? ORDER BY updated_at, id"),
         markAwarded: db.prepare("UPDATE games SET awards_version = ? WHERE id = ?"),
-        awardSeats: db.prepare(`SELECT s.country, s.user_id, u.username, s.place, s.quit_day, (SELECT COUNT(*) FROM game_seats x WHERE x.game_id = s.game_id) AS people
+        awardSeats: db.prepare(`SELECT s.country, s.plays, s.user_id, u.username, s.place, s.quit_day, (SELECT COUNT(*) FROM game_seats x WHERE x.game_id = s.game_id) AS people
             FROM game_seats s JOIN users u ON u.id = s.user_id WHERE s.game_id = ? AND s.place IS NOT NULL AND u.username NOT LIKE 'deleted-%'`),
         setSeatFeats: db.prepare("UPDATE game_seats SET captures = ?, battles = ? WHERE game_id = ? AND country = ?"),
         // a person's finished games in the order they ended, up to one (or all, with null): what the record counts
-        achievementRecord: db.prepare(`SELECT g.id, g.winner = s.country AND s.quit_day IS NULL AS won, COALESCE(s.captures, 0) AS captures, COALESCE(s.battles, 0) AS battles
+        achievementRecord: db.prepare(`SELECT g.id, g.winner = COALESCE(s.plays, s.country) AND s.quit_day IS NULL AS won, COALESCE(s.captures, 0) AS captures, COALESCE(s.battles, 0) AS battles
             FROM game_seats s JOIN games g ON g.id = s.game_id
             WHERE s.user_id = :userId AND g.status = 'finished' AND s.place IS NOT NULL AND g.awards_version > 0
               AND (:gameId IS NULL OR g.updated_at < :at OR (g.updated_at = :at AND g.id <= :gameId))

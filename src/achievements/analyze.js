@@ -5,8 +5,10 @@
 //
 // A seat counts only up to the day its person quit (after that the computer played the country), and follows the country its
 // person rules — after a union (RULES.md §10), the one theirs became part of; after leading a revolt or an event's new country
-// (RULES.md §11, the "led" event), the one they lead. The answer:
-//   { ok, error?, why, seats: { <country>: { feats: [key], captures, battles } } }
+// (RULES.md §11, the "led" event), the one they lead. A scenario's own goals count only up to the day a seat's country was in a union,
+// the one that joined and the one it joined alike — the union pools their lands, and could hand them anything — and those that need
+// the end (win, survive, keep, a faith) not at all; the regular ones go on. The answer:
+//   { ok, error?, why, seats: { <country>: { feats: [key], captures, battles, union } } }
 // where `feats` are the regular achievements earned in the game (catalogue.js; those that need the win among them) and the
 // scenario's own, and `why` is how the game was won ("reached" or "end"). A game that cannot be played over exactly — its log
 // refused, or its final state not the stored one — answers ok: false, and is awarded only what the results say.
@@ -29,6 +31,7 @@ export function analyzeGame(job) {
     const seats = new Map(job.seats.map((s) => [s.country, {
         code: s.country,                    // the country it rules now
         quitDay: s.quitDay ?? Infinity, feats: new Set(), captures: 0, cored: 0, lostAny: false, lostCapital: false,
+        unionDay: Infinity,                 // the day its country was first in a union: the scenario's own goals stop counting
         met: new Map(),                     // scenario achievement key -> clause -> the first day it was met
     }]));
     let why = null, winner = null;
@@ -37,7 +40,7 @@ export function analyzeGame(job) {
     const lastTaker = new Map();            // country -> who last took a settlement of its
     const bands = new Map();                // rebels -> the country they rose in
 
-    const note = (seat, key, clause, day) => { const m = seat.met.get(key) ?? new Map(); if (!m.has(clause)) m.set(clause, day); seat.met.set(key, m); };
+    const note = (seat, key, clause, day) => { if (day >= seat.unionDay) return; const m = seat.met.get(key) ?? new Map(); if (!m.has(clause)) m.set(clause, day); seat.met.set(key, m); };
     const holds = (code, ids) => ids.every((id) => game.state.settlements[id]?.owner === code);
 
     function watch(events) {
@@ -54,7 +57,10 @@ export function analyzeGame(job) {
             if (e.type === "subject" || e.type === "freedom") subjects = true;
             if (e.type === "victory") { why = e.why; winner = e.country; }
             if (e.type === "reformation") faiths.add("protestant");
-            if (e.type === "union") { owners = true; subjects = true; for (const s of seats.values()) if (s.code === e.with) s.code = e.country; }
+            if (e.type === "union") {
+                owners = true; subjects = true;
+                for (const s of seats.values()) if (s.code === e.with || s.code === e.country) { s.unionDay = Math.min(s.unionDay, e.day); s.code = e.country; }
+            }
             if (e.type === "uprising") bands.set(e.rebels, e.country);
             for (const s of seats.values()) {
                 const code = s.code;
@@ -174,7 +180,9 @@ export function analyzeGame(job) {
         for (const g of goals) {
             const goal = g.goal, met = s.met.get(g.key) ?? new Map();
             if (goal.as && !goal.as.includes(seat)) continue;                   // the country the person began as
-            if (job.progress && (goal.win || goal.survive || goal.keep || goal.faith || goal.none)) continue;   // (the end is not yet)
+            const atEnd = goal.win || goal.survive || goal.keep || goal.faith || goal.none;
+            if (job.progress && atEnd) continue;                                 // (the end is not yet)
+            if (atEnd && s.unionDay !== Infinity) continue;                      // (a union's end is not the seat's own)
             if ((goal.win && !won) || (goal.survive && !alive) || (goal.keep && !(stayed && holds(code, goal.keep)))) continue;
             // faith at the end: the person's country's, and a faith gone — that had been there
             if (goal.faith && !(stayed && st.countries[code]?.religion === goal.faith)) continue;
@@ -185,7 +193,7 @@ export function analyzeGame(job) {
             if (goal.by && when >= byDay(goal.by)) continue;
             s.feats.add(g.key);
         }
-        out[seat] = { feats: [...s.feats], captures: s.captures, battles: s.battles ?? 0 };
+        out[seat] = { feats: [...s.feats], captures: s.captures, battles: s.battles ?? 0, union: s.unionDay !== Infinity };
     }
     return { ok: true, why, seats: out };
 }

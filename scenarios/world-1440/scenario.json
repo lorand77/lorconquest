@@ -36596,8 +36596,17 @@
    "id": "ocean-wide-khan",
    "name": "Ocean-Wide Khan",
    "icon": "🌏",
-   "desc": "Proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it.",
+   "desc": "As a khanate or a people of the steppe — the Northern Yuan, the Oirats, Moghulistan, Kara Del, the Great Horde, Kazan or the Uzbeks — proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it.",
    "goal": {
+    "as": [
+     "NYU",
+     "OIR",
+     "MOG",
+     "KDL",
+     "GHO",
+     "KAZ",
+     "UZB"
+    ],
     "proclaim": "mongol-empire"
    },
    "hard": true

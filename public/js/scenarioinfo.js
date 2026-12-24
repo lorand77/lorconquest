@@ -98,7 +98,8 @@ export function scenarioPage(sc, name) {
     // its own achievements
     if (sc.achievements?.length) {
         out.push("## Achievements of this scenario", "| | Achievement | |", "|---|---|---|",
-            ...sc.achievements.map((a) => `| ${a.icon ?? ""} | ${cell(a.name)}${a.hard ? " *(hard)*" : ""} | ${cell(a.desc ?? "")} |`));
+            ...sc.achievements.map((a) => `| ${a.icon ?? ""} | ${cell(a.name)}${a.hard ? " *(hard)*" : ""} | ${cell(a.desc ?? "")} |`),
+            "", "Only what your country does before it is in a **union** (§10) counts for these — whether it joined another or was joined — and none that asks for the end (a win, surviving, holding at the end) is earned in a union.");
     }
 
     // the countries, largest first

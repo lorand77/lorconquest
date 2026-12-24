@@ -1763,7 +1763,7 @@ settlement), `by` a year (everything else done before it begins). **Hard** marks
 | Megas Alexandros | 🌅 | `proclaim empire-of-alexander` | Proclaim the Empire of Alexander, from Pella to the Indus. |  |
 | Commander of the Faithful | 🕌 | `proclaim caliphate` | Proclaim the Caliphate, from al-Andalus to the Oxus, as the Umayyads ruled it. |  |
 | SPQR | 🏟️ | `proclaim roman-empire` | Proclaim the Roman Empire at its height, from Hadrian's Wall to the Nile. | yes |
-| Ocean-Wide Khan | 🌏 | `proclaim mongol-empire` | Proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it. | yes |
+| Ocean-Wide Khan | 🌏 | `as NYU OIR MOG KDL GHO KAZ UZB; proclaim mongol-empire` | As a khanate or a people of the steppe — the Northern Yuan, the Oirats, Moghulistan, Kara Del, the Great Horde, Kazan or the Uzbeks — proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it. | yes |
 
 ## Religions
 

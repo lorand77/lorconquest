@@ -102,6 +102,41 @@ test("a person who leads their peasants' revolt: Jacquerie; risen, Peasant Repub
     assert.ok(ACHIEVEMENTS.filter((a) => a.secret).every((a) => ["workers_of_the_world", "world_revolution"].includes(a.key)));
 });
 
+// a union (RULES.md §10) on the tiny map: AAA and CCC, both people, unite on day 10 — or, in the control game, do not. The scenario's
+// goals: AAA's own Three held, CCC's own Six (both from the start), Three and Six held at once (only the union could), One kept to the end
+function unionGame(unite) {
+    const sc = tinyScenario();
+    sc.victory = { settlements: 6, endYear: 1460 };
+    sc.achievements = [
+        { id: "own", name: "Own", icon: "🅰", desc: "As AAA, hold Three in the first year.", goal: { as: ["AAA"], hold: [3], by: 1441 } },
+        { id: "theirs", name: "Theirs", icon: "🅲", desc: "As CCC, hold Six.", goal: { as: ["CCC"], hold: [6] } },
+        { id: "pair", name: "Pair", icon: "👫", desc: "Hold Three and Six at once.", goal: { hold: [3, 6] } },
+        { id: "kept", name: "Kept", icon: "🔒", desc: "Survive, holding One at the end.", goal: { survive: true, keep: [1] } },
+    ];
+    const game = Game.create(sc, { seed: 1, humans: ["AAA", "CCC"] }), log = [];
+    const cmd = (c) => { const r = game.command(c); assert.ok(r.ok, r.error); log.push({ day: game.day, cmd: c }); return r; };
+    while (game.day < 10) game.advance();
+    if (unite) {
+        cmd({ type: "proposeUnion", country: "AAA", with: "CCC" });
+        cmd({ type: "answerOffer", country: "CCC", id: game.state.offers.find((o) => o.kind === "union").id, accept: true });
+        assert.equal(game.state.settlements[6].owner, "AAA");
+    }
+    while (game.day < 60) game.advance();
+    const job = { scenarioId: "tiny", scenario: sc, seed: 1, humans: ["AAA", "CCC"], log, endDay: game.day, resultHash: fingerprint(game.snapshot()), seats: [{ country: "AAA", quitDay: null }, { country: "CCC", quitDay: null }] };
+    return analyzeGame(job);
+}
+
+test("a union: the scenario's own goals count only up to its day, for both its people, and none that needs the end", () => {
+    const mine = (r, seat) => r.seats[seat].feats.filter((k) => k.startsWith("tiny:")).sort();
+    const alone = unionGame(false), united = unionGame(true);
+    assert.equal(alone.ok && united.ok, true);
+    // the control: each holds its own, AAA keeps One to the end; nobody holds Three and Six at once
+    assert.deepEqual([mine(alone, "AAA"), mine(alone, "CCC"), alone.seats.AAA.union], [["tiny:kept", "tiny:own"], ["tiny:theirs"], false]);
+    // united: what each held before day 10 stays; Three and Six held at once by the union count for neither, nor One kept at the end
+    assert.deepEqual([mine(united, "AAA"), mine(united, "CCC")], [["tiny:own"], ["tiny:theirs"]]);
+    assert.deepEqual([united.seats.AAA.union, united.seats.CCC.union], [true, true]);
+});
+
 // faith goals, on the tiny map with religions and its game running to 1650: AAA and CCC are people; DDD, Protestant from the start,
 // is the faith to see gone. AAA adopts the Reformation in 1517 — or, in a second game, does not, and CCC takes DDD's only town
 function faithGame(reform) {
@@ -202,6 +237,16 @@ test("a finished game is played over and awarded: the record, the result, a toas
         assert.equal(item(theirs, "laurels").tier, 1);
         assert.equal(item((await api(server, "GET", "/api/achievements", null, "bobby")).body, "laurels").tier, 0);
         assert.equal((await api(server, "GET", "/api/achievements/user/nobody", null, "bobby")).status, 404);
+
+        // say bobby's Ulm had joined Bavaria in a union (RULES.md §10): its win is his too — Laurels, Blitz — but not From Small
+        // Beginnings, though Ulm began with one settlement: the union won it, not Ulm alone
+        db.db.prepare("UPDATE game_seats SET plays = 'BAV' WHERE game_id = ? AND country = 'ULM'").run(id);
+        db.db.prepare("UPDATE games SET awards_version = 0 WHERE id = ?").run(id);
+        achievements.gameEnded(id);
+        await achievements.idle();
+        const bobby = (await api(server, "GET", "/api/achievements", null, "bobby")).body;
+        assert.deepEqual(["laurels", "blitz", "small_beginnings"].map((k) => item(bobby, k).tier), [1, 1, 0]);
+        assert.equal(db.q.achievementRecord.all({ userId: db.q.userByName.get("bobby").id, gameId: null, at: null })[0].won, 1, "the record counts it won");
 
         // a game under other rules cannot be played over: awarded from its result and the record alone
         db.db.prepare("UPDATE games SET rules_version = 1, awards_version = 0 WHERE id = ?").run(id);

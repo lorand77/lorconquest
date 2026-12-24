@@ -17,8 +17,9 @@ import { ACHIEVEMENTS, BY_KEY as A, GROUPS, TIER_NAMES, describe, hardFrom, isHa
 
 // Bump when the catalogue gains achievements that games already awarded could have earned: at the next boot every finished
 // game is awarded again (games.awards_version), which only ever adds. 1: the first catalogue; 2: five more historical ones; 3: a Germany in each scenario;
-// 6: World 1440's Sun Never Sets, Pater Europae, Dual Monarchy and Fifth Sun in Seville; 7: the Rebellion group and World 1440's Orbis Terrarum.
-export const AWARDS_VERSION = 7;
+// 6: World 1440's Sun Never Sets, Pater Europae, Dual Monarchy and Fifth Sun in Seville; 7: the Rebellion group and World 1440's Orbis Terrarum;
+// 8: a union's win credited to all its people (game_seats.plays), not only the one whose country it kept.
+export const AWARDS_VERSION = 8;
 
 const WORKER = new URL("./worker.js", import.meta.url);
 
@@ -211,10 +212,12 @@ export function createAchievements({ db, scenarios, io, log }) {
                 const seen = res.ok ? res.seats[s.country] : null;
                 if (seen) db.q.setSeatFeats.run(seen.captures, seen.battles, gameId, s.country);
                 const keys = seen ? [...seen.feats] : [];
-                if (g.winner === s.country && s.quit_day === null) {
+                // the win is the country the seat rules at the end: a union's (RULES.md §10, all its people win as one) or a band's it
+                // led — but a small start is only one's own, never with a union's help (whether it joined or was joined)
+                if (g.winner === (s.plays ?? s.country) && s.quit_day === null) {
                     if (g.day <= A.blitz.n * YEAR_DAYS) keys.push("blitz");
-                    const start = scenario?.countries.find((c) => c.code === s.country);
-                    if (start && start.settlements.length <= A.small_beginnings.n) keys.push("small_beginnings");
+                    const start = scenario?.countries.find((c) => c.code === s.country), united = seen?.union || (s.plays ?? s.country) !== s.country;
+                    if (start && start.settlements.length <= A.small_beginnings.n && !united) keys.push("small_beginnings");
                     if (s.people >= A.crowded_table.n) keys.push("crowded_table");
                 }
                 for (const key of keys) if (all.has(key)) give(earned, s.user_id, key, 1, ref);

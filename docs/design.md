@@ -623,9 +623,13 @@ their toasts are in a colour of their own (purple); the Rules page's list of a s
 **Awarding** (`service.js`): when a game finishes, rooms.js queues it; a worker thread (`worker.js`) plays it over from its log
 (`analyze.js`: the engine, the seed, the humans and each day's commands, as the replay page does) and watches the events for
 each person's country, up to the day they quit — after that the computer played it — and follows the person: after a union
-the country theirs became part of, after a `led` event the band or new country they lead. The main thread then awards, in one
-transaction: what the replay found, what the result says (the winner, the end day, the people, the country's size at the
-start), and the record over the person's finished games; a tier only ever rises. Only a finished game's people with a place
+the country theirs became part of, after a `led` event the band or new country they lead. A **union** pools two people's lands for
+nothing (RULES.md §10), so a scenario's own goals count only up to its day, for the person who joined and the one joined alike, and
+those that need the end (a win, surviving, keeping, a faith) not at all; the regular ones go on. The main thread then awards, in one
+transaction: what the replay found, what the result says (the winner — the country the seat rules at the end, `game_seats.plays`, so
+every person of a winning union won, as do the leaderboard and the record; the end day, the people, the country's size at the start,
+which counts for From Small Beginnings only for a seat never in a union), and the record over the person's finished games; a tier
+only ever rises. Only a finished game's people with a place
 earn; an abandoned game earns nothing. A game played under another `RULES_VERSION`, or whose replay does not end on the stored
 fingerprint, is awarded from its result and record alone (`achievements.replay_failed` in the log). Games are done one at a
 time, oldest first; at boot every finished game not yet awarded by `AWARDS_VERSION` is queued, which is the backfill when the
