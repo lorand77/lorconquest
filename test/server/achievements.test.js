@@ -192,6 +192,10 @@ test("a finished game is played over and awarded: the record, the result, a toas
         // a secret one not yet earned: only that it is there
         assert.deepEqual([item(mine, "world_revolution").name, item(mine, "world_revolution").desc, item(mine, "world_revolution").tier], ["???", "A secret achievement.", 0]);
         assert.equal(item(mine, "jacquerie").name, "Jacquerie");
+        // how rare each is (TODO.md #115): of the two who finished a game, alice alone won — half; nobody has five games; a secret
+        // one's share shown while it is hidden; the hard ones marked
+        assert.deepEqual([item(mine, "laurels").share, item(mine, "games_played").share, item(mine, "world_revolution").share], [50, 0, 0]);
+        assert.deepEqual([item(mine, "world_revolution").hard, item(mine, "unbroken").hard, item(mine, "laurels").hard], [true, true, false]);
         const theirs = (await api(server, "GET", "/api/achievements/user/ALICE", null, "bobby")).body;
         assert.equal(item(theirs, "laurels").tier, 1);
         assert.equal(item((await api(server, "GET", "/api/achievements", null, "bobby")).body, "laurels").tier, 0);

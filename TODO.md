@@ -9,9 +9,6 @@ number. Moved here from GitHub issue #1 (its open items only) on 2026-11-21.
 
 ## Next
 
-- [ ] #115 Achievements: how rare each is — the share of players who have it (of the accounts with a finished game), under each
-  achievement on the profile; and a colour of its own for the rare and hard ones (by that share, or marked by hand in catalogue.js) —
-  achievements, S
 
 ## Later
 

@@ -610,6 +610,12 @@ that was there during the game, or it counts for nothing) — which `tools/map.j
 the name, so one renamed says what it was — *Mistress of the Baltic (was Queen of the Hanse)* — and keeps its old id, and nobody
 loses it. No two achievements on the profile page share a name or an emoji (`test/server/achievements.test.js`).
 
+**How rare** (`service.js`, `listFor`): under each card, the share of players who hold it — of the accounts, neither deleted nor
+deactivated, with a finished game — at the tier the viewer holds, or the first while they hold none; counted afresh for each profile
+asked for, and shown for a secret one too while it is hidden ("???": how rare, not what it takes). A few are marked `hard` by hand in
+the catalogue (from small beginnings, unbroken, three in a row, against the odds, every technology, the peasant republic, the world
+revolution): their cards have a colour of their own. A scenario's own are never marked.
+
 **Awarding** (`service.js`): when a game finishes, rooms.js queues it; a worker thread (`worker.js`) plays it over from its log
 (`analyze.js`: the engine, the seed, the humans and each day's commands, as the replay page does) and watches the events for
 each person's country, up to the day they quit — after that the computer played it — and follows the person: after a union

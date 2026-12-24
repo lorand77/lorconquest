@@ -16,6 +16,7 @@
     --text-muted: #8a96a8;
     --label: #5a6a80;                   /* small capitals over a section */
     --gold: #e8d48b;                    /* titles, the brand */
+    --ach-hard: #b88ae6;                /* a hard achievement's card (achievements.js) */
     --btn: #1e2d40;
     --btn-border: #2e4060;
     --btn-hover: #2a3f5a;
@@ -59,6 +60,7 @@
     --text-muted: #666;
     --label: #7a8696;
     --gold: #7a5c0c;
+    --ach-hard: #6b3fa0;
     --btn: #fff;
     --btn-border: #b8b8b8;
     --btn-hover: #e8e8e8;
@@ -241,6 +243,8 @@ body.replay .side > .status { order: -1; }                 /* then the date, the
 .ach-card { display: flex; gap: 10px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; min-width: 0; }
 .ach-card.locked { opacity: 0.45; filter: grayscale(0.6); }
 .ach-card.maxed { border-color: #b8901f; }
+.ach-card.hard { border-color: var(--ach-hard); box-shadow: inset 3px 0 0 var(--ach-hard); }      /* marked hard in catalogue.js (TODO.md #115) */
+.ach-card.hard .ach-name, .ach-card.hard .ach-share { color: var(--ach-hard); }
 .ach-card.worn { outline: 2px solid var(--gold); outline-offset: 1px; }                    /* the one worn as flair (achievements.js) */
 .ach-wear { margin-top: 4px; font-size: 12px; }
 .flair-icon { margin-left: 0.25em; cursor: help; }                                       /* the flair after a name (flair.js) */
@@ -253,6 +257,7 @@ body.replay .side > .status { order: -1; }                 /* then the date, the
 .ach-pip.on { background: #d9a92b; border-color: #f0c85a; }
 .ach-tier-label { margin-left: 4px; font-size: 11px; color: var(--text-muted); }
 .ach-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.ach-share { font-size: 11px; color: var(--text-muted); }                                 /* the share of players who hold it */
 /* "Achievement unlocked" (achievements.js), bottom-right, stacked; dark in either scheme */
 .ach-toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 2000; pointer-events: none; }
 .ach-toast { display: flex; align-items: center; gap: 12px; width: 300px; max-width: calc(100vw - 32px); padding: 10px 14px; background: #2a2f3a; border: 1px solid #d9a92b; border-radius: 8px; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateX(24px); transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: auto; }

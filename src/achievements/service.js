@@ -258,20 +258,29 @@ export function createAchievements({ db, scenarios, io, log }) {
 
     // ---------- reading ----------
 
+    // how rare each is (TODO.md #115): of the players (accounts with a finished game), the share in percent holding `key` at `tier` or
+    // higher; null while there are none
+    function shares() {
+        const players = db.q.achievementPlayers.get().n, held = new Map();
+        for (const r of db.q.achievementHolders.all()) held.set(r.key, [...(held.get(r.key) ?? []), r]);
+        return (key, tier) => (players ? (100 * (held.get(key) ?? []).filter((r) => r.tier >= tier).reduce((n, r) => n + r.n, 0)) / players : null);
+    }
+
     // a person's achievements as the profile shows them: every group with every achievement, earned or not — the regular
-    // ones, then each scenario's own — and the counts behind the tiered ones
+    // ones, then each scenario's own — and the counts behind the tiered ones; with each, the share of players who hold it at the tier
+    // the person has, or at the first while they have none — a secret one's too — and whether it is marked hard (catalogue.js)
     function listFor(userId) {
-        const got = new Map(db.q.achievementsOf.all(userId).map((r) => [r.key, r]));
+        const got = new Map(db.q.achievementsOf.all(userId).map((r) => [r.key, r])), share = shares();
         const games = db.q.achievementRecord.all({ userId, gameId: null, at: null });
         const progress = {
             games_played: games.length, wins: games.filter((x) => x.won).length,
             captures: games.reduce((n, x) => n + x.captures, 0), battles: games.reduce((n, x) => n + x.battles, 0),
         };
         const item = (a) => {
-            const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a);
-            // a secret one not yet earned: that it exists, nothing more
-            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, progress: null, earnedAt: null, gameId: null, secret: true };
-            return {
+            const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a), rare = { share: share(a.key, Math.max(1, tier)), hard: Boolean(a.hard) };
+            // a secret one not yet earned: that it exists and how rare it is, nothing more
+            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, progress: null, earnedAt: null, gameId: null, secret: true, ...rare };
+            return { ...rare,
                 key: a.key, name: a.name, icon: a.icon, tier, max, tierName: tier ? tierName(a, tier) : null,
                 // the next tier's goal while there is one, else the tier held
                 desc: describe(a, Math.min(tier + 1, max)), tiers: a.tiers ?? null, progress: progress[a.key] ?? null,

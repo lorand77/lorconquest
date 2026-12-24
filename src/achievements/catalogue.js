@@ -11,6 +11,7 @@
 //   tiers  the thresholds of a tiered one (Bronze, Silver, Gold), counted over a person's games (service.js)
 //   game   true when it is decided by replaying the game (analyze.js); the rest come from results and the record
 //   secret true when the profile shows it as "???" until earned (service.js, listFor): what it takes is the surprise
+//   hard   true for the hard ones, marked by hand: the profile gives them a colour of their own (TODO.md #115)
 
 export const TIER_NAMES = ["Bronze", "Silver", "Gold"];
 
@@ -27,16 +28,16 @@ export const ACHIEVEMENTS = [
     { key: "laurels", name: "Laurels", icon: "🏆", group: "victory", desc: "Win a game." },
     { key: "by_the_sword", name: "By the Sword", icon: "⚔️", group: "victory", game: true, desc: "Win by reaching the scenario's number of settlements, not on time." },
     { key: "blitz", name: "Blitz", icon: "⚡", group: "victory", n: 100, desc: "Win within {n} years of the start." },
-    { key: "small_beginnings", name: "From Small Beginnings", icon: "🌱", group: "victory", n: 2, desc: "Win with a country that began with at most {n} settlements." },
-    { key: "unbroken", name: "Unbroken", icon: "🛡️", group: "victory", game: true, desc: "Win without ever losing a settlement." },
+    { key: "small_beginnings", name: "From Small Beginnings", icon: "🌱", group: "victory", n: 2, hard: true, desc: "Win with a country that began with at most {n} settlements." },
+    { key: "unbroken", name: "Unbroken", icon: "🛡️", group: "victory", game: true, hard: true, desc: "Win without ever losing a settlement." },
     { key: "comeback", name: "Comeback", icon: "🔄", group: "victory", game: true, desc: "Win after losing your capital." },
     { key: "crowded_table", name: "Crowded Table", icon: "🍻", group: "victory", n: 3, desc: "Win a game with at least {n} people at the table." },
-    { key: "hat_trick", name: "Hat Trick", icon: "🎩", group: "victory", n: 3, desc: "Win {n} games in a row." },
+    { key: "hat_trick", name: "Hat Trick", icon: "🎩", group: "victory", n: 3, hard: true, desc: "Win {n} games in a row." },
 
     // ---- conquest ----
     { key: "capital_punishment", name: "Capital Punishment", icon: "🏰", group: "conquest", game: true, desc: "Take another country's capital." },
     { key: "kingslayer", name: "Kingslayer", icon: "💀", group: "conquest", game: true, desc: "Take a country's last settlement." },
-    { key: "against_the_odds", name: "Against the Odds", icon: "🐕", group: "conquest", game: true, n: 2, desc: "Win a battle on land outnumbered {n} to 1." },
+    { key: "against_the_odds", name: "Against the Odds", icon: "🐕", group: "conquest", game: true, n: 2, hard: true, desc: "Win a battle on land outnumbered {n} to 1." },
     { key: "relief", name: "Relief Force", icon: "🎺", group: "conquest", game: true, desc: "Win a battle that relieves a siege." },
     { key: "thunder", name: "Thunder of Guns", icon: "💥", group: "conquest", game: true, desc: "Storm a settlement with cannons in the army." },
     { key: "admiral", name: "Admiral", icon: "⚓", group: "conquest", game: true, desc: "Win a battle at sea." },
@@ -47,13 +48,13 @@ export const ACHIEVEMENTS = [
     { key: "proclaimed", name: "A Crown Proclaimed", icon: "📜", group: "realm", game: true, desc: "Proclaim a region (Special coring)." },
     { key: "diktat", name: "Diktat", icon: "✍️", group: "realm", game: true, n: 3, desc: "Make a peace that takes {n} settlements." },
     { key: "rightful", name: "Rightful Ruler", icon: "⚖️", group: "realm", game: true, n: 10, desc: "Make {n} settlements core with courthouses in one game." },
-    { key: "scholar", name: "Scholar", icon: "📚", group: "realm", game: true, desc: "Research every technology in one game." },
+    { key: "scholar", name: "Scholar", icon: "📚", group: "realm", game: true, hard: true, desc: "Research every technology in one game." },
 
     // ---- rebellion (RULES.md §11, Leading a revolt): a person who leaves their crown to lead peasant rebels ----
     { key: "jacquerie", name: "Jacquerie", icon: "🪓", group: "rebellion", game: true, desc: "Stage a peasant revolt in your own country and lead it." },
-    { key: "peasant_republic", name: "Peasant Republic", icon: "⚒️", group: "rebellion", game: true, desc: "Lead rebels until they rise as a state." },
+    { key: "peasant_republic", name: "Peasant Republic", icon: "⚒️", group: "rebellion", game: true, hard: true, desc: "Lead rebels until they rise as a state." },
     { key: "workers_of_the_world", name: "Workers of the World", icon: "✊", group: "rebellion", game: true, secret: true, desc: "Rise as the Peasant Republic of the World." },
-    { key: "world_revolution", name: "World Revolution", icon: "🚩", group: "rebellion", game: true, secret: true, desc: "Win a game as the Peasant Republic of the World." },
+    { key: "world_revolution", name: "World Revolution", icon: "🚩", group: "rebellion", game: true, secret: true, hard: true, desc: "Win a game as the Peasant Republic of the World." },
 
     // ---- milestones (tiered, over every game a person finished) ----
     { key: "games_played", name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },
