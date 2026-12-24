@@ -602,20 +602,20 @@ This scenario's own achievements, beside the ones every scenario has (docs/desig
 states of the age, which this map's regions are for. The **Goal** is for `tools/map.js` and the server: clauses joined by `;`, all
 met by your country in one game — `as` the countries you may play, `win`, `survive` (still in at the end), `proclaim` a region by its
 id (*Special coring*), `hold` settlements all at once, `keep` settlements held at the end, `eliminate` a country (take its last
-settlement), `by` a year (everything else done before it begins).
+settlement), `by` a year (everything else done before it begins). **Hard** marks the hard ones, drawn in a colour of their own on the profile.
 
-| Achievement | Icon | Goal | Description |
-|---|---|---|---|
-| The Most Christian King | 🌞 | `as FRA; proclaim kingdom-of-france` | As France, proclaim the Kingdom of France: the apanages and the great fiefs under the king. |
-| Rule, Britannia | 🫖 | `proclaim great-britain` | Proclaim Great Britain, England and Scotland under one crown — as in 1603. |
-| Plus Ultra | 🧭 | `proclaim iberian-union` | Proclaim the Iberian Union: Spain and Portugal under one king, as in 1580. |
-| Tu Felix Austria | 💒 | `proclaim danubian-monarchy` | Proclaim the Danubian Monarchy — Austria, Bohemia and Hungary, the crowns Ferdinand gathered in 1526. |
-| The Great Elector | 🏹 | `as BRA; proclaim brandenburg-prussia` | As Brandenburg, proclaim Brandenburg-Prussia. |
-| Golden Freedom | 🪽 | `proclaim polish-lithuanian-commonwealth` | Proclaim the Polish-Lithuanian Commonwealth, as at Lublin in 1569. |
-| Gatherer of the Russian Lands | 🐻 | `proclaim tsardom-of-russia` | Proclaim the Tsardom of Russia. |
-| The Last Romans | 🏺 | `as BYZ; proclaim restored-empire` | As Byzantium, proclaim the Restored Empire: Thrace, Macedonia and Greece the Palaiologoi's again. |
-| Dominium Maris Baltici | 🦌 | `proclaim swedish-empire` | Proclaim the Swedish Empire, the Baltic a Swedish lake. |
-| Blitzkrieg of the Renaissance | ⏱️ | `win; by 1550` | Win before 1550. |
+| Achievement | Icon | Goal | Description | Hard |
+|---|---|---|---|---|
+| The Most Christian King | 🌞 | `as FRA; proclaim kingdom-of-france` | As France, proclaim the Kingdom of France: the apanages and the great fiefs under the king. |  |
+| Rule, Britannia | 🫖 | `proclaim great-britain` | Proclaim Great Britain, England and Scotland under one crown — as in 1603. |  |
+| Plus Ultra | 🧭 | `proclaim iberian-union` | Proclaim the Iberian Union: Spain and Portugal under one king, as in 1580. |  |
+| Tu Felix Austria | 💒 | `proclaim danubian-monarchy` | Proclaim the Danubian Monarchy — Austria, Bohemia and Hungary, the crowns Ferdinand gathered in 1526. |  |
+| The Great Elector | 🏹 | `as BRA; proclaim brandenburg-prussia` | As Brandenburg, proclaim Brandenburg-Prussia. |  |
+| Golden Freedom | 🪽 | `proclaim polish-lithuanian-commonwealth` | Proclaim the Polish-Lithuanian Commonwealth, as at Lublin in 1569. |  |
+| Gatherer of the Russian Lands | 🐻 | `proclaim tsardom-of-russia` | Proclaim the Tsardom of Russia. |  |
+| The Last Romans | 🏺 | `as BYZ; proclaim restored-empire` | As Byzantium, proclaim the Restored Empire: Thrace, Macedonia and Greece the Palaiologoi's again. | yes |
+| Dominium Maris Baltici | 🦌 | `proclaim swedish-empire` | Proclaim the Swedish Empire, the Baltic a Swedish lake. |  |
+| Blitzkrieg of the Renaissance | ⏱️ | `win; by 1550` | Win before 1550. | yes |
 
 ## Religions
 

@@ -42370,7 +42370,8 @@
     "hold": [
      354
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "reconquista",
@@ -42471,7 +42472,8 @@
     "keep": [
      403
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "lepanto",
@@ -42482,7 +42484,8 @@
     "eliminate": [
      "OTT"
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "le-royaume-de-bourgogne",
@@ -42533,7 +42536,8 @@
    "desc": "Proclaim the Roman Empire: Rome, Constantinople and 100 of its lands.",
    "goal": {
     "proclaim": "roman-empire"
-   }
+   },
+   "hard": true
   },
   {
    "id": "here-i-stand",
@@ -42553,7 +42557,8 @@
     "win": true,
     "faith": "catholic",
     "none": "protestant"
-   }
+   },
+   "hard": true
   }
  ],
  "victory": {

@@ -36269,7 +36269,8 @@
      354,
      243
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "pater-europae",
@@ -36379,7 +36380,8 @@
      380,
      381
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "dual-monarchy",
@@ -36409,7 +36411,8 @@
     "hold": [
      33
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "sapa-inca",
@@ -36501,7 +36504,8 @@
      143
     ],
     "by": 1644
-   }
+   },
+   "hard": true
   },
   {
    "id": "prester-john",
@@ -36585,7 +36589,8 @@
    "desc": "Proclaim the Roman Empire at its height, from Hadrian's Wall to the Nile.",
    "goal": {
     "proclaim": "roman-empire"
-   }
+   },
+   "hard": true
   },
   {
    "id": "ocean-wide-khan",
@@ -36594,7 +36599,8 @@
    "desc": "Proclaim the Mongol Empire, from Korea to the Volga, as Kublai's cousins held it.",
    "goal": {
     "proclaim": "mongol-empire"
-   }
+   },
+   "hard": true
   }
  ],
  "wrap": true,

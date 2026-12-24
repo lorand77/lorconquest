@@ -245,6 +245,9 @@ body.replay .side > .status { order: -1; }                 /* then the date, the
 .ach-card.maxed { border-color: #b8901f; }
 .ach-card.hard { border-color: var(--ach-hard); box-shadow: inset 3px 0 0 var(--ach-hard); }      /* marked hard in catalogue.js (TODO.md #115) */
 .ach-card.hard .ach-name, .ach-card.hard .ach-share { color: var(--ach-hard); }
+.ach-hard-tag { margin-left: 6px; padding: 0 5px; border: 1px solid var(--ach-hard); border-radius: 3px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: 1px; }
+.ach-pip.hard { border-color: var(--ach-hard); }
+.ach-pip.hard.on { background: var(--ach-hard); }
 .ach-card.worn { outline: 2px solid var(--gold); outline-offset: 1px; }                    /* the one worn as flair (achievements.js) */
 .ach-wear { margin-top: 4px; font-size: 12px; }
 .flair-icon { margin-left: 0.25em; cursor: help; }                                       /* the flair after a name (flair.js) */
@@ -262,6 +265,9 @@ body.replay .side > .status { order: -1; }                 /* then the date, the
 .ach-toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 2000; pointer-events: none; }
 .ach-toast { display: flex; align-items: center; gap: 12px; width: 300px; max-width: calc(100vw - 32px); padding: 10px 14px; background: #2a2f3a; border: 1px solid #d9a92b; border-radius: 8px; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateX(24px); transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: auto; }
 .ach-toast.show { opacity: 1; transform: none; }
+.ach-toast.hard { border-color: #a879e8; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 10px rgba(142, 91, 214, 0.45); }      /* a hard one (TODO.md #115) */
+.ach-toast-share { font-size: 11px; color: #b8c0cc; margin-top: 2px; }
+.ach-toast.hard .ach-toast-share { color: #c7a6f5; }
 .ach-toast-icon { font-size: 28px; line-height: 1; flex: none; }
 .ach-toast-body { display: flex; flex-direction: column; min-width: 0; }
 .ach-toast-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #f0c85a; }

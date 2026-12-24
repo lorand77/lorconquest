@@ -6227,7 +6227,8 @@
    "desc": "Proclaim the Kingdom of Italy, with Rome, Milan and half the peninsula.",
    "goal": {
     "proclaim": "kingdom-of-italy"
-   }
+   },
+   "hard": true
   },
   {
    "id": "duke-of-milan",
@@ -6256,7 +6257,8 @@
      49
     ],
     "by": 1443
-   }
+   },
+   "hard": true
   },
   {
    "id": "grand-duke",
@@ -6309,7 +6311,8 @@
     "keep": [
      41
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "the-wolf-of-rimini",

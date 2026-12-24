@@ -13,7 +13,7 @@
 // Anything newly earned goes to the person's sockets as "achievements:earned", fully described, for the toast.
 import { Worker } from "node:worker_threads";
 import { RULES_VERSION, YEAR_DAYS } from "../engine/index.js";
-import { ACHIEVEMENTS, BY_KEY as A, GROUPS, describe, maxTier, scenarioAchievements, tierFor, tierName } from "./catalogue.js";
+import { ACHIEVEMENTS, BY_KEY as A, GROUPS, TIER_NAMES, describe, hardFrom, isHard, maxTier, scenarioAchievements, tierFor, tierName } from "./catalogue.js";
 
 // Bump when the catalogue gains achievements that games already awarded could have earned: at the next boot every finished
 // game is awarded again (games.awards_version), which only ever adds. 1: the first catalogue; 2: five more historical ones; 3: a Germany in each scenario;
@@ -253,34 +253,38 @@ export function createAchievements({ db, scenarios, io, log }) {
         if (!info.changes) return;
         if (!earned.has(userId)) earned.set(userId, []);
         const a = all.get(key);
-        earned.get(userId).push({ key, name: a.name, icon: a.icon, tier, tierName: tierName(a, tier), desc: describe(a, tier), upgraded: Boolean(before) });
+        // how rare, counted now, the person in it (TODO.md #115): the toast says it, and is drawn in the hard ones' colour if it is one
+        const rare = { held: db.q.achievementHoldersOf.get({ key, tier }).n, players: db.q.achievementPlayers.get().n, hard: isHard(a, tier) };
+        earned.get(userId).push({ key, name: a.name, icon: a.icon, tier, tierName: tierName(a, tier), desc: describe(a, tier), upgraded: Boolean(before), ...rare });
     }
 
     // ---------- reading ----------
 
-    // how rare each is (TODO.md #115): of the players (accounts with a finished game), the share in percent holding `key` at `tier` or
-    // higher; null while there are none
-    function shares() {
-        const players = db.q.achievementPlayers.get().n, held = new Map();
-        for (const r of db.q.achievementHolders.all()) held.set(r.key, [...(held.get(r.key) ?? []), r]);
-        return (key, tier) => (players ? (100 * (held.get(key) ?? []).filter((r) => r.tier >= tier).reduce((n, r) => n + r.n, 0)) / players : null);
+    // how rare each is (TODO.md #115): the players (accounts with a finished game), and for an achievement how many of them hold it
+    // at each tier or higher, [Bronze, Silver, Gold] or [the one]
+    function rarity() {
+        const players = db.q.achievementPlayers.get().n, byKey = new Map();
+        for (const r of db.q.achievementHolders.all()) byKey.set(r.key, [...(byKey.get(r.key) ?? []), r]);
+        return { players, held: (a) => Array.from({ length: maxTier(a) }, (_, i) => (byKey.get(a.key) ?? []).filter((r) => r.tier > i).reduce((n, r) => n + r.n, 0)) };
     }
 
     // a person's achievements as the profile shows them: every group with every achievement, earned or not — the regular
     // ones, then each scenario's own — and the counts behind the tiered ones; with each, the share of players who hold it at the tier
-    // the person has, or at the first while they have none — a secret one's too — and whether it is marked hard (catalogue.js)
+    // the person has, or at the first while they have none — a secret one's too — and from which tier it is hard (catalogue.js); a
+    // tiered one's tiers named and described, for its pips
     function listFor(userId) {
-        const got = new Map(db.q.achievementsOf.all(userId).map((r) => [r.key, r])), share = shares();
+        const got = new Map(db.q.achievementsOf.all(userId).map((r) => [r.key, r])), rare = rarity();
         const games = db.q.achievementRecord.all({ userId, gameId: null, at: null });
         const progress = {
             games_played: games.length, wins: games.filter((x) => x.won).length,
             captures: games.reduce((n, x) => n + x.captures, 0), battles: games.reduce((n, x) => n + x.battles, 0),
         };
         const item = (a) => {
-            const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a), rare = { share: share(a.key, Math.max(1, tier)), hard: Boolean(a.hard) };
+            const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a), how = { held: rare.held(a), players: rare.players, hardFrom: hardFrom(a) };
             // a secret one not yet earned: that it exists and how rare it is, nothing more
-            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, progress: null, earnedAt: null, gameId: null, secret: true, ...rare };
-            return { ...rare,
+            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, levels: null, progress: null, earnedAt: null, gameId: null, secret: true, ...how };
+            return { ...how,
+                levels: a.tiers ? a.tiers.map((n, i) => ({ name: TIER_NAMES[i], desc: describe(a, i + 1) })) : null,
                 key: a.key, name: a.name, icon: a.icon, tier, max, tierName: tier ? tierName(a, tier) : null,
                 // the next tier's goal while there is one, else the tier held
                 desc: describe(a, Math.min(tier + 1, max)), tiers: a.tiers ?? null, progress: progress[a.key] ?? null,

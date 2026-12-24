@@ -981,7 +981,8 @@ if (doc.some((l) => /^## Religions\s*$/.test(l))) {
 // ids (all at once, at some moment), "keep" settlement ids (all held at the end), "eliminate" codes (take each one's last settlement), "empire" n (demand the Empire and have at least n
 // German states join), "by" a year (every clause met before it begins); on a map with religions "reform" (adopt the
 // Reformation), "faith" a religion (yours at the end), "none" a religion (no country of it left at the end — one there during
-// the game: a faith that never appeared counts for nothing). src/achievements/catalogue.js reads them. Its id, which the awards are
+// the game: a faith that never appeared counts for nothing). An optional Hard column: "yes" marks one of the hard ones, drawn in a
+// colour of their own on the profile (TODO.md #115). src/achievements/catalogue.js reads them. Its id, which the awards are
 // stored by, is made from its name; one renamed keeps the old: "Mistress of the Baltic (was Queen of the Hanse)" is shown by its new
 // name, its id still queen-of-the-hanse, so nobody loses it.
 const ACHIEVEMENTS = [];
@@ -1021,7 +1022,9 @@ if (doc.some((l) => /^## Achievements\s*$/.test(l))) {
         const id = slugOf(renamed ? renamed[2] : name);
         if (ACHIEVEMENTS.some((a) => a.id === id)) err(`${at}: two achievements are called '${name}'`);
         if (renamed && ACHIEVEMENTS.some((a) => a.name === name)) err(`${at}: two achievements are called '${name}'`);
-        ACHIEVEMENTS.push({ id, name, icon: r.Icon, desc: r.Description, goal });
+        const hard = (r.Hard ?? "").trim();
+        if (hard && hard !== "yes") err(`${at}: Hard is "yes" or empty, not '${hard}'`);
+        ACHIEVEMENTS.push({ id, name, icon: r.Icon, desc: r.Description, goal, ...(hard ? { hard: true } : {}) });
     }
 }
 check("SCENARIO.md");

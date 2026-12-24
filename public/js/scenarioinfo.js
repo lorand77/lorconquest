@@ -98,7 +98,7 @@ export function scenarioPage(sc, name) {
     // its own achievements
     if (sc.achievements?.length) {
         out.push("## Achievements of this scenario", "| | Achievement | |", "|---|---|---|",
-            ...sc.achievements.map((a) => `| ${a.icon ?? ""} | ${cell(a.name)} | ${cell(a.desc ?? "")} |`));
+            ...sc.achievements.map((a) => `| ${a.icon ?? ""} | ${cell(a.name)}${a.hard ? " *(hard)*" : ""} | ${cell(a.desc ?? "")} |`));
     }
 
     // the countries, largest first

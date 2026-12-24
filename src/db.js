@@ -298,6 +298,10 @@ export function openDb(file) {
             WHERE u.username NOT LIKE 'deleted-%' AND u.deactivated_at IS NULL
               AND EXISTS (SELECT 1 FROM game_seats s JOIN games g ON g.id = s.game_id WHERE s.user_id = u.id AND g.status = 'finished' AND s.place IS NOT NULL)
             GROUP BY a.key, a.tier`),
+        // one achievement's holders at a tier or above, among those players, for the toast of one just earned
+        achievementHoldersOf: db.prepare(`SELECT COUNT(*) AS n FROM user_achievements a JOIN users u ON u.id = a.user_id
+            WHERE a.key = :key AND a.tier >= :tier AND u.username NOT LIKE 'deleted-%' AND u.deactivated_at IS NULL
+              AND EXISTS (SELECT 1 FROM game_seats s JOIN games g ON g.id = s.game_id WHERE s.user_id = u.id AND g.status = 'finished' AND s.place IS NOT NULL)`),
         // only ever raises a tier
         awardAchievement: db.prepare(`INSERT INTO user_achievements (user_id, key, tier, earned_at, game_id) VALUES (:userId, :key, :tier, :at, :gameId)
             ON CONFLICT (user_id, key) DO UPDATE SET tier = excluded.tier, earned_at = excluded.earned_at, game_id = excluded.game_id WHERE excluded.tier > user_achievements.tier`),

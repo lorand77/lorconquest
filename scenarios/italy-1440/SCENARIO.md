@@ -373,19 +373,19 @@ This scenario's own achievements, beside the ones every scenario has (docs/desig
 for `tools/map.js` and the server: clauses joined by `;`, all met by your country in one game — `as` the countries you
 may play, `win`, `survive` (still in at the end), `proclaim` a region by its id (*Special coring*), `hold` settlements
 all at once, `keep` settlements held at the end, `eliminate` a country (take its last settlement), `by` a year
-(everything else done before it begins).
+(everything else done before it begins). **Hard** marks the hard ones, drawn in a colour of their own on the profile.
 
-| Achievement | Icon | Goal | Description |
-|---|---|---|---|
-| The Iron Crown | 🔱 | `proclaim kingdom-of-italy` | Proclaim the Kingdom of Italy, with Rome, Milan and half the peninsula. |
-| Duke of Milan | 🐍 | `as SFO; hold 12` | As Sforza's March, hold Milan — Francesco Sforza made himself its duke in 1450. |
-| The Magnanimous | 🌋 | `as ARA; hold 49; by 1443` | As Aragon, hold Naples before 1443 — Alfonso entered it in June 1442. |
-| Grand Duke | 🌸 | `as FLO; proclaim grand-duchy-of-tuscany` | As Florence, proclaim the Grand Duchy of Tuscany, as Cosimo I did in 1569. |
-| The Warrior Pope | 🗝️ | `as PAP; proclaim states-of-the-church` | As the Pope, proclaim the States of the Church — Julius II won them back in armour. |
-| Beyond the Adda | 🛶 | `as VEN; hold 12` | As Venice, hold Milan — the Republic's armies stood at its gates in 1448. |
-| Libertas | 🕊️ | `as LUC; survive; keep 41` | As Lucca, still free in your own city at the end — the word on the republic's banner, which it kept until Napoleon. |
-| The Wolf of Rimini | 🐺 | `as RIM; hold 30` | As Rimini, take Urbino: Sigismondo Malatesta's feud with Federico da Montefeltro. |
-| Two Sicilies | 🍋 | `proclaim kingdom-of-the-two-sicilies` | Proclaim the Kingdom of the Two Sicilies. |
+| Achievement | Icon | Goal | Description | Hard |
+|---|---|---|---|---|
+| The Iron Crown | 🔱 | `proclaim kingdom-of-italy` | Proclaim the Kingdom of Italy, with Rome, Milan and half the peninsula. | yes |
+| Duke of Milan | 🐍 | `as SFO; hold 12` | As Sforza's March, hold Milan — Francesco Sforza made himself its duke in 1450. |  |
+| The Magnanimous | 🌋 | `as ARA; hold 49; by 1443` | As Aragon, hold Naples before 1443 — Alfonso entered it in June 1442. | yes |
+| Grand Duke | 🌸 | `as FLO; proclaim grand-duchy-of-tuscany` | As Florence, proclaim the Grand Duchy of Tuscany, as Cosimo I did in 1569. |  |
+| The Warrior Pope | 🗝️ | `as PAP; proclaim states-of-the-church` | As the Pope, proclaim the States of the Church — Julius II won them back in armour. |  |
+| Beyond the Adda | 🛶 | `as VEN; hold 12` | As Venice, hold Milan — the Republic's armies stood at its gates in 1448. |  |
+| Libertas | 🕊️ | `as LUC; survive; keep 41` | As Lucca, still free in your own city at the end — the word on the republic's banner, which it kept until Napoleon. | yes |
+| The Wolf of Rimini | 🐺 | `as RIM; hold 30` | As Rimini, take Urbino: Sigismondo Malatesta's feud with Federico da Montefeltro. |  |
+| Two Sicilies | 🍋 | `proclaim kingdom-of-the-two-sicilies` | Proclaim the Kingdom of the Two Sicilies. |  |
 
 ## Characters
 

@@ -8545,7 +8545,8 @@
    "desc": "Proclaim Germany within its borders of 1990.",
    "goal": {
     "proclaim": "germany"
-   }
+   },
+   "hard": true
   },
   {
    "id": "hegemon-of-the-empire",
@@ -8568,7 +8569,8 @@
      76
     ],
     "by": 1500
-   }
+   },
+   "hard": true
   },
   {
    "id": "queen-of-the-hanse",
@@ -8585,7 +8587,8 @@
      7,
      3
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "from-one-town",
@@ -8614,7 +8617,8 @@
      "MAG"
     ],
     "win": true
-   }
+   },
+   "hard": true
   }
  ],
  "victory": {

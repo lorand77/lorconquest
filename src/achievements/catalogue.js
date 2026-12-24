@@ -11,7 +11,8 @@
 //   tiers  the thresholds of a tiered one (Bronze, Silver, Gold), counted over a person's games (service.js)
 //   game   true when it is decided by replaying the game (analyze.js); the rest come from results and the record
 //   secret true when the profile shows it as "???" until earned (service.js, listFor): what it takes is the surprise
-//   hard   true for the hard ones, marked by hand: the profile gives them a colour of their own (TODO.md #115)
+//   hard   the hard ones, marked by hand, which the profile and the toast draw in a colour of their own: true (every tier), or for a
+//          tiered one the first tier that is hard (3: Gold); a scenario's own are marked in its SCENARIO.md's Hard column
 
 export const TIER_NAMES = ["Bronze", "Silver", "Gold"];
 
@@ -57,18 +58,23 @@ export const ACHIEVEMENTS = [
     { key: "world_revolution", name: "World Revolution", icon: "🚩", group: "rebellion", game: true, secret: true, hard: true, desc: "Win a game as the Peasant Republic of the World." },
 
     // ---- milestones (tiered, over every game a person finished) ----
-    { key: "games_played", name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },
-    { key: "wins", name: "Victorious", icon: "🏅", group: "milestones", tiers: [3, 10, 50], desc: "Win {n} games." },
-    { key: "captures", name: "Conqueror", icon: "🏴", group: "milestones", tiers: [25, 100, 500], desc: "Take {n} settlements." },
-    { key: "battles", name: "Battle-Hardened", icon: "🪖", group: "milestones", tiers: [25, 100, 500], desc: "Win {n} battles." },
+    { key: "games_played", hard: 3, name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },
+    { key: "wins", hard: 3, name: "Victorious", icon: "🏅", group: "milestones", tiers: [3, 10, 50], desc: "Win {n} games." },
+    { key: "captures", hard: 3, name: "Conqueror", icon: "🏴", group: "milestones", tiers: [25, 100, 500], desc: "Take {n} settlements." },
+    { key: "battles", hard: 3, name: "Battle-Hardened", icon: "🪖", group: "milestones", tiers: [25, 100, 500], desc: "Win {n} battles." },
 ];
 
 export const BY_KEY = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.key, a]));
 
 // a scenario's own, as catalogue entries: key "<scenario>:<id>", in a group of their own
 export function scenarioAchievements(scenarioId, data) {
-    return (data.achievements ?? []).map((a) => ({ key: `${scenarioId}:${a.id}`, name: a.name, icon: a.icon, group: `scenario:${scenarioId}`, desc: a.desc, goal: a.goal }));
+    return (data.achievements ?? []).map((a) => ({ key: `${scenarioId}:${a.id}`, name: a.name, icon: a.icon, group: `scenario:${scenarioId}`, desc: a.desc, goal: a.goal,
+        ...(a.hard ? { hard: true } : {}) }));
 }
+
+// the first tier at which `a` is hard (`hard`: true is every tier), or null if it is not
+export const hardFrom = (a) => (a.hard === true ? 1 : Number.isInteger(a.hard) ? Math.min(a.hard, maxTier(a)) : null);
+export const isHard = (a, tier) => hardFrom(a) !== null && Math.max(1, tier) >= hardFrom(a);
 
 export const maxTier = (a) => (a.tiers ? a.tiers.length : 1);
 

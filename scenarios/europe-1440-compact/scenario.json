@@ -12307,7 +12307,8 @@
      "BYZ"
     ],
     "proclaim": "restored-empire"
-   }
+   },
+   "hard": true
   },
   {
    "id": "dominium-maris-baltici",
@@ -12326,7 +12327,8 @@
    "goal": {
     "win": true,
     "by": 1550
-   }
+   },
+   "hard": true
   }
  ],
  "victory": {

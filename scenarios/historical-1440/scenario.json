@@ -16994,7 +16994,8 @@
      27,
      28
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "city-air-makes-free",
@@ -17020,7 +17021,8 @@
      "ERF"
     ],
     "win": true
-   }
+   },
+   "hard": true
   },
   {
    "id": "the-burgundian-inheritance",
@@ -17084,7 +17086,8 @@
      88,
      53
     ]
-   }
+   },
+   "hard": true
   },
   {
    "id": "bold-move",
@@ -17107,7 +17110,8 @@
    "desc": "Proclaim Germany within its borders of today — some 550 years before 1990.",
    "goal": {
     "proclaim": "germany"
-   }
+   },
+   "hard": true
   }
  ],
  "victory": {

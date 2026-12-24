@@ -148,14 +148,16 @@ test("an achievement's card: greyed while locked, how far along the next tier, g
     assert.equal(tierLine({ ...tiered, tier: 1, tierName: "Bronze", progress: 4 }), "Bronze · 4 / 10");
     assert.equal(tierLine({ ...tiered, tier: 3, tierName: "Gold", progress: 60 }), "Gold");
     assert.equal(tierLine({ key: "laurels", tiers: null, tier: 1, max: 1 }), null);
-    // how rare (TODO.md #115): the share at the tier held, or the first; "<1%" for a few; nothing before anyone has played
-    const { shareLine } = await import("../../public/js/achievements.js");
-    assert.equal(shareLine({ key: "laurels", tiers: null, share: 42.4 }), "42% of players");
-    assert.equal(shareLine({ key: "laurels", tiers: null, share: 0.3 }), "<1% of players");
-    assert.equal(shareLine({ key: "laurels", tiers: null, share: 0 }), "0% of players");
-    assert.equal(shareLine({ ...tiered, tier: 0, tierName: null, share: 12 }), "Bronze: 12% of players");
-    assert.equal(shareLine({ ...tiered, tier: 3, tierName: "Gold", share: 2 }), "Gold: 2% of players");
-    assert.equal(shareLine({ key: "laurels", tiers: null, share: null }), null);
+    // how rare (TODO.md #115), as LorChess says it: a decimal only under 10%, "<0.1%", "No player yet"; nothing before anyone has played
+    const { pct, share, hardAt } = await import("../../public/js/achievements.js");
+    assert.deepEqual([pct(41, 100), pct(1, 40), pct(3, 100), pct(1, 2000), pct(7, 70)], ["41%", "2.5%", "3%", "<0.1%", "10%"]);
+    assert.deepEqual(share([5, 2, 0], 40, 2), { text: "5% of players", title: "2 of 40 players who have finished a game" });
+    assert.deepEqual(share([0], 1), { text: "No player yet", title: "0 of 1 player who have finished a game" });
+    assert.equal(share(3, 40).text, "7.5% of players");
+    assert.equal(share([0], 0), null);
+    // hard from a tier: Gold alone, or every tier
+    assert.deepEqual([1, 2, 3].map((t) => hardAt({ hardFrom: 3 }, t)), [false, false, true]);
+    assert.deepEqual([hardAt({ hardFrom: 1 }, 0), hardAt({ hardFrom: null }, 1)], [true, false]);
     const make = (tag, props = {}, ...children) => ({ tag, props, children });
     const text = (n) => (typeof n === "string" ? n : n.children.map(text).join(""));
     const locked = card(make, { key: "laurels", name: "Laurels", icon: "🏆", tier: 0, max: 1, desc: "Win a game.", tiers: null, earnedAt: null, gameId: null });
@@ -163,10 +165,21 @@ test("an achievement's card: greyed while locked, how far along the next tier, g
     const won = card(make, { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, max: 1, desc: "Win a game.", tiers: null, earnedAt: "2026-10-26 12:00:00", gameId: 7 });
     assert.equal(won.props.class, "ach-card maxed");
     assert.match(text(won), /Earned 26 October 2026 · replay/);
-    // a hard one: a colour of its own, and said so beside its share
-    const hard = card(make, { key: "unbroken", name: "Unbroken", icon: "🛡️", tier: 0, max: 1, desc: "Win.", tiers: null, earnedAt: null, gameId: null, share: 5, hard: true });
+    // a hard one: a colour of its own, a Hard tag by its name, its share under the description
+    const hard = card(make, { key: "unbroken", name: "Unbroken", icon: "🛡️", tier: 0, max: 1, desc: "Win.", tiers: null, earnedAt: null, gameId: null, held: [1], players: 20, hardFrom: 1 });
     assert.equal(hard.props.class, "ach-card locked hard");
-    assert.match(text(hard), /Hard · 5% of players/);
+    assert.match(text(hard), /UnbrokenHard.*5% of players/);
+    // a tiered one hard at Gold: not while Silver is held — but its Gold pip is, and each pip says its tier's goal and share
+    const levels = [{ name: "Bronze", desc: "Win 3 games." }, { name: "Silver", desc: "Win 10 games." }, { name: "Gold", desc: "Win 50 games." }];
+    const silver = card(make, { ...tiered, tier: 2, tierName: "Silver", progress: 12, levels, held: [10, 4, 1], players: 40, hardFrom: 3 });
+    assert.equal(silver.props.class, "ach-card");
+    assert.match(text(silver), /Silver: 10% of players/);
+    const seek = (n, f) => (typeof n === "string" ? null : f(n) ? n : n.children.map((c) => seek(c, f)).find(Boolean) ?? null);
+    const pips = seek(silver, (n) => n.props?.class === "ach-tiers").children.filter((n) => n.tag === "span" && n.props.class.startsWith("ach-pip"));
+    assert.deepEqual(pips.map((n) => n.props.class), ["ach-pip on", "ach-pip on", "ach-pip hard"]);
+    assert.equal(pips[2].props.title, "Gold: Win 50 games. (2.5% of players) Hard.");
+    const gold = card(make, { ...tiered, tier: 3, tierName: "Gold", progress: 60, levels, held: [10, 4, 1], players: 40, hardFrom: 3 });
+    assert.equal(gold.props.class, "ach-card maxed hard");
     // on one's own profile: "Use as flair" on an earned card, the one worn outlined and taken off with a click (TODO.md #107)
     const used = [], wear = (worn) => ({ worn, use: (k) => used.push(k) });
     const find = (n, f) => (typeof n === "string" ? null : f(n) ? n : n.children.map((c) => find(c, f)).find(Boolean) ?? null);

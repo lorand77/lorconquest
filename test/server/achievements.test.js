@@ -9,7 +9,7 @@ import path from "node:path";
 import scenario from "../../scenarios/mitteleuropa/scenario.json" with { type: "json" };
 import { Game, REFORMATION_DAY, fingerprint } from "../../src/engine/index.js";
 import { analyzeGame } from "../../src/achievements/analyze.js";
-import { ACHIEVEMENTS } from "../../src/achievements/catalogue.js";
+import { ACHIEVEMENTS, hardFrom, isHard, scenarioAchievements } from "../../src/achievements/catalogue.js";
 import { deleteAccount } from "../../src/accounts.js";
 import { tinyScenario } from "../helpers/tiny.js";
 import { api, connect, emitAck, newGame, startServer, tempDb, waitFor } from "./helpers.js";
@@ -180,7 +180,8 @@ test("a finished game is played over and awarded: the record, the result, a toas
         achievements.gameEnded(id);
         await achievements.idle();
         const earned = await toast;
-        assert.deepEqual(earned.find((a) => a.key === "laurels"), { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, tierName: null, desc: "Win a game.", upgraded: false });
+        // with how rare it is now, she counted (TODO.md #115): one of the two players
+        assert.deepEqual(earned.find((a) => a.key === "laurels"), { key: "laurels", name: "Laurels", icon: "🏆", tier: 1, tierName: null, desc: "Win a game.", upgraded: false, held: 1, players: 2, hard: false });
         assert.ok(earned.some((a) => a.key === "blitz"));
 
         const mine = (await api(server, "GET", "/api/achievements", null, "alice")).body;
@@ -194,8 +195,9 @@ test("a finished game is played over and awarded: the record, the result, a toas
         assert.equal(item(mine, "jacquerie").name, "Jacquerie");
         // how rare each is (TODO.md #115): of the two who finished a game, alice alone won — half; nobody has five games; a secret
         // one's share shown while it is hidden; the hard ones marked
-        assert.deepEqual([item(mine, "laurels").share, item(mine, "games_played").share, item(mine, "world_revolution").share], [50, 0, 0]);
-        assert.deepEqual([item(mine, "world_revolution").hard, item(mine, "unbroken").hard, item(mine, "laurels").hard], [true, true, false]);
+        assert.deepEqual([item(mine, "laurels").held, item(mine, "laurels").players, item(mine, "games_played").held, item(mine, "world_revolution").held], [[1], 2, [0, 0, 0], [0]]);
+        assert.deepEqual(["world_revolution", "unbroken", "laurels", "wins"].map((k) => item(mine, k).hardFrom), [1, 1, null, 3]);
+        assert.deepEqual(item(mine, "wins").levels[2], { name: "Gold", desc: "Win 50 games." });
         const theirs = (await api(server, "GET", "/api/achievements/user/ALICE", null, "bobby")).body;
         assert.equal(item(theirs, "laurels").tier, 1);
         assert.equal(item((await api(server, "GET", "/api/achievements", null, "bobby")).body, "laurels").tier, 0);
@@ -226,6 +228,21 @@ test("on the profile page every achievement has its own name and its own emoji: 
     const twice = (key) => { const seen = new Map(); for (const a of all) seen.set(key(a), [...(seen.get(key(a)) ?? []), `${a.name} (${a.where})`]); return [...seen.values()].filter((l) => l.length > 1); };
     assert.deepEqual(twice((a) => a.name.toLowerCase()), [], "a name twice");
     assert.deepEqual(twice((a) => strip(a.icon)), [], "an emoji twice");
+});
+
+test("the hard ones (TODO.md #115): marked by hand, a tiered one from a tier; every scenario marks some of its own, never all", () => {
+    assert.deepEqual(["unbroken", "laurels", "wins"].map((k) => hardFrom(ACHIEVEMENTS.find((a) => a.key === k))), [1, null, 3]);
+    const wins = ACHIEVEMENTS.find((a) => a.key === "wins");
+    assert.deepEqual([1, 2, 3].map((t) => isHard(wins, t)), [false, false, true]);
+    const own = scenarioAchievements("x", { achievements: [{ id: "a", name: "A", icon: "🅰", desc: "a", goal: { win: true }, hard: true }, { id: "b", name: "B", icon: "🅱", desc: "b", goal: { win: true } }] });
+    assert.deepEqual(own.map((a) => hardFrom(a)), [1, null]);
+    const root = path.join(import.meta.dirname, "..", "..", "scenarios");
+    for (const id of fs.readdirSync(root).filter((d) => fs.existsSync(path.join(root, d, "scenario.json")))) {
+        const list = JSON.parse(fs.readFileSync(path.join(root, id, "scenario.json"), "utf8")).achievements ?? [];
+        if (!list.length) continue;
+        const hard = list.filter((a) => a.hard).length;
+        assert.ok(hard > 0 && hard < list.length, `${id}: ${hard} of ${list.length} hard`);
+    }
 });
 
 test("a game still going is played over to see what a person has earned so far — without what needs the end (TODO.md #79)", () => {
