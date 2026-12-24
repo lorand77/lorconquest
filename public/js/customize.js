@@ -1,10 +1,11 @@
 // Customize (a section of the shell, shell.js): the colours, dark or light — theme.js's choice, which keeps it in the browser
-// and applies it on every page — what a click with an army does and which notices pop up in the game (notices.js), kept in the
+// and applies it on every page — what a click with an army does, the game's music and which notices pop up in it (notices.js), kept in the
 // browser too; and the flair by one's name (TODO.md #107), kept with the account on the server. This page only shows the choices
 // and changes them.
 import { requireUser } from "./auth.js";
 import { mountShell } from "./shell.js";
-import { loadMarch, loadNotices, loadWrap, marchChoice, noticeChecklist, resetNotices, wrapChoice } from "./notices.js";
+import { musicChoice } from "./music.js";
+import { loadMarch, loadMusic, loadNotices, loadWrap, marchChoice, noticeChecklist, resetNotices, wrapChoice } from "./notices.js";
 
 const $ = (id) => document.getElementById(id);
 const me = await requireUser();
@@ -34,6 +35,9 @@ drawWrap();
 window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.wrap") drawWrap(); });
 drawMarch();
 window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.march") drawMarch(); });
+const drawMusic = () => $("music-choice").replaceChildren(musicChoice(make, loadMusic()));
+drawMusic();
+window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.music") drawMusic(); });
 $("notice-reset").addEventListener("click", () => { resetNotices(); drawNotices(); });
 window.addEventListener("storage", (e) => { if (e.key === null || e.key === "lorconquest.notices") drawNotices(); });
 drawNotices();

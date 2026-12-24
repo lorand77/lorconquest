@@ -8,7 +8,8 @@ import { BATTLE_MAX, BATTLE_MAX_PHONE, BATTLE_MS, HOTKEYS, SPEEDS, addBattleSign
 import { createMapView } from "./mapview.js";
 import { PICTURES, dateCard, datesPassed } from "./greatdates.js";
 import { canvasFor, createMapCanvas, download, frameOf } from "./mapcanvas.js";
-import { isPhone, kindOf, loadMarch, loadNotices, loadWrap, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices, wrapChoice } from "./notices.js";
+import { isPhone, kindOf, loadMarch, loadMusic, loadNotices, loadWrap, marchChoice, marchFor, noticeChecklist, pushNotice, resetNotices, wrapChoice } from "./notices.js";
+import { createMusic, moodOf, musicChoice } from "./music.js";
 import { armyMarkers as drawArmies, countryColour, countryLabels, faithFill, faithOfLand, faithsKey, fleetMarkers as drawFleets, inMapCodes, landFill, mapCode, ownersKey, paintMap } from "./mapdraw.js";
 import { TECH_NAMES, armyEquipment, complianceBlock, countryTab, fleetPanel, money, researchTab, shopTab } from "./panels.js";
 import { diplomacyTab } from "./diplomacy.js";
@@ -133,7 +134,11 @@ async function start() {
         if (e.key === null || e.key === "lorconquest.notices") prefs = loadNotices();
         if (e.key === null || e.key === "lorconquest.march") marchClick = loadMarch();
         if (e.key === null || e.key === "lorconquest.wrap") map.setWrap?.(loadWrap());
+        if (e.key === null || e.key === "lorconquest.music") music.set(musicPrefs = loadMusic());
     });
+    // the music stops with the page out of sight, and starts at a click or key where the browser allows no sound before one
+    document.addEventListener("visibilitychange", () => music.hide(document.hidden));
+    for (const type of ["pointerup", "keydown"]) document.addEventListener(type, () => music.gesture());
     $("pause").addEventListener("click", togglePause);
     $("pause").hidden = $("pb-pause").hidden = !me;
     $("pb-pause").addEventListener("click", togglePause);
@@ -578,6 +583,7 @@ function renderAll(force = false) {
 }
 
 function renderTop() {
+    music.mood(moodOf(state, me));
     if (!me) $("me").textContent = "👁 Watching";
     else $("me").replaceChildren(swatch(me), ` ${country(me).name}`);
     $("date").textContent = longDate(state.day);
@@ -1083,6 +1089,12 @@ function closeDate() {
 
 const renderEventsTab = () => { $("events-label").textContent = unseen ? `Events (${unseen})` : "Events"; };
 
+// ---------- music (music.js) ----------
+let musicPrefs = loadMusic();
+const heardLine = (track) => (track ? `Playing: ${track.title}.` : "");
+const nowPlaying = make("p", { class: "hint" });               // in the ⚙ menu
+const music = createMusic({ settings: musicPrefs, playing: (track) => { nowPlaying.textContent = heardLine(track); } });
+
 // ---------- notices over the map (notices.js) ----------
 // `kind`: one of the kinds the player may switch off, or "system" (the connection, the game stopping), which always shows.
 // At most 3 at once (2 on a phone), the same one counted up rather than repeated, gone after 6 seconds (3 on a phone).
@@ -1125,6 +1137,7 @@ function noticeMenu() {
     if (!menu.hidden) { menu.hidden = true; return; }
     const draw = () => menu.replaceChildren(make("h3", {}, "A click on a destination, with an army selected"), marchChoice(make, marchClick, (v) => { marchClick = v; }),
         ...(game.map.scenario.wrap ? [make("h3", {}, "The map"), wrapChoice(make, loadWrap(), (on) => map.setWrap(on))] : []),
+        make("h3", {}, "Music"), musicChoice(make, musicPrefs, (v) => music.set(musicPrefs = v)), nowPlaying,
         make("h3", {}, "Notices over the map"), noticeChecklist(make, prefs),
         make("div", { class: "row" },
             make("button", { onclick: () => { resetNotices(); prefs = loadNotices(); draw(); } }, "Defaults for this screen"),

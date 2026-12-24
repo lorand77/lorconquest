@@ -1064,6 +1064,16 @@ right-click, nothing shown only on hover. Small-screen layouts are not built. (`
   `lorconquest.march`, edited on the Customize page and behind ⚙): **ask** — the route, with March and March and storm (the
   default) — or **march** at once, or **march and storm** at once (storming only an enemy settlement; elsewhere it marches).
   The same on a computer and a phone.
+- **Music** (`public/js/music.js`, the recordings in `public/music/`): three calm pieces of Vivaldi's while the player's country is at
+  peace (a watcher hears those); Holst's Mars, Grieg's Mountain King, Dvořák's New World finale and the march of Tchaikovsky's 6th while
+  it is at war with anyone, each cut to its fiercest one to three minutes, for a war may be over before the whole piece had built up. Off
+  until turned on, behind ⚙ or on the Customize page (`lorconquest.music` in the browser: on, and how loud, 80 of 100 unless chosen).
+  Each mood goes on where it stopped, for a year is half a minute and a piece would seldom be heard to its end; war is heard at once
+  (1.5 seconds out, 1.5 in), peace only after 20 seconds of it. It stops while the page is out of sight, and waits for a click where the
+  browser allows no sound before one. The recordings are free ones from Wikimedia Commons, credited under the choice and in
+  `public/music/CREDITS.md`, which says what was done to each. AAC, which every browser plays, compressed in range and levelled: war at
+  −14 LUFS, peace at −15, its slow movement at −16. The originals are not kept. Browsers keep a piece for a month (`src/app.js`): one
+  that is changed takes a new file name.
 - **Notices** over the map (`public/js/notices.js`): every event of the player's is in the Events tab; what also pops up is
   the player's choice, by kind — war (a siege of theirs, a settlement lost, peasants rising; a war declared on them has its
   own banner), questions waiting for them, refused orders, research, diplomacy, armies, their country — all on by default on

@@ -57,4 +57,5 @@ putting it online.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The recordings in `public/music/` have their own licences: see
+[CREDITS.md](public/music/CREDITS.md).

@@ -113,6 +113,8 @@ export function createApp({
         if (!["RULES.md", "STARTER.md"].includes(req.params.file)) return res.status(404).end();
         res.set("Cache-Control", "no-cache").type("text/markdown; charset=utf-8").sendFile(path.join(root, "docs", req.params.file));
     });
+    // the music (public/js/music.js), some MB a piece: kept by the browser a month, for a piece never changes under its name
+    app.use("/music", express.static(path.join(root, "public", "music"), { maxAge: "30d" }));
     // the pages, each with every module its script needs to load at once (preload.js); then the rest of public/
     app.use(preloadPages(root, production));
     app.use(express.static(path.join(root, "public"), fresh));

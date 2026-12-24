@@ -1,5 +1,5 @@
 // The notices over the game's map (design.md, "The game screen"): which kinds pop up, chosen by the player and kept in this
-// browser (with the march click and the wrapped map below, the only things kept there besides the colours: public/privacy.html), and how many at once. Every notice is in the
+// browser (with the march click, the wrapped map and the music below, the only things kept there besides the colours: public/privacy.html), and how many at once. Every notice is in the
 // Events tab whatever is chosen; this is only what interrupts. The Customize page and the game's ⚙ edit the same choice.
 //
 // A notice belongs to a kind (kindOf); a kind is on or off, by default as the screen suits — a phone shows fewer. At most 3
@@ -49,6 +49,17 @@ export function wrapChoice(make, current, changed = () => {}) {
     box.addEventListener("change", () => { saveWrap(box.checked); changed(box.checked); });
     return make("div", { class: "notice-kinds" }, make("label", { class: "notice-kind" }, box,
         make("span", {}, "Show the world map wrapped round: past its right edge you see its left side again, as on a globe. Turned off, the map simply stops at its edges — fleets and armies still sail across the Pacific between them, as before")));
+}
+
+// Whether there is music in the game and how loud, 0–100 (music.js), kept in this browser too: off unless turned on
+export const MUSIC_KEY = "lorconquest.music";
+export function loadMusic(storage = globalThis.localStorage) {
+    let v = null;
+    try { v = JSON.parse(storage?.getItem(MUSIC_KEY) ?? "null"); } catch { v = null; }
+    return { on: v?.on === true, volume: Number.isFinite(v?.volume) ? Math.min(100, Math.max(0, v.volume)) : 80 };
+}
+export function saveMusic(v, storage = globalThis.localStorage) {
+    try { storage?.setItem(MUSIC_KEY, JSON.stringify({ on: v.on, volume: v.volume })); } catch { /* private browsing: kept for this page only */ }
 }
 
 // what a click on `to` does with the choice made: "ask", or march with storm true or false
