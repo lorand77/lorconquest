@@ -326,7 +326,7 @@ the worker calls after each day and whose `setCaretaker(country, mode)` it passe
   never with cogs bought for it, and its armies, finding the route open, sail (its march estimates count voyages wherever its
   ships hold the sea) — and patrols only where enemy ships are at sea and its
   side has 1.3 times their power, going back to port when outmatched or alone; it researches warships it would not build only once its guns are all in hand (`economy.js`, `nextTech`).
-  **Across the open ocean** (a world map; TODO.md #43): a country with ports a voyage across it starts from — one of those its
+  **Across the open ocean** (a world map): a country with ports a voyage across it starts from — one of those its
   scenario says *Sail for the Indies*, where it names any (`util.js`, `sailsForIndies`) — researches carracks
   first from 1460; from 1492 — or the year its scenario gives it, *Across the ocean*: England 1585 — the countries of the far side are targets beside its neighbours — all their land and their riches
   (a treasure still with its first lords, a silver mine at half its yearly yield, counted as people)
@@ -602,7 +602,7 @@ a settlement; after losing the capital; with 3 people or more; 3 in a row), Conq
 settlement; a land battle won outnumbered 2 to 1; a relief battle; a storm with cannons; a sea battle; 20 settlements in a
 game), Realm (3 subjects at once; a region proclaimed; a peace taking 3 settlements; 10 courthouse cores in a game; every
 technology), Rebellion (RULES.md §11, *Leading a revolt*: one's own peasants' revolt led; rebels led until they rise as a state; risen
-as the Peasant Republic of the World; a win as it — the last two **secret**, shown as "???" until earned) and Milestones, tiered Bronze, Silver and Gold over a person's finished games (games, wins, settlements taken,
+as the Peasant Republic of the World; a win as it — the last two **secret**, shown as "???" until earned, and to anyone else never by name) and Milestones, tiered Bronze, Silver and Gold over a person's finished games (games, wins, settlements taken,
 battles won). A **scenario's own** are a table in its SCENARIO.md, *Achievements* — a name, an icon, a description and a goal
 of clauses (`as` codes, `win`, `survive`, `proclaim` a region, `hold` settlements at once, `keep` them to the end, `eliminate`
 a country, `empire` n, `by` a year; on a map with religions `reform`, `faith` at the end, and `none` of a faith left at the end — one
@@ -613,8 +613,10 @@ loses it. No two achievements on the profile page share a name or an emoji (`tes
 **How rare** (`service.js`, `listFor`), as in LorChess: under each card, the share of players who hold it — of the accounts, neither
 deleted nor deactivated, with a finished game — at the tier the viewer holds, or the first while they hold none ("Gold: 2.5% of
 players", a decimal only under 10%, "<0.1%", "No player yet"; its tooltip the count, "3 of 120 players who have finished a game"), and
-each tier's goal and share in its pip's tooltip; counted afresh for each profile asked for, and shown for a secret one too while it is
-hidden ("???": how rare, not what it takes). The toast of one just earned says it too, counted then, the person in it. The **hard**
+each tier's goal and share in its pip's tooltip; counted afresh for each profile asked for. A **secret** one not
+yet earned shows its share (how rare, not what it takes) but not that it is hard; on someone else's profile it says only whether it is
+earned — no name, icon, date, game or share, any of which would tell which, and the earned ones first, whatever the catalogue's order —
+and worn as a flair its title is only "Secret achievement", its icon the real one, as in LorChess. The toast of one just earned says its share too, counted then, the person in it. The **hard**
 ones are marked by hand: in the catalogue, `hard: true` (from small beginnings, unbroken, three in a row, against the odds, every
 technology, the peasant republic, the world revolution) or a tier from which a tiered one is (none now: the milestones only take many games); a scenario's
 own in its SCENARIO.md's *Hard* column, which `tools/map.js` reads. Their cards, a Hard tag by the name, their pips from that tier and

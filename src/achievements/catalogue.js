@@ -10,7 +10,8 @@
 //   n      the threshold of a one-shot achievement that has one; analyze.js checks against this same number
 //   tiers  the thresholds of a tiered one (Bronze, Silver, Gold), counted over a person's games (service.js)
 //   game   true when it is decided by replaying the game (analyze.js); the rest come from results and the record
-//   secret true when the profile shows it as "???" until earned (service.js, listFor): what it takes is the surprise
+//   secret true when the profile shows it as "???" until earned, and never says which to anyone else (service.js, listFor): what it
+//          takes is the surprise
 //   hard   the hard ones, marked by hand, which the profile and the toast draw in a colour of their own: true (every tier), or for a
 //          tiered one the first tier that is hard (3: Gold); a scenario's own are marked in its SCENARIO.md's Hard column
 

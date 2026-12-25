@@ -150,7 +150,7 @@ function spur(game, code, t, fl) {
     return { odds: (1 - 0.25 * restlessOf(game, code)) * (fl.character === "zealot" && regard <= -20 ? 0.85 : 1), worth: 1 + Math.max(0, -regard) / 50 };
 }
 
-// across the open ocean (RULES.md §8; TODO.md #43): once its ships may sail it, a country with ports on it that sails for the Indies
+// across the open ocean (RULES.md §8): once its ships may sail it, a country with ports on it that sails for the Indies
 // (util.js, sailsForIndies) looks at the far side
 // too — every country there with a port a voyage of its reaches
 // (not before the year its scenario gives it, where it gives one: SCENARIO.md, Across the ocean — Castile from 1492, England from 1585)

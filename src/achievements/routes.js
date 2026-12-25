@@ -3,7 +3,7 @@
 // there is, grouped, with the tier held, when and in which game, and the counts behind the tiered ones.
 //
 //   GET /api/achievements              your own
-//   GET /api/achievements/user/:name   anyone's (a deleted account is a 404)
+//   GET /api/achievements/user/:name   anyone's (a deleted account is a 404); someone else's secret ones say only whether they are earned
 //   GET /api/achievements/flairs       { username: { icon, title } } — everyone's flair by their name (TODO.md #107), for the pages
 //   PUT /api/achievements/flair        { key | null } -> { key, flair: { icon, title } | null }: yours, an achievement you have earned; null, none
 import express from "express";
@@ -16,7 +16,7 @@ export function achievementRoutes({ db, achievements }) {
     router.get("/achievements/user/:name", (req, res) => {
         const u = db.q.visibleUserByName.get(String(req.params.name));
         if (!u) return res.status(404).json({ error: "no such player" });
-        res.json(achievements.listFor(u.id));
+        res.json(achievements.listFor(u.id, req.user.id));
     });
     router.get("/achievements/flairs", (req, res) => res.json(achievements.flairs()));
     router.put("/achievements/flair", (req, res) => {

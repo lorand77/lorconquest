@@ -479,7 +479,7 @@ function slotOf(country, scenario) {
     return slots.get(country) ?? hash(`${country}*`) % THINK_DAYS;
 }
 
-// ---------- the open ocean (RULES.md §8; TODO.md #43) ----------
+// ---------- the open ocean (RULES.md §8) ----------
 // the sea zones on the far side of the open ocean from `from` — those no voyage reaches without crossing it — that a voyage reaches
 // by the engine's count (map.js, seaDepth: three zones to the ocean's edge, three beyond), whether or not the ocean is open yet:
 // Map zone → how many zones from `from`

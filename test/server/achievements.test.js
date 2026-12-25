@@ -229,9 +229,9 @@ test("a finished game is played over and awarded: the record, the result, a toas
         assert.deepEqual([item(mine, "world_revolution").name, item(mine, "world_revolution").desc, item(mine, "world_revolution").tier], ["???", "A secret achievement.", 0]);
         assert.equal(item(mine, "jacquerie").name, "Jacquerie");
         // how rare each is (TODO.md #115): of the two who finished a game, alice alone won — half; nobody has five games; a secret
-        // one's share shown while it is hidden; the hard ones marked
+        // one's share shown while it is hidden, not that it is hard; the hard ones marked
         assert.deepEqual([item(mine, "laurels").held, item(mine, "laurels").players, item(mine, "games_played").held, item(mine, "world_revolution").held], [[1], 2, [0, 0, 0], [0]]);
-        assert.deepEqual(["world_revolution", "unbroken", "laurels", "wins"].map((k) => item(mine, k).hardFrom), [1, 1, null, null]);
+        assert.deepEqual(["world_revolution", "unbroken", "laurels", "wins"].map((k) => item(mine, k).hardFrom), [null, 1, null, null], "a secret one does not say it is hard");
         assert.deepEqual(item(mine, "wins").levels[2], { name: "Gold", desc: "Win 50 games." });
         const theirs = (await api(server, "GET", "/api/achievements/user/ALICE", null, "bobby")).body;
         assert.equal(item(theirs, "laurels").tier, 1);
@@ -358,6 +358,35 @@ test("a flair by one's name: an achievement one has earned, kept by its key; sho
         db.prepare("INSERT INTO user_achievements (user_id, key, tier, earned_at) VALUES (?, 'laurels', 1, '2026-12-13')").run(id);
         assert.deepEqual((await api(server, "PUT", "/api/achievements/flair", { key: null }, "alice")).body, { key: null, flair: null });
         assert.deepEqual((await api(server, "GET", "/api/achievements/flairs", null, "bobby")).body, {});
+    } finally {
+        await server.close();
+    }
+});
+
+test("a secret achievement: its person sees it in full; anyone else only that one is earned — no name, icon, date, game or share — in the flair's title too", async () => {
+    const server = await startServer({ dbPath: tempDb() });
+    try {
+        await api(server, "GET", "/api/me", null, "alice");
+        await api(server, "GET", "/api/me", null, "bobby");
+        const db = server.app.db.db, id = db.prepare("SELECT id FROM users WHERE username = 'alice'").get().id;
+        // the second of the two in the catalogue's order, so that its place would tell
+        db.prepare("INSERT INTO user_achievements (user_id, key, tier, earned_at) VALUES (?, 'world_revolution', 1, '2026-12-13')").run(id);
+        const rebellion = async (url, who) => (await api(server, "GET", url, null, who)).body.groups.find((g) => g.key === "rebellion").items;
+        for (const url of ["/api/achievements", "/api/achievements/user/alice"]) {
+            const a = (await rebellion(url, "alice")).find((x) => x.key === "world_revolution");
+            assert.deepEqual([a.name, a.icon, a.tier, a.hardFrom, a.earnedAt], ["World Revolution", "🚩", 1, 1, "2026-12-13"], url);
+        }
+        const seen = await rebellion("/api/achievements/user/alice", "bobby"), secrets = seen.filter((x) => x.secret);
+        assert.deepEqual(secrets.map((x) => [x.name, x.tier]), [["Secret achievement (earned)", 1], ["???", 0]], "the earned first");
+        for (const x of secrets) assert.deepEqual([x.key, x.icon, x.earnedAt, x.gameId, x.held, x.players, x.hardFrom], [null, "❔", null, null, null, null, null]);
+        assert.doesNotMatch(JSON.stringify(seen), /world_revolution|workers_of_the_world|World Revolution|Workers of the World|Republic of the World/);
+        await api(server, "PUT", "/api/achievements/flair", { key: "world_revolution" }, "alice");
+        assert.deepEqual((await api(server, "GET", "/api/achievements/flairs", null, "bobby")).body, { alice: { icon: "🚩", title: "Secret achievement" } });
+        // the page draws both without a share or a Hard tag
+        const { card } = await import("../../public/js/achievements.js");
+        const text = (n) => (typeof n === "string" ? n : n.children.map(text).join(""));
+        const draw = (x) => text(card((tag, props = {}, ...children) => ({ tag, props, children }), x));
+        assert.deepEqual(secrets.map(draw), ["❔Secret achievement (earned)Which one is a secret.", "❔???A secret achievement."]);
     } finally {
         await server.close();
     }

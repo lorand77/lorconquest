@@ -32,9 +32,10 @@ export function createAchievements({ db, scenarios, io, log }) {
 
     // ---------- flairs (TODO.md #107, as LorChess has them) ----------
     // users.flair holds an achievement's key, never its emoji: only an earned one may be set, and the icon follows the catalogue. A page
-    // is sent { icon, title } by username — the title its name and what its tier took, "Laurels: Win a game." — so it needs no catalogue.
+    // is sent { icon, title } by username — the title its name and what its tier took, "Laurels: Win a game." — so it needs no catalogue;
+    // a secret one's title says only that it is one, for its name mostly says what it takes.
     // The flairs first stored as emoji are put right here: each icon is one achievement's (pages.test.js holds them apart)
-    const flairView = (key, tier) => { const a = all.get(key); return a && tier ? { icon: a.icon, title: `${a.name}: ${describe(a, tier)}` } : null; };
+    const flairView = (key, tier) => { const a = all.get(key); return a && tier ? { icon: a.icon, title: a.secret ? "Secret achievement" : `${a.name}: ${describe(a, tier)}` } : null; };
     for (const r of db.q.storedFlairs.all()) if (!all.has(r.flair)) db.q.setFlair.run([...all.values()].find((a) => a.icon === r.flair)?.key ?? null, r.id);
     const flairs = () => Object.fromEntries(db.q.flairs.all().map((r) => [r.username, flairView(r.flair, r.tier)]).filter(([, v]) => v));
     // set one's flair, or clear it with null: null, or why not
@@ -273,9 +274,11 @@ export function createAchievements({ db, scenarios, io, log }) {
 
     // a person's achievements as the profile shows them: every group with every achievement, earned or not — the regular
     // ones, then each scenario's own — and the counts behind the tiered ones; with each, the share of players who hold it at the tier
-    // the person has, or at the first while they have none — a secret one's too — and from which tier it is hard (catalogue.js); a
-    // tiered one's tiers named and described, for its pips
-    function listFor(userId) {
+    // the person has, or at the first while they have none, and from which tier it is hard (catalogue.js); a tiered one's tiers named
+    // and described, for its pips. A secret one not yet earned says how rare it is, never that it is hard; and to anyone but the person
+    // (`viewerId`) a secret one says only whether it is earned — not which, when or in which game, nor how rare, which would tell which
+    function listFor(userId, viewerId = userId) {
+        const mine = viewerId === userId;
         const got = new Map(db.q.achievementsOf.all(userId).map((r) => [r.key, r])), rare = rarity();
         const games = db.q.achievementRecord.all({ userId, gameId: null, at: null });
         const progress = {
@@ -284,8 +287,11 @@ export function createAchievements({ db, scenarios, io, log }) {
         };
         const item = (a) => {
             const r = got.get(a.key), tier = r?.tier ?? 0, max = maxTier(a), how = { held: rare.held(a), players: rare.players, hardFrom: hardFrom(a) };
-            // a secret one not yet earned: that it exists and how rare it is, nothing more
-            if (a.secret && !tier) return { key: a.key, name: "???", icon: "❔", tier: 0, max, tierName: null, desc: "A secret achievement.", tiers: null, levels: null, progress: null, earnedAt: null, gameId: null, secret: true, ...how };
+            if (a.secret && !(mine && tier)) return {
+                key: mine ? a.key : null, name: tier ? "Secret achievement (earned)" : "???", icon: "❔", tier, max, tierName: null,
+                desc: tier ? "Which one is a secret." : "A secret achievement.", tiers: null, levels: null, progress: null, earnedAt: null, gameId: null,
+                secret: true, held: mine ? how.held : null, players: mine ? how.players : null, hardFrom: null,
+            };
             return { ...how,
                 levels: a.tiers ? a.tiers.map((n, i) => ({ name: TIER_NAMES[i], desc: describe(a, i + 1) })) : null,
                 key: a.key, name: a.name, icon: a.icon, tier, max, tierName: tier ? tierName(a, tier) : null,
@@ -294,9 +300,14 @@ export function createAchievements({ db, scenarios, io, log }) {
                 earnedAt: r?.earned_at ?? null, gameId: r?.game_id ?? null,
             };
         };
+        // someone else's secret ones, the earned first: in the catalogue's order their places would tell which
+        const itemsOf = (list) => {
+            const items = list.map(item), secrets = mine ? [] : items.filter((x) => x.secret).sort((x, y) => y.tier - x.tier);
+            return mine ? items : items.map((x) => (x.secret ? secrets.shift() : x));
+        };
         const groups = [
-            ...GROUPS.map((x) => ({ key: x.key, title: x.title, items: ACHIEVEMENTS.filter((a) => a.group === x.key).map(item) })),
-            ...[...scenarios.values()].map((s) => ({ key: `scenario:${s.id}`, title: s.name, items: own.filter((a) => a.group === `scenario:${s.id}`).map(item) })),
+            ...GROUPS.map((x) => ({ key: x.key, title: x.title, items: itemsOf(ACHIEVEMENTS.filter((a) => a.group === x.key)) })),
+            ...[...scenarios.values()].map((s) => ({ key: `scenario:${s.id}`, title: s.name, items: itemsOf(own.filter((a) => a.group === `scenario:${s.id}`)) })),
         ].filter((x) => x.items.length);
         // one taken out of the catalogue since (a region a scenario no longer has) is neither shown nor counted
         return { groups, earned: [...got.keys()].filter((k) => all.has(k)).length, total: all.size, flair: db.q.flairOf.get(userId)?.flair ?? null };

@@ -1,4 +1,4 @@
-// Geography of the World 1440: Grand scenario (TODO.md #43), in real latitude and longitude (degrees north, east; east of 180 a
+// Geography of the World 1440: Grand scenario, in real latitude and longitude (degrees north, east; east of 180 a
 // longitude runs on past it, so that the Bering Strait's two shores stay at the map's two edges). tools/make-base.js projects it
 // with the Natural Earth projection, centred on 11 E, at 5 km a map unit — so that settlements some 100 km apart, the nearest here,
 // are 20 units apart on the map, as on the Europe map. Coastlines are typed by hand: Europe's, from the Europe map

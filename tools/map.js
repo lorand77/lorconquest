@@ -730,7 +730,7 @@ const DEFAULT_SEIZES = /A default hands the treasury to the bankers/.test(PROSE)
         else if (OCEAN.has(z.name)) err(`The open ocean line ${r._line}: ${z.name} is listed twice`);
         else OCEAN.add(z.name);
     }
-    // "**Sail for the Indies:** CODE, CODE…" under The open ocean: the countries whose computer looks for wars across it (TODO.md #43);
+    // "**Sail for the Indies:** CODE, CODE…" under The open ocean: the countries whose computer looks for wars across it;
     // without the line, every one with a port on it does
     const indies = doc.find((l) => /^\*\*Sail for the Indies:\*\*/.test(l));
     for (const code of indies ? [...indies.matchAll(/\b([A-Z]{2,4})\b/g)].map((m) => m[1]) : []) {
