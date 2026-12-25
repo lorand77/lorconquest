@@ -231,7 +231,7 @@ test("a finished game is played over and awarded: the record, the result, a toas
         // how rare each is (TODO.md #115): of the two who finished a game, alice alone won — half; nobody has five games; a secret
         // one's share shown while it is hidden; the hard ones marked
         assert.deepEqual([item(mine, "laurels").held, item(mine, "laurels").players, item(mine, "games_played").held, item(mine, "world_revolution").held], [[1], 2, [0, 0, 0], [0]]);
-        assert.deepEqual(["world_revolution", "unbroken", "laurels", "wins"].map((k) => item(mine, k).hardFrom), [1, 1, null, 3]);
+        assert.deepEqual(["world_revolution", "unbroken", "laurels", "wins"].map((k) => item(mine, k).hardFrom), [1, 1, null, null]);
         assert.deepEqual(item(mine, "wins").levels[2], { name: "Gold", desc: "Win 50 games." });
         const theirs = (await api(server, "GET", "/api/achievements/user/ALICE", null, "bobby")).body;
         assert.equal(item(theirs, "laurels").tier, 1);
@@ -276,8 +276,8 @@ test("on the profile page every achievement has its own name and its own emoji: 
 });
 
 test("the hard ones (TODO.md #115): marked by hand, a tiered one from a tier; every scenario marks some of its own, never all", () => {
-    assert.deepEqual(["unbroken", "laurels", "wins"].map((k) => hardFrom(ACHIEVEMENTS.find((a) => a.key === k))), [1, null, 3]);
-    const wins = ACHIEVEMENTS.find((a) => a.key === "wins");
+    assert.deepEqual(["unbroken", "laurels", "wins"].map((k) => hardFrom(ACHIEVEMENTS.find((a) => a.key === k))), [1, null, null]);
+    const wins = { ...ACHIEVEMENTS.find((a) => a.key === "wins"), hard: 3 };
     assert.deepEqual([1, 2, 3].map((t) => isHard(wins, t)), [false, false, true]);
     const own = scenarioAchievements("x", { achievements: [{ id: "a", name: "A", icon: "🅰", desc: "a", goal: { win: true }, hard: true }, { id: "b", name: "B", icon: "🅱", desc: "b", goal: { win: true } }] });
     assert.deepEqual(own.map((a) => hardFrom(a)), [1, null]);

@@ -616,7 +616,7 @@ players", a decimal only under 10%, "<0.1%", "No player yet"; its tooltip the co
 each tier's goal and share in its pip's tooltip; counted afresh for each profile asked for, and shown for a secret one too while it is
 hidden ("???": how rare, not what it takes). The toast of one just earned says it too, counted then, the person in it. The **hard**
 ones are marked by hand: in the catalogue, `hard: true` (from small beginnings, unbroken, three in a row, against the odds, every
-technology, the peasant republic, the world revolution) or a tier from which a tiered one is (the four milestones' Gold); a scenario's
+technology, the peasant republic, the world revolution) or a tier from which a tiered one is (none now: the milestones only take many games); a scenario's
 own in its SCENARIO.md's *Hard* column, which `tools/map.js` reads. Their cards, a Hard tag by the name, their pips from that tier and
 their toasts are in a colour of their own (purple); the Rules page's list of a scenario's achievements says *(hard)*.
 

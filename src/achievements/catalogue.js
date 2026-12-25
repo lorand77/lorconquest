@@ -58,10 +58,10 @@ export const ACHIEVEMENTS = [
     { key: "world_revolution", name: "World Revolution", icon: "🚩", group: "rebellion", game: true, secret: true, hard: true, desc: "Win a game as the Peasant Republic of the World." },
 
     // ---- milestones (tiered, over every game a person finished) ----
-    { key: "games_played", hard: 3, name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },
-    { key: "wins", hard: 3, name: "Victorious", icon: "🏅", group: "milestones", tiers: [3, 10, 50], desc: "Win {n} games." },
-    { key: "captures", hard: 3, name: "Conqueror", icon: "🏴", group: "milestones", tiers: [25, 100, 500], desc: "Take {n} settlements." },
-    { key: "battles", hard: 3, name: "Battle-Hardened", icon: "🪖", group: "milestones", tiers: [25, 100, 500], desc: "Win {n} battles." },
+    { key: "games_played", name: "Veteran", icon: "🎖️", group: "milestones", tiers: [5, 25, 100], desc: "Finish {n} games." },
+    { key: "wins", name: "Victorious", icon: "🏅", group: "milestones", tiers: [3, 10, 50], desc: "Win {n} games." },
+    { key: "captures", name: "Conqueror", icon: "🏴", group: "milestones", tiers: [25, 100, 500], desc: "Take {n} settlements." },
+    { key: "battles", name: "Battle-Hardened", icon: "🪖", group: "milestones", tiers: [25, 100, 500], desc: "Win {n} battles." },
 ];
 
 export const BY_KEY = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.key, a]));
