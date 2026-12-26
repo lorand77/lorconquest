@@ -33,7 +33,7 @@ npm run dev         # http://localhost:3002/ — restarts on changes; sign in or
 LorConquest runs on the same EC2 instance as LorChess and LorCiv, as a separate process under its own system user, on its own
 port, with its own database, `.env`, pm2 daemon and backups. They share nothing but the machine and Caddy.
 
-Machine-wide pieces (Node 24, the global pm2 package, Caddy, rclone) were installed once by the LorChess setup and are not
+Machine-wide pieces (Node 24, the global pm2 package, Caddy, rclone, the swap file) were set up once by the LorChess setup and are not
 repeated here; what follows is what LorConquest adds, plus the per-user steps, which every app user does for themselves.
 `sqlite3` is **not** needed: backups are made by Node's own SQLite (`tools/backup.js`).
 
@@ -97,7 +97,10 @@ default, read in `src/config.js`; put it in `.env` only to change it:
 ```
 sudo -u lorconquest -i
 cd ~/lorconquest
-pm2 start npm --name lorconquest -- start
+# node directly, not `npm start`: npm would stay in memory beside the game.
+# The same command as "start" in package.json: when that changes, `pm2 delete` it,
+# start it again with the new command, then `pm2 save`.
+pm2 start node --name lorconquest -- --env-file-if-exists=.env src/server.js
 
 # survive a reboot
 pm2 save
