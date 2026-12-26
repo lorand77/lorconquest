@@ -105,6 +105,7 @@ pm2 start node --name lorconquest -- --env-file-if-exists=.env src/server.js
 # survive a reboot
 pm2 save
 pm2 startup          # prints a `sudo env PATH=... pm2 startup ... -u lorconquest --hp /home/lorconquest` line: run that as ubuntu
+systemctl is-enabled pm2-lorconquest     # "enabled", or the app won't start after a reboot
 
 pm2 list             # status
 pm2 logs lorconquest # live logs
