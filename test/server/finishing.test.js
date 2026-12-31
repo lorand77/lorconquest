@@ -266,6 +266,29 @@ test("/health: up when the database reads, the disk has room and every game that
     }
 });
 
+test("/health: a game that ticks but cannot be saved is not healthy, until it can be again", async () => {
+    const lines = [];
+    const server = await startServer({ dbPath: tempDb(), lines, stallMs: 300 });
+    const db = server.app.db.db, status = async () => (await fetch(server.baseUrl + "/health")).status;
+    try {
+        const id = await newGame(server, undefined, "alice");
+        const s = await connect(server, "alice");
+        await emitAck(s, "join", { gameId: id });
+        await emitAck(s, "pause", { paused: false });
+        const room = server.app.rooms.get(id);
+        db.exec("PRAGMA query_only = ON");                  // reads work, no write does
+        try {
+            await until(() => room.unsaved, "a save to fail");
+            await until(async () => (await status()) === 503 && lines.some((l) => l.includes("health.failed") && l.includes("save_failing") && l.includes(String(id))), "/health to say so");
+        } finally {
+            db.exec("PRAGMA query_only = OFF");
+        }
+        await until(async () => !room.unsaved && (await status()) === 200, "/health to be well again");
+    } finally {
+        await server.close();
+    }
+});
+
 test("housekeeping: old chat goes (of games that ended), tables nobody started are taken down", async () => {
     const server = await startServer({ dbPath: tempDb(), setupMs: 100000 });
     try {

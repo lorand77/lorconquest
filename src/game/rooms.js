@@ -75,6 +75,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             // each seat by the country it took; `plays`, the country it rules now — another after a union (RULES.md §10)
             seats: new Map(seatRows.map((s) => [s.country, { country: s.country, plays: s.plays ?? s.country, userId: s.user_id, username: s.username, sockets: new Set(), state: multi ? "away" : "idle", timer: null }])),
             setupUntil: 0, timers: new Set(), lastTick: performance.now(),
+            unsaved: null,                  // while its saves fail: { since, last }, for /health (saveFailing)
             consents: new Map(),            // "<country>|<what>" -> the user ids that have agreed (consent): not saved
             vote: null, hold: null, resuming: null, retry: new Map(),       // a pause its players ask for (askPause): not saved
         };
@@ -122,11 +123,18 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
     function save(room, { day, commands = [], snapshot = null }, force = false) {
         room.day = day;
         if (!commands.length && !snapshot && !force && day - room.savedDay < PROGRESS_EVERY) return;
-        db.tx(() => {
-            for (const c of commands) db.q.insertCommand.run(room.id, ++room.seq, c.day, c.country, c.source, JSON.stringify(c.cmd));
-            if (snapshot) db.q.saveSnapshot.run(room.id, snapshot.day, snapshot.state);
-            db.q.saveProgress.run(day, room.paused ? 1 : 0, room.id);
-        });
+        try {
+            db.tx(() => {
+                for (const c of commands) db.q.insertCommand.run(room.id, ++room.seq, c.day, c.country, c.source, JSON.stringify(c.cmd));
+                if (snapshot) db.q.saveSnapshot.run(room.id, snapshot.day, snapshot.state);
+                db.q.saveProgress.run(day, room.paused ? 1 : 0, room.id);
+            });
+        } catch (err) {
+            const now = performance.now();
+            room.unsaved = { since: room.unsaved?.since ?? now, last: now };
+            throw err;
+        }
+        room.unsaved = null;
         room.savedDay = day;
     }
 
@@ -779,6 +787,10 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
 
         // games that should be ticking and have not for this long (in ms): the loop is stuck (src/health.js)
         stalled: (ms) => [...live.values()].filter((r) => !r.paused && !r.over && !r.ending && !r.unloading && performance.now() - r.lastTick > ms).map((r) => r.id),
+
+        // games whose saves have failed for this long (in ms), and still do: `stalled` does not see them, for they tick on, but
+        // their players get no news while it lasts. One failure before a pause is not enough: nothing is saved in a pause.
+        saveFailing: (ms) => [...live.values()].filter((r) => r.unsaved && performance.now() - r.unsaved.last <= ms && performance.now() - r.unsaved.since > ms).map((r) => r.id),
 
         // housekeeping, run daily by the server (src/retention.js)
         sweepTables(hours) {

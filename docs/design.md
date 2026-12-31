@@ -654,8 +654,8 @@ same toast as the end's (`give`); the counts of finished games (games played, wi
 How it is run is in [setup.md](setup.md); the program's parts for it are:
 
 - **`/health`** (`src/health.js`): 200 `{ ok: true }`, or 503 and the reason in the log, when the database does not read, the
-  disk holding it is under 10% free, or a game that should be ticking (not paused, not over) has not ticked for
-  `HEALTH_STALL_MS` (15 s) — a stuck loop is the failure pm2 cannot see. No sign-in and no log line: it is polled.
+  disk holding it is under 10% free, a game that should be ticking (not paused, not over) has not ticked for
+  `HEALTH_STALL_MS` (15 s), or a game's saves have failed for as long — failures pm2 cannot see. No sign-in and no log line: it is polled.
 - **Housekeeping** (`src/retention.js`, started by `server.js` only): hourly, tables nobody started are taken down after
   `TABLE_HOURS` (24), and the chat of games that ended is deleted `CHAT_RETENTION_DAYS` (30) after they did — the privacy page
   says so. Expired sessions are swept hourly too.

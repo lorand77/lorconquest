@@ -170,8 +170,10 @@ a game on a map redrawn since it began ends as outdated. Do not deploy one while
 
 ## monitoring
 
-`/health` answers 200 when the app is up, the database reads, more than 10% of the disk is free and every game that should be
-ticking is; otherwise 503, with the reason in `pm2 logs` (`health.failed`: `disk_low`, `game_stalled` or `error`).
+`/health` answers 200 when the app is up, the database reads, more than 10% of the disk is free, every game that should be
+ticking is, and games can be saved; otherwise 503, with the reason in `pm2 logs` (`health.failed`: `disk_low`, `game_stalled`,
+`save_failing` or `error`). With `save_failing` the `game.message_failed` lines above it say why; the players of those games see
+nothing move until it is put right.
 
 - An uptime monitor (Better Stack) on `https://lorconquest.lorand77.dev/health`, every 3 minutes.
 - A heartbeat, daily with 2 hours' grace, pinged by the backup job (keep its URL out of the repo; see below).

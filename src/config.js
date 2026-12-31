@@ -54,7 +54,8 @@ export default {
     // deleted this many days after it ends (-1 keeps it for ever)
     TABLE_HOURS: intEnv("TABLE_HOURS", 24),
     CHAT_RETENTION_DAYS: intEnv("CHAT_RETENTION_DAYS", 30),
-    // /health reports a game unhealthy when it should be running and has not ticked for this long
+    // /health reports a game unhealthy when it should be running and has not ticked for this long,
+    // or when its saves have failed for this long
     HEALTH_STALL_MS: intEnv("HEALTH_STALL_MS", 15 * 1000),
     // the most people in one game
     MAX_HUMANS: intEnv("MAX_HUMANS", 4),
