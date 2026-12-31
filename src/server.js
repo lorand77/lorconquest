@@ -25,6 +25,6 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
     });
 }
 
-server.listen(config.PORT, () => {
+server.listen({ port: config.PORT, host: config.HOST }, () => {
     log.info("process.start", { node: process.version, url: `http://localhost:${config.PORT}/`, db: config.DB_PATH, tick_ms: config.TICK_MS });
 });

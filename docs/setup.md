@@ -100,7 +100,7 @@ cd ~/lorconquest
 # node directly, not `npm start`: npm would stay in memory beside the game.
 # The same command as "start" in package.json: when that changes, `pm2 delete` it,
 # start it again with the new command, then `pm2 save`.
-pm2 start node --name lorconquest -- --env-file-if-exists=.env src/server.js
+pm2 start node --name lorconquest --kill-timeout 5000 -- --env-file-if-exists=.env src/server.js     # 5 s to save the games when it stops (pm2 gives 1.6)
 
 # survive a reboot
 pm2 save
@@ -116,19 +116,8 @@ The boot service from `pm2 startup` is per user (`pm2-lorconquest`), next to the
 
 ### log rotation
 
-pm2 never trims its logs, so without rotation they fill the disk (and SQLite can no longer write). Install the module as
-`lorconquest` too, with the settings the **privacy page promises** (logs are deleted after 14 days):
-
-```
-pm2 install pm2-logrotate
-pm2 set pm2-logrotate:rotateInterval '0 0 * * *'
-pm2 set pm2-logrotate:max_size 50M
-pm2 set pm2-logrotate:retain 14
-pm2 set pm2-logrotate:compress true
-```
-
-`retain` counts files, not days: a size-triggered rotation adds a file, so the 14 kept cover at most 14 days. Keep these in step
-with the privacy page.
+Logs are kept for 14 days, as the **privacy page promises**: keep the two in step. Ubuntu's logrotate does it for all five games:
+[lorgames-server](https://github.com/lorand77/lorgames-server), `logrotate.conf` and `docs/setup.md`. Don't install pm2-logrotate.
 
 ## https with the domain (Caddy)
 

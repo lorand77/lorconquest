@@ -667,7 +667,7 @@ How it is run is in [setup.md](setup.md); the program's parts for it are:
   ended sessions every half minute — or delete one — which empties and renames it `deleted-<id>`, deletes its chat and sessions,
   puts away its single-player games and tables, and refuses while a game with other people is going). The logic is `src/accounts.js`, tested.
 - **Behind the proxy** the client's address is the one Caddy forwards (`TRUST_PROXY=1` in production), which the login throttle
-  counts; port 3002 must therefore stay closed to the world, or anyone could forge it.
+  counts; port 3002 must therefore stay closed to the world, or anyone could forge it (in production the server listens on 127.0.0.1 only).
 - **The terms and privacy pages** (`public/terms.html`, `public/privacy.html`) state what the code does, and a test holds the
   checkable parts true: no password or chat text in a log, an address only in the line for a throttled request, chat kept 30
   days. A change to what is stored, shown or kept changes the page in the same commit.

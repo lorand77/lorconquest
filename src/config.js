@@ -17,6 +17,8 @@ export default {
     PRODUCTION,
     // LorCiv has 3001 and LorChess 3000 on the same machine
     PORT: intEnv("PORT", 3002),
+    // In production only Caddy, on the same machine, may reach the port; in development anyone who can reach the machine.
+    HOST: PRODUCTION ? "127.0.0.1" : undefined,
     // the single SQLite file, created on first run
     DB_PATH: process.env.DB_PATH || path.join(ROOT, "data", "lorconquest.sqlite"),
     // scenarios still being made — a folder with a DRAFT file (src/game/scenarios.js) — offered all the same: for trying one out
