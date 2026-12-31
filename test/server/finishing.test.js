@@ -289,6 +289,66 @@ test("/health: a game that ticks but cannot be saved is not healthy, until it ca
     }
 });
 
+// a single-player game that runs, on a server whose log is `lines`; `broken(true)`: the database can be read, but no write works
+async function running(options) {
+    const lines = [], server = await startServer({ dbPath: tempDb(), lines, ...options }), { db, q } = server.app.db;
+    const id = await newGame(server, undefined, "alice"), s = await connect(server, "alice");
+    await emitAck(s, "join", { gameId: id });
+    await emitAck(s, "pause", { paused: false });
+    const broken = (on) => db.exec("PRAGMA query_only = " + (on ? "ON" : "OFF")), log = () => db.prepare("SELECT seq, day, cmd FROM commands WHERE game_id = ? ORDER BY seq").all(id);
+    return { lines, server, db, q, id, s, broken, log, room: server.app.rooms.get(id) };
+}
+const count = (lines, event) => lines.filter((l) => l.includes(event)).length;
+const inOrder = (log) => log.every((c, i) => c.seq === i + 1 && (!i || c.day >= log[i - 1].day));
+
+test("saves that fail for a while lose no order: the game and its page go on, and the replay is still exact", async () => {
+    const g = await running();
+    try {
+        const days = [];
+        g.s.on("tick", (m) => days.push(m.day));
+        await until(() => g.log().length > 20, "orders in the log");
+        g.broken(true);
+        await until(() => g.room.waiting.commands.length > 50, "orders that wait");
+        const saved = g.log().length, day = g.room.day;
+        await until(() => days.at(-1) > day + 20, "the page to hear of more days");
+        g.broken(false);
+        await until(() => count(g.lines, "game.saved_again"), "the save to work again");
+        assert.equal(g.room.unsaved, null);
+        assert.equal(count(g.lines, "game.save_failed"), 1, "named once, not at every try");
+        assert.equal(count(g.lines, "game.message_failed"), 0);
+        assert.ok(days.every((d, i) => !i || d === days[i - 1] + 1), "the page missed no day");
+        // the first snapshot after it, against the same day rebuilt from the log alone
+        const from = g.room.day;
+        const snap = await until(() => { const x = g.q.snapshot.get(g.id); return x?.day > from && x; }, "a new year", 30000);
+        const log = g.log(), row = g.q.game.get(g.id);
+        assert.ok(log.length > saved + 50 && inOrder(log), "every order is there, in order");
+        const rebuilt = replay(scenario, row.seed, log.filter((c) => c.day < snap.day).map((c) => ({ day: c.day, cmd: JSON.parse(c.cmd) })), snap.day, g.q.seats.all(g.id).map((x) => x.country));
+        assert.equal(fingerprint(rebuilt.snapshot()), fingerprint(snap.state));
+    } finally {
+        g.broken(false);
+        await g.server.close();
+    }
+});
+
+test("a game with orders not yet saved is not let go from memory until they are", async () => {
+    const g = await running({ idleMs: 100 });
+    try {
+        await until(() => g.log().length > 20, "orders in the log");
+        g.broken(true);
+        await until(() => g.room.waiting.commands.length > 5, "orders that wait");
+        g.s.close();
+        await wait(600);
+        assert.ok(g.server.app.rooms.get(g.id), "still here, though its player is long gone");
+        const orders = g.log().length + g.room.waiting.commands.length;
+        g.broken(false);
+        await until(() => !g.server.app.rooms.get(g.id), "the game to be let go");
+        assert.ok(g.log().length >= orders && inOrder(g.log()));
+    } finally {
+        g.broken(false);
+        await g.server.close();
+    }
+});
+
 test("housekeeping: old chat goes (of games that ended), tables nobody started are taken down", async () => {
     const server = await startServer({ dbPath: tempDb(), setupMs: 100000 });
     try {

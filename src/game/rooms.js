@@ -31,6 +31,8 @@ import { rankHumans } from "./results.js";
 const WORKER = new URL("./worker.js", import.meta.url);
 // progress (the day reached) is saved at least this often, in days, and whenever there is something else to save
 const PROGRESS_EVERY = 10;
+// a save that failed is tried again this often, and named in the log this often while it goes on (save)
+const SAVE_RETRY_MS = 1000, SAVE_LOG_MS = 60 * 1000;
 const CHAT_MAX = 300;
 // what one person may have at once: rooms waiting in the lobby, and games running (each is a worker thread)
 const MAX_TABLES = 3, MAX_RUNNING = 6;
@@ -75,7 +77,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             // each seat by the country it took; `plays`, the country it rules now — another after a union (RULES.md §10)
             seats: new Map(seatRows.map((s) => [s.country, { country: s.country, plays: s.plays ?? s.country, userId: s.user_id, username: s.username, sockets: new Set(), state: multi ? "away" : "idle", timer: null }])),
             setupUntil: 0, timers: new Set(), lastTick: performance.now(),
-            unsaved: null,                  // while its saves fail: { since, last }, for /health (saveFailing)
+            waiting: { commands: [], snapshot: null }, unsaved: null,       // what is to be written; while saves fail, { since, logged, timer } (save)
             consents: new Map(),            // "<country>|<what>" -> the user ids that have agreed (consent): not saved
             vote: null, hold: null, resuming: null, retry: new Map(),       // a pause its players ask for (askPause): not saved
         };
@@ -83,7 +85,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
         room.ready = new Promise((resolve, reject) => { room.onReady = resolve; room.onFail = reject; });
         room.ready.catch(() => {});
         worker.on("message", (m) => {
-            // a save that fails (a locked or full disk) is logged; it must not take every other game down with it
+            // a write that fails (a locked or full disk) is logged; it must not take every other game down with it
             try { onMessage(room, m); } catch (err) { log.error("game.message_failed", { game: room.id, type: m.type, err }); }
         });
         worker.on("error", (err) => {
@@ -120,21 +122,36 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
         room.timers.clear();
     }
 
+    // Writes what a day brings: its orders, a snapshot, how far the game is. A save that fails (a locked or full disk) loses
+    // nothing: what it should have written is kept, in order, and tried again every second until it is in the database, while
+    // the game and its players go on. Only a server that stops before that loses it, and the game is then as at its last save.
     function save(room, { day, commands = [], snapshot = null }, force = false) {
         room.day = day;
-        if (!commands.length && !snapshot && !force && day - room.savedDay < PROGRESS_EVERY) return;
+        const waiting = room.waiting;
+        for (const c of commands) waiting.commands.push(c);
+        if (snapshot) waiting.snapshot = snapshot;
+        if (!force && (room.unsaved || (!commands.length && !snapshot && day - room.savedDay < PROGRESS_EVERY))) return;
+        let seq = room.seq;
         try {
             db.tx(() => {
-                for (const c of commands) db.q.insertCommand.run(room.id, ++room.seq, c.day, c.country, c.source, JSON.stringify(c.cmd));
-                if (snapshot) db.q.saveSnapshot.run(room.id, snapshot.day, snapshot.state);
+                for (const c of waiting.commands) db.q.insertCommand.run(room.id, ++seq, c.day, c.country, c.source, JSON.stringify(c.cmd));
+                if (waiting.snapshot) db.q.saveSnapshot.run(room.id, waiting.snapshot.day, waiting.snapshot.state);
                 db.q.saveProgress.run(day, room.paused ? 1 : 0, room.id);
             });
         } catch (err) {
-            const now = performance.now();
-            room.unsaved = { since: room.unsaved?.since ?? now, last: now };
-            throw err;
+            const now = performance.now(), u = room.unsaved ??= { since: now, logged: -Infinity, timer: null };
+            if (now - u.logged >= SAVE_LOG_MS) { u.logged = now; log.error("game.save_failed", { game: room.id, day, waiting: waiting.commands.length, err }); }
+            stop(room, u.timer);
+            u.timer = room.dead ? null : later(room, SAVE_RETRY_MS, () => save(room, { day: room.day }, true));     // (a room let go must not write once it may be back)
+            return;
+        }
+        if (room.unsaved) {
+            stop(room, room.unsaved.timer);
+            log.info("game.saved_again", { game: room.id, day, commands: waiting.commands.length, after_ms: Math.round(performance.now() - room.unsaved.since) });
         }
         room.unsaved = null;
+        room.waiting = { commands: [], snapshot: null };
+        room.seq = seq;
         room.savedDay = day;
     }
 
@@ -179,6 +196,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
             case "over":
                 // the game is won (SCENARIO.md, Victory): saved as finished, and never resumed
                 // or every person's country is out: a defeat for all of them, finished with no winner
+                if (room.unsaved) save(room, { day: m.day }, true);              // its replay needs every order
                 db.q.finishGame.run(m.day, m.winner, m.hash ?? null, m.names && Object.keys(m.names).length ? JSON.stringify(m.names) : null, room.id);
                 recordResult(room, m.scores);
                 achievements?.gameEnded(room.id);                 // played over in the achievements' worker (src/achievements/)
@@ -464,6 +482,7 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
     // let a single-player game go from memory: saved where it stands, and brought back when its player opens it again
     function unload(room) {
         if (room.over || room.ending || room.unloading || closing) return;
+        if (room.unsaved) { room.idleTimer = later(room, idleMs, () => unload(room)); return; }      // what waits to be saved is only here
         room.unloading = true;
         log.info("game.unloaded", { game: room.id, day: room.day });
         retire(room);
@@ -788,9 +807,8 @@ export function createRooms({ db, scenarios, io, log, tickMs, statsEvery, setupM
         // games that should be ticking and have not for this long (in ms): the loop is stuck (src/health.js)
         stalled: (ms) => [...live.values()].filter((r) => !r.paused && !r.over && !r.ending && !r.unloading && performance.now() - r.lastTick > ms).map((r) => r.id),
 
-        // games whose saves have failed for this long (in ms), and still do: `stalled` does not see them, for they tick on, but
-        // their players get no news while it lasts. One failure before a pause is not enough: nothing is saved in a pause.
-        saveFailing: (ms) => [...live.values()].filter((r) => r.unsaved && performance.now() - r.unsaved.last <= ms && performance.now() - r.unsaved.since > ms).map((r) => r.id),
+        // games whose saves have failed for this long (in ms), and still do: `stalled` does not see them, for they tick on
+        saveFailing: (ms) => [...live.values()].filter((r) => r.unsaved && performance.now() - r.unsaved.since > ms).map((r) => r.id),
 
         // housekeeping, run daily by the server (src/retention.js)
         sweepTables(hours) {

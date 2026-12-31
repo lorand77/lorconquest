@@ -520,7 +520,9 @@ the deadline passes, the default applies. Computer players answer on their refle
 - **The database** (`src/db.js`): `games` (scenario, seed, rules version, the human's country, the
   day reached, paused), `commands` (the log: day, country, human or computer, the command as JSON)
   and `snapshots`. Commands and snapshots are written in the tick they happen; the day reached at
-  least every 10 days, and whenever the game pauses or the server stops.
+  least every 10 days, and whenever the game pauses or the server stops. A save that fails is kept and tried again every
+  second, orders first to last, while the game goes on (`save` in `src/game/rooms.js`); a server that stops before one
+  works brings the game back as it was at its last save.
 - **The engine is deterministic:** its random numbers come from a seeded generator kept in the
   game state, and nothing in it reads the time or iterates in an undefined order. Since only the
   server runs the rules, only Node has to agree with itself.
