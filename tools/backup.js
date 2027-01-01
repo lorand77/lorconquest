@@ -1,6 +1,6 @@
 // A backup of the database, as one file, taken while the server runs: VACUUM INTO writes a consistent copy of everything,
 // the write-ahead log included. Prints the path of the file, for scripts/backup.sh to send away, and removes copies in the
-// folder older than --keep-days (7).
+// folder older than --keep-days (7), also those the script has compressed (.gz).
 //
 //   node tools/backup.js [folder] [--keep-days N]       folder defaults to ~/backups; the file is
 //                                                       lorconquest-backup-YYYY-MM-DD.sqlite (one a day: today's is replaced)
@@ -23,7 +23,7 @@ export function backup(dbPath, folder, keepDays = 7, today = new Date()) {
     }
     for (const name of fs.readdirSync(folder)) {
         const old = path.join(folder, name);
-        if (/^lorconquest-backup-.*\.sqlite$/.test(name) && Date.now() - fs.statSync(old).mtimeMs > keepDays * 86400000) fs.rmSync(old);
+        if (/^lorconquest-backup-.*\.sqlite(\.gz)?$/.test(name) && Date.now() - fs.statSync(old).mtimeMs > keepDays * 86400000) fs.rmSync(old);
     }
     return file;
 }

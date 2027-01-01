@@ -401,9 +401,11 @@ test("the owner's tools: a password can be set, an account deleted for good, a b
 
         // a backup: one file with everything in it, replaced if taken again, old ones pruned
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lc-backup-"));
-        const stale = path.join(dir, "lorconquest-backup-2020-01-01.sqlite");
-        fs.writeFileSync(stale, "old");
-        fs.utimesSync(stale, new Date(2020, 0, 1), new Date(2020, 0, 1));
+        for (const end of [".sqlite", ".sqlite.gz"]) {                     // (scripts/backup.sh compresses them)
+            const stale = path.join(dir, "lorconquest-backup-2020-01-01" + end);
+            fs.writeFileSync(stale, "old");
+            fs.utimesSync(stale, new Date(2020, 0, 1), new Date(2020, 0, 1));
+        }
         const file = backup(dbPath, dir, 7, new Date("2026-10-21T03:00:00Z"));
         assert.equal(path.basename(file), "lorconquest-backup-2026-10-21.sqlite");
         assert.deepEqual(fs.readdirSync(dir), ["lorconquest-backup-2026-10-21.sqlite"]);

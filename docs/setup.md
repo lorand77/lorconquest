@@ -174,7 +174,8 @@ it is too heavy for the machine.
 ## backing up the database
 
 `tools/backup.js` writes one consistent copy of the database while the server runs (`VACUUM INTO`, the write-ahead log
-included) as `~/backups/lorconquest-backup-DATE.sqlite`, and keeps 7 days of them there. As `lorconquest`:
+included) as `~/backups/lorconquest-backup-DATE.sqlite`, and deletes those older than 7 days there. The nightly job below also compresses it
+(`.sqlite.gz`, about a quarter of the size). As `lorconquest`:
 
 ```
 cd ~/lorconquest && node tools/backup.js ~/backups
@@ -186,8 +187,8 @@ and to B2: rclone is installed, but its configuration is per user. As `lorconque
 rclone config            # a remote named b2, bucket lorconquest-backups
 ```
 
-then `crontab -e`, and add the nightly job (`scripts/backup.sh` makes the copy, deletes B2 copies older than 30 days — what the
-privacy page says — and sends the new one there, compressed with gzip):
+then `crontab -e`, and add the nightly job (`scripts/backup.sh` makes the copy, compresses it with gzip, deletes B2 copies
+older than 30 days — what the privacy page says — and sends the new one there):
 
 ```
 0 3 * * * /home/lorconquest/lorconquest/scripts/backup.sh >> /home/lorconquest/backups/backup.log 2>&1 && curl -fsS -m 10 --retry 3 -o /dev/null <heartbeat URL>
@@ -198,12 +199,13 @@ privacy page says — and sends the new one there, compressed with gzip):
 ```
 # unless it is in ~/backups already (the last 7 days are):
 rclone copy b2:lorconquest-backups/lorconquest-backup-DATE.sqlite.gz ~/backups/
-gunzip ~/backups/lorconquest-backup-DATE.sqlite.gz
+gunzip -k ~/backups/lorconquest-backup-DATE.sqlite.gz     # -k keeps the compressed one; an error here means a damaged file: take another day
 
 pm2 stop lorconquest
 cp ~/backups/lorconquest-backup-DATE.sqlite ~/lorconquest/data/lorconquest.sqlite
 rm -f ~/lorconquest/data/lorconquest.sqlite-wal ~/lorconquest/data/lorconquest.sqlite-shm
 pm2 start lorconquest
+rm ~/backups/lorconquest-backup-DATE.sqlite     # the unpacked copy, once the game is well
 ```
 
 ## accounts, by hand
