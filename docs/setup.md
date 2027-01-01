@@ -28,24 +28,19 @@ npm run dev         # http://localhost:3002/ — restarts on changes; sign in or
 
 ---
 
-# Production — an Ubuntu server (AWS EC2)
+# Production — an Ubuntu server
 
-LorConquest runs on the same EC2 instance as LorChess and LorCiv, as a separate process under its own system user, on its own
-port, with its own database, `.env`, pm2 daemon and backups. They share nothing but the machine and Caddy.
+LorConquest shares its server with LorChess, LorCiv, LorSpeed and LorCraft, and has its own system user, port, database, `.env`, pm2 daemon
+and backups. What the games share comes first and is in [lorgames-server](https://github.com/lorand77/lorgames-server): its
+[setup.md](https://github.com/lorand77/lorgames-server/blob/main/docs/setup.md) has the machine, swap, Node, pm2, Caddy, the user
+`lorconquest`, the nightly job and log rotation. Here is what LorConquest itself needs (step 7 there).
 
-Machine-wide pieces (Node 24, the global pm2 package, Caddy, rclone, the swap file) were set up once by the LorChess setup and are not
-repeated here; what follows is what LorConquest adds, plus the per-user steps, which every app user does for themselves.
-`sqlite3` is **not** needed: backups are made by Node's own SQLite (`tools/backup.js`).
+The domain (`lorconquest.lorand77.dev`) and the contact address (`lorconquest@lorand77.dev`) are written into the terms and privacy
+pages: if one changes, change it there too.
 
-**Not decided by the code, to set when it goes online:** the domain (this page says `lorconquest.lorand77.dev`) and the contact
-address on the terms and privacy pages (`lorconquest@lorand77.dev`) — both are written into those pages, so change them there
-too if they differ.
-
-## the user and the code
+## the code
 
 ```
-ssh ubuntu@IP_ADDRESS
-sudo adduser --disabled-password --gecos "" lorconquest
 sudo -u lorconquest -i
 git clone https://github.com/lorand77/lorconquest.git
 cd lorconquest
@@ -95,57 +90,50 @@ default, read in `src/config.js`; put it in `.env` only to change it:
 ## run it under pm2
 
 ```
-sudo -u lorconquest -i
 cd ~/lorconquest
 # node directly, not `npm start`: npm would stay in memory beside the game.
 # The same command as "start" in package.json: when that changes, `pm2 delete` it,
 # start it again with the new command, then `pm2 save`.
 pm2 start node --name lorconquest --kill-timeout 5000 -- --env-file-if-exists=.env src/server.js     # 5 s to save the games when it stops (pm2 gives 1.6)
 
-# survive a reboot
-pm2 save
-pm2 startup          # prints a `sudo env PATH=... pm2 startup ... -u lorconquest --hp /home/lorconquest` line: run that as ubuntu
-systemctl is-enabled pm2-lorconquest     # "enabled", or the app won't start after a reboot
-
 pm2 list             # status
 pm2 logs lorconquest # live logs
 pm2 restart lorconquest
 ```
 
-The boot service from `pm2 startup` is per user (`pm2-lorconquest`), next to the other apps'.
+After the first start `pm2 save` and `pm2 startup`, so that it comes back after a reboot:
+[step 7](https://github.com/lorand77/lorgames-server/blob/main/docs/setup.md#7-each-game).
 
 ### log rotation
 
-Logs are kept for 14 days, as the **privacy page promises**: keep the two in step. Ubuntu's logrotate does it for all five games:
-[lorgames-server](https://github.com/lorand77/lorgames-server), `logrotate.conf` and `docs/setup.md`. Don't install pm2-logrotate.
+Logs are kept for 14 days, as the **privacy page promises**: change both together. The number is in `server/logrotate.conf` of
+lorgames-server. Don't install pm2-logrotate.
 
 ## https with the domain (Caddy)
 
-Caddy is installed and serving the other apps; ports 80 and 443 are open in the EC2 firewall, and **port 3002 is not, and must
-stay closed**. Add DNS (name.com): an A record, host `lorconquest`, to the server's IP. Then add a block to `/etc/caddy/Caddyfile`:
+The site `lorconquest.lorand77.dev` is in `server/Caddyfile` of lorgames-server. In production the app listens on 127.0.0.1 only, and
+**port 3002 must stay closed**: Caddy sends `X-Forwarded-For` and `X-Forwarded-Proto`, which `TRUST_PROXY=1` makes the app believe.
 
-```
-lorconquest.lorand77.dev {
-    header Strict-Transport-Security "max-age=31536000"
-    encode zstd gzip
-    reverse_proxy localhost:3002
-}
-```
-
-`encode` compresses what is sent: the app does not, and uncompressed a game page is about 800 KB with the historical
+Its `encode` line compresses what is sent: the app does not, and uncompressed a game page is about 800 KB with the historical
 scenario (its map, its data and the engine), a fifth of that compressed — and about 1.7 MB with Europe 1440 (its map 860 KB and
 its data 630 KB), 250 KB of it compressed.
 
-and `sudo systemctl reload caddy`. Caddy passes WebSockets through with no further setting, and sends `X-Forwarded-For` and
-`X-Forwarded-Proto`, which `TRUST_PROXY=1` makes the app use.
-
 ## deploying new code
+
+As `ubuntu`; it shows what is new, asks, and puts the old version back if the install fails
+([more](https://github.com/lorand77/lorgames-server/blob/main/docs/operations.md#deploying-the-games)):
+
+```
+cd ~/lorgames-server && git pull && bash deploy-games.sh lorconquest
+```
+
+By hand, as `lorconquest` (a failed pull or install stops it before the restart):
 
 ```
 cd ~/lorconquest && git pull && npm ci --omit=dev && pm2 restart lorconquest
 ```
 
-(as one line; a failed pull or install stops it before the restart). Never `npm install` on the server: change dependencies in
+Never `npm install` on the server: change dependencies in
 development, test, commit the lockfile, deploy.
 
 **What a restart does to games.** Every game is saved: its commands as they happen, its day at least every 10 days and when the
@@ -181,18 +169,9 @@ included) as `~/backups/lorconquest-backup-DATE.sqlite`, and deletes those older
 cd ~/lorconquest && node tools/backup.js ~/backups
 ```
 
-and to B2: rclone is installed, but its configuration is per user. As `lorconquest`:
-
-```
-rclone config            # a remote named b2, bucket lorconquest-backups
-```
-
-then `crontab -e`, and add the nightly job (`scripts/backup.sh` makes the copy, compresses it with gzip, deletes B2 copies
-older than 30 days — what the privacy page says — and sends the new one there):
-
-```
-0 3 * * * /home/lorconquest/lorconquest/scripts/backup.sh >> /home/lorconquest/backups/backup.log 2>&1 && curl -fsS -m 10 --retry 3 -o /dev/null <heartbeat URL>
-```
+The nightly job, `scripts/backup.sh`, makes the copy, compresses it with gzip, deletes B2 copies older than 30 days — what the privacy
+page says — and sends the new one there. The bucket is `lorconquest-backups`; setting up rclone and the nightly cron line:
+[step 8](https://github.com/lorand77/lorgames-server/blob/main/docs/setup.md#8-the-nightly-backups). By hand, any time: `scripts/backup.sh`.
 
 ### restoring
 
@@ -207,6 +186,9 @@ rm -f ~/lorconquest/data/lorconquest.sqlite-wal ~/lorconquest/data/lorconquest.s
 pm2 start lorconquest
 rm ~/backups/lorconquest-backup-DATE.sqlite     # the unpacked copy, once the game is well
 ```
+
+If the whole server is gone: [lorgames-server, "If the server is lost"](https://github.com/lorand77/lorgames-server/blob/main/docs/operations.md#if-the-server-is-lost), then
+restore as above.
 
 ## accounts, by hand
 
@@ -235,6 +217,6 @@ name in one of their games. Copies in B2 backups expire with the backups (30 day
 
 ## updating Node
 
-A Node update is machine-wide: `sudo apt update && sudo apt install --only-upgrade nodejs`, then `pm2 update` as each app's user
-(each daemon keeps the old Node until told). Run `npm test` on the new Node in development first: the engine's determinism is
+For all five games together: [lorgames-server, "Updating Node, pm2 and Caddy"](https://github.com/lorand77/lorgames-server/blob/main/docs/operations.md#updating-node-pm2-and-caddy).
+Ubuntu's updates and reboots are there too. Run `npm test` on the new Node in development first: the engine's determinism is
 only promised for one engine agreeing with itself, and a finished game's replay is checked against the fingerprint made when it ended.
