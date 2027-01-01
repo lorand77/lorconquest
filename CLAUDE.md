@@ -152,7 +152,7 @@ dependencies.
 - Computer players (`src/ai/`) never draw from `state.rng`: their commands are
   replayed without running them, so their dice must not touch the game's. Their schedule depends on
   the day alone (design.md, *The computer players*).
-- No browser in the development container: the screen's pure logic goes in `public/js/mirror.js` and
+- The tests use no browser: the screen's pure logic goes in `public/js/mirror.js` and
   is tested; the rest is checked by playing.
 - A leg's days come from scenario.json's years, which are rounded to 0.01: up to two days off the
   exact length. Fine for play; don't expect exact days from the map's lengths.

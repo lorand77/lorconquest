@@ -10,6 +10,10 @@ step after `npm ci`, as LorCiv has.
 
 # Development
 
+LorConquest is developed in an Ubuntu VM; how that is set up (Node, npm, Socket, VS Code, Git, Claude Code) is in
+[lorvm](https://github.com/lorand77/lorvm). npm only installs versions that are at least 7 days old; never work around it:
+[packages.md](https://github.com/lorand77/lorvm/blob/main/docs/packages.md).
+
 ```
 # Node 24 (the project's engines field says >=24); nothing else is needed
 node --version
@@ -22,7 +26,7 @@ npm run dev         # http://localhost:3002/ — restarts on changes; sign in or
 - The database is `data/lorconquest.sqlite`, made on first run (gitignored). Delete it to start afresh.
 - Settings are environment variables, all declared in `src/config.js`. `npm start` and `npm run dev` read a `.env` file in the
   project folder if there is one (`node --env-file-if-exists=.env`); it is gitignored.
-- There is no browser in the development container, so the pages are checked only for what a test can check
+- The tests use no browser, so the pages are checked only for what a test can check
   (`test/client/pages.test.js`): the first game played by hand is the real check.
 - Other tools: `node tools/simulate.js` (AI-only games), `node tools/run.js` (scripted wars), `node tools/bench.js`.
 

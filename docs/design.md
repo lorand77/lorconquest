@@ -1153,7 +1153,7 @@ code is ES modules, not CommonJS, so whatever is copied from LorCiv is converted
   (about 80 seconds); it found a ghost army in its first run.
 - **The panels** (`test/client/panels.test.js`) run in Node against a fake element on a real game's
   view: they draw without error, show the engine's numbers, and their controls send the right commands.
-  There is no browser in the development container, so the page itself is checked by playing.
+  The tests use no browser, so the page itself is checked by playing.
 - **Golden games:** a fixed seed and command log must end in a known state. A change that breaks
   one either is a bug or needs the rules version bumped. (From milestone 2, when games are saved.)
 - **Timing:** `tools/bench.js` plays years of every country at war with armies sent about at
@@ -1168,7 +1168,7 @@ code is ES modules, not CommonJS, so whatever is copied from LorCiv is converted
 
 ### Development environment
 
-Node 24 is installed; nothing is added to `.devcontainer/devcontainer.json`. The map tools are Node too:
+Node 24 is all it needs; the machine is described in [lorvm](https://github.com/lorand77/lorvm). The map tools are Node too:
 `tools/map.js` builds `scenario.json` and `map.svg` from a scenario folder, and `tools/make-base.js <folder>` draws a scenario's
 first map — `map-base.svg` and the data tables of its SCENARIO.md — from real geography, the folder's `data.js` (the historical
 map's, and Europe's); its projection is the data's (`PROJECTION`). The repo has no Perl.
