@@ -193,9 +193,8 @@ test("a single-player game whose player has gone is let go from memory, saved, a
         await emitAck(s, "join", { gameId: id });
         await emitAck(s, "command", { cmd: { type: "setTax", tax: 2.5 } });
         await emitAck(s, "pause", { paused: false });
-        await wait(300);
-        before = (await emitAck(s, "join", { gameId: id })).view.day;
-        assert.ok(before > 20);
+        // as long as the machine needs: a busy one plays fewer days in the same time
+        await until(async () => (before = (await emitAck(s, "join", { gameId: id })).view.day) > 20, "more than 20 days to pass");
         s.close();
         await until(() => !server.app.rooms.get(id), "the game to be let go");
         assert.equal(server.app.db.q.game.get(id).status, "active", "still a game going");
