@@ -29,6 +29,8 @@ npm run dev         # http://localhost:3002/ — restarts on changes; sign in or
 - The tests use no browser, so the pages are checked only for what a test can check
   (`test/client/pages.test.js`): the first game played by hand is the real check.
 - Other tools: `node tools/simulate.js` (AI-only games), `node tools/run.js` (scripted wars), `node tools/bench.js`.
+- GitHub runs `npm test` too, after every push (`.github/workflows/test.yml`): a green tick or a red cross beside the commit, the
+  details under the repo's Actions tab.
 
 ---
 
